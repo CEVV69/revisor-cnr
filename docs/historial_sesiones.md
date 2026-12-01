@@ -8161,3 +8161,69 @@ App de Pequeños Embalses actualizada a `embalses_diseno_v10.html` (nov-2026, ar
 Menú Apps: agregada "Análisis Planos" (análisis de planos .DWG), app externa en otro servicio Railway (`https://revisorplanos-production.up.railway.app/`); a diferencia de las demás no vive en `static/`, solo es un enlace en `_apps_menu.html` (nueva pestaña).
 
 "Análisis Planos" (app externa): en la app instalada se abre como ventana emergente (`abrirAppExterna` en `_apps_menu.html`, `popup=yes`, 1400x900); en navegador normal, como pestaña. Si el navegador bloquea la ventana, el enlace cae a pestaña nueva.
+
+
+## Estado detallado al 1-dic-2026 (movido desde CLAUDE.md al compactarlo)
+
+Estado previo (nov-2026), texto íntegro:
+
+**El usuario prueba en la app y comenta la próxima sesión.** Todo pusheado; nada de acá se toca
+sin que él reporte primero. Detalle de todo lo cerrado o en prueba en `docs/historial_sesiones.md`.
+
+**Cerrado, no tocar sin que el usuario lo pida** (detalle de cada uno en `docs/historial_sesiones.md`):
+rediseño "Liquid Glass"/iOS · auditoría de seguridad + velocidad (**pendiente del usuario: hacer
+privado el repo en GitHub**) · estado "Retirado" · fix link roto en Respuestas · capacidad Railway
+Postgres Hobby 5 GB (~200 proyectos de margen) · 3ª medición de rendimiento (textareas en `<details>`
+cerrados) · análisis de Modificaciones queda SÍNCRONO (decisión del usuario).
+
+**Confirmado por el usuario (nov-2026):** Chequeo Asp/Carrete sin capas: campo `humedad_aprovechable_mm` y AD deducida del Dn declarado
+(`calculos_riego.ad_sin_capas`), capas de suelo con Tab corregido (valores correctos); Aprobar/Descartar/
+Pendiente sin recargar + cierre automático del ítem (observaciones: ok del usuario, falta uso cotidiano);
+caídas = DNS de la red de la oficina (`DNS_PROBE_FINISHED_NXDOMAIN`, el servidor sano; TI no cambiará nada):
+paliativos `/ping` cada 25 s (latido) + aviso "Sin conexión" con reintento automático en `static/sw.js`
+(servido desde `/sw.js`, alcance "/") — mejora notable de rapidez confirmada, falta ver si las caídas cesan;
+`/admin/diagnostico` (uptime, memoria, reinicios: los despliegues salen como "NO LIMPIO", no son caídas);
+Modificaciones: botón "Enviar Ficha a CNR" (Aprobado y Rechazado; destinatario Sebastián Silva con CC a
+secretarias.fomento; abre Gmail en ventana emergente con `/a/<dominio>/` para forzar la cuenta institucional
+y copia el texto al portapapeles para conservar la firma; la cuenta vive en localStorage, NO en el repo;
+sin respaldo `mailto`; funciona desde la app instalada);
+Goteo/Micro: Precipitación derivada del emisor y marco (`calculos_riego.precipitacion_localizado`)
+como fila de la tabla declarado vs. calculado + chequeo de automatización >8 hr / >=5 sectores;
+pendientes automáticos (`_sincronizar_pendientes_auto`: MEE, F4, TE4+Protocolo on-grid, TE1 SEC off-grid,
+reclasificación de suelos); botón "Debate con la IA" sin pegarse; anti-doble-cobro;
+notas manuales en Revisión Ítem SEP (`_form_nota_manual`); **Chequeo Fotovoltaico** con la
+metodología de la app Dimensionamiento Fotovoltaico (`calculos_riego.verificacion_fv_anual`: demanda mensual vs
+generación anual por kWp del Explorador Solar, cobertura = %P del ITT-02 4.5.1.2; GU derivada del
+reporte; compara demanda y cobertura declaradas) — "los cálculos cuadran y son más claros". Llega a
+Chequeo, 2 informes, análisis IA y .json (regla 10); no verifica el modo aislado hora a hora.
+
+**En prueba, sin confirmar (nov-2026):** Modificaciones: contexto común por ítem (`_contexto_modificacion`), Presupuesto/Planos
+reciben el original como referencia (`tipos_docs_referencia`, doc nuevo "Plano original"), reglas de
+sobreprecios, `mod_planos` por visión, ítem Cuadro de Variables eliminado (pasó a Solicitud/Coherencia)
+(conteo "+ N de referencia" y comparación de presupuesto por categorías comunes ya confirmados; falta
+probar la revisión de Planos con el original en IA real); auto-descarte entre ítems de Modificaciones (sin probar con IA real);
+fix "Revisar todos"; Ficha solo con párrafo de propuesta;
+fix scroll al aprobar/descartar; total en UF del Presupuesto; "Características obras" con datos
+técnicos (tope 400); regla "no mezclar sistemas de riego" + texto del chat igual al del análisis;
+todas las llamadas `db.*` en rutas async van en `asyncio.to_thread` (la app bloqueaba su único
+hilo; si sigue lenta, revisar logs de Railway); lectura con IA real del reporte del Explorador
+(capacidad instalada y total anual) y de energía requerida/cobertura declaradas, sin probar con API
+real; ítem Presupuesto recibe los antecedentes del ítem Declaración IVA (`_bloque_antecedentes_iva`).
+Detalle de todo en `docs/historial_sesiones.md`.
+
+**Pendiente / sin probar:** extracción automática de presupuesto en Modificaciones, sin probar con la
+API real; tope de bonificación en el diff de Presupuesto de Modificaciones. Secciones de Revisión
+Ítem SEP en `<details>` cerrados: pendiente de confirmar. Lección: estados de `<details>`/anclas se
+prueban en Chromium real, no con TestClient.
+
+**Pendiente bloqueado:** chequeos del Dimensionamiento Fotovoltaico en la Memoria Completa — necesita el
+perfil solar horario del predio (8.760 valores h/h), solo disponible en
+`dimensionamiento_fotovoltaico_v26.html`; sin exportarlo desde ahí no hay forma de desbloquearlo.
+
+**Fuera de alcance:** cultivos vía Kc mensual son del **Dimensionamiento Fotovoltaico** (su chequeo FV usa
+un valor diario promedio, no motor agronómico multi-cultivo).
+
+---
+
+
+Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos" en el menú Apps (externa, `abrirAppExterna`); Prof. radicular oculta en Goteo/Microaspersión en `calculos.html` (clase `campo-prof-radicular`; el dato se sigue guardando y extrayendo con IA; los informes ya lo omitían en alta frecuencia; export `.json` sin cambios; Aspersión/Carrete lo siguen usando para truncar capas).

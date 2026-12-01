@@ -139,7 +139,7 @@
         <div class="campo-cc-pmp-da"><label>CC (%)</label><input type="number" step="any" id="{{ p }}cc_pct" name="{{ p }}cc_pct" value="{{ agro.cc_pct if agro.cc_pct is not none else '' }}"></div>
         <div class="campo-cc-pmp-da"><label>PMP (%)</label><input type="number" step="any" id="{{ p }}pmp_pct" name="{{ p }}pmp_pct" value="{{ agro.pmp_pct if agro.pmp_pct is not none else '' }}"></div>
         <div class="campo-cc-pmp-da"><label>Da (g/cc)</label><input type="number" step="any" id="{{ p }}da" name="{{ p }}da" value="{{ agro.da if agro.da is not none else '' }}"></div>
-        <div><label>Prof. radicular (cm)</label><input type="number" step="any" id="{{ p }}prof_radicular_cm" name="{{ p }}prof_radicular_cm" value="{{ agro.prof_radicular_cm if agro.prof_radicular_cm is not none else '' }}"></div>
+        <div class="campo-prof-radicular"><label>Prof. radicular (cm)</label><input type="number" step="any" id="{{ p }}prof_radicular_cm" name="{{ p }}prof_radicular_cm" value="{{ agro.prof_radicular_cm if agro.prof_radicular_cm is not none else '' }}"></div>
         <div><label>Criterio de Riego (%)</label><input type="number" step="any" id="{{ p }}factor_agotamiento_pct" name="{{ p }}factor_agotamiento_pct" value="{{ agro.factor_agotamiento_pct if agro.factor_agotamiento_pct is not none else '' }}"></div>
         <div><label>Kc</label><input type="number" step="any" id="{{ p }}kc" name="{{ p }}kc" value="{{ agro.kc if agro.kc is not none else '' }}"></div>
         <div><label>ETo día crítico (mm/día)</label><input type="number" step="any" id="{{ p }}eto_dia_mm" name="{{ p }}eto_dia_mm" value="{{ agro.eto_dia_mm if agro.eto_dia_mm is not none else '' }}"></div>
@@ -1091,6 +1091,9 @@
     // declarado el sistema, o si es "Mixto" — ahí no se sabe todavía cuál de los dos modelos toca.
     var mostrarCcPmpDa = !(esAltaFrecuencia || sistema === "Aspersión" || sistema === "Carrete");
     wrap.querySelectorAll(".campo-cc-pmp-da").forEach(function(el) { el.style.display = mostrarCcPmpDa ? "" : "none"; });
+    // Prof. radicular: en Goteo/Microaspersión no entra en ninguna cuenta (el dato queda guardado, solo se oculta);
+    // en Aspersión/Carrete sí (trunca las capas de suelo).
+    wrap.querySelectorAll(".campo-prof-radicular").forEach(function(el) { el.style.display = esAltaFrecuencia ? "none" : ""; });
     // Caudal emisor: SOLO Goteo y Microaspersión. En Aspersión el dato equivalente es "Caudal del
     // aspersor (m³/hr)" (campo-postura), que además SÍ alimenta cálculos —VA, superficie y caudal
     // por postura, N° de posturas, tiempo por postura— y se exporta al Diseñador como `qasp`;
