@@ -1,3 +1,16 @@
+## Sesión dic-2026 — Diseñador de Riego v135 → v136
+
+Reemplazo en `static/` (v135 eliminada; referencias en `_apps_menu.html`, `calculos_riego.py`,
+`exportar_disenador.py`, CLAUDE.md). Verificado en el código de v136 (no solo en la descripción):
+- Christiansen con √(m−1) (`Math.sqrt(0.852)`) en todas las ocurrencias; texto √(m+1) eliminado;
+  `F_lat=0.36` fijo reemplazado por `hid.F` (F realmente aplicado).
+- `calcSalidasG`/`calcSalidasM`: N = max(1, floor(L/esp)); Micro usa `m-dl` para la terciaria y
+  `m-de` para el lateral. Mismo criterio que Revisor.
+- Aspersión: `__tramos` gana la clave `n` (nombre del tramo, `.atn`/`.ctn`); `_clasificarTramo`
+  usa los mismos alias que `clasificar_nivel_tramo` y aplica F a la terciaria con `a-elat`.
+  → `exportar_disenador.py` ahora exporta `n` = nombre del tramo en `__tramos`.
+- IDs de campos (`id="x-..."`): sin cambios respecto de v135.
+
 ## Sesión dic-2026 — Factor de salidas múltiples (Christiansen) en el Chequeo Hidráulico
 
 Problema reportado: el Chequeo usaba F=1 en todos los tramos. Caso real: secundaria 37,5 m, Q=3,43 l/s,

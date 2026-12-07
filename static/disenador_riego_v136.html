@@ -1153,7 +1153,7 @@ select option{background:var(--white)}
     <div class="card" style="margin-bottom:12px">
       <div class="ctitle">Salidas calculadas (sólo lectura)</div>
       <div class="fg" style="margin:0">
-        <div class="f"><label>Nº Salidas Terciaria = L_mat / DEH</label><div class="ig"><input id="g-nst" type="text" readonly style="background:var(--frost);color:var(--blue-mid);font-weight:600;cursor:default;pointer-events:none"><span class="isuf">—</span></div></div>
+        <div class="f"><label>Nº Salidas Terciaria = L_terciaria / DEH</label><div class="ig"><input id="g-nst" type="text" readonly style="background:var(--frost);color:var(--blue-mid);font-weight:600;cursor:default;pointer-events:none"><span class="isuf">—</span></div></div>
         <div class="f"><label>Nº Salidas Lateral = L_lat / Esp_gotero</label><div class="ig"><input id="g-nsl" type="text" readonly style="background:var(--frost);color:var(--blue-mid);font-weight:600;cursor:default;pointer-events:none"><span class="isuf">—</span></div></div>
       </div>
     </div>
@@ -1469,7 +1469,7 @@ select option{background:var(--white)}
     <div class="card" style="margin-bottom:12px">
       <div class="ctitle">Salidas calculadas (sólo lectura)</div>
       <div class="fg" style="margin:0">
-        <div class="f"><label>Nº Salidas Terciaria = L_mat / DEH</label><div class="ig"><input id="m-nst" type="text" readonly style="background:var(--frost);color:var(--blue-mid);font-weight:600;cursor:default;pointer-events:none"><span class="isuf">—</span></div></div>
+        <div class="f"><label>Nº Salidas Terciaria = L_terciaria / DL</label><div class="ig"><input id="m-nst" type="text" readonly style="background:var(--frost);color:var(--blue-mid);font-weight:600;cursor:default;pointer-events:none"><span class="isuf">—</span></div></div>
         <div class="f"><label>Nº Salidas Lateral = L_lat / Esp_gotero</label><div class="ig"><input id="m-nsl" type="text" readonly style="background:var(--frost);color:var(--blue-mid);font-weight:600;cursor:default;pointer-events:none"><span class="isuf">—</span></div></div>
       </div>
     </div>
@@ -2173,6 +2173,9 @@ function _clasificarTramo(nombre){
   if(/lateral|portagotero|portaemisor|regante/.test(s)) return 'lateral';
   return null;
 }
+// Christiansen (m=1,852): F = 1/(m+1) + 1/(2N) + √(m−1)/(6N²); N≤1 → F=1. N = floor(L/esp), mín. 1 (igual a Revisor CNR)
+function _christF(N){ return N>1?(1/2.852+1/(2*N)+Math.sqrt(0.852)/(6*N*N)):1; }
+function _nSalidas(L,esp){ return (L>0&&esp>0)?Math.max(1,Math.floor(L/esp+1e-9)):1; }
 function _sumTramosCDT(items){
   items.forEach(function(it){ it._excluido=false; });
   ['terciaria','lateral'].forEach(function(niv){
@@ -2362,11 +2365,11 @@ function calcAspP(){
   var _nsElA=document.getElementById('a-nsec-cuadro');
   if(_nsElA) _nsElA.value=nPost;
   setTimeout(function(){renderSectores('asp');},50);}
-function calcHidA(){let totalHf=0,rows='',warns='',_maxQA=0;const _itemsA=[];document.querySelectorAll('#a-trs .card').forEach((c,i)=>{const L=parseFloat(c.querySelector('.atl').value)||0,Q=parseFloat(c.querySelector('.atq').value)||0;const tidx=parseInt(c.querySelector('.att')?.value||0);const t=TUBOS[tidx]||TUBOS[0];const C=t.C,di=t.dint;const hf=hw(Q,di,L,C),vel=hwV(Q,di);if(Q>_maxQA)_maxQA=Q;const nom=(c.querySelector('.atn')?.value||'').trim();const nivel=_clasificarTramo(nom);_itemsA.push({i,L,Q,t,hf,vel,nom,nivel});});totalHf=_sumTramosCDT(_itemsA);_itemsA.forEach(it=>{const velWarn=it.vel>2.0?'⚠ >2,0':it.vel>0&&it.vel<0.5?'⚠ <0,5':'';if(it.vel>2)warns+=al(`⚠ Tramo ${it.i+1}: V=${fd(it.vel,2)} m/s > 2.0 — aumentar diámetro.`,'w');
-    rows+=`<tr${it._excluido?' style="opacity:.5"':''}><td>Tramo ${it.i+1}${it.nom?' — '+it.nom:''}${it._excluido?' <span style="color:var(--warn);font-size:.6rem">(no incl. — ramal alt.)</span>':''}</td><td>${it.L}m</td><td>${it.Q}l/s</td><td>${it.t.nombre}</td><td style="${it.vel>2.0?'color:var(--err);font-weight:700':it.vel>0&&it.vel<0.5?'color:var(--warn);font-weight:700':''}">${fd(it.vel,2)} ${velWarn}</td><td class="vr">${fd(it.hf,3)}</td></tr>`;});const hs=v('a-hs',7),dz=v('a-dz',0),pb=v('a-pb',20),pelv=v('a-pelv',1.5),pseg=v('a-pseg',3);const qSis=v('a-qlat',R.ASP?.qPos||2.94);
+function calcHidA(){let totalHf=0,rows='',warns='',_maxQA=0;const _itemsA=[];document.querySelectorAll('#a-trs .card').forEach((c,i)=>{const L=parseFloat(c.querySelector('.atl').value)||0,Q=parseFloat(c.querySelector('.atq').value)||0;const tidx=parseInt(c.querySelector('.att')?.value||0);const t=TUBOS[tidx]||TUBOS[0];const C=t.C,di=t.dint;const nom=(c.querySelector('.atn')?.value||'').trim();const nivel=_clasificarTramo(nom);const _Ft=nivel==='terciaria'?_christF(_nSalidas(L,v('a-elat',0))):1;const hf=hw(Q,di,L,C)*_Ft,vel=hwV(Q,di);if(Q>_maxQA)_maxQA=Q;_itemsA.push({i,L,Q,t,hf,vel,nom,nivel,F:_Ft});});totalHf=_sumTramosCDT(_itemsA);_itemsA.forEach(it=>{const velWarn=it.vel>2.0?'⚠ >2,0':it.vel>0&&it.vel<0.5?'⚠ <0,5':'';if(it.vel>2)warns+=al(`⚠ Tramo ${it.i+1}: V=${fd(it.vel,2)} m/s > 2.0 — aumentar diámetro.`,'w');
+    rows+=`<tr${it._excluido?' style="opacity:.5"':''}><td>Tramo ${it.i+1}${it.nom?' — '+it.nom:''}${it.F<1?' <span style="font-size:.6rem;color:var(--mist)">×F='+fd(it.F,3)+'</span>':''}${it._excluido?' <span style="color:var(--warn);font-size:.6rem">(no incl. — ramal alt.)</span>':''}</td><td>${it.L}m</td><td>${it.Q}l/s</td><td>${it.t.nombre}</td><td style="${it.vel>2.0?'color:var(--err);font-weight:700':it.vel>0&&it.vel<0.5?'color:var(--warn);font-weight:700':''}">${fd(it.vel,2)} ${velWarn}</td><td class="vr">${fd(it.hf,3)}</td></tr>`;});const hs=v('a-hs',7),dz=v('a-dz',0),pb=v('a-pb',20),pelv=v('a-pelv',1.5),pseg=v('a-pseg',3);const qSis=v('a-qlat',R.ASP?.qPos||2.94);
   // Caudal de operación (máxima exigencia) = caudal simultáneo de la postura
   const _qOpA=(R.ASP&&R.ASP.qPos>0)?R.ASP.qPos:qSis;
-  if(_maxQA>0&&_maxQA<_qOpA*0.999) warns+=al('⚠ El mayor caudal ingresado en los tramos ('+fd(_maxQA,3)+' l/s) es menor al caudal de operación del sistema ('+fd(_qOpA,3)+' l/s = '+(R.ASP?R.ASP.nAsp:'—')+' aspersores × '+(R.ASP?fd(R.ASP.qAsp,2):'—')+' m³/hr). La matriz debe conducir el caudal simultáneo completo.','w');const dlatVal=parseFloat(document.getElementById('a-dlat')?.value)||74.2;const hfLat=hw(qSis,dlatVal,v('a-llen',120),140)*0.36;const hfSuc=hw(qSis,74,hs,140),sing=totalHf*0.20;const cdt=pb+hs+hfSuc+totalHf+hfLat+dz+pelv+sing+pseg,potHP=(qSis*cdt)/(75*(v('a-eta',0.60)));const _llenVal=v('a-llen',120); const _latTubNom=(()=>{const s=document.getElementById('a-dlat');return s?s.options[s.selectedIndex]?.text||'Lat.':'Lat.';})(); const _velLat=+(hwV(qSis,dlatVal)).toFixed(2); R.AH={qSis,qM3h:qSis*3.6,totalHf,hfLat,hfSuc,cdt,potHP,pb,hs,dz,pelv,sing,pseg,dlatVal,llenVal:_llenVal,latTubNom:_latTubNom,velLat:_velLat,qOp:_qOpA,maxQTramo:_maxQA};document.getElementById('a-hid-r').innerHTML=`
+  if(_maxQA>0&&_maxQA<_qOpA*0.999) warns+=al('⚠ El mayor caudal ingresado en los tramos ('+fd(_maxQA,3)+' l/s) es menor al caudal de operación del sistema ('+fd(_qOpA,3)+' l/s = '+(R.ASP?R.ASP.nAsp:'—')+' aspersores × '+(R.ASP?fd(R.ASP.qAsp,2):'—')+' m³/hr). La matriz debe conducir el caudal simultáneo completo.','w');const dlatVal=parseFloat(document.getElementById('a-dlat')?.value)||74.2;const _nLatA=_nSalidas(v('a-llen',120),v('a-easp',0));const _FlatA=_christF(_nLatA); const hfLat=hw(qSis,dlatVal,v('a-llen',120),140)*_FlatA;const hfSuc=hw(qSis,74,hs,140),sing=totalHf*0.20;const cdt=pb+hs+hfSuc+totalHf+hfLat+dz+pelv+sing+pseg,potHP=(qSis*cdt)/(75*(v('a-eta',0.60)));const _llenVal=v('a-llen',120); const _latTubNom=(()=>{const s=document.getElementById('a-dlat');return s?s.options[s.selectedIndex]?.text||'Lat.':'Lat.';})(); const _velLat=+(hwV(qSis,dlatVal)).toFixed(2); R.AH={qSis,qM3h:qSis*3.6,totalHf,hfLat,F:_FlatA,nLat:_nLatA,hfSuc,cdt,potHP,pb,hs,dz,pelv,sing,pseg,dlatVal,llenVal:_llenVal,latTubNom:_latTubNom,velLat:_velLat,qOp:_qOpA,maxQTramo:_maxQA};document.getElementById('a-hid-r').innerHTML=`
   ${warns}
   <div class="calc-section">
     <div class="cs-title">Diseño Hidráulico — Red de Conducción y CDT</div>
@@ -2375,7 +2378,7 @@ function calcHidA(){let totalHf=0,rows='',warns='',_maxQA=0;const _itemsA=[];doc
       {note:'C=140 aluminio | C=150 PVC | C=120 PE. Velocidad máxima recomendada: 1,5-2,0 m/s'}
     ])}
     <table class="rt" style="margin-top:8px"><tr><th>Tramo</th><th>Long.</th><th>Q</th><th>Tubería</th><th>V(m/s)</th><th>Hf(mca)</th></tr>${rows}
-    <tr style="background:#fffbeb"><td>Lateral crítico</td><td>${_llenVal} m</td><td>${fd(qSis,3)} l/s</td><td style="font-size:.7rem">${_latTubNom}</td><td>${_velLat}</td><td class="vr">${fd(hfLat,3)}<span style="font-size:.63rem;color:var(--mist)"> ×F</span></td></tr>
+    <tr style="background:#fffbeb"><td>Lateral crítico</td><td>${_llenVal} m</td><td>${fd(qSis,3)} l/s</td><td style="font-size:.7rem">${_latTubNom}</td><td>${_velLat}</td><td class="vr">${fd(hfLat,3)}<span style="font-size:.63rem;color:var(--mist)"> ×F=${fd(_FlatA,3)} (N=${_nLatA})</span></td></tr>
     <tr><td colspan="5" style="text-align:right;color:var(--mist)">Pérdidas singulares (20% Hf)</td><td class="vr">${fd(sing,3)}</td></tr>
     </table>
     ${fbox('Diámetros Mínimos Sugeridos por Tramo (V ≤ 1,5 m/s)',
@@ -2988,9 +2991,9 @@ function calcHidG(){
   const lT=v('g-lt',6),   dT=v('g-dt',36.4), nSL=v('g-nsl',110);
   const lL=v('g-ll',33),  dL=v('g-dl',15);
   const hfM=hw(qSis,dM,lM,cM);
-  const jT=nST>1?(1/2.852+1/(2*nST)+Math.sqrt(2.852)/(6*nST*nST)):1;
+  const jT=nST>1?(1/2.852+1/(2*nST)+Math.sqrt(0.852)/(6*nST*nST)):1;
   const hfT=hw(qSis,dT,lT,cT)*jT;
-  const jL=nSL>1?(1/2.852+1/(2*nSL)+Math.sqrt(2.852)/(6*nSL*nSL)):1;
+  const jL=nSL>1?(1/2.852+1/(2*nSL)+Math.sqrt(0.852)/(6*nSL*nSL)):1;
   const hfL=hw(qSis/nST,dL,lL,cL)*jL;
   const hfDist=hfM+hfT+hfL, sing=hfDist*0.20;
   const hfSuc=hw(qSis,dM,hs,cM);
@@ -3004,7 +3007,7 @@ function calcHidG(){
     <div class="cs-title">Pérdidas por Nodos — Hazen-Williams + Christiansen</div>
     ${fbox('Hazen-Williams',[
       {eq:'Hf = 10,67 × L × Q¹·⁸⁵² / (C¹·⁸⁵² × D⁴·⁸⁷)',sub:'Q[m³/s] | D[m] | L[m]'},
-      {eq:'Factor Christiansen: F = 1/(m+1) + 1/(2N) + √(m+1)/(6N²)',sub:'m=1,852 para Hazen-Williams'},
+      {eq:'Factor Christiansen: F = 1/(m+1) + 1/(2N) + √(m−1)/(6N²)',sub:'m=1,852 para Hazen-Williams'},
       {note:'C Matriz=${cM} | C Terciaria=${cT} | C Lateral=${cL}'}
     ])}
     ${fbox('Caudal de Operación del Sistema (condición de máxima exigencia)',[
@@ -3613,9 +3616,10 @@ function calcSalidasG(){
   const lL=parseFloat(document.getElementById('g-ll')?.value)||0;
   const deh=parseFloat(document.getElementById('g-deh')?.value)||0.6;
   const espm=parseFloat(document.getElementById('g-espm')?.value)||0.3;
-  // Nº salidas terciaria = L_terciaria / DEH (distancia entre hileras)
-  const nst=lT>0&&deh>0?Math.ceil(lT/deh)+1:0; // +1 por salida al inicio de la terciaria
-  const nsl=lL>0&&espm>0?Math.ceil(lL/espm):0;
+  // Nº salidas (criterio conservador Christiansen clásico, igual a Revisor CNR): N = floor(L/esp), mín. 1.
+  // 1ª salida a un espaciamiento completo del inicio → F más alto, no subestima Hf. (+1e-9 evita error de punto flotante)
+  const nst=lT>0&&deh>0?Math.max(1,Math.floor(lT/deh+1e-9)):0;
+  const nsl=lL>0&&espm>0?Math.max(1,Math.floor(lL/espm+1e-9)):0;
   const nstEl=document.getElementById('g-nst');
   const nslEl=document.getElementById('g-nsl');
   if(nstEl&&nst>0) nstEl.value=nst;
@@ -4498,8 +4502,8 @@ function buildHWTable(sys, hid) {
   if(sys==='got'&&hid){
     var nST=hid.nST||v('g-nst',11),nSL=hid.nSL||v('g-nsl',110);
     var cM=v('g-cm')||150,cT=v('g-ct')||120,cL=v('g-cl')||120;
-    var jT=nST>1?(1/2.852+1/(2*nST)+Math.sqrt(2.852)/(6*nST*nST)):1;
-    var jL=nSL>1?(1/2.852+1/(2*nSL)+Math.sqrt(2.852)/(6*nSL*nSL)):1;
+    var jT=nST>1?(1/2.852+1/(2*nST)+Math.sqrt(0.852)/(6*nST*nST)):1;
+    var jL=nSL>1?(1/2.852+1/(2*nSL)+Math.sqrt(0.852)/(6*nSL*nSL)):1;
     var dM=v('g-dm',36.4),lM=v('g-lm',309),dT=v('g-dt',36.4),lT=v('g-lt',6),dL=v('g-dl',15),lL=v('g-ll',33),qS=hid.qSis||0;
     var hdrs=th('Nodo')+th('Ø int.(mm)','right')+th('Long.(m)','right')+th('Q (l/s)','right')+th('C','right')+th('F.Christ.','right')+th('Hf (mca)','right');
     var rows=''
@@ -4516,7 +4520,7 @@ function buildHWTable(sys, hid) {
   document.querySelectorAll(tsel).forEach(function(card,ti){
     var L=parseFloat(card.querySelector(cl.l)?.value)||0,Q=parseFloat(card.querySelector(cl.q)?.value)||0;
     var tidx=parseInt(card.querySelector(cl.t)?.value||0),tub=TUBOS[tidx]||TUBOS[0];
-    var hfTr=hw(Q,tub.dint,L,tub.C),vel=hwV(Q,tub.dint);thf+=hfTr;
+    var _nmT=(sys==='asp'?card.querySelector('.atn')?.value:'')||'';var _FtI=(sys==='asp'&&_clasificarTramo(_nmT)==='terciaria')?_christF(_nSalidas(L,v('a-elat',0))):1;var hfTr=hw(Q,tub.dint,L,tub.C)*_FtI,vel=hwV(Q,tub.dint);thf+=hfTr;
     rows+='<tr style="display:table-row'+(ti%2?';background:#f7faff':'')+'">'
       +td('Tramo '+(ti+1))+td(tub.nombre)+td(fd(tub.dint,1),'right')+td(tub.PN?'PN'+tub.PN:'—','right')+td(fd(L,0),'right')
       +td(fd(Q,3),'right')+td(''+tub.C,'right')+'<td style="text-align:right;padding:5px 10px;'+( vel>2.0?'color:var(--err);font-weight:700':vel>0&&vel<0.5?'color:var(--warn);font-weight:700':'')+'">'+fd(vel,3)+(vel>2.0?' ⚠':vel>0&&vel<0.5?' ⚠':'')+'</td>'+td(fd(hfTr,4),'right',true)+'</tr>';
@@ -4525,7 +4529,7 @@ function buildHWTable(sys, hid) {
   // Agregar lateral crítico como fila para asp
   if(sys==='asp'&&hid&&hid.dlatVal){
     var _lL=hid.llenVal||0,_vLat=hid.velLat||0,_hfLat=hid.hfLat||0;
-    var F_lat=0.36; // Factor Christiansen aproximado
+    var F_lat=hid.F||1; // F realmente aplicado en calcHidA
     rows+='<tr style="display:table-row;background:#f0f7ff">'      +td('Lateral crítico')+td(hid.latTubNom||'—')+td(fd(hid.dlatVal,1),'right')+td(fd(_lL,0),'right')      +td(fd(hid.qSis,3),'right')+td('—','right')+td(fd(_vLat,3),'right')+td(fd(_hfLat,4)+' ×F='+fd(F_lat,2),'right',true)+'</tr>';
     thf+=_hfLat;
   }
@@ -4844,8 +4848,8 @@ function buildDetalleHtml(sys) {
     if (sys==='got' && hid) {
       const nST = hid.nST||v('g-nst',11), nSL = hid.nSL||v('g-nsl',110);
       const cM=v('g-cm')||150, cT=v('g-ct')||120, cL=v('g-cl')||120;
-      const jT = nST>1?(1/2.852+1/(2*nST)+Math.sqrt(2.852)/(6*nST*nST)):1;
-      const jL = nSL>1?(1/2.852+1/(2*nSL)+Math.sqrt(2.852)/(6*nSL*nSL)):1;
+      const jT = nST>1?(1/2.852+1/(2*nST)+Math.sqrt(0.852)/(6*nST*nST)):1;
+      const jL = nSL>1?(1/2.852+1/(2*nSL)+Math.sqrt(0.852)/(6*nSL*nSL)):1;
       // Tabla de nodos igual a la imagen de referencia
       hid_content += buildHWTable('got', hid);
       // Línea de pérdidas singulares y succión debajo de la tabla
@@ -6639,8 +6643,10 @@ function calcSalidasM(){
   var lT=parseFloat(document.getElementById('m-lt')?.value)||0;
   var lL=parseFloat(document.getElementById('m-ll')?.value)||0;
   var de=parseFloat(document.getElementById('m-de')?.value)||3;
-  var nst=lT>0&&de>0?Math.ceil(lT/de)+1:0;
-  var nsl=lL>0&&de>0?Math.ceil(lL/de):0;
+  var dl=parseFloat(document.getElementById('m-dl')?.value)||4; // distancia entre laterales/hileras
+  // Criterio conservador (igual a Revisor CNR): N = floor(L/esp), mín. 1. Terciaria usa DL; lateral usa DE.
+  var nst=lT>0&&dl>0?Math.max(1,Math.floor(lT/dl+1e-9)):0;
+  var nsl=lL>0&&de>0?Math.max(1,Math.floor(lL/de+1e-9)):0;
   var nstEl=document.getElementById('m-nst');
   var nslEl=document.getElementById('m-nsl');
   if(nstEl&&nst>0) nstEl.value=nst;
@@ -6666,9 +6672,9 @@ function calcHidM(){
   var lL=v('m-ll',24),dL=v('m-dl2',15);
   if(!dL||dL===0) dL=15;
   var hfM=hw(qSis,dM,lM,cM);
-  var jT=nST>1?(1/2.852+1/(2*nST)+Math.sqrt(2.852)/(6*nST*nST)):1;
+  var jT=nST>1?(1/2.852+1/(2*nST)+Math.sqrt(0.852)/(6*nST*nST)):1;
   var hfT=hw(qSis,dT,lT,cT)*jT;
-  var jL=nSL>1?(1/2.852+1/(2*nSL)+Math.sqrt(2.852)/(6*nSL*nSL)):1;
+  var jL=nSL>1?(1/2.852+1/(2*nSL)+Math.sqrt(0.852)/(6*nSL*nSL)):1;
   var hfL=hw(qSis/Math.max(nST,1),dL,lL,cL)*jL;
   var hfDist=hfM+hfT+hfL,sing=hfDist*0.20;
   var hfSuc=hw(qSis,dM,hs,cM);

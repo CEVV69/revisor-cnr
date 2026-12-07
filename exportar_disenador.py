@@ -1,5 +1,5 @@
 """Exporta los datos del Chequeo de Cálculos al formato de archivo del Diseñador de Riego
-(la app hermana del mismo usuario, `disenador_riego_v135.html`), para poder abrirlo ahí y seguir
+(la app hermana del mismo usuario, `disenador_riego_v136.html`), para poder abrirlo ahí y seguir
 evaluando aspectos que no cubre Revisor CNR — sin recargar Revisor con esos cálculos.
 
 REGLA: solo se exportan los datos que Revisor efectivamente tiene (extraídos/validados en el
@@ -32,7 +32,7 @@ Diseñador al recalcular — acá se exportan las capas tal cual las declaró el
 
 DATOS QUE REVISOR TIENE PERO NO SE EXPORTAN, y por qué (para no volver a intentarlo cada vez):
 - Factor de salidas múltiples (dic-2026: `salidas` por tramo, `n_salidas_declarado`,
-  `f_salidas_declarado`): NO se exportan — `{p}-nst`/`{p}-nsl` del Diseñador v135 son campos
+  `f_salidas_declarado`): NO se exportan — `{p}-nst`/`{p}-nsl` del Diseñador v136 son campos
   readonly que él mismo recalcula al calcular (calcSalidasG/calcSalidasM) a partir de la longitud
   de terciaria/lateral y del marco (`-deh`/`-espm`, `-dl`/`-de`), que SÍ se exportan. N y F
   declarados son datos del consultor a contrastar, no parámetros de diseño.
@@ -360,7 +360,9 @@ def construir(sistema_agro: dict, tramos_hid: list, fv: dict, resumen: dict,
             # vacíos para que el revisor los complete en el Diseñador (no se inventan). Ojo: el
             # desnivel que sí tiene Revisor es del sistema completo, no por tramo, y va al campo
             # `-dz` de arriba; repartirlo entre los tramos sería inventar.
-            tramos.append({"l": l or "", "q": q or "", "t": "", "z": ""})
+            # `n` (nombre del tramo, v136): el Diseñador lo clasifica con los mismos alias que
+            # `calculos_riego.clasificar_nivel_tramo` y aplica F de Christiansen a la terciaria.
+            tramos.append({"l": l or "", "q": q or "", "t": "", "z": "", "n": t.get("nombre") or ""})
         if tramos:
             fields["__tramos"] = tramos
 
