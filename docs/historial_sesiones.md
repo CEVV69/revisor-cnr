@@ -1,3 +1,29 @@
+## Sesión dic-2026 — Factor de salidas múltiples (Christiansen) en el Chequeo Hidráulico
+
+Problema reportado: el Chequeo usaba F=1 en todos los tramos. Caso real: secundaria 37,5 m, Q=3,43 l/s,
+Ø 58,6 mm PVC → HW puro 1,018 mca; el consultor declaró 0,371 con F=0,36.
+
+Implementado (los tres lados de la regla 10):
+- `calculos_riego.py`: `factor_christiansen(n)` (F = 1/(m+1) + 1/(2N) + √(m−1)/(6N²), m=1,852),
+  `salidas_multiples_tramo(t, agro)`, `anotar_salidas_multiples(tramos, agro)`; `_hf_tramo` lee la
+  clave `salidas` → ruta crítica y AMT usan Hf × F. `evaluar_tramo(..., f_salidas)`.
+- Criterio (conservador, pedido del usuario): Christiansen CLÁSICO (1ª salida a un espaciamiento
+  completo) y N = piso(L / espaciamiento). Solo niveles Terciaria y Lateral (alias por nombre);
+  Matriz/sin clasificar/llenado → F=1. Espaciamiento: terciaria = DEH (Goteo/Micro) o esp. entre
+  laterales (Aspersión); lateral = esp. emisores o esp. aspersores. Carrete → sin N.
+  Prioridad de N: calculado > declarado por el consultor > sin dato (F=1 + aviso, no bloquea).
+- Tramo guarda `n_salidas_declarado` y `f_salidas_declarado` (columnas "N sal. Dec." y "F Dec.").
+  Alertas: F declarado difiere >0,02 del calculado (marca "subestima Hf" si es menor); N declarado
+  difiere >15% del calculado.
+- Memoria (ambas): columna F con N; fórmula en la sección 5 del informe individual.
+- IA (`analyzer.py`): extracción pide N y F declarados; el bloque de verificación recibe el
+  marco agronómico (`_bloque_verificacion_hidraulica(datos_hid, datos_agro)`).
+- Export: no se exporta N/F — `-nst`/`-nsl` del Diseñador son readonly recalculados desde L y el
+  marco (ya exportados). Anotado en el docstring de `exportar_disenador.py`.
+- Hallazgos en el Diseñador v135 (para handoff): √(m+1) en vez de √(m−1) (líneas ~2991/4501 y
+  texto de la fórmula); `F_lat=0.36` fijo; nST = ceil(L/DEH)+1 (menos conservador); en
+  Microaspersión `calcSalidasM` usa `m-de` (dist. entre emisores) también para la terciaria.
+
 ## Sesión oct-2026 — Sincronización con Diseñador de Riego v135 (Aspersión + Carrete)
 
 El usuario subió la v135 del Diseñador de Riego (reemplaza v134 en `static/`, mismo criterio de

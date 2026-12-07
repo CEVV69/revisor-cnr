@@ -1739,7 +1739,9 @@ expediente solo da un diámetro sin aclarar cuál es, extrae ese (el revisor lo 
 el catálogo de tuberías comerciales de la app si corresponde a uno distinto al interior real).
 
 También extrae, si el expediente los declara, la PÉRDIDA DE CARGA que el propio consultor
-calculó para cada tramo, y — una vez por sistema, no por tramo — la ALTURA MANOMÉTRICA TOTAL
+calculó para cada tramo; en tramos con salidas distribuidas (terciaria/secundaria porta-laterales,
+lateral con emisores), el N° DE SALIDAS y el FACTOR DE SALIDAS MÚLTIPLES (F de Christiansen,
+ej. 0,36) que usó, si los declara; y — una vez por sistema, no por tramo — la ALTURA MANOMÉTRICA TOTAL
 (AMT/CDT), el CAUDAL DE DISEÑO que usó para dimensionar el equipo de bombeo (puede ser distinto
 del caudal de cada tramo individual), el DESNIVEL del área de riego (diferencia de cota entre la
 fuente/bomba y el punto más desfavorable, en metros) y las PÉRDIDAS DE CARGA EN EL CABEZAL de
@@ -1752,7 +1754,8 @@ Responde SOLO este JSON, sin texto adicional:
 {{"tramos": [{{"nombre": "ej: Matriz / Lateral crítico", "caudal_ls": number|null,
 "diametro_mm": number|null, "longitud_m": number|null,
 "material": "pvc"|"pe"|"aluminio"|null, "velocidad_declarada_ms": number|null,
-"hf_declarada_mca": number|null}}],
+"hf_declarada_mca": number|null, "n_salidas_declarado": number|null,
+"f_salidas_declarado": number|null}}],
 "amt_declarada_m": number|null, "caudal_bombeo_ls": number|null,
 "desnivel_m": number|null, "perdida_cabezal_m": number|null}}
 ]}}
@@ -2051,7 +2054,7 @@ def _diferencia_relevante(calculado: float, declarado: float, tolerancia_pct: fl
     return abs(calculado - declarado) / calculado * 100 > tolerancia_pct
 
 
-def _bloque_verificacion_hidraulica(datos: dict) -> str:
+def _bloque_verificacion_hidraulica(datos: dict, datos_agro: dict = None) -> str:
     """Punto de entrada: recibe {"sistemas": [ {"tramos": [...]}, ... ]} (1 o 2 sistemas de
     riego, mismo N° global que el Chequeo Agronómico) y arma el bloque de verificación
     hidráulica para inyectar en el prompt del ítem. Con 1 sistema es un solo bloque (igual que
@@ -2059,11 +2062,14 @@ def _bloque_verificacion_hidraulica(datos: dict) -> str:
     sistemas = (datos or {}).get("sistemas") or []
     if not sistemas:
         return ""
+    # Marco del Agronómico (DEH, esp. emisores/aspersores) del mismo sistema — para el factor
+    # de salidas múltiples de terciarias/laterales (`calculos_riego.salidas_multiples_tramo`).
+    agros = (datos_agro or {}).get("sistemas") or []
     if len(sistemas) == 1:
-        return _bloque_verificacion_hidraulica_sistema(sistemas[0])
+        return _bloque_verificacion_hidraulica_sistema(sistemas[0], agros[0] if agros else None)
     bloques = []
     for i, s in enumerate(sistemas, start=1):
-        cuerpo = _bloque_verificacion_hidraulica_sistema(s)
+        cuerpo = _bloque_verificacion_hidraulica_sistema(s, agros[i - 1] if len(agros) >= i else None)
         if cuerpo:
             bloques.append(f"\n\n=== SISTEMA DE RIEGO {i} — DISEÑO HIDRÁULICO ===" + cuerpo)
     if not bloques:
@@ -2075,7 +2081,7 @@ def _bloque_verificacion_hidraulica(datos: dict) -> str:
             "correctos.") + "".join(bloques)
 
 
-def _bloque_verificacion_hidraulica_sistema(datos: dict) -> str:
+def _bloque_verificacion_hidraulica_sistema(datos: dict, agro: dict = None) -> str:
     """Recalcula velocidad/pérdida de carga por tramo (Hazen-Williams) para UN sistema de
     riego y arma el bloque. Solo compara lo que efectivamente se pudo extraer.
 
@@ -2085,7 +2091,7 @@ def _bloque_verificacion_hidraulica_sistema(datos: dict) -> str:
     `calculos_riego.amt_calculada_m`) — no es la cadena CDT completa (le falta succión aparte y
     margen de seguridad si el consultor no los declaró como un tramo/dato más), por eso se
     contrasta contra lo declarado en vez de reemplazarlo."""
-    tramos = (datos or {}).get("tramos") or []
+    tramos = calculos_riego.anotar_salidas_multiples((datos or {}).get("tramos") or [], agro)
     lineas = []
     for t in tramos:
         q = t.get("caudal_ls")
@@ -2093,12 +2099,24 @@ def _bloque_verificacion_hidraulica_sistema(datos: dict) -> str:
         if not q or not d:
             continue
         c = calculos_riego.C_HAZEN_WILLIAMS.get((t.get("material") or "").lower())
-        r = calculos_riego.evaluar_tramo(q, d, t.get("longitud_m"), c)
+        sal = t.get("salidas") or {}
+        r = calculos_riego.evaluar_tramo(q, d, t.get("longitud_m"), c, sal.get("f") or 1.0)
         nombre = t.get("nombre") or "Tramo"
         linea = (f"- {nombre}: Q={q} l/s, Ø={d} mm → V recalculada = {r['velocidad_ms']} m/s "
                  f"(Ø sugerido para V≤1,5 m/s: {r['diametro_sugerido_mm']} mm)")
         if r["hf_mca"] is not None:
-            linea += f", Hf recalculada = {r['hf_mca']} mca (Hazen-Williams, C={c})"
+            linea += f", Hf recalculada = {r['hf_mca']} mca (Hazen-Williams, C={c}"
+            if sal.get("origen") in ("calculado", "declarado"):
+                linea += (f", × F de salidas múltiples de Christiansen = {sal['f']} con N={sal['n']} "
+                          f"salidas{' (N declarado)' if sal['origen'] == 'declarado' else ''}")
+            elif sal.get("origen") == "sin_dato":
+                linea += ", F=1: sin N° de salidas para corregir — la Hf real del tramo es menor"
+            linea += ")"
+            f_decl = t.get("f_salidas_declarado")
+            if f_decl is not None and sal.get("origen") in ("calculado", "declarado") \
+                    and abs(f_decl - sal["f"]) > 0.02:
+                linea += (f" — el consultor usa F={f_decl}; Christiansen con N={sal['n']} da "
+                          f"F={sal['f']}" + (" (subestima la pérdida de carga)" if f_decl < sal["f"] else ""))
         if r["alerta"]:
             linea += f" ⚠️ {r['alerta']}"
         vel_decl = t.get("velocidad_declarada_ms")
@@ -4341,7 +4359,7 @@ async def analizar_item(item_key: str, documentos: list, bases_texto: str = "",
 
             datos_hid, datos_agro = await asyncio.gather(
                 _datos_hidraulicos(), _datos_agronomicos())
-            bloque_verificacion += _bloque_verificacion_hidraulica(datos_hid)
+            bloque_verificacion += _bloque_verificacion_hidraulica(datos_hid, datos_agro)
             bloque_verificacion += _bloque_verificacion_agronomica(datos_agro)
         elif item_key == "diseno_fotovoltaico":
             docs_fv = _documentos_para_verificacion("energetico", documentos)

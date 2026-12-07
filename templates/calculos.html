@@ -502,6 +502,8 @@
             <th>Longitud<br><span style="font-weight:400; font-size:0.85em;">m</span></th>
             <th>V Dec.<br><span style="font-weight:400; font-size:0.85em;">m/s</span></th>
             <th>Hf Dec.<br><span style="font-weight:400; font-size:0.85em;">mca</span></th>
+            <th title="Salidas múltiples (Christiansen) — solo Terciaria/Secundaria y Lateral. N° de salidas que declara el consultor; la app lo calcula con L / espaciamiento (DEH o esp. emisores del Agronómico) y usa el declarado solo si no puede calcularlo.">N sal.<br><span style="font-weight:400; font-size:0.85em;">Dec.</span></th>
+            <th title="Factor de salidas múltiples que declara el consultor (ej. 0,36). Se contrasta con el F de Christiansen calculado.">F<br><span style="font-weight:400; font-size:0.85em;">Dec.</span></th>
             <th>Extraído/declarado vs. calculado por la app</th>
           </tr>
           {% for t in hsis.tramos %}
@@ -531,10 +533,13 @@
             <td><input type="number" step="any" id="{{ sp }}t{{ loop.index0 }}_longitud" name="{{ sp }}t{{ loop.index0 }}_longitud" value="{{ t.longitud_m if t.longitud_m is not none else '' }}"></td>
             <td><input type="number" step="any" id="{{ sp }}t{{ loop.index0 }}_vel_declarada" name="{{ sp }}t{{ loop.index0 }}_vel_declarada" value="{{ t.velocidad_declarada_ms if t.velocidad_declarada_ms is not none else '' }}"></td>
             <td><input type="number" step="any" id="{{ sp }}t{{ loop.index0 }}_hf_declarada" name="{{ sp }}t{{ loop.index0 }}_hf_declarada" value="{{ t.hf_declarada_mca if t.hf_declarada_mca is not none else '' }}"></td>
+            <td><input type="number" step="any" id="{{ sp }}t{{ loop.index0 }}_n_salidas_decl" name="{{ sp }}t{{ loop.index0 }}_n_salidas_decl" value="{{ t.n_salidas_declarado if t.n_salidas_declarado is not none else '' }}"></td>
+            <td><input type="number" step="any" id="{{ sp }}t{{ loop.index0 }}_f_salidas_decl" name="{{ sp }}t{{ loop.index0 }}_f_salidas_decl" value="{{ t.f_salidas_declarado if t.f_salidas_declarado is not none else '' }}"></td>
             <td class="calc-resultado" id="{{ sp }}t{{ loop.index0 }}_resultado">
               {% if t.calculo %}
                 V=<b>{{ t.calculo.velocidad_ms }}</b> m/s
                 {% if t.calculo.hf_mca is not none %} · Hf=<b>{{ t.calculo.hf_mca }}</b> mca{% endif %}
+                {% if t.salidas and t.salidas.origen in ('calculado', 'declarado') %} · F={{ t.salidas.f }} (N={{ t.salidas.n }}){% endif %}
                 · Ø sug.={{ t.calculo.diametro_sugerido_mm }} mm
                 {% if t.calculo.alerta %}<br><span class="calc-alerta">{{ t.calculo.alerta }}</span>{% endif %}
               {% else %}
@@ -1938,6 +1943,31 @@
   // ── Hidráulico ──────────────────────────────────────────────
   // `sp` es el prefijo de ids/names de este sistema de riego (ej. "s0_", "s1_") — mismo N°
   // de sistemas GLOBAL del proyecto que usa Agronómico (ver N_SISTEMAS).
+  // Factor de salidas múltiples — espejo JS de calculos_riego.salidas_multiples_tramo /
+  // factor_christiansen (Christiansen clásico, N = piso(L / espaciamiento): lo más conservador).
+  function factorChristiansen(n) {
+    if (!n || n <= 1) return 1;
+    return 1 / 2.852 + 1 / (2 * n) + Math.sqrt(0.852) / (6 * n * n);
+  }
+  function salidasMultiplesTramo(sp, nombre, esLlenado, l, nDecl) {
+    var nivel = clasificarNivelTramo(nombre);
+    if (esLlenado || (nivel !== "terciaria" && nivel !== "lateral")) return {n: null, f: 1, origen: "conduccion"};
+    var sistema = strVal(sp + "sistema_riego");
+    var i = nivel === "terciaria" ? 0 : 1;
+    var goteo = ["distancia_hileras_m", "espaciamiento_emisores_m"];
+    var asp = ["espaciamiento_laterales_m", "espaciamiento_aspersores_m"];
+    var orden = sistema === "Carrete" ? [] : sistema === "Aspersión" ? [asp]
+      : (sistema === "Goteo" || sistema === "Microaspersión") ? [goteo] : [goteo, asp];
+    var esp = null;
+    for (var k = 0; k < orden.length && !esp; k++) esp = numVal(sp + orden[k][i]);
+    if (esp && l) {
+      var n = Math.max(1, Math.floor(l / esp + 1e-9));
+      return {n: n, f: Math.round(factorChristiansen(n) * 10000) / 10000, origen: "calculado"};
+    }
+    if (nDecl && nDecl >= 1) return {n: nDecl, f: Math.round(factorChristiansen(nDecl) * 10000) / 10000, origen: "declarado"};
+    return {n: null, f: 1, origen: "sin_dato"};
+  }
+
   function recalcHidraulicoSistema(sp) {
     // Cada tramo se calcula igual que antes (V/Hf/Ø sugerido/alertas) — lo que cambia es CUÁLES
     // de esos Hf entran a la suma de la CDT: ruta crítica, no todos los tramos (ago-2026, ver
@@ -1955,6 +1985,8 @@
       var esLlenado = !!(chkEl && chkEl.checked);
       var velDecl = numVal(sp + "t" + i + "_vel_declarada");
       var hfDecl = numVal(sp + "t" + i + "_hf_declarada");
+      var nSalDecl = numVal(sp + "t" + i + "_n_salidas_decl");
+      var fSalDecl = numVal(sp + "t" + i + "_f_salidas_decl");
       var cellId = sp + "t" + i + "_resultado";
       if (!q || !d) { setHtml(cellId, '<span class="text-muted">— completa Q y Ø —</span>'); continue; }
 
@@ -1967,6 +1999,8 @@
         var qM3s = q / 1000, dM = d / 1000;
         hf = 10.67 * l * Math.pow(qM3s, 1.852) / (Math.pow(c, 1.852) * Math.pow(dM, 4.87));
       }
+      var sal = salidasMultiplesTramo(sp, nombre, esLlenado, l, nSalDecl);
+      if (hf !== null) hf *= sal.f;
       var alerta = "";
       if (vel > 2.0) alerta = "velocidad " + fmt(vel, 2) + " m/s supera el máximo recomendado (2,0 m/s)";
       else if (vel > 0 && vel < 0.5) alerta = "velocidad " + fmt(vel, 2) + " m/s bajo el mínimo recomendado (0,5 m/s) — riesgo de sedimentación";
@@ -1976,8 +2010,17 @@
       if (hfDecl !== null && hf !== null && hf && Math.abs(hf - hfDecl) / hf * 100 > 15) {
         alerta = (alerta ? alerta + "<br>" : "") + "el expediente declara Hf=" + fmt(hfDecl, 3) + " mca, no coincide con el cálculo.";
       }
+      if (sal.origen === "sin_dato") {
+        alerta = (alerta ? alerta + "<br>" : "") + "sin N° de salidas (falta longitud o DEH/esp. emisores en Agronómico): Hf con F=1, sobreestima.";
+      } else if (fSalDecl !== null && sal.origen !== "conduccion" && Math.abs(fSalDecl - sal.f) > 0.02) {
+        alerta = (alerta ? alerta + "<br>" : "") + "el expediente declara F=" + fmt(fSalDecl, 3) + "; Christiansen con N=" + sal.n + " da F=" + fmt(sal.f, 3) + (fSalDecl < sal.f ? " (subestima Hf)." : ".");
+      }
+      if (nSalDecl !== null && sal.origen === "calculado" && Math.abs(nSalDecl - sal.n) / sal.n > 0.15) {
+        alerta = (alerta ? alerta + "<br>" : "") + "el expediente declara N=" + fmt(nSalDecl, 0) + " salidas; L / espaciamiento da N=" + sal.n + ".";
+      }
       var html = "V=<b>" + fmt(vel, 2) + "</b> m/s";
       if (hf !== null) html += " · Hf=<b>" + fmt(hf, 3) + "</b> mca";
+      if (sal.origen === "calculado" || sal.origen === "declarado") html += " · F=" + fmt(sal.f, 3) + " (N=" + sal.n + ")";
       html += " · Ø sug.=" + fmt(dSug, 1) + " mm";
       if (alerta) html += '<br><span class="calc-alerta">' + alerta + "</span>";
       tramos.push({cellId: cellId, html: html, hf: hf, nivel: clasificarNivelTramo(nombre), esLlenado: esLlenado});
@@ -2192,7 +2235,7 @@
         renderCapas(_pc);
       }
     }
-    formAgro.addEventListener("input", recalcAgro); recalcAgro();
+    formAgro.addEventListener("input", function() { recalcAgro(); recalcHidraulico(); }); recalcAgro();
   }
   var formHid = document.getElementById("form-hid");
   if (formHid) { formHid.addEventListener("input", recalcHidraulico); recalcHidraulico(); for (var _i = 0; _i < N_SISTEMAS; _i++) { initTramos("s" + _i + "_"); } }

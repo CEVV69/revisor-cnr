@@ -512,10 +512,12 @@
 {% call paso('hidraulico_general') %}
   <div class="formula">Hazen-Williams: Hf = 10,67 × L × Q<sup>1,852</sup> / (C<sup>1,852</sup> × D<sup>4,87</sup>)</div>
   <div class="explica">Pérdida de carga por fricción en cada tramo — misma fórmula que usa el Diseñador de Riego. Rango de velocidad recomendado: 0,5–2,0 m/s.</div>
+  <div class="formula">Salidas múltiples (Christiansen): F = 1/(m+1) + 1/(2N) + √(m−1)/(6N²), m = 1,852 — Hf = Hf<sub>HW</sub> × F</div>
+  <div class="explica">Solo Terciaria/Secundaria y Lateral. N = L / espaciamiento entre salidas (DEH o esp. entre laterales para la terciaria; esp. entre emisores o aspersores para el lateral), redondeado hacia abajo. Primera salida a un espaciamiento completo del inicio: la variante más conservadora. Matriz y conducción: F = 1.</div>
 {% endcall %}
 <table class="tabla-tramos">
   <tr><th>Tramo</th><th>Q (l/s)</th><th>Ø (mm)</th><th>Long. (m)</th><th>Material</th>
-      <th>V calculada</th><th>Hf calculada</th><th>Declarado (V / Hf)</th></tr>
+      <th>V calculada</th><th>F sal. múlt.</th><th>Hf calculada</th><th>Declarado (V / Hf)</th></tr>
   {% for t in tramos_con_datos %}
   <tr>
     <td>{{ t.nombre or '—' }}{% if t.es_llenado %}<br><span class="text-muted" style="font-size:0.8em;">tramo de llenado — bomba independiente, excluido del CDT de distribución</span>{% elif t.en_ruta_critica is defined and not t.en_ruta_critica %}<br><span class="text-muted" style="font-size:0.8em;">no incluido en la CDT — ramal alternativo, no crítico</span>{% endif %}</td>
@@ -524,6 +526,7 @@
     <td>{{ num(t.longitud_m) }}</td>
     <td>{{ t.material or '—' }}</td>
     <td>{% if t.calculo %}{{ num(t.calculo.velocidad_ms) }} m/s{% if t.calculo.alerta %}<br><span class="alerta">{{ t.calculo.alerta }}</span>{% endif %}{% else %}—{% endif %}</td>
+    <td>{% if t.salidas and t.salidas.origen in ('calculado', 'declarado') %}{{ num(t.salidas.f) }}<br><span class="text-muted" style="font-size:0.8em;">N={{ num(t.salidas.n) }}{% if t.salidas.origen == 'declarado' %} decl.{% endif %}</span>{% elif t.salidas and t.salidas.origen == 'sin_dato' %}1<br><span class="alerta" style="font-size:0.8em;">sin N</span>{% else %}1{% endif %}{% if t.f_salidas_declarado is not none %}<br><span class="{% if t.salidas and t.salidas.origen in ('calculado', 'declarado') and (t.f_salidas_declarado - t.salidas.f) | abs > 0.02 %}alerta{% else %}text-muted{% endif %}" style="font-size:0.8em;">decl. {{ num(t.f_salidas_declarado) }}</span>{% endif %}</td>
     <td>{% if t.calculo and t.calculo.hf_mca is not none %}{{ num(t.calculo.hf_mca) }} mca{% else %}—{% endif %}</td>
     <td>
       {{ num(t.velocidad_declarada_ms) }} m/s /

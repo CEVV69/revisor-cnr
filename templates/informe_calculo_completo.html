@@ -522,9 +522,9 @@
 {% if tramos_con_datos %}
 <div class="titulo-seccion">{{ loop.index }}.5. Diseño hidráulico — tramos de tubería</div>
 {% call paso_mc('hidraulico_general', mc_sis) %}
-<div class="explica">Verificación Hazen-Williams (velocidad y pérdida de carga por tramo):</div>
+<div class="explica">Verificación Hazen-Williams (velocidad y pérdida de carga por tramo). Terciaria/Secundaria y Lateral: Hf × F de salidas múltiples (Christiansen, F = 1/(m+1) + 1/(2N) + √(m−1)/(6N²), m = 1,852; N = L / espaciamiento entre salidas, redondeado hacia abajo).</div>
 <table class="tabla-tramos" style="margin-top:0.3rem;">
-  <thead><tr><th>Tramo</th><th>Q (l/s)</th><th>Ø (mm)</th><th>Long. (m)</th><th>Mat.</th><th>V decl.</th><th>V calc.</th><th>Hf decl.</th><th>Hf calc.</th></tr></thead>
+  <thead><tr><th>Tramo</th><th>Q (l/s)</th><th>Ø (mm)</th><th>Long. (m)</th><th>Mat.</th><th>V decl.</th><th>V calc.</th><th>F</th><th>Hf decl.</th><th>Hf calc.</th></tr></thead>
   <tbody>
   {% for t in tramos_con_datos %}
   <tr>
@@ -533,6 +533,7 @@
     <td>{{ t.material or '—' }}</td>
     <td>{{ num(t.velocidad_declarada_ms) }}</td>
     <td>{% if t.calculo and t.calculo.velocidad_ms is not none %}<span class="{% if t.calculo.alerta %}alerta{% else %}ok{% endif %}">{{ num(t.calculo.velocidad_ms) }}</span>{% if t.calculo.alerta %}<br><span class="alerta" style="font-size:0.85em">{{ t.calculo.alerta }}</span>{% endif %}{% else %}—{% endif %}</td>
+    <td>{% if t.salidas and t.salidas.origen in ('calculado', 'declarado') %}{{ num(t.salidas.f) }}<br><span class="text-muted" style="font-size:0.8em;">N={{ num(t.salidas.n) }}{% if t.salidas.origen == 'declarado' %} decl.{% endif %}</span>{% elif t.salidas and t.salidas.origen == 'sin_dato' %}1<br><span class="alerta" style="font-size:0.8em;">sin N</span>{% else %}1{% endif %}{% if t.f_salidas_declarado is not none %}<br><span class="{% if t.salidas and t.salidas.origen in ('calculado', 'declarado') and (t.f_salidas_declarado - t.salidas.f) | abs > 0.02 %}alerta{% else %}text-muted{% endif %}" style="font-size:0.8em;">decl. {{ num(t.f_salidas_declarado) }}</span>{% endif %}</td>
     <td>{{ num(t.hf_declarada_mca) }}</td>
     <td>{% if t.calculo and t.calculo.hf_mca is not none %}{{ num(t.calculo.hf_mca) }}{% else %}—{% endif %}</td>
   </tr>

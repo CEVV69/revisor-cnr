@@ -2383,12 +2383,14 @@ def _num_form(form, campo: str):
         return None
 
 
-def _tramos_con_calculo(tramos: list) -> list:
+def _tramos_con_calculo(tramos: list, agro: dict = None) -> list:
     """Adjunta a cada tramo su resultado recalculado (Hazen-Williams) y si pertenece a la ruta
     crítica de la CDT (`calculos_riego.tramos_en_ruta_critica` — ago-2026: declarar 2+ tramos del
     mismo nivel jerárquico, ej. dos "Secundaria", es un ramal alternativo, no un tramo en serie;
     solo el de mayor pérdida de carga por nivel cuenta para la CDT, ver `amt_calculada_m`), para
-    mostrarlo en la UI."""
+    mostrarlo en la UI. dic-2026: cada tramo lleva además su factor de salidas múltiples
+    (`calculos_riego.anotar_salidas_multiples`, con el marco del Agronómico `agro`)."""
+    tramos = calculos_riego.anotar_salidas_multiples(tramos, agro)
     en_ruta_critica = calculos_riego.tramos_en_ruta_critica(tramos)
     out = []
     for t, en_critica in zip(tramos, en_ruta_critica):
@@ -2396,7 +2398,8 @@ def _tramos_con_calculo(tramos: list) -> list:
         q, d = t.get("caudal_ls"), t.get("diametro_mm")
         if q and d:
             c = calculos_riego.C_HAZEN_WILLIAMS.get((t.get("material") or "").lower())
-            t["calculo"] = calculos_riego.evaluar_tramo(q, d, t.get("longitud_m"), c)
+            t["calculo"] = calculos_riego.evaluar_tramo(
+                q, d, t.get("longitud_m"), c, (t.get("salidas") or {}).get("f") or 1.0)
         else:
             t["calculo"] = None
         t["en_ruta_critica"] = en_critica
@@ -2846,15 +2849,17 @@ async def pagina_calculos(request: Request, proyecto_id: str):
         tramos = list((s or {}).get("tramos") or [])[:N_TRAMOS_HIDRAULICOS]
         while len(tramos) < N_TRAMOS_HIDRAULICOS:
             tramos.append({})
-        sistema_riego = agro_norm["sistemas"][i].get("sistema_riego") if i < len(agro_norm["sistemas"]) else None
+        agro_i = agro_norm["sistemas"][i] if i < len(agro_norm["sistemas"]) else {}
+        sistema_riego = agro_i.get("sistema_riego")
         hid_sistemas.append({
-            "idx": i, "tramos": _tramos_con_calculo(tramos), "sistema_riego": sistema_riego,
+            "idx": i, "tramos": _tramos_con_calculo(tramos, agro_i), "sistema_riego": sistema_riego,
             "amt_declarada_m": (s or {}).get("amt_declarada_m"),
             "caudal_bombeo_ls": (s or {}).get("caudal_bombeo_ls"),
             "desnivel_m": (s or {}).get("desnivel_m"),
             "perdida_cabezal_m": (s or {}).get("perdida_cabezal_m"),
             "amt_calculada_m": calculos_riego.amt_calculada_m(
-                tramos, (s or {}).get("desnivel_m"), (s or {}).get("perdida_cabezal_m"),
+                calculos_riego.anotar_salidas_multiples(tramos, agro_i),
+                (s or {}).get("desnivel_m"), (s or {}).get("perdida_cabezal_m"),
                 agro_norm["sistemas"][i].get("presion_emisor_mca")),
         })
     fv = verif.get("energetico", {})
@@ -2952,6 +2957,8 @@ async def calculos_guardar_hidraulico(request: Request, proyecto_id: str):
                 "material": (form.get(f"{sp}t{i}_material") or "").strip() or None,
                 "velocidad_declarada_ms": _num_form(form, f"{sp}t{i}_vel_declarada"),
                 "hf_declarada_mca": _num_form(form, f"{sp}t{i}_hf_declarada"),
+                "n_salidas_declarado": _num_form(form, f"{sp}t{i}_n_salidas_decl"),
+                "f_salidas_declarado": _num_form(form, f"{sp}t{i}_f_salidas_decl"),
                 "es_llenado": form.get(f"{sp}t{i}_llenado_chk") == "on",
             })
         sistemas.append({
@@ -3020,7 +3027,7 @@ _CAMPOS_CALC_INFORME = (
 )
 _CAMPOS_TRAMO_INFORME = (
     "nombre", "caudal_ls", "diametro_mm", "longitud_m", "material",
-    "velocidad_declarada_ms", "hf_declarada_mca",
+    "velocidad_declarada_ms", "hf_declarada_mca", "n_salidas_declarado", "f_salidas_declarado",
 )
 
 
@@ -3104,7 +3111,7 @@ def _normalizar_sistema_informe(agro: dict, tramos_raw: list) -> tuple:
             "superficie_por_dia_ha", "superficie_maxima_cubrible_ha", "cubre_superficie",
         ))
 
-    tramos = _tramos_con_calculo(tramos_raw)
+    tramos = _tramos_con_calculo(tramos_raw, agro)
     for t in tramos:
         _rellenar_none(t, _CAMPOS_TRAMO_INFORME)
     return calc, tramos
@@ -3141,7 +3148,7 @@ async def informe_calculo_completo(request: Request, proyecto_id: str):
             "desnivel_m": (hid_s or {}).get("desnivel_m"),
             "perdida_cabezal_m": (hid_s or {}).get("perdida_cabezal_m"),
             "amt_calculada_m": calculos_riego.amt_calculada_m(
-                tramos_raw, (hid_s or {}).get("desnivel_m"), (hid_s or {}).get("perdida_cabezal_m"),
+                calculos_riego.anotar_salidas_multiples(tramos_raw, agro), (hid_s or {}).get("desnivel_m"), (hid_s or {}).get("perdida_cabezal_m"),
                 agro.get("presion_emisor_mca")),
         })
 
@@ -3238,7 +3245,7 @@ async def informe_calculo(request: Request, proyecto_id: str, idx: int):
         "desnivel_m": (hid_sistema or {}).get("desnivel_m"),
         "perdida_cabezal_m": (hid_sistema or {}).get("perdida_cabezal_m"),
         "amt_calculada_m": calculos_riego.amt_calculada_m(
-            tramos_raw, (hid_sistema or {}).get("desnivel_m"), (hid_sistema or {}).get("perdida_cabezal_m"),
+            calculos_riego.anotar_salidas_multiples(tramos_raw, agro), (hid_sistema or {}).get("desnivel_m"), (hid_sistema or {}).get("perdida_cabezal_m"),
             agro.get("presion_emisor_mca")),
         "fv": fv, "fv_calc": fv_calc,
         "fecha_informe": _ahora().strftime("%d/%m/%Y"),

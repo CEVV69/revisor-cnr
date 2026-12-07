@@ -31,6 +31,11 @@ adivinado). El truncamiento de cada capa a la profundidad radicular (`{p}-pr`) l
 Diseñador al recalcular — acá se exportan las capas tal cual las declaró el consultor.
 
 DATOS QUE REVISOR TIENE PERO NO SE EXPORTAN, y por qué (para no volver a intentarlo cada vez):
+- Factor de salidas múltiples (dic-2026: `salidas` por tramo, `n_salidas_declarado`,
+  `f_salidas_declarado`): NO se exportan — `{p}-nst`/`{p}-nsl` del Diseñador v135 son campos
+  readonly que él mismo recalcula al calcular (calcSalidasG/calcSalidasM) a partir de la longitud
+  de terciaria/lateral y del marco (`-deh`/`-espm`, `-dl`/`-de`), que SÍ se exportan. N y F
+  declarados son datos del consultor a contrastar, no parámetros de diseño.
 - `humedad_aprovechable_mm` (Ha total declarada, Aspersión/Carrete sin desglose por capas, nov-2026) y el AD
   deducido del Dn declarado: NO se exportan — el Diseñador no tiene un campo de entrada de Ha total (su AD sale
   siempre de CC/PMP/Da/Prof. o de las capas, que SÍ se exportan; ver `capas_suelo` más abajo).

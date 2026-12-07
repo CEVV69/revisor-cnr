@@ -53,7 +53,8 @@ Precipitación Goteo/Micro · pendientes automáticos · Chequeo Fotovoltaico (`
 auto-descarte, sobreprecios, Ficha) · lectura con IA real del reporte del Explorador y energía FV ·
 extracción automática de presupuesto en Modificaciones · tope de bonificación en diff de Presupuesto ·
 `<details>` cerrados en Revisión Ítem SEP (probar en Chromium real, no TestClient) ·
-Prof. radicular oculta en Goteo/Micro (dic-2026; sigue en Aspersión/Carrete).
+Prof. radicular oculta en Goteo/Micro (dic-2026; sigue en Aspersión/Carrete) · factor de salidas múltiples
+(Christiansen) en terciaria/lateral (dic-2026, detalle en historial).
 
 **Bloqueado:** chequeos FV en Memoria Completa — falta perfil solar horario (8.760 valores) que solo
 está en `dimensionamiento_fotovoltaico_v26.html`. **Fuera de alcance:** cultivos vía Kc mensual (son del

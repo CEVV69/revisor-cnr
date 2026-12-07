@@ -104,12 +104,14 @@ def diametro_sugerido_mm(q_ls: float) -> float:
     return math.sqrt(849.6 * q_ls)
 
 
-def evaluar_tramo(q_ls: float, d_mm: float, l_m: float = None, c: float = None) -> dict:
+def evaluar_tramo(q_ls: float, d_mm: float, l_m: float = None, c: float = None,
+                  f_salidas: float = 1.0) -> dict:
     """Evalúa un tramo de tubería: velocidad, diámetro sugerido, pérdida de carga (si hay
-    longitud y material) y si la velocidad queda fuera del rango recomendado."""
+    longitud y material) y si la velocidad queda fuera del rango recomendado. `f_salidas`:
+    factor de salidas múltiples (Christiansen, ver `salidas_multiples_tramo`) — 1 en conducción."""
     vel = velocidad_tuberia(q_ls, d_mm)
     d_sug = diametro_sugerido_mm(q_ls)
-    hf = hazen_williams(q_ls, d_mm, l_m, c) if (l_m and c) else None
+    hf = hazen_williams(q_ls, d_mm, l_m, c) * (f_salidas or 1.0) if (l_m and c) else None
     alerta = None
     if vel > VELOCIDAD_MAX_RECOMENDADA:
         alerta = f"velocidad {vel:.2f} m/s supera el máximo recomendado (2,0 m/s)"
@@ -169,8 +171,86 @@ def clasificar_nivel_tramo(nombre: str) -> str:
 
 
 def _hf_tramo(t: dict) -> float:
+    """Hf del tramo con su factor de salidas múltiples si ya fue anotado por
+    `anotar_salidas_multiples` (clave "salidas"); sin anotar, F=1 (conducción)."""
     c = C_HAZEN_WILLIAMS.get((t.get("material") or "").strip().lower())
-    return hazen_williams(t.get("caudal_ls"), t.get("diametro_mm"), t.get("longitud_m"), c)
+    f = (t.get("salidas") or {}).get("f") or 1.0
+    return hazen_williams(t.get("caudal_ls"), t.get("diametro_mm"), t.get("longitud_m"), c) * f
+
+
+# ── Factor de salidas múltiples (Christiansen) ──────────────────────────────
+# dic-2026: una terciaria/secundaria (porta-laterales) o un lateral entrega el caudal repartido
+# en N salidas a lo largo de su longitud — su Hf real es Hf(Hazen-Williams) × F. Antes el Chequeo
+# usaba F=1 en todos los tramos (sobreestimaba Hf en terciarias/laterales).
+# Se usa Christiansen CLÁSICO (primera salida a un espaciamiento completo del inicio): es la
+# variante MÁS conservadora — la de primera salida a medio espaciamiento (Scaloppi) da un F
+# menor. Por el mismo criterio N = piso(L / espaciamiento): menos salidas → F mayor.
+M_HAZEN_WILLIAMS = 1.852
+
+
+def factor_christiansen(n: float, m: float = M_HAZEN_WILLIAMS) -> float:
+    """F = 1/(m+1) + 1/(2N) + √(m−1)/(6N²). N ≤ 1 → 1,0 (salida única = conducción)."""
+    if not n or n <= 1:
+        return 1.0
+    return 1 / (m + 1) + 1 / (2 * n) + math.sqrt(m - 1) / (6 * n * n)
+
+
+def _espaciamiento_salidas(nivel: str, agro: dict) -> float:
+    """Espaciamiento entre salidas del tramo según su nivel y el sistema de riego:
+    terciaria → entre laterales (DEH en Goteo/Micro; esp. entre laterales en Aspersión);
+    lateral → entre emisores (esp. emisores en Goteo/Micro; esp. aspersores en Aspersión).
+    Carrete no tiene salidas distribuidas: None."""
+    agro = agro or {}
+    sistema = agro.get("sistema_riego")
+    if sistema == "Carrete":
+        return None
+    goteo = ("distancia_hileras_m", "espaciamiento_emisores_m")
+    asp = ("espaciamiento_laterales_m", "espaciamiento_aspersores_m")
+    i = 0 if nivel == "terciaria" else 1
+    if sistema == "Aspersión":
+        orden = (asp,)
+    elif sistema in ("Goteo", "Microaspersión"):
+        orden = (goteo,)
+    else:  # sin declarar / Mixto: el primero que tenga dato
+        orden = (goteo, asp)
+    for campos in orden:
+        v = agro.get(campos[i])
+        if v:
+            return v
+    return None
+
+
+def salidas_multiples_tramo(t: dict, agro: dict = None) -> dict:
+    """{"n", "f", "origen", "esp_m"} del tramo. `origen`:
+    - "conduccion": matriz, tramo sin clasificar o de llenado → F=1.
+    - "calculado": N = piso(L / espaciamiento) con el marco del Chequeo Agronómico.
+    - "declarado": sin marco/longitud para calcular → N declarado por el consultor.
+    - "sin_dato": terciaria/lateral sin N calculable ni declarado → F=1 (sobreestima Hf, no
+      bloquea el cálculo)."""
+    nivel = clasificar_nivel_tramo(t.get("nombre"))
+    if t.get("es_llenado") or nivel not in ("terciaria", "lateral"):
+        return {"n": None, "f": 1.0, "origen": "conduccion", "esp_m": None}
+    esp = _espaciamiento_salidas(nivel, agro)
+    l = t.get("longitud_m")
+    if esp and l:
+        n = max(1, math.floor(l / esp + 1e-9))
+        return {"n": n, "f": round(factor_christiansen(n), 4), "origen": "calculado", "esp_m": esp}
+    n_decl = t.get("n_salidas_declarado")
+    if n_decl and n_decl >= 1:
+        return {"n": n_decl, "f": round(factor_christiansen(n_decl), 4), "origen": "declarado", "esp_m": None}
+    return {"n": None, "f": 1.0, "origen": "sin_dato", "esp_m": None}
+
+
+def anotar_salidas_multiples(tramos: list, agro: dict = None) -> list:
+    """Copias de `tramos` con la clave "salidas" (ver `salidas_multiples_tramo`) — la leen
+    `_hf_tramo`, `tramos_en_ruta_critica` y `amt_calculada_m`. Tramos vacíos quedan igual."""
+    out = []
+    for t in (tramos or []):
+        t = dict(t or {})
+        if t.get("caudal_ls") or t.get("diametro_mm") or t.get("nombre"):
+            t["salidas"] = salidas_multiples_tramo(t, agro)
+        out.append(t)
+    return out
 
 
 def tramos_en_ruta_critica(tramos: list) -> list:
