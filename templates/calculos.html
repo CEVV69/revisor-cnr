@@ -493,16 +493,17 @@
       <div style="overflow-x:auto;">
         <table class="calc-tbl">
           <colgroup>
-            <col style="width:118px;"><col style="width:64px;"><col style="width:120px;"><col style="width:64px;">
-            <col style="width:64px;"><col style="width:60px;">
-            <col style="width:64px;"><col style="width:58px;"><col>
+            <col style="width:100px;"><col style="width:60px;"><col style="width:104px;"><col style="width:60px;">
+            <col style="width:60px;"><col style="width:56px;">
+            <col style="width:62px;"><col style="width:52px;"><col style="width:70px;"><col>
           </colgroup>
           <tr>
             <th>Tramo</th><th>Q (l/s)</th><th>Tubería (catálogo)</th><th>Ø int.<br><span style="font-weight:400; font-size:0.85em;">mm</span></th>
             <th>Longitud<br><span style="font-weight:400; font-size:0.85em;">m</span></th>
             <th>V Dec.<br><span style="font-weight:400; font-size:0.85em;">m/s</span></th>
             <th>Hf Dec.<br><span style="font-weight:400; font-size:0.85em;">mca</span></th>
-            <th title="Salidas múltiples (Christiansen), solo Terciaria/Secundaria y Lateral. Arriba: N° de salidas que declara el consultor (la app lo calcula con L / espaciamiento del Agronómico y usa el declarado solo si no puede calcularlo). Abajo: factor F que declara el consultor (ej. 0,36), se contrasta con el calculado.">N / F<br><span style="font-weight:400; font-size:0.85em;">Dec.</span></th>
+            <th title="Salidas múltiples (Christiansen), solo Terciaria/Secundaria y Lateral. N° de salidas que declara el consultor; la app lo calcula con L / espaciamiento del Agronómico y usa el declarado solo si no puede calcularlo.">N sal.<br><span style="font-weight:400; font-size:0.85em;">Dec.</span></th>
+            <th title="Factor de salidas múltiples que declara el consultor (ej. 0,36). Se contrasta con el F de Christiansen calculado.">F<br><span style="font-weight:400; font-size:0.85em;">Dec.</span></th>
             <th>Extraído/declarado vs. calculado por la app</th>
           </tr>
           {% for t in hsis.tramos %}
@@ -532,10 +533,8 @@
             <td><input type="number" step="any" class="input-sin-flechas" id="{{ sp }}t{{ loop.index0 }}_longitud" name="{{ sp }}t{{ loop.index0 }}_longitud" value="{{ t.longitud_m if t.longitud_m is not none else '' }}"></td>
             <td><input type="number" step="any" class="input-sin-flechas" id="{{ sp }}t{{ loop.index0 }}_vel_declarada" name="{{ sp }}t{{ loop.index0 }}_vel_declarada" value="{{ t.velocidad_declarada_ms if t.velocidad_declarada_ms is not none else '' }}"></td>
             <td><input type="number" step="any" class="input-sin-flechas" id="{{ sp }}t{{ loop.index0 }}_hf_declarada" name="{{ sp }}t{{ loop.index0 }}_hf_declarada" value="{{ t.hf_declarada_mca if t.hf_declarada_mca is not none else '' }}"></td>
-            <td>
-              <input type="number" step="any" class="input-sin-flechas" placeholder="N" title="N° de salidas declarado" id="{{ sp }}t{{ loop.index0 }}_n_salidas_decl" name="{{ sp }}t{{ loop.index0 }}_n_salidas_decl" value="{{ t.n_salidas_declarado if t.n_salidas_declarado is not none else '' }}">
-              <input type="number" step="any" class="input-sin-flechas" placeholder="F" title="Factor F declarado" style="margin-top:0.2rem;" id="{{ sp }}t{{ loop.index0 }}_f_salidas_decl" name="{{ sp }}t{{ loop.index0 }}_f_salidas_decl" value="{{ t.f_salidas_declarado if t.f_salidas_declarado is not none else '' }}">
-            </td>
+            <td><input type="number" step="any" class="input-sin-flechas" id="{{ sp }}t{{ loop.index0 }}_n_salidas_decl" name="{{ sp }}t{{ loop.index0 }}_n_salidas_decl" value="{{ t.n_salidas_declarado if t.n_salidas_declarado is not none else '' }}"></td>
+            <td><input type="number" step="any" class="input-sin-flechas" id="{{ sp }}t{{ loop.index0 }}_f_salidas_decl" name="{{ sp }}t{{ loop.index0 }}_f_salidas_decl" value="{{ t.f_salidas_declarado if t.f_salidas_declarado is not none else '' }}"></td>
             <td class="calc-resultado" id="{{ sp }}t{{ loop.index0 }}_resultado">
               {% if t.calculo %}
                 V=<b>{{ t.calculo.velocidad_ms }}</b> m/s
