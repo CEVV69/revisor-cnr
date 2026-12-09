@@ -8315,3 +8315,14 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
 - Hallazgo: partidas de presupuesto salían VACÍAS en presupuestos largos (cortadas a 4000 tokens, en
   ambos modelos). Fix: max_tokens 16000 + `_extraer_json_tolerante` retrocede al último objeto
   completo. `_log_uso` cuenta `cortadas` en el acumulador. Botón "Copiar para Claude" en la prueba.
+
+## Prueba Sonnet 4.6 / 5 / 5.5 en revisión de ítem (dic-2026)
+- `/admin/prueba-sonnet` (enlace en Diagnóstico): corre `analizar_item` de un ítem ya revisado con
+  los 3 modelos (5.5 con effort "medium"), en segundo plano, sin tocar el proyecto. Resultado en la
+  base (`prueba_modelos`), con observaciones guardadas del revisor (y su estado) como referencia y
+  botón "Copiar para Claude".
+- `analyzer._modelo_analisis` (ContextVar) solo afecta `_analizar_grupo`. Precio Sonnet 5.5 agregado.
+- Refactor sin cambio de lógica: `main._kwargs_analisis_item()` arma los argumentos de
+  `analizar_item` para la revisión real y para la prueba.
+- Contexto de costos (docs API, dic-2026): Sonnet 5.5 = 5 en precio (2/10) con caché leída a 0,10;
+  vs 4.6 (3/15): ~30 % más tokens por el tokenizador y razona siempre (4.6 hoy corre sin razonar).

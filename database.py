@@ -19,6 +19,7 @@ PRECIOS_FILE     = DATA_DIR / "precios.json"
 CRITERIOS_ITEM_FILE = DATA_DIR / "criterios_item.json"
 META_FILE        = DATA_DIR / "meta.json"
 DIAG_FILE        = DATA_DIR / "diag.json"
+PRUEBA_FILE      = DATA_DIR / "prueba_modelos.json"
 # Textos extraídos de los documentos, uno por proyecto (modo JSON local — en PostgreSQL van
 # bajo la clave "textos:{proyecto_id}" de la tabla storage). Ver la nota en
 # Database.get_textos_proyecto() sobre por qué viven aparte del proyecto.
@@ -682,6 +683,13 @@ class Database:
 
     def save_diag(self, data: dict):
         self._save("diag", DIAG_FILE, data)
+
+    # Último resultado de /admin/prueba-sonnet (dic-2026): se guarda para no perderlo al cerrar.
+    def get_prueba_modelos(self) -> dict:
+        return self._load("prueba_modelos", PRUEBA_FILE)
+
+    def save_prueba_modelos(self, data: dict):
+        self._save("prueba_modelos", PRUEBA_FILE, data)
 
     # ── Precios referenciales (tabla única global, sube el revisor vía Excel) ──
 

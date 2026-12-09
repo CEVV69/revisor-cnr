@@ -1633,6 +1633,112 @@ def _finalizar_analisis_fondo(proyecto_id: str, item_key: str, mensaje_error: st
     db.save_proyecto(proyecto)
 
 
+async def _kwargs_analisis_item(proyecto_id: str, proyecto: dict, item_key: str) -> dict:
+    """Argumentos de `analizar_item()` para un ítem SEP. Lo usan la revisión real
+    (`_analizar_item_fondo`) y la prueba de modelos Sonnet, para que ambas reciban exactamente
+    lo mismo. Restaura además los archivos al disco (necesarios para las imágenes)."""
+    concurso_id = _extraer_concurso_id(proyecto.get("codigo_sep", ""))
+    concurso = (await asyncio.to_thread(db.get_concurso, concurso_id))
+    bases_texto       = concurso.get("bases_texto", "") if concurso else ""
+    feedback_concurso = concurso.get("feedback", [])   if concurso else []
+    criterios = (concurso.get("criterios_aprendidos", {}).get("item_" + item_key, "")
+                 if concurso else "")
+    enfasis = await asyncio.to_thread(_criterios_enfasis_combinados, item_key, concurso)
+    ckey, _ = _consultor_de_proyecto(proyecto)
+    consultor = (await asyncio.to_thread(db.get_consultor, ckey)) if ckey else None
+
+    verif_calc = proyecto.get("verificacion_calculos", {})
+
+    # Si el Chequeo de Cálculos YA tiene datos guardados para este grupo, se reusan tal cual
+    # en vez de volver a extraerlos con Haiku — SIN exigir que estén marcados "validado"
+    # (ago-2026, corrección del usuario sobre cómo usa realmente la app; ver
+    # "Reuso de la extracción del Chequeo de Cálculos" en CLAUDE.md). El tilde "Ya revisé
+    # estos datos" sigue existiendo y mostrándose con fecha/autor, pero ya no decide esto.
+    def _datos_guardados(valor):
+        return valor if _tiene_datos(valor) else None
+
+    n_sistemas = _n_sistemas_proyecto(verif_calc)
+    verif_hid_norm = _normalizar_verif_multisistema(verif_calc.get("hidraulico"), n_sistemas, "tramos")
+    datos_verificacion_hidraulica = (
+        _datos_guardados({"sistemas": verif_hid_norm["sistemas"]})
+        if item_key == "diseno_hidraulico" else None
+    )
+    verif_agro_norm = _normalizar_verif_multisistema(verif_calc.get("agronomico"), n_sistemas)
+    datos_verificacion_agronomica = (
+        _datos_guardados({"sistemas": verif_agro_norm["sistemas"]})
+        if item_key == "diseno_hidraulico" else None
+    )
+    datos_verificacion_fv = (
+        _datos_guardados(verif_calc.get("energetico"))
+        if item_key == "diseno_fotovoltaico" else None
+    )
+
+    tabla_precios = None
+    if item_key in ("presupuesto", "presupuesto_electrico"):
+        precios_data = (await asyncio.to_thread(db.get_precios))
+        tabla_precios = precios_data.get("items") if precios_data else None
+
+    # Versión inicial del cuadro resumen del presupuesto general (para comparar más adelante
+    # contra la última versión que entregue el consultor en subsanación) — se extrae solo la
+    # PRIMERA vez que se analiza el ítem Presupuesto de este proyecto, nunca de nuevo al
+    # reanalizar (evitaría reemplazar la versión inicial real por un reanálisis posterior).
+    necesita_presupuesto_general = (
+        item_key == "presupuesto"
+        and not (proyecto.get("presupuesto_general") or {}).get("versiones")
+    )
+
+    # Lo ya observado en los OTROS ítems, para que este no lo repita (ver `_analizar_grupo`).
+    # Antes solo se le pasaba a Coherencia Global; desde ago-2026 lo recibe todo ítem, porque
+    # la repetición también se daba entre ítems normales (ej. el espesor no declarado de un
+    # material observado en Especificaciones Técnicas y otra vez en Presupuesto). Se excluyen
+    # las descartadas: si el revisor ya las descartó, no deben condicionar nada.
+    observaciones_previas = [
+        {"item_nombre": o.get("item_nombre", ""), "texto": o.get("texto", "")}
+        for o in proyecto.get("observaciones", [])
+        if o.get("item") and o.get("item") != item_key and o.get("estado") != "descartada"
+    ]
+
+    observaciones_pendientes_otros = [
+        {"id": o.get("id"), "item_nombre": o.get("item_nombre", ""), "texto": o.get("texto", "")}
+        for o in proyecto.get("observaciones", [])
+        if o.get("item") and o.get("item") != item_key and o.get("estado") == "pendiente"
+    ]
+
+    # En `to_thread` (no directo): esta función es SINCRÓNICA y puede hacer varias lecturas
+    # de `bytea` de varios MB desde Postgres MÁS la escritura de esos PDF al disco. Llamada
+    # directo desde este `async def` bloqueaba el event loop entero mientras tanto — es decir,
+    # congelaba TODAS las páginas para TODOS los usuarios, no solo este análisis. Mismo patrón
+    # de bug ya corregido antes para las llamadas a la API de Anthropic, PyMuPDF y bcrypt
+    # (ver "Auditoría de rendimiento" en CLAUDE.md); este punto se había quedado afuera.
+    # Se nota sobre todo tras un redeploy de Railway (frecuentes en este proyecto), que es
+    # justo cuando esta restauración tiene trabajo real que hacer.
+    await asyncio.to_thread(_restaurar_archivos_necesarios, proyecto_id,
+                            proyecto.get("documentos", []))
+    documentos_con_texto = await _con_texto(proyecto_id, proyecto.get("documentos", []))
+    return {
+        "item_key": item_key,
+        "documentos": documentos_con_texto,
+        "bases_texto": bases_texto,
+        "concurso_id": concurso_id,
+        "feedback_concurso": feedback_concurso,
+        "criterios_aprendidos": criterios,
+        "criterios_enfasis": enfasis,
+        "consultor": consultor,
+        "resumen": proyecto.get("resumen", {}),
+        "datos_verificacion_hidraulica": datos_verificacion_hidraulica,
+        "datos_verificacion_agronomica": datos_verificacion_agronomica,
+        "n_sistemas": n_sistemas,
+        "datos_verificacion_fv": datos_verificacion_fv,
+        "tabla_precios": tabla_precios,
+        "observaciones_previas": observaciones_previas,
+        "observaciones_pendientes_otros": observaciones_pendientes_otros,
+        "tipo_revision": proyecto.get("tipo_revision", "tecnica"),
+        "ruta_uploads": str(UPLOAD_DIR / proyecto_id),
+        "programa": proyecto.get("programa", "pequena_agricultura"),
+        "necesita_presupuesto_general": necesita_presupuesto_general,
+    }
+
+
 async def _analizar_item_fondo(proyecto_id: str, item_key: str):
     """Cuerpo real del análisis de un ítem SEP — antes vivía dentro de `revisar_item()` y el
     navegador esperaba esta misma corrutina completa; ahora corre desatada como tarea asyncio
@@ -1646,107 +1752,7 @@ async def _analizar_item_fondo(proyecto_id: str, item_key: str):
         if not proyecto:
             return
 
-        concurso_id = _extraer_concurso_id(proyecto.get("codigo_sep", ""))
-        concurso = (await asyncio.to_thread(db.get_concurso, concurso_id))
-        bases_texto       = concurso.get("bases_texto", "") if concurso else ""
-        feedback_concurso = concurso.get("feedback", [])   if concurso else []
-        criterios = (concurso.get("criterios_aprendidos", {}).get("item_" + item_key, "")
-                     if concurso else "")
-        enfasis = await asyncio.to_thread(_criterios_enfasis_combinados, item_key, concurso)
-        ckey, _ = _consultor_de_proyecto(proyecto)
-        consultor = (await asyncio.to_thread(db.get_consultor, ckey)) if ckey else None
-
-        verif_calc = proyecto.get("verificacion_calculos", {})
-
-        # Si el Chequeo de Cálculos YA tiene datos guardados para este grupo, se reusan tal cual
-        # en vez de volver a extraerlos con Haiku — SIN exigir que estén marcados "validado"
-        # (ago-2026, corrección del usuario sobre cómo usa realmente la app; ver
-        # "Reuso de la extracción del Chequeo de Cálculos" en CLAUDE.md). El tilde "Ya revisé
-        # estos datos" sigue existiendo y mostrándose con fecha/autor, pero ya no decide esto.
-        def _datos_guardados(valor):
-            return valor if _tiene_datos(valor) else None
-
-        n_sistemas = _n_sistemas_proyecto(verif_calc)
-        verif_hid_norm = _normalizar_verif_multisistema(verif_calc.get("hidraulico"), n_sistemas, "tramos")
-        datos_verificacion_hidraulica = (
-            _datos_guardados({"sistemas": verif_hid_norm["sistemas"]})
-            if item_key == "diseno_hidraulico" else None
-        )
-        verif_agro_norm = _normalizar_verif_multisistema(verif_calc.get("agronomico"), n_sistemas)
-        datos_verificacion_agronomica = (
-            _datos_guardados({"sistemas": verif_agro_norm["sistemas"]})
-            if item_key == "diseno_hidraulico" else None
-        )
-        datos_verificacion_fv = (
-            _datos_guardados(verif_calc.get("energetico"))
-            if item_key == "diseno_fotovoltaico" else None
-        )
-
-        tabla_precios = None
-        if item_key in ("presupuesto", "presupuesto_electrico"):
-            precios_data = (await asyncio.to_thread(db.get_precios))
-            tabla_precios = precios_data.get("items") if precios_data else None
-
-        # Versión inicial del cuadro resumen del presupuesto general (para comparar más adelante
-        # contra la última versión que entregue el consultor en subsanación) — se extrae solo la
-        # PRIMERA vez que se analiza el ítem Presupuesto de este proyecto, nunca de nuevo al
-        # reanalizar (evitaría reemplazar la versión inicial real por un reanálisis posterior).
-        necesita_presupuesto_general = (
-            item_key == "presupuesto"
-            and not (proyecto.get("presupuesto_general") or {}).get("versiones")
-        )
-
-        # Lo ya observado en los OTROS ítems, para que este no lo repita (ver `_analizar_grupo`).
-        # Antes solo se le pasaba a Coherencia Global; desde ago-2026 lo recibe todo ítem, porque
-        # la repetición también se daba entre ítems normales (ej. el espesor no declarado de un
-        # material observado en Especificaciones Técnicas y otra vez en Presupuesto). Se excluyen
-        # las descartadas: si el revisor ya las descartó, no deben condicionar nada.
-        observaciones_previas = [
-            {"item_nombre": o.get("item_nombre", ""), "texto": o.get("texto", "")}
-            for o in proyecto.get("observaciones", [])
-            if o.get("item") and o.get("item") != item_key and o.get("estado") != "descartada"
-        ]
-
-        observaciones_pendientes_otros = [
-            {"id": o.get("id"), "item_nombre": o.get("item_nombre", ""), "texto": o.get("texto", "")}
-            for o in proyecto.get("observaciones", [])
-            if o.get("item") and o.get("item") != item_key and o.get("estado") == "pendiente"
-        ]
-
-        # En `to_thread` (no directo): esta función es SINCRÓNICA y puede hacer varias lecturas
-        # de `bytea` de varios MB desde Postgres MÁS la escritura de esos PDF al disco. Llamada
-        # directo desde este `async def` bloqueaba el event loop entero mientras tanto — es decir,
-        # congelaba TODAS las páginas para TODOS los usuarios, no solo este análisis. Mismo patrón
-        # de bug ya corregido antes para las llamadas a la API de Anthropic, PyMuPDF y bcrypt
-        # (ver "Auditoría de rendimiento" en CLAUDE.md); este punto se había quedado afuera.
-        # Se nota sobre todo tras un redeploy de Railway (frecuentes en este proyecto), que es
-        # justo cuando esta restauración tiene trabajo real que hacer.
-        await asyncio.to_thread(_restaurar_archivos_necesarios, proyecto_id,
-                                proyecto.get("documentos", []))
-        documentos_con_texto = await _con_texto(proyecto_id, proyecto.get("documentos", []))
-
-        resultado = await analizar_item(
-            item_key=item_key,
-            documentos=documentos_con_texto,
-            bases_texto=bases_texto,
-            concurso_id=concurso_id,
-            feedback_concurso=feedback_concurso,
-            criterios_aprendidos=criterios,
-            criterios_enfasis=enfasis,
-            consultor=consultor,
-            resumen=proyecto.get("resumen", {}),
-            datos_verificacion_hidraulica=datos_verificacion_hidraulica,
-            datos_verificacion_agronomica=datos_verificacion_agronomica,
-            n_sistemas=n_sistemas,
-            datos_verificacion_fv=datos_verificacion_fv,
-            tabla_precios=tabla_precios,
-            observaciones_previas=observaciones_previas,
-            observaciones_pendientes_otros=observaciones_pendientes_otros,
-            tipo_revision=proyecto.get("tipo_revision", "tecnica"),
-            ruta_uploads=str(UPLOAD_DIR / proyecto_id),
-            programa=proyecto.get("programa", "pequena_agricultura"),
-            necesita_presupuesto_general=necesita_presupuesto_general,
-        )
+        resultado = await analizar_item(**await _kwargs_analisis_item(proyecto_id, proyecto, item_key))
     except Exception as e:
         import traceback
         print(f"❌ ERROR en _analizar_item_fondo {item_key}: {e}")
@@ -6732,6 +6738,104 @@ async def admin_prueba_modelos_correr(request: Request):
         "resultado": {"filas": filas, "modelos": modelos, "tot": tot, "omitidas": omitidas,
                       "sondas": dict(zip(modelos, sondas)), "texto_copiar": "\n".join(L),
                       "proyecto": f"{proyecto.get('codigo_sep') or ''} {proyecto.get('nombre') or ''}".strip()}})
+
+
+# ─── Prueba Sonnet 4.6 / 5 / 5.5 en la revisión de un ítem (dic-2026) ──────────
+# Corre el MISMO análisis de un ítem ya revisado con los 3 modelos, en segundo plano (puede
+# tardar minutos y la conexión no debe quedar abierta), sin tocar el proyecto. El resultado queda
+# en la base (`prueba_modelos`) con un texto listo para copiar.
+MODELOS_PRUEBA_SONNET = [("claude-sonnet-4-6", None), ("claude-sonnet-5", None), ("claude-sonnet-5-5", "medium")]
+
+
+def _etiqueta_modelo(m, effort):
+    return f"{m} ({effort})" if effort else m
+
+
+async def _correr_prueba_sonnet(proyecto_id: str, item_key: str):
+    import copy
+    import analyzer as _an
+    estado = {"estado": "en_curso", "proyecto_id": proyecto_id, "item_key": item_key,
+              "inicio": _ahora().isoformat()}
+    try:
+        proyecto = await asyncio.to_thread(db.get_proyecto, proyecto_id)
+        kw = await _kwargs_analisis_item(proyecto_id, proyecto, item_key)
+        kw["necesita_presupuesto_general"] = False
+
+        async def una(modelo, effort):
+            _an._modelo_analisis.set((modelo, effort))
+            acc = iniciar_costo()
+            t0 = time.time()
+            try:
+                r, err = await analizar_item(**copy.deepcopy(kw)), ""
+            except Exception as e:
+                r, err = {}, f"{type(e).__name__}: {e}"
+            obs = [{"severidad": o.get("severidad", ""), "texto": o.get("texto", "")}
+                   for o in (r.get("observaciones") or [])]
+            return {"modelo": _etiqueta_modelo(modelo, effort), "obs": obs, "error": err,
+                    "seg": round(time.time() - t0, 1), "costo": dict(acc)}
+
+        res = await asyncio.gather(*[una(m, e) for m, e in MODELOS_PRUEBA_SONNET])
+        guardadas = [{"severidad": o.get("severidad", ""), "estado": o.get("estado", ""),
+                      "texto": o.get("texto", "")}
+                     for o in proyecto.get("observaciones", []) if o.get("item") == item_key]
+        nombre_item = ITEMS_SEP.get(item_key, {}).get("nombre", item_key)
+        L = [f"PRUEBA SONNET — proyecto {proyecto.get('codigo_sep') or proyecto_id} — ítem {nombre_item}",
+             "Costo incluye extracciones Haiku del ítem (iguales en los 3). Caché: un modelo con "
+             "caché ya escrita por uso reciente parte con ventaja; ver cache_leido/cache_creado.", ""]
+        for r in res:
+            c = r["costo"]
+            L.append(f"{r['modelo']}: USD {c['usd']:.4f} · entrada {c['input']} · salida {c['output']} · "
+                     f"cache_leido {c['cache_leido']} · cache_creado {c['cache_creado']} · {r['seg']} s · "
+                     f"{len(r['obs'])} obs" + (f" · CORTADA {c['cortadas']}" if c.get('cortadas') else "")
+                     + (f" · RECHAZO {c['rechazos']}" if c.get('rechazos') else "")
+                     + (f" · ERROR {r['error']}" if r['error'] else ""))
+        L += ["", f"== Revisión guardada en el proyecto ({len(guardadas)} obs; estado = lo que decidió el revisor)"]
+        L += [f"- [{o['estado']}] ({o['severidad']}) {o['texto']}" for o in guardadas] or ["- ninguna"]
+        for r in res:
+            L += ["", f"== {r['modelo']} ({len(r['obs'])} obs)"]
+            L += [f"{i}. ({o['severidad']}) {o['texto']}" for i, o in enumerate(r["obs"], 1)] or ["- ninguna"]
+        estado.update({"estado": "listo", "fin": _ahora().isoformat(), "resultados": res,
+                       "guardadas": guardadas, "nombre_item": nombre_item,
+                       "proyecto": f"{proyecto.get('codigo_sep') or ''} {proyecto.get('nombre') or ''}".strip(),
+                       "texto_copiar": "\n".join(L)})
+    except Exception as e:
+        import traceback
+        print(traceback.format_exc())
+        estado.update({"estado": "error", "error": f"{type(e).__name__}: {e}"})
+    await asyncio.to_thread(db.save_prueba_modelos, estado)
+
+
+@app.get("/admin/prueba-sonnet", response_class=HTMLResponse)
+async def admin_prueba_sonnet(request: Request):
+    user = get_current_user(request)
+    if not user or user.get("rol") != "admin":
+        return RedirectResponse(url="/")
+    proyectos = await asyncio.to_thread(db.get_proyectos_ligero, ["id", "codigo_sep", "nombre"])
+    ultimo = await asyncio.to_thread(db.get_prueba_modelos)
+    return templates.TemplateResponse("admin_prueba_sonnet.html", {
+        "request": request, "user": user, "proyectos": proyectos, "ultimo": ultimo or {},
+        "items": [(k, v["nombre"]) for k, v in ITEMS_SEP.items()],
+        "modelos": [_etiqueta_modelo(m, e) for m, e in MODELOS_PRUEBA_SONNET]})
+
+
+@app.post("/admin/prueba-sonnet")
+async def admin_prueba_sonnet_correr(request: Request):
+    user = get_current_user(request)
+    if not user or user.get("rol") != "admin":
+        return RedirectResponse(url="/")
+    form = await request.form()
+    proyecto_id, item_key = form.get("proyecto_id") or "", form.get("item_key") or ""
+    if item_key not in ITEMS_SEP or not await asyncio.to_thread(db.get_proyecto, proyecto_id):
+        raise HTTPException(status_code=404)
+    ultimo = await asyncio.to_thread(db.get_prueba_modelos) or {}
+    if ultimo.get("estado") != "en_curso" or not _tareas_fondo:
+        await asyncio.to_thread(db.save_prueba_modelos, {
+            "estado": "en_curso", "proyecto_id": proyecto_id, "item_key": item_key,
+            "inicio": _ahora().isoformat()})
+        tarea = asyncio.create_task(_correr_prueba_sonnet(proyecto_id, item_key))
+        _tareas_fondo.add(tarea)
+        tarea.add_done_callback(_tareas_fondo.discard)
+    return RedirectResponse(url="/admin/prueba-sonnet", status_code=302)
 
 
 # ─── Administración de concursos ─────────────────────────────────────────────

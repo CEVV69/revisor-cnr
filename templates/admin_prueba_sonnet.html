@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Prueba Sonnet — Revisor CNR{% endblock %}
+{% block content %}
+<h1 style="margin-bottom:1rem;">Prueba de modelos: revisión de un ítem</h1>
+<div class="card" style="margin-bottom:1rem;">
+  <form method="post" action="/admin/prueba-sonnet" style="display:flex; gap:0.6rem; align-items:center;"
+        onsubmit="this.querySelector('button').disabled=true;">
+    <select name="proyecto_id" required style="flex:2;" title="Proyecto ya revisado. No se modifica.">
+      {% for p in proyectos %}<option value="{{ p.id }}" {% if p.id == ultimo.proyecto_id %}selected{% endif %}>{{ p.codigo_sep or '' }} — {{ p.nombre or p.id }}</option>{% endfor %}
+    </select>
+    <select name="item_key" required style="flex:1;">
+      {% for k, n in items %}<option value="{{ k }}" {% if k == ultimo.item_key %}selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm" {% if ultimo.estado == 'en_curso' %}disabled{% endif %}
+            title="Corre el análisis del ítem con {{ modelos|join(', ') }}. Costo real de API; no guarda nada en el proyecto.">Comparar</button>
+  </form>
+</div>
+
+{% if ultimo.estado == 'en_curso' %}
+<div class="card"><p style="margin:0;">Corriendo desde {{ ultimo.inicio[11:16] }}… (se actualiza sola; puede tardar varios minutos)</p></div>
+<script>setTimeout(function(){ location.reload(); }, 10000);</script>
+{% elif ultimo.estado == 'error' %}
+<div class="card"><p style="margin:0;">Error: {{ ultimo.error }}</p></div>
+{% elif ultimo.estado == 'listo' %}
+<div class="card" style="margin-bottom:1rem;">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; margin-bottom:0.5rem;">
+    <h2 style="margin:0; border:none; padding:0; font-size:1rem;">{{ ultimo.proyecto }} — {{ ultimo.nombre_item }}</h2>
+    <button type="button" id="btn-copiar" class="btn btn-primary btn-sm" title="Copia costos y todas las observaciones (las guardadas y las de cada modelo)">Copiar para Claude</button>
+  </div>
+  <table style="font-size:0.85rem;">
+    <thead><tr><th>Modelo</th><th>USD</th><th>Entrada / salida</th><th>Caché leído / creado</th><th>Segundos</th><th>Obs.</th><th></th></tr></thead>
+    <tbody>{% for r in ultimo.resultados %}
+      <tr><td>{{ r.modelo }}</td><td>{{ '%.4f'|format(r.costo.usd) }}</td><td>{{ r.costo.input }} / {{ r.costo.output }}</td>
+        <td>{{ r.costo.cache_leido }} / {{ r.costo.cache_creado }}</td><td>{{ r.seg }}</td><td>{{ r.obs|length }}</td>
+        <td>{% if r.costo.cortadas %}Cortada {% endif %}{% if r.costo.rechazos %}Rechazo {% endif %}{{ r.error }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+</div>
+<div style="display:grid; grid-template-columns:repeat({{ 1 + ultimo.resultados|length }}, minmax(0,1fr)); gap:0.6rem;">
+  <div class="card"><h2 style="margin:0 0 0.4rem; border:none; padding:0; font-size:0.9rem;">Revisión guardada</h2>
+    {% for o in ultimo.guardadas %}<p style="font-size:0.8rem; margin:0 0 0.5rem;"><strong>{{ o.estado }}</strong> · {{ o.severidad }}<br>{{ o.texto }}</p>{% else %}<p class="text-muted" style="font-size:0.8rem;">Sin observaciones</p>{% endfor %}
+  </div>
+  {% for r in ultimo.resultados %}
+  <div class="card"><h2 style="margin:0 0 0.4rem; border:none; padding:0; font-size:0.9rem;">{{ r.modelo }}</h2>
+    {% for o in r.obs %}<p style="font-size:0.8rem; margin:0 0 0.5rem;"><strong>{{ o.severidad }}</strong><br>{{ o.texto }}</p>{% else %}<p class="text-muted" style="font-size:0.8rem;">Sin observaciones</p>{% endfor %}
+  </div>
+  {% endfor %}
+</div>
+<textarea id="pm-texto" readonly style="position:absolute; left:-9999px;">{{ ultimo.texto_copiar }}</textarea>
+<script>
+document.getElementById("btn-copiar").onclick = function() {
+  var b = this, ta = document.getElementById("pm-texto");
+  function ok() { b.textContent = "Copiado: pégalo en el chat"; setTimeout(function(){ b.textContent = "Copiar para Claude"; }, 4000); }
+  try { navigator.clipboard.writeText(ta.value).then(ok, function(){ ta.select(); document.execCommand("copy"); ok(); }); }
+  catch (e) { ta.select(); document.execCommand("copy"); ok(); }
+};
+</script>
+{% endif %}
+{% endblock %}

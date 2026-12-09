@@ -66,6 +66,7 @@ PRECIOS_USD_POR_MTOK = {
     "claude-haiku-4-5":   {"in": 1.00, "out":  5.00, "cache_w": 2.00, "cache_r": 0.10},
     "claude-haiku-5-5":   {"in": 0.10, "out":  0.50, "cache_w": 0.20, "cache_r": 0.01},  # ≤100K prompt
     "claude-sonnet-5":    {"in": 2.00, "out": 10.00, "cache_w": 4.00, "cache_r": 0.20},
+    "claude-sonnet-5-5":  {"in": 2.00, "out": 10.00, "cache_w": 4.00, "cache_r": 0.10},
     "claude-sonnet-4-6":  {"in": 3.00, "out": 15.00, "cache_w": 6.00, "cache_r": 0.30},
 }
 
@@ -95,6 +96,12 @@ _modelo_extraccion: contextvars.ContextVar = contextvars.ContextVar("_modelo_ext
 
 def _modelo_haiku() -> str:
     return _modelo_extraccion.get() or MODELO_HAIKU
+
+
+# Prueba Sonnet 4.6 / 5 / 5.5 en la revisión de un ítem (dic-2026, /admin/prueba-sonnet). Override
+# del modelo de `_analizar_grupo` SOLO para la operación en curso: (modelo, effort | None). Fuera
+# de la prueba es None → regla habitual (Sonnet 5 con imágenes, Sonnet 4.6 en texto).
+_modelo_analisis: contextvars.ContextVar = contextvars.ContextVar("_modelo_analisis", default=None)
 
 
 def _kw_haiku(max_tokens: int) -> dict:
@@ -175,6 +182,8 @@ def _log_uso(etiqueta: str, response, modelo: str) -> None:
             acc["cache_creado"] += cache_creado
             if getattr(response, "stop_reason", "") == "max_tokens":
                 acc["cortadas"] = acc.get("cortadas", 0) + 1
+            if getattr(response, "stop_reason", "") == "refusal":
+                acc["rechazos"] = acc.get("rechazos", 0) + 1
     except Exception:
         pass
 
@@ -4073,6 +4082,11 @@ DOCUMENTOS DEL GRUPO (texto):
     # propia caché, así que el prefijo SYSTEM_PROMPT+bases se escribe una vez por modelo.
     hay_imagenes = any(b.get("type") == "image" for b in content_blocks)
     modelo_analisis = MODELO_SONNET if hay_imagenes else MODELO_SONNET_TEXTO
+    extra_modelo = {}
+    if _modelo_analisis.get():
+        modelo_analisis, effort = _modelo_analisis.get()
+        if effort:
+            extra_modelo = {"output_config": {"effort": effort}}
 
     def _stream_final(max_tokens):
         # Streaming (no create()) para peticiones con mucho input y max_tokens alto — el ítem
@@ -4084,7 +4098,8 @@ DOCUMENTOS DEL GRUPO (texto):
             model=modelo_analisis,
             max_tokens=max_tokens,
             system=system_con_cache,
-            messages=[{"role": "user", "content": content_blocks}]
+            messages=[{"role": "user", "content": content_blocks}],
+            **extra_modelo,
         ) as stream:
             return stream.get_final_message()
 
