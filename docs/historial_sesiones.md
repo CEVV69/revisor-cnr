@@ -8355,3 +8355,9 @@ Aprobar/Descartar sin recargar · botón "Enviar Ficha a CNR" (Gmail popup, cuen
 Precipitación Goteo/Micro · pendientes automáticos · Chequeo Fotovoltaico (`verificacion_fv_anual`) ·
 `step="any"` en inputs numéricos · apps hermanas actualizadas (FV v26, Embalses v10, Diseñador de Riego v136) · menú Apps con
 "Análisis Planos" (externa, ventana emergente en app instalada).
+
+## Chequeo de cálculos: archivos por sección (dic-2026)
+- Junto a "Extraer de los documentos" de Agronómico, Hidráulico y Energético: `<details>`
+  "N archivos" con lista FLOTANTE (no empuja el contenido; se cierra al hacer clic fuera o Esc) de
+  enlaces a `/documento/{id}/ver`. Misma selección que la extracción (`docs_seccion` en
+  `pagina_calculos`: `_documentos_para_verificacion` + `_solo_version_vigente`).

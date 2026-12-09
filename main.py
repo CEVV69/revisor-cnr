@@ -2877,8 +2877,14 @@ async def pagina_calculos(request: Request, proyecto_id: str):
         })
     fv = verif.get("energetico", {})
 
+    # Archivos que "Extraer de los documentos" lee en cada sección (misma selección que la
+    # extracción: tipos del grupo, solo la presentación vigente) — enlaces en un <details>.
+    docs_proyecto = proyecto.get("documentos", [])
+    docs_seccion = {g: [{"id": d.get("id"), "nombre": d.get("nombre_original") or d.get("filename") or ""}
+                        for d in _solo_version_vigente(_documentos_para_verificacion(g, docs_proyecto))]
+                    for g in ("agronomico", "hidraulico", "energetico")}
     return templates.TemplateResponse("calculos.html", {
-        "request": request, "user": user, "proyecto": proyecto,
+        "request": request, "user": user, "proyecto": proyecto, "docs_seccion": docs_seccion,
         "costo_api": _costo_para_vista(proyecto),
         "n_sistemas": n_sistemas,
         "hid_sistemas": hid_sistemas,
