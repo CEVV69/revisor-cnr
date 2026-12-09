@@ -163,6 +163,11 @@ def _log_uso(etiqueta: str, response, modelo: str) -> None:
         # y falseaba el contador de costo que ve el revisor. Mejor un TypeError al escribir el
         # código que un número equivocado en producción.
         p = PRECIOS_USD_POR_MTOK.get(modelo)
+        # Haiku 5.5: sobre 100K tokens de prompt (entrada + caché) toda la llamada se cobra 5×
+        # (USD 0,50/2,50 en vez de 0,10/0,50).
+        if p and modelo == "claude-haiku-5-5" and \
+                (u.input_tokens + cache_leido + cache_creado) > 100_000:
+            p = {k: v * 5 for k, v in p.items()}
         costo = ""
         usd = 0.0
         if p:
