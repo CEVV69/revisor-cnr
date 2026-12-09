@@ -8328,3 +8328,8 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
   `analizar_item` para la revisión real y para la prueba.
 - Contexto de costos (docs API, dic-2026): Sonnet 5.5 = 5 en precio (2/10) con caché leída a 0,10;
   vs 4.6 (3/15): ~30 % más tokens por el tokenizador y razona siempre (4.6 hoy corre sin razonar).
+- 1ª prueba Sonnet (202-2026-14-058): Planos con 5.5 = 0 obs, pero el log mostró 4.276 caracteres de
+  JSON con observaciones → falla de PARSEO, no del modelo. Fix: `_parsear_observaciones()` en
+  `_analizar_grupo` (estricto → strict=False → raw_decode → rescate de JSON cortado) y el aviso de
+  "0 observaciones" en el log ahora incluye el error y el final de la respuesta. Afecta a todos
+  los modelos (antes una respuesta así se perdía en silencio también en producción).

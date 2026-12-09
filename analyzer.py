@@ -4119,35 +4119,51 @@ DOCUMENTOS DEL GRUPO (texto):
 
     _log_uso(f"3 · Revisión ítem '{nombre}'", response, modelo_analisis)
 
-    observaciones = []
-    try:
-        start = content.find("{")
-        end = content.rfind("}") + 1
-        if start >= 0 and end > start:
-            data = json.loads(content[start:end])
-            obs = data.get("observaciones", [])
-            if isinstance(obs, list):
-                observaciones = obs
-    except json.JSONDecodeError:
-        # Reintento cerrando estructuras abiertas
-        try:
-            frag = content[content.find("{"):]
-            frag += "]" * (frag.count("[") - frag.count("]"))
-            frag += "}" * (frag.count("{") - frag.count("}"))
-            data = json.loads(frag)
-            observaciones = data.get("observaciones", []) or []
-        except Exception:
-            observaciones = []
+    observaciones, error_json = _parsear_observaciones(content)
 
     if not observaciones and not observaciones_excluidos:
         print(f"⚠️ Grupo '{nombre}': 0 observaciones — stop_reason={response.stop_reason}, "
-              f"content_len={len(content)}, preview={content[:200]!r}")
+              f"content_len={len(content)}, error_json={error_json!r}, "
+              f"preview={content[:200]!r}, final={content[-300:]!r}")
 
     # Se agregan al final las notas deterministas de documentos que no se pudieron leer (ver
     # más arriba) — así el revisor las ve igual que cualquier otra observación del ítem.
     return {"observaciones": observaciones + observaciones_excluidos,
             "docs_incluidos": docs_incluidos + docs_incluidos_excluidos,
             "sin_documentos": False}
+
+
+def _parsear_observaciones(content: str):
+    """Lee la lista "observaciones" del JSON de un análisis de ítem. Devuelve (lista, error).
+
+    dic-2026: Sonnet 5.5 en Planos devolvió 4.276 caracteres de JSON con observaciones y la app
+    mostró 0 — el parseo estricto falló y el respaldo (cerrar llaves) tampoco servía. Ahora se
+    prueba, en orden: estricto; `strict=False` (saltos de línea literales dentro de un texto);
+    `raw_decode` desde la primera llave (texto después del JSON); y por último el rescate de JSON
+    cortado (`_extraer_json_tolerante`, que retrocede al último objeto completo)."""
+    start = content.find("{")
+    if start < 0:
+        return [], "sin JSON"
+    end = content.rfind("}") + 1
+    error = ""
+    intentos = [
+        lambda: json.loads(content[start:end]),
+        lambda: json.loads(content[start:end], strict=False),
+        lambda: json.JSONDecoder(strict=False).raw_decode(content[start:])[0],
+        lambda: _extraer_json_tolerante(content[start:].replace("\r", " ")),
+    ]
+    for intento in intentos:
+        try:
+            data = intento()
+        except Exception as e:
+            error = error or f"{type(e).__name__}: {e}"
+            continue
+        obs = data.get("observaciones") if isinstance(data, dict) else None
+        if isinstance(obs, list) and obs:
+            return [o for o in obs if isinstance(o, dict)], error
+        if isinstance(obs, list):
+            return [], error
+    return [], error
 
 
 # ─── Invalidación cruzada: auto-descartar observaciones que otro ítem resuelve ────────────────
