@@ -8347,3 +8347,11 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
   de un proyecto; con un solo modelo se escribe una vez por proyecto en vez de dos.
 - Riesgo Haiku 5.5 visto en la prueba: dn 10× y omitió desnivel/horas en agronómica/hidráulica
   (4.5 también tuvo error de caudal de lateral). Los datos quedan visibles en el Chequeo.
+
+## Cerrado al 9-dic-2026 (movido desde CLAUDE.md por límite de tamaño)
+No tocar sin que el usuario lo pida: rediseño Liquid Glass · auditoría seguridad/velocidad
+(**pendiente del usuario: repo privado en GitHub**) · Chequeo sin capas (Ha, `ad_sin_capas`) · Tab de capas ·
+Aprobar/Descartar sin recargar · botón "Enviar Ficha a CNR" (Gmail popup, cuenta en localStorage) ·
+Precipitación Goteo/Micro · pendientes automáticos · Chequeo Fotovoltaico (`verificacion_fv_anual`) ·
+`step="any"` en inputs numéricos · apps hermanas actualizadas (FV v26, Embalses v10, Diseñador de Riego v136) · menú Apps con
+"Análisis Planos" (externa, ventana emergente en app instalada).

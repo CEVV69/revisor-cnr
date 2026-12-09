@@ -35,16 +35,10 @@ Claude ejecuta git — el usuario NO corre comandos git nunca.
 
 ## Estado actual (dic-2026)
 
-**El usuario prueba en la app y comenta la próxima sesión.** Todo pusheado; nada de acá se toca
-sin que él reporte primero. Detalle completo (confirmado, en prueba, cerrado) en
-`docs/historial_sesiones.md`, sección "Estado detallado al 1-dic-2026".
+**El usuario prueba en la app y comenta la próxima sesión.** Nada de acá se toca sin que él reporte
+primero. Detalle en `docs/historial_sesiones.md` ("Estado detallado al 1-dic-2026").
 
-**Cerrado/confirmado (no tocar sin que lo pida):** rediseño Liquid Glass · auditoría seguridad/velocidad
-(**pendiente del usuario: repo privado en GitHub**) · Chequeo sin capas (Ha, `ad_sin_capas`) · Tab de capas ·
-Aprobar/Descartar sin recargar · botón "Enviar Ficha a CNR" (Gmail popup, cuenta en localStorage) ·
-Precipitación Goteo/Micro · pendientes automáticos · Chequeo Fotovoltaico (`verificacion_fv_anual`) ·
-`step="any"` en inputs numéricos · apps hermanas actualizadas (FV v26, Embalses v10, Diseñador de Riego v136) · menú Apps con
-"Análisis Planos" (externa, ventana emergente en app instalada).
+**Cerrado/confirmado (no tocar sin que lo pida):** lista en `docs/historial_sesiones.md` ("Cerrado al 9-dic-2026").
 **Caídas** = DNS de la red de la oficina (no el servidor); paliativos: `/ping` cada 25 s + `static/sw.js`
 (servido desde `/sw.js`). Si vuelve a caer: pedir captura (código gris) + texto de `/admin/diagnostico`
 (los despliegues salen "NO LIMPIO", no son caídas).
@@ -58,9 +52,8 @@ Prof. radicular oculta en Goteo/Micro (dic-2026; sigue en Aspersión/Carrete) ·
 "medium", todo Haiku → Haiku 5.5 "low"; el usuario evalúa calidad en 3-4 proyectos** (pruebas en
 `/admin/prueba-modelos` y `/admin/prueba-sonnet`; volver atrás = constantes en analyzer.py).
 
-**Bloqueado:** chequeos FV en Memoria Completa — falta perfil solar horario (8.760 valores) que solo
-está en `dimensionamiento_fotovoltaico_v26.html`. **Fuera de alcance:** cultivos vía Kc mensual (son del
-Dimensionamiento Fotovoltaico).
+**Bloqueado:** chequeos FV en Memoria Completa (falta perfil solar horario, solo en el Dimensionamiento
+FV v26). **Fuera de alcance:** cultivos vía Kc mensual (son del Dimensionamiento Fotovoltaico).
 
 ---
 
