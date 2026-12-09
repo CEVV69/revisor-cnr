@@ -15,7 +15,10 @@
 {% if resultado %}
 {% set m0, m1 = resultado.modelos[0], resultado.modelos[1] %}
 <div class="card" style="margin-bottom:1rem;">
-  <h2 style="margin:0 0 0.5rem; border:none; padding:0; font-size:1rem;">{{ resultado.proyecto }}</h2>
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; margin-bottom:0.5rem;">
+    <h2 style="margin:0; border:none; padding:0; font-size:1rem;">{{ resultado.proyecto }}</h2>
+    <button type="button" id="btn-copiar" class="btn btn-primary btn-sm" title="Copia costos, avisos y diferencias campo por campo, ordenados por extracción">Copiar para Claude</button>
+  </div>
   <table style="font-size:0.88rem;">
     <thead><tr><th></th><th>{{ m0 }}</th><th>{{ m1 }}</th></tr></thead>
     <tbody>
@@ -38,6 +41,7 @@
       <tr><td>USD</td><td>{{ '%.4f'|format(f.a.costo.usd) }}</td><td>{{ '%.4f'|format(f.b.costo.usd) }}</td></tr>
       <tr><td>Tokens entrada / salida</td><td>{{ f.a.costo.input }} / {{ f.a.costo.output }}</td><td>{{ f.b.costo.input }} / {{ f.b.costo.output }}</td></tr>
       <tr><td>Segundos</td><td>{{ f.a.seg }}</td><td>{{ f.b.seg }}</td></tr>
+      {% if f.a.costo.cortadas or f.b.costo.cortadas %}<tr><td>Cortada por límite</td><td>{{ 'Sí' if f.a.costo.cortadas else 'No' }}</td><td>{{ 'Sí' if f.b.costo.cortadas else 'No' }}</td></tr>{% endif %}
       {% if f.a.error or f.b.error %}<tr><td>Error</td><td>{{ f.a.error }}</td><td>{{ f.b.error }}</td></tr>{% endif %}
     </tbody>
   </table>
@@ -58,5 +62,14 @@
   </details>
 </div>
 {% endfor %}
+<textarea id="pm-texto" readonly style="position:absolute; left:-9999px;">{{ resultado.texto_copiar }}</textarea>
+<script>
+document.getElementById("btn-copiar").onclick = function() {
+  var b = this, ta = document.getElementById("pm-texto");
+  function ok() { b.textContent = "Copiado: pégalo en el chat"; setTimeout(function(){ b.textContent = "Copiar para Claude"; }, 4000); }
+  try { navigator.clipboard.writeText(ta.value).then(ok, function(){ ta.select(); document.execCommand("copy"); ok(); }); }
+  catch (e) { ta.select(); document.execCommand("copy"); ok(); }
+};
+</script>
 {% endif %}
 {% endblock %}

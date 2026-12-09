@@ -8310,3 +8310,8 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
   prueba siguen en `MODELO_HAIKU`. Haiku 5.5 va con `output_config.effort="low"` y +4000 de
   max_tokens (su pensamiento cuenta en max_tokens). Precio 5.5 en `PRECIOS_USD_POR_MTOK`.
 - Decisión de adoptar 5.5 pendiente de que el usuario revise resultados en 2-3 proyectos reales.
+- Resultado 1ª prueba (202-2026-14-058): 5.5 costó 84 % menos (0,025 vs 0,161 USD). Errores de cada
+  uno (4.5: caudal de lateral = caudal de sector; 5.5: dn 10× y omite desnivel/horas). Sin decisión.
+- Hallazgo: partidas de presupuesto salían VACÍAS en presupuestos largos (cortadas a 4000 tokens, en
+  ambos modelos). Fix: max_tokens 16000 + `_extraer_json_tolerante` retrocede al último objeto
+  completo. `_log_uso` cuenta `cortadas` en el acumulador. Botón "Copiar para Claude" en la prueba.

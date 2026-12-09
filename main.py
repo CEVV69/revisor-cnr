@@ -6703,11 +6703,34 @@ async def admin_prueba_modelos_correr(request: Request):
                       "json_a": json.dumps(a["datos"], ensure_ascii=False, indent=1),
                       "json_b": json.dumps(b["datos"], ensure_ascii=False, indent=1)})
     omitidas = [t[0] for t in tareas if not t[1]]
+    m0, m1 = modelos
+
+    def _txt(v):
+        return "—" if v is None else str(v)
+    L = [f"PRUEBA DE MODELOS {m0} vs {m1} — proyecto {proyecto.get('codigo_sep') or proyecto_id}",
+         f"Nombre: {proyecto.get('nombre') or ''}",
+         f"Costo USD: {tot[m0]['usd']:.4f} vs {tot[m1]['usd']:.4f} · tokens salida: "
+         f"{tot[m0]['output']} vs {tot[m1]['output']}",
+         f"Llamada de prueba: {sondas[0] or 'OK'} / {sondas[1] or 'OK'}"]
+    if omitidas:
+        L.append("Sin documentos: " + ", ".join(omitidas))
+    for f in filas:
+        a, b = f["a"], f["b"]
+        L += ["", f"== {f['nombre']} — campos distintos {len(f['difs'])} de {f['n_campos']}",
+              f"USD {a['costo']['usd']:.4f} vs {b['costo']['usd']:.4f} · entrada/salida "
+              f"{a['costo']['input']}/{a['costo']['output']} vs {b['costo']['input']}/{b['costo']['output']} · "
+              f"s {a['seg']} vs {b['seg']}"]
+        for m, r in ((m0, a), (m1, b)):
+            if r["costo"].get("cortadas"):
+                L.append(f"! {m}: respuesta CORTADA por max_tokens")
+            if r["error"]:
+                L.append(f"! {m}: error {r['error']}")
+        L += [f"- {k}: {m0}={_txt(va)} | {m1}={_txt(vb)}" for k, va, vb in f["difs"]]
     proyectos = await asyncio.to_thread(db.get_proyectos_ligero, ["id", "codigo_sep", "nombre"])
     return templates.TemplateResponse("admin_prueba_modelos.html", {
         "request": request, "user": user, "proyectos": proyectos, "proyecto_id": proyecto_id,
         "resultado": {"filas": filas, "modelos": modelos, "tot": tot, "omitidas": omitidas,
-                      "sondas": dict(zip(modelos, sondas)),
+                      "sondas": dict(zip(modelos, sondas)), "texto_copiar": "\n".join(L),
                       "proyecto": f"{proyecto.get('codigo_sep') or ''} {proyecto.get('nombre') or ''}".strip()}})
 
 

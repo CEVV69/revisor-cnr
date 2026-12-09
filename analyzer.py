@@ -173,6 +173,8 @@ def _log_uso(etiqueta: str, response, modelo: str) -> None:
             acc["output"]       += u.output_tokens
             acc["cache_leido"]  += cache_leido
             acc["cache_creado"] += cache_creado
+            if getattr(response, "stop_reason", "") == "max_tokens":
+                acc["cortadas"] = acc.get("cortadas", 0) + 1
     except Exception:
         pass
 
@@ -3358,10 +3360,14 @@ PRESUPUESTO:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
-            **_kw_haiku(4000),   # presupuestos pueden tener muchas partidas
+            # dic-2026: con 4000 un presupuesto real (≈100 partidas) salía cortado y la extracción
+            # quedaba vacía sin aviso. 16000 queda bajo el umbral del SDK que exige streaming.
+            **_kw_haiku(16000),
             messages=[{"role": "user", "content": prompt}],
         )
         _log_uso("3 · Revisión · partidas de presupuesto", response, _modelo_haiku())
+        if getattr(response, "stop_reason", "") == "max_tokens":
+            print("⚠️ _extraer_partidas_presupuesto: respuesta cortada por max_tokens (se rescata lo completo)")
         return _extraer_json_tolerante(_texto_respuesta(response))
     except Exception as e:
         print(f"⚠️ _extraer_partidas_presupuesto: {e}")
@@ -3646,16 +3652,24 @@ def _extraer_json_tolerante(content: str) -> dict:
     data = _extraer_json_simple(content)
     if data:
         return data
-    try:
-        start = content.find("{")
-        if start < 0:
-            return {}
-        frag = content[start:]
-        frag += "]" * (frag.count("[") - frag.count("]"))
-        frag += "}" * (frag.count("{") - frag.count("}"))
-        return json.loads(frag)
-    except Exception:
+    start = content.find("{")
+    if start < 0:
         return {}
+    frag = content[start:]
+    # Si se cortó a mitad de un elemento (p. ej. dentro de un string), se retrocede al último
+    # objeto completo ("}") y se cierran corchetes/llaves; se pierde solo la partida incompleta.
+    fin = len(frag)
+    for _ in range(200):
+        intento = frag[:fin]
+        intento += "]" * (intento.count("[") - intento.count("]"))
+        intento += "}" * (intento.count("{") - intento.count("}"))
+        try:
+            return json.loads(intento)
+        except Exception:
+            fin = frag.rfind("}", 0, fin - 1 if fin == len(frag) else fin) + 1
+            if fin <= 0:
+                return {}
+    return {}
 
 
 def _bloque_verificacion_precios(partidas: list, tabla_precios: list) -> str:
