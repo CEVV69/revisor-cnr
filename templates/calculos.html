@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Cálculos — {{ proyecto.codigo_sep }} — Revisor CNR{% endblock %}
 {% block content %}
-{% macro archivos_seccion(docs) %}
-<details class="archivos-seccion" style="font-size:0.78rem; position:relative;">
-  <summary style="cursor:pointer; color:var(--text-2); user-select:none;" title="Archivos que lee &quot;Extraer de los documentos&quot; (presentación vigente)">{{ docs|length }} archivo{{ 's' if docs|length != 1 else '' }}</summary>
-  <ul style="position:absolute; top:calc(100% + 4px); left:0; z-index:20; min-width:280px; max-width:460px; margin:0; padding:0.5rem 0.8rem 0.5rem 1.6rem; color:var(--text-2); background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm); box-shadow:var(--shadow);">
-    {% for d in docs %}<li style="overflow-wrap:anywhere;"><a href="/proyecto/{{ proyecto.id }}/documento/{{ d.id }}/ver" target="_blank" title="Ver documento" style="color:var(--blue); text-decoration:underline dotted; text-underline-offset:2px;">{{ d.nombre }}</a></li>
+{% macro archivos_seccion(docs, grupo) %}
+{% set n_incl = docs|rejectattr("excluido")|list|length %}
+<details class="archivos-seccion" data-grupo="{{ grupo }}" data-total="{{ docs|length }}" style="font-size:0.78rem; position:relative;">
+  <summary style="cursor:pointer; color:var(--text-2); user-select:none;" title="Archivos que lee &quot;Extraer de los documentos&quot; (presentación vigente). Desmarca uno para excluirlo de esta sección.">{% if n_incl != docs|length %}{{ n_incl }} de {% endif %}{{ docs|length }} archivo{{ 's' if docs|length != 1 else '' }}</summary>
+  <ul style="position:absolute; top:calc(100% + 4px); left:0; z-index:20; min-width:280px; max-width:460px; margin:0; padding:0.5rem 0.8rem; list-style:none; color:var(--text-2); background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm); box-shadow:var(--shadow);">
+    {% for d in docs %}<li style="overflow-wrap:anywhere; display:flex; gap:0.4rem; align-items:flex-start;{% if d.excluido %} opacity:0.5;{% endif %}"><input type="checkbox" class="archivo-incluido" data-doc="{{ d.id }}" {% if not d.excluido %}checked{% endif %} title="Incluir en la extracción de esta sección" style="margin-top:0.15rem; flex:none;"><a href="/proyecto/{{ proyecto.id }}/documento/{{ d.id }}/ver" target="_blank" title="Ver documento" style="color:var(--blue); text-decoration:underline dotted; text-underline-offset:2px;{% if d.excluido %} text-decoration-line:line-through;{% endif %}">{{ d.nombre }}</a></li>
     {% else %}<li>Sin documentos de este tipo en el expediente</li>{% endfor %}
   </ul>
 </details>
@@ -16,6 +17,26 @@ document.addEventListener("click", function(e) {
 });
 document.addEventListener("keydown", function(e) {
   if (e.key === "Escape") document.querySelectorAll("details.archivos-seccion[open]").forEach(function(d) { d.open = false; });
+});
+document.addEventListener("change", function(e) {
+  var cb = e.target;
+  if (!cb.classList || !cb.classList.contains("archivo-incluido")) return;
+  var det = cb.closest("details.archivos-seccion"), li = cb.closest("li"), a = li.querySelector("a");
+  var fd = new FormData();
+  fd.append("doc_id", cb.dataset.doc);
+  fd.append("incluido", cb.checked ? "1" : "0");
+  cb.disabled = true;
+  fetch("/proyecto/{{ proyecto.id }}/calculos/" + det.dataset.grupo + "/excluir", {method: "POST", body: fd})
+    .then(function(r) { if (!r.ok) throw new Error(r.status); })
+    .then(function() {
+      li.style.opacity = cb.checked ? "" : "0.5";
+      a.style.textDecorationLine = cb.checked ? "" : "line-through";
+      var total = parseInt(det.dataset.total, 10);
+      var n = det.querySelectorAll("input.archivo-incluido:checked").length;
+      det.querySelector("summary").textContent = (n !== total ? n + " de " : "") + total + " archivo" + (total !== 1 ? "s" : "");
+    })
+    .catch(function() { cb.checked = !cb.checked; alert("No se pudo guardar la selección."); })
+    .finally(function() { cb.disabled = false; });
 });
 </script>
 
@@ -116,7 +137,7 @@ document.addEventListener("keydown", function(e) {
         style="margin-bottom:0.9rem; display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;"
         onsubmit="this.querySelector('button').disabled=true; this.querySelector('button').textContent='Extrayendo…'; this.submit();">
     <button type="submit" class="btn btn-outline btn-sm" title="Sobrescribe los campos de abajo con lo que encuentre la IA">Extraer de los documentos</button>
-    {{ archivos_seccion(docs_seccion.agronomico) }}
+    {{ archivos_seccion(docs_seccion.agronomico, "agronomico") }}
     {% if agro_fuente_docs %}
     <span class="text-muted" style="font-size:0.78rem;"
           title="{% for f in agro_fuente_docs %}{{ f.nombre }}{% if not loop.last %}, {% endif %}{% endfor %}">
@@ -493,7 +514,7 @@ document.addEventListener("keydown", function(e) {
         style="margin-bottom:0.9rem; display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;"
         onsubmit="this.querySelector('button').disabled=true; this.querySelector('button').textContent='Extrayendo…'; this.submit();">
     <button type="submit" class="btn btn-outline btn-sm" title="Sobrescribe los campos de abajo con lo que encuentre la IA">Extraer de los documentos</button>
-    {{ archivos_seccion(docs_seccion.hidraulico) }}
+    {{ archivos_seccion(docs_seccion.hidraulico, "hidraulico") }}
     {% if hid_fuente_docs %}
     <span class="text-muted" style="font-size:0.78rem;"
           title="{% for f in hid_fuente_docs %}{{ f.nombre }}{% if not loop.last %}, {% endif %}{% endfor %}">
@@ -620,7 +641,7 @@ document.addEventListener("keydown", function(e) {
           style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;"
           onsubmit="this.querySelector('button').disabled=true; this.querySelector('button').textContent='Extrayendo…'; this.submit();">
       <button type="submit" class="btn btn-outline btn-sm" title="Sobrescribe los campos de abajo con lo que encuentre la IA">Extraer de los documentos</button>
-      {{ archivos_seccion(docs_seccion.energetico) }}
+      {{ archivos_seccion(docs_seccion.energetico, "energetico") }}
       {% if fv_fuente_docs %}
       <span class="text-muted" style="font-size:0.78rem;"
             title="{% for f in fv_fuente_docs %}{{ f.nombre }}{% if not loop.last %}, {% endif %}{% endfor %}">

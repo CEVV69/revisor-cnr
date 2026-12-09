@@ -1580,6 +1580,18 @@ DOCS_VERIFICACION = {
                    "diseno_hidraulico"],
 }
 
+# Documentos PRINCIPALES de cada sección del Chequeo de cálculos: reciben primero el presupuesto
+# de texto de la extracción; el resto del grupo es APOYO (solo lo que sobre, con tope por
+# documento mientras los principales vengan recortados). Antes todo competía por igual y un
+# manual largo podía dejar recortada la memoria del diseño (dic-2026).
+DOCS_VERIFICACION_PRINCIPALES = {
+    "hidraulico": {"diseno_hidraulico"},
+    "agronomico": {"diseno_agronomico", "estudio_suelos"},
+    "energetico": {"diseno_fotovoltaico", "reporte_explorador_solar"},
+}
+TOPE_APOYO_POR_DOC = 5000
+RESERVA_APOYO_MAX = 15000
+
 
 def _documentos_para_verificacion(grupo_key: str, documentos: list) -> list:
     """Retorna los documentos que alimentan la verificación numérica determinística
@@ -1729,18 +1741,48 @@ def _solo_version_vigente(docs_grupo: list) -> list:
             if (d.get("fecha_subida") or "")[:10] == ultimo_dia_por_tipo.get(d.get("tipo_doc", ""))]
 
 
-def _texto_grupo_para_extraccion(docs_grupo: list, max_chars: int = 60000) -> str:
+def _texto_grupo_para_extraccion(docs_grupo: list, max_chars: int = 60000,
+                                 grupo: str = None) -> str:
     """Texto combinado del grupo para una extracción numérica (Haiku). El presupuesto se
     reparte de forma ADAPTATIVA entre los documentos (`_repartir_presupuesto`, water-filling) —
     antes se asignaba por orden de llegada y un primer archivo largo dejaba a los demás
     completamente fuera; luego se pasó a una cuota FIJA por documento, que desperdiciaba margen
     en manuales/folletos cortos en vez de dárselo a los documentos densos que sí lo necesitan.
     Cada documento se trunca conservando inicio + final (los resultados declarados por el
-    consultor suelen estar en las conclusiones, al final del documento)."""
+    consultor suelen estar en las conclusiones, al final del documento).
+
+    Con `grupo` (sección del Chequeo de cálculos) se prioriza: los documentos PRINCIPALES
+    (`DOCS_VERIFICACION_PRINCIPALES`) se reparten primero; los de APOYO quedan después, bajo un
+    encabezado propio, con lo que sobre (máx. `RESERVA_APOYO_MAX` y `TOPE_APOYO_POR_DOC` c/u
+    si los principales no caben completos). Sin principales en el grupo: reparto parejo."""
     docs_utiles = [d for d in docs_grupo
                    if d.get("texto_extraido", "").strip() not in ("", "__PDF_ESCANEADO__")]
     if not docs_utiles:
         return ""
+    principales_tipos = DOCS_VERIFICACION_PRINCIPALES.get(grupo or "")
+    if principales_tipos:
+        princ = [d for d in docs_utiles if d.get("tipo_doc") in principales_tipos]
+        apoyo = [d for d in docs_utiles if d.get("tipo_doc") not in principales_tipos]
+        if princ and apoyo:
+            largo = lambda d: len(d.get("texto_extraido", "").strip())
+            reserva = min(sum(min(largo(d), TOPE_APOYO_POR_DOC) for d in apoyo), RESERVA_APOYO_MAX)
+            total_princ = sum(largo(d) for d in princ)
+            budget_princ = min(total_princ, max_chars - reserva)
+            completos = total_princ <= budget_princ
+            budget_apoyo = max_chars - budget_princ
+            tam_apoyo = [largo(d) if completos else min(largo(d), TOPE_APOYO_POR_DOC) for d in apoyo]
+            pres_p = _repartir_presupuesto([largo(d) for d in princ], budget_princ, minimo=4000)
+            pres_a = [min(b, t) for b, t in
+                      zip(_repartir_presupuesto(tam_apoyo, budget_apoyo, minimo=1500), tam_apoyo)]
+            def _bloque(d, budget):
+                t = _truncar_inteligente(d.get("texto_extraido", "").strip(), budget)
+                label = d.get("tipo_doc_label") or d.get("tipo_doc", "")
+                return f"--- {label} ({d.get('nombre_original','')}) ---\n{t}"
+            partes = [_bloque(d, b) for d, b in zip(princ, pres_p)]
+            partes.append("=== DOCUMENTOS DE APOYO (usar solo para datos que no estén en los "
+                          "documentos principales anteriores; ante contradicción, manda el principal) ===")
+            partes += [_bloque(d, b) for d, b in zip(apoyo, pres_a)]
+            return "\n\n".join(partes)
     tamanos = [len(d.get("texto_extraido", "").strip()) for d in docs_utiles]
     presupuestos = _repartir_presupuesto(tamanos, max_chars, minimo=4000)
     partes = []
@@ -1772,7 +1814,7 @@ async def _extraer_datos_hidraulicos(docs_grupo: list, n_sistemas: int = 1) -> d
     IA identificar los tramos de CADA sistema por separado (normalmente en bloques con su propio
     encabezado, igual que en el cálculo agronómico).
     Retorna siempre {"sistemas": [ {"tramos": [...]}, ... ]} — un objeto por sistema."""
-    texto = _texto_grupo_para_extraccion(docs_grupo)
+    texto = _texto_grupo_para_extraccion(docs_grupo, grupo="hidraulico")
     if not texto.strip():
         return {}
     n = 2 if n_sistemas == 2 else 1
@@ -1947,7 +1989,7 @@ async def _extraer_datos_agronomicos(docs_grupo: list, n_sistemas: int = 1) -> d
     extracción tomaba en silencio los datos de un solo sistema sin avisar cuál).
     Retorna siempre {"sistemas": [ {...}, ... ]} — un objeto por sistema, en el mismo orden en
     que aparecen en el expediente."""
-    texto = _texto_grupo_para_extraccion(docs_grupo)
+    texto = _texto_grupo_para_extraccion(docs_grupo, grupo="agronomico")
     if not texto.strip():
         return {}
     n = 2 if n_sistemas == 2 else 1
@@ -3172,7 +3214,8 @@ async def _extraer_datos_fv(docs_grupo: list) -> dict:
     del ítem, datos de la mitad/final del expediente (horas de riego por mes, generación
     específica del Explorador Solar) quedaban truncados fuera del texto que ve la IA."""
     texto = _texto_grupo_para_extraccion(
-        docs_grupo, max_chars=MAX_CHARS_POR_ITEM.get("diseno_fotovoltaico", 80000))
+        docs_grupo, max_chars=MAX_CHARS_POR_ITEM.get("diseno_fotovoltaico", 80000),
+        grupo="energetico")
     if not texto.strip():
         return {}
     prompt = f"""Extrae del siguiente expediente los datos del sistema fotovoltaico de bombeo para

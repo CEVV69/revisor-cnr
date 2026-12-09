@@ -1,3 +1,19 @@
+## Sesión 9-dic-2026 — Chequeo de cálculos: prioridad principal/apoyo + exclusión de documentos
+
+- Problema: cada sección mezclaba todos los tipos de su grupo en un solo texto de 60k (80k FV)
+  repartido parejo; un manual largo recortaba la memoria, y Rol/Dominio/DJ (clasificados como
+  memoria_superficies) metían ruido en Agronómico.
+- `analyzer.DOCS_VERIFICACION_PRINCIPALES` + `_texto_grupo_para_extraccion(..., grupo=)`:
+  principales (agro: diseno_agronomico, estudio_suelos · hid: diseno_hidraulico · FV:
+  diseno_fotovoltaico, reporte_explorador_solar) reciben primero; apoyo va después bajo un
+  encabezado "DOCUMENTOS DE APOYO", con reserva ≤15k y tope 5k/doc si los principales vienen
+  recortados (si caben completos, el apoyo usa todo lo que sobra). Sin principal: reparto parejo.
+- Casillas en el desplegable "N archivos" (`archivos_seccion(docs, grupo)`): desmarcar excluye el
+  documento de esa sección (`proyecto["calculos_excluidos"][grupo]`, POST
+  `/proyecto/{id}/calculos/{grupo}/excluir`); summary muestra "N de M archivos". Filtro
+  `_sin_excluidos` en las 3 rutas "Extraer". No aplica a la extracción de respaldo dentro de
+  `analizar_item` ni a la página de prueba de modelos.
+
 ## Sesión dic-2026 — AUDITORÍA 2 (código muerto, coherencia, caché de la API)
 
 **Código muerto:** ninguno — barrido propio (funciones/constantes de módulo sin referencias en .py ni

@@ -2880,7 +2880,9 @@ async def pagina_calculos(request: Request, proyecto_id: str):
     # Archivos que "Extraer de los documentos" lee en cada sección (misma selección que la
     # extracción: tipos del grupo, solo la presentación vigente) — enlaces en un <details>.
     docs_proyecto = proyecto.get("documentos", [])
-    docs_seccion = {g: [{"id": d.get("id"), "nombre": d.get("nombre_original") or d.get("filename") or ""}
+    excl = proyecto.get("calculos_excluidos") or {}
+    docs_seccion = {g: [{"id": d.get("id"), "nombre": d.get("nombre_original") or d.get("filename") or "",
+                         "excluido": d.get("id") in (excl.get(g) or [])}
                         for d in _solo_version_vigente(_documentos_para_verificacion(g, docs_proyecto))]
                     for g in ("agronomico", "hidraulico", "energetico")}
     return templates.TemplateResponse("calculos.html", {
@@ -2919,6 +2921,37 @@ async def calculos_guardar_n_sistemas(request: Request, proyecto_id: str):
     return RedirectResponse(url=f"/proyecto/{proyecto_id}/calculos", status_code=302)
 
 
+def _sin_excluidos(proyecto: dict, grupo: str, docs: list) -> list:
+    """Quita los documentos que el revisor desmarcó para esa sección del Chequeo de cálculos
+    (casillas del desplegable "N archivos"; `proyecto["calculos_excluidos"][grupo]`)."""
+    excl = set((proyecto.get("calculos_excluidos") or {}).get(grupo) or [])
+    return [d for d in docs if d.get("id") not in excl]
+
+
+@app.post("/proyecto/{proyecto_id}/calculos/{grupo}/excluir")
+async def calculos_excluir_documento(request: Request, proyecto_id: str, grupo: str):
+    user = get_current_user(request)
+    if not user:
+        raise HTTPException(status_code=401)
+    if grupo not in ("agronomico", "hidraulico", "energetico"):
+        raise HTTPException(status_code=400)
+    form = await request.form()
+    doc_id = str(form.get("doc_id") or "")
+    incluido = form.get("incluido") == "1"
+    proyecto = await asyncio.to_thread(db.get_proyecto, proyecto_id)
+    if not proyecto:
+        raise HTTPException(status_code=404)
+    if doc_id not in {d.get("id") for d in proyecto.get("documentos", [])}:
+        raise HTTPException(status_code=400)
+    excl = proyecto.setdefault("calculos_excluidos", {})
+    lista = [i for i in (excl.get(grupo) or []) if i != doc_id]
+    if not incluido:
+        lista.append(doc_id)
+    excl[grupo] = lista
+    await asyncio.to_thread(db.save_proyecto, proyecto)
+    return JSONResponse({"ok": True, "excluidos": lista})
+
+
 @app.post("/proyecto/{proyecto_id}/calculos/hidraulico/extraer")
 async def calculos_extraer_hidraulico(request: Request, proyecto_id: str):
     user = get_current_user(request)
@@ -2929,7 +2962,8 @@ async def calculos_extraer_hidraulico(request: Request, proyecto_id: str):
         raise HTTPException(status_code=404)
     n_sistemas = _n_sistemas_proyecto(proyecto.get("verificacion_calculos", {}))
     documentos_con_texto = await _con_texto(proyecto_id, proyecto.get("documentos", []))
-    docs_grupo = _solo_version_vigente(_documentos_para_verificacion("hidraulico", documentos_con_texto))
+    docs_grupo = _sin_excluidos(proyecto, "hidraulico",
+                                _solo_version_vigente(_documentos_para_verificacion("hidraulico", documentos_con_texto)))
     acc_costo = iniciar_costo()
     datos = await _extraer_datos_hidraulicos(docs_grupo, n_sistemas=n_sistemas)
     # Copia FRESCA antes de aplicar: la extracción tarda decenas de segundos y en ese lapso pudo
@@ -3574,7 +3608,8 @@ async def calculos_extraer_agronomico(request: Request, proyecto_id: str):
         raise HTTPException(status_code=404)
     n_sistemas = _n_sistemas_proyecto(proyecto.get("verificacion_calculos", {}))
     documentos_con_texto = await _con_texto(proyecto_id, proyecto.get("documentos", []))
-    docs_grupo = _solo_version_vigente(_documentos_para_verificacion("agronomico", documentos_con_texto))
+    docs_grupo = _sin_excluidos(proyecto, "agronomico",
+                                _solo_version_vigente(_documentos_para_verificacion("agronomico", documentos_con_texto)))
     acc_costo = iniciar_costo()
     datos = await _extraer_datos_agronomicos(docs_grupo, n_sistemas=n_sistemas)
     # Copia FRESCA antes de aplicar: la extracción tarda decenas de segundos y en ese lapso pudo
@@ -3672,7 +3707,8 @@ async def calculos_extraer_fv(request: Request, proyecto_id: str):
     if not proyecto:
         raise HTTPException(status_code=404)
     documentos_con_texto = await _con_texto(proyecto_id, proyecto.get("documentos", []))
-    docs_grupo = _solo_version_vigente(_documentos_para_verificacion("energetico", documentos_con_texto))
+    docs_grupo = _sin_excluidos(proyecto, "energetico",
+                                _solo_version_vigente(_documentos_para_verificacion("energetico", documentos_con_texto)))
     acc_costo = iniciar_costo()
     datos = await _extraer_datos_fv(docs_grupo)
     # Copia FRESCA antes de aplicar: la extracción tarda decenas de segundos y en ese lapso pudo
