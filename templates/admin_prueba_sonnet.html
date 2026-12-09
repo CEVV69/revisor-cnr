@@ -14,8 +14,21 @@
     <button type="submit" class="btn btn-primary btn-sm" {% if ultimo.estado == 'en_curso' %}disabled{% endif %}
             title="Corre el análisis del ítem con los modelos marcados. Costo real de API; no guarda nada en el proyecto.">Comparar</button>
     <div style="flex-basis:100%; display:flex; gap:1rem; font-size:0.85rem;" title="La revisión guardada ya es la referencia del modelo actual: marcarlo de nuevo es pagarlo dos veces">
-      {% for i, nombre, marcado in modelos %}<label><input type="checkbox" name="modelo" value="{{ i }}" {% if marcado %}checked{% endif %}> {{ nombre }}</label>{% endfor %}
+      {% for i, nombre in modelos %}<label><input type="checkbox" name="modelo" value="{{ i }}" data-modelo="{{ ids_modelo[i] }}"> {{ nombre }}<span class="ps-hoy text-muted" data-modelo="{{ ids_modelo[i] }}"> (hoy)</span></label>{% endfor %}
     </div>
+    <script type="application/json" id="ps-actual">{{ modelo_actual|tojson }}</script>
+    <script>
+    (function(){
+      var actual = JSON.parse(document.getElementById("ps-actual").textContent);
+      var sel = document.querySelector("select[name=item_key]");
+      function marcar(){
+        var hoy = actual[sel.value];
+        document.querySelectorAll("input[name=modelo]").forEach(function(c){ c.checked = c.dataset.modelo !== hoy; });
+        document.querySelectorAll(".ps-hoy").forEach(function(s){ s.style.display = s.dataset.modelo === hoy ? "" : "none"; });
+      }
+      sel.addEventListener("change", marcar); marcar();
+    })();
+    </script>
   </form>
 </div>
 

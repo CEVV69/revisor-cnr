@@ -8318,7 +8318,8 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
 
 ## Prueba Sonnet 4.6 / 5 / 5.5 en revisión de ítem (dic-2026)
 - `/admin/prueba-sonnet` (enlace en Diagnóstico): corre `analizar_item` de un ítem ya revisado con
-  los modelos marcados (por defecto solo 5.5 "medium": la revisión guardada ya es la referencia del
+  los modelos marcados (por defecto los DOS que hoy no usa el ítem — pedido del usuario: calidad y
+  costo; la revisión guardada es la referencia del
   modelo actual, con su costo en `costo_api.items`), en segundo plano, sin tocar el proyecto. Resultado en la
   base (`prueba_modelos`), con observaciones guardadas del revisor (y su estado) como referencia y
   botón "Copiar para Claude".

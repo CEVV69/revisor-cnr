@@ -6821,8 +6821,13 @@ async def admin_prueba_sonnet(request: Request):
     return templates.TemplateResponse("admin_prueba_sonnet.html", {
         "request": request, "user": user, "proyectos": proyectos, "ultimo": ultimo or {},
         "items": [(k, v["nombre"]) for k, v in ITEMS_SEP.items()],
-        "modelos": [(i, _etiqueta_modelo(m, e), m == "claude-sonnet-5-5")
-                    for i, (m, e) in enumerate(MODELOS_PRUEBA_SONNET)]})
+        "modelos": [(i, _etiqueta_modelo(m, e)) for i, (m, e) in enumerate(MODELOS_PRUEBA_SONNET)],
+        # Modelo que la app usa HOY en cada ítem (Sonnet 5 si sus documentos van por visión, 4.6 si
+        # son texto): la página marca por defecto los OTROS dos. Un PDF escaneado puede llevar un
+        # ítem de texto a Sonnet 5; eso no se sabe hasta analizar.
+        "modelo_actual": {k: ("claude-sonnet-5" if set(v.get("tipo_docs", [])) & TIPOS_SIEMPRE_VISION
+                              else "claude-sonnet-4-6") for k, v in ITEMS_SEP.items()},
+        "ids_modelo": [m for m, _ in MODELOS_PRUEBA_SONNET]})
 
 
 @app.post("/admin/prueba-sonnet")
