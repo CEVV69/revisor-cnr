@@ -30,12 +30,25 @@ NORMATIVA_DIR = BASE_DIR / "normativa"
 #   · Haiku          → leer texto y devolver JSON estructurado. Nada que exija criterio.
 #   · Sonnet (texto) → todo lo que exige razonamiento técnico sobre texto.
 #   · Sonnet (visión)→ solo cuando el ítem incluye imágenes; su mayor resolución es lo que se paga.
-MODELO_SONNET       = "claude-sonnet-5"    # Análisis con VISIÓN (planos/escaneados) — 2576px
-MODELO_SONNET_TEXTO = "claude-sonnet-4-6"  # Razonamiento sobre texto puro: análisis de ítems sin
+# dic-2026: todo Sonnet pasa a Sonnet 5.5 con effort "medium" (pedido del usuario: aplicar todo
+# ahorro; él evalúa la calidad en 3-4 proyectos). Prueba previa en 202-2026-14-058 (Diseño
+# hidráulico y Planos): calidad pareja con 4.6 / 5, costo ~30 % menor que 4.6 y 50-70 % menor que
+# Sonnet 5, y 4-30× más rápido. Un solo modelo = una sola caché de bases por proyecto (antes se
+# escribía dos veces, una para 4.6 y otra para 5). Volver atrás: cambiar estas constantes.
+MODELO_SONNET       = "claude-sonnet-5-5"  # Análisis con VISIÓN (planos/escaneados)
+MODELO_SONNET_TEXTO = "claude-sonnet-5-5"  # Razonamiento sobre texto puro: análisis de ítems sin
                                            # imágenes, invalidación cruzada, metodología del
                                            # consultor, chat, consulta libre, subsanación
-MODELO_HAIKU        = "claude-haiku-4-5"   # Extracción a JSON: chequeo de cálculos, resumen,
+EFFORT_SONNET       = "medium"             # Sonnet 5.5 razona siempre; "medium" acota ese gasto
+MODELO_HAIKU        = "claude-haiku-5-5"   # Extracción a JSON: chequeo de cálculos, resumen,
                                            # partidas, documentos obligatorios, destilados
+                                           # (dic-2026: antes claude-haiku-4-5; ~85 % más barato)
+
+
+def _kw_sonnet(modelo: str) -> dict:
+    """Parámetros extra de una llamada Sonnet: effort para Sonnet 5.5 (los modelos anteriores no
+    lo necesitan; 4.6 corría sin razonar)."""
+    return {"output_config": {"effort": EFFORT_SONNET}} if modelo == "claude-sonnet-5-5" else {}
 
 def _texto_respuesta(response) -> str:
     """
@@ -3493,10 +3506,10 @@ PRESUPUESTO:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
-            model=MODELO_HAIKU, max_tokens=1000,
+            **_kw_haiku(1000),
             messages=[{"role": "user", "content": prompt}],
         )
-        _log_uso("3 · Modificación · presupuesto por categorías", response, MODELO_HAIKU)
+        _log_uso("3 · Modificación · presupuesto por categorías", response, _modelo_haiku())
         data = _extraer_json_tolerante(_texto_respuesta(response))
         out = {}
         if isinstance(data, dict):
@@ -4082,11 +4095,10 @@ DOCUMENTOS DEL GRUPO (texto):
     # propia caché, así que el prefijo SYSTEM_PROMPT+bases se escribe una vez por modelo.
     hay_imagenes = any(b.get("type") == "image" for b in content_blocks)
     modelo_analisis = MODELO_SONNET if hay_imagenes else MODELO_SONNET_TEXTO
-    extra_modelo = {}
+    extra_modelo = _kw_sonnet(modelo_analisis)
     if _modelo_analisis.get():
         modelo_analisis, effort = _modelo_analisis.get()
-        if effort:
-            extra_modelo = {"output_config": {"effort": effort}}
+        extra_modelo = {"output_config": {"effort": effort}} if effort else {}
 
     def _stream_final(max_tokens):
         # Streaming (no create()) para peticiones con mucho input y max_tokens alto — el ítem
@@ -4272,7 +4284,7 @@ Si ninguna se resuelve (el caso más común, y el correcto ante cualquier duda),
         # Streaming — con hasta 150 observaciones pendientes citadas en el prompt, el cupo puede
         # agotarse antes de terminar el JSON; una llamada sin streaming arriesga el timeout del SDK.
         with client.messages.stream(
-            model=MODELO_SONNET_TEXTO, max_tokens=max_tokens,
+            model=MODELO_SONNET_TEXTO, **_kw_sonnet(MODELO_SONNET_TEXTO), max_tokens=max_tokens,
             messages=[{"role": "user", "content": prompt}],
         ) as stream:
             return stream.get_final_message()
@@ -4672,7 +4684,7 @@ Reglas del marcador:
 
     response = await asyncio.to_thread(
         client.messages.create,
-        model=MODELO_SONNET_TEXTO,
+        model=MODELO_SONNET_TEXTO, **_kw_sonnet(MODELO_SONNET_TEXTO),
         max_tokens=8000,   # holgado: el chat también debe escribir el marcador ACCION_JSON
         system=system_con_cache,
         messages=mensajes
@@ -4833,11 +4845,10 @@ Responde SOLO el texto de la justificación, nada más."""
 
     response = await asyncio.to_thread(
         client.messages.create,
-        model=MODELO_HAIKU,
-        max_tokens=400,
+        **_kw_haiku(400),
         messages=[{"role": "user", "content": prompt}],
     )
-    _log_uso("1 · Resumen del proyecto · Justificación de modificación", response, MODELO_HAIKU)
+    _log_uso("1 · Resumen del proyecto · Justificación de modificación", response, _modelo_haiku())
 
     texto = _texto_respuesta(response).strip().strip('"').strip()
     return _limitar_texto(texto, MAX_CHARS_JUSTIFICACION_MODIFICACION)
@@ -5041,10 +5052,10 @@ BASES DEL CONCURSO:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
-            model=MODELO_HAIKU, max_tokens=MAX_TOKENS_EXTRACCION,
+            **_kw_haiku(MAX_TOKENS_EXTRACCION),
             messages=[{"role": "user", "content": prompt}],
         )
-        _log_uso("Admin · documentos obligatorios del concurso", response, MODELO_HAIKU)
+        _log_uso("Admin · documentos obligatorios del concurso", response, _modelo_haiku())
         data = _extraer_json_tolerante(_texto_respuesta(response))
         obligatorios = data.get("obligatorios", [])
         if not isinstance(obligatorios, list):
@@ -5160,11 +5171,10 @@ Responde SOLO el perfil, en viñetas con "-"."""
 
     response = await asyncio.to_thread(
         client.messages.create,
-        model=MODELO_HAIKU,
-        max_tokens=2000,
+        **_kw_haiku(2000),
         messages=[{"role": "user", "content": prompt}],
     )
-    _log_uso("Admin · perfil del consultor", response, MODELO_HAIKU)
+    _log_uso("Admin · perfil del consultor", response, _modelo_haiku())
     texto = _texto_respuesta(response).strip()
     if not texto:
         print(f"⚠️ consolidar_perfil_consultor '{nombre}': respuesta vacía — stop_reason={response.stop_reason}")
@@ -5202,11 +5212,10 @@ Responde SOLO las reglas, en viñetas con "-"."""
 
     response = await asyncio.to_thread(
         client.messages.create,
-        model=MODELO_HAIKU,
-        max_tokens=2000,
+        **_kw_haiku(2000),
         messages=[{"role": "user", "content": prompt}],
     )
-    _log_uso("Admin · criterios aprendidos del ítem", response, MODELO_HAIKU)
+    _log_uso("Admin · criterios aprendidos del ítem", response, _modelo_haiku())
     texto = _texto_respuesta(response).strip()
     if not texto:
         print(f"⚠️ consolidar_aprendizaje '{clave}': respuesta vacía — stop_reason={response.stop_reason}")
@@ -5252,7 +5261,7 @@ async def consultar_expediente(pregunta: str, documentos: list) -> str:
 
     response = await asyncio.to_thread(
         client.messages.create,
-        model=MODELO_SONNET_TEXTO,
+        model=MODELO_SONNET_TEXTO, **_kw_sonnet(MODELO_SONNET_TEXTO),
         max_tokens=4000,
         system=[
             {"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral", "ttl": "1h"}},
@@ -5381,7 +5390,7 @@ EXPEDIENTE:
 
     def _stream_final(max_tokens):
         with client.messages.stream(
-            model=MODELO_SONNET_TEXTO, max_tokens=max_tokens,
+            model=MODELO_SONNET_TEXTO, **_kw_sonnet(MODELO_SONNET_TEXTO), max_tokens=max_tokens,
             messages=[{"role": "user", "content": prompt}],
         ) as stream:
             return stream.get_final_message()
@@ -5444,7 +5453,7 @@ EXPEDIENTE FV:
 
     def _stream(max_tokens):
         with client.messages.stream(
-            model=MODELO_SONNET_TEXTO, max_tokens=max_tokens,
+            model=MODELO_SONNET_TEXTO, **_kw_sonnet(MODELO_SONNET_TEXTO), max_tokens=max_tokens,
             messages=[{"role": "user", "content": prompt}],
         ) as s:
             return s.get_final_message()
@@ -5487,14 +5496,14 @@ sin repetir la palabra "{etiqueta}" al inicio. Ve directo al punto técnico."""
 
     def _stream(max_tokens):
         with client.messages.stream(
-            model=MODELO_HAIKU, max_tokens=max_tokens,
+            **_kw_haiku(max_tokens),
             messages=[{"role": "user", "content": prompt}],
         ) as s:
             return s.get_final_message()
     try:
         response = await asyncio.to_thread(_stream, 300)
         texto = _texto_respuesta(response).strip()
-        _log_uso(f"6 · Evaluación del Consultor · {etiqueta}", response, MODELO_HAIKU)
+        _log_uso(f"6 · Evaluación del Consultor · {etiqueta}", response, _modelo_haiku())
         return _limitar_texto(texto, 250)
     except Exception as e:
         print(f"⚠️ sintetizar_evaluacion_item ({etiqueta}): {e}")
@@ -5783,7 +5792,7 @@ Responde SOLO este JSON, sin texto adicional:
 
     def _stream_final(max_tokens):
         with client.messages.stream(
-            model=modelo_analisis, max_tokens=max_tokens, system=system_con_cache,
+            model=modelo_analisis, **_kw_sonnet(modelo_analisis), max_tokens=max_tokens, system=system_con_cache,
             messages=[{"role": "user", "content": content_blocks}]
         ) as stream:
             return stream.get_final_message()
@@ -5980,7 +5989,7 @@ usa el obs_id tal cual aparece arriba):
 
     def _stream_final(max_tokens):
         with client.messages.stream(
-            model=modelo_analisis, max_tokens=max_tokens, system=system_con_cache,
+            model=modelo_analisis, **_kw_sonnet(modelo_analisis), max_tokens=max_tokens, system=system_con_cache,
             messages=[{"role": "user", "content": content_blocks}]
         ) as stream:
             return stream.get_final_message()

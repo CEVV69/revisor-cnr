@@ -6670,7 +6670,7 @@ async def admin_prueba_modelos_correr(request: Request):
             documentos=docs, bases_texto=bases_texto,
             concurso_id=_extraer_concurso_id(proyecto.get("codigo_sep", "")))),
     ]
-    modelos = [_an.MODELO_HAIKU, _an.MODELO_HAIKU_55]
+    modelos = ["claude-haiku-4-5", _an.MODELO_HAIKU_55]   # anterior vs actual (dic-2026)
 
     async def una(modelo, fn):
         _an._modelo_extraccion.set(modelo)
@@ -6785,8 +6785,8 @@ async def _correr_prueba_sonnet(proyecto_id: str, item_key: str, modelos: list):
         L = [f"PRUEBA SONNET — proyecto {proyecto.get('codigo_sep') or proyecto_id} — ítem {nombre_item}",
              "Costo incluye extracciones Haiku del ítem, si las hay. Caché: un modelo con "
              "caché ya escrita por uso reciente parte con ventaja; ver cache_leido/cache_creado.",
-             "Revisión guardada: hecha con Sonnet 4.6 si el ítem es solo texto, Sonnet 5 si incluye "
-             "imágenes/planos (regla de la app al momento de revisar). Costo guardado del ítem: "
+             "Revisión guardada: antes de dic-2026, Sonnet 4.6 si el ítem es solo texto y Sonnet 5 si "
+             "incluye imágenes/planos; desde dic-2026, Sonnet 5.5 (medium). Costo guardado del ítem: "
              + (f"USD {costo_guardado:.4f} (suma de todas sus revisiones)" if costo_guardado else "sin registro"), ""]
         for r in res:
             c = r["costo"]
@@ -6811,6 +6811,11 @@ async def _correr_prueba_sonnet(proyecto_id: str, item_key: str, modelos: list):
     await asyncio.to_thread(db.save_prueba_modelos, estado)
 
 
+def _an_modelo_sonnet(vision: bool) -> str:
+    import analyzer as _an
+    return _an.MODELO_SONNET if vision else _an.MODELO_SONNET_TEXTO
+
+
 @app.get("/admin/prueba-sonnet", response_class=HTMLResponse)
 async def admin_prueba_sonnet(request: Request):
     user = get_current_user(request)
@@ -6822,11 +6827,10 @@ async def admin_prueba_sonnet(request: Request):
         "request": request, "user": user, "proyectos": proyectos, "ultimo": ultimo or {},
         "items": [(k, v["nombre"]) for k, v in ITEMS_SEP.items()],
         "modelos": [(i, _etiqueta_modelo(m, e)) for i, (m, e) in enumerate(MODELOS_PRUEBA_SONNET)],
-        # Modelo que la app usa HOY en cada ítem (Sonnet 5 si sus documentos van por visión, 4.6 si
-        # son texto): la página marca por defecto los OTROS dos. Un PDF escaneado puede llevar un
-        # ítem de texto a Sonnet 5; eso no se sabe hasta analizar.
-        "modelo_actual": {k: ("claude-sonnet-5" if set(v.get("tipo_docs", [])) & TIPOS_SIEMPRE_VISION
-                              else "claude-sonnet-4-6") for k, v in ITEMS_SEP.items()},
+        # Modelo que la app usa HOY en cada ítem: la página marca por defecto los OTROS dos. Desde
+        # dic-2026 es Sonnet 5.5 en todos (antes Sonnet 5 con visión y 4.6 con texto).
+        "modelo_actual": {k: (_an_modelo_sonnet(True) if set(v.get("tipo_docs", [])) & TIPOS_SIEMPRE_VISION
+                              else _an_modelo_sonnet(False)) for k, v in ITEMS_SEP.items()},
         "ids_modelo": [m for m, _ in MODELOS_PRUEBA_SONNET]})
 
 

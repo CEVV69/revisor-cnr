@@ -8333,3 +8333,17 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
   `_analizar_grupo` (estricto → strict=False → raw_decode → rescate de JSON cortado) y el aviso de
   "0 observaciones" en el log ahora incluye el error y el final de la respuesta. Afecta a todos
   los modelos (antes una respuesta así se perdía en silencio también en producción).
+
+## Cambio de modelos en producción (9-dic-2026)
+- Pedido del usuario: "todo lo que sea ahorro, aplícalo"; evalúa calidad en 3-4 proyectos.
+- `MODELO_SONNET` y `MODELO_SONNET_TEXTO` = claude-sonnet-5-5 con `EFFORT_SONNET="medium"` vía
+  `_kw_sonnet()` en todas las llamadas (revisión, invalidación cruzada, chat, consulta, metodología,
+  subsanación). `MODELO_HAIKU` = claude-haiku-5-5 con effort "low" y +4000 max_tokens vía
+  `_kw_haiku()` en TODAS las llamadas Haiku.
+- 2ª prueba Planos (caché caliente en ambos): 4.6 USD 0,122 / 60 s; 5.5 USD 0,083 / 17 s; Sonnet 5
+  (antes) 0,197. Diseño hidráulico: Sonnet 5 USD 0,31 / 7,5 min; 5.5 ~0,09 sin escritura de caché.
+  Calidad pareja: cada modelo con aciertos y algún falso positivo.
+- Dato de uso del usuario: ~1 proyecto por día (1,5 si es chico) → la caché de bases sirve dentro
+  de un proyecto; con un solo modelo se escribe una vez por proyecto en vez de dos.
+- Riesgo Haiku 5.5 visto en la prueba: dn 10× y omitió desnivel/horas en agronómica/hidráulica
+  (4.5 también tuvo error de caudal de lateral). Los datos quedan visibles en el Chequeo.

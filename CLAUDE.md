@@ -54,7 +54,9 @@ auto-descarte, sobreprecios, Ficha) · lectura con IA real del reporte del Explo
 extracción automática de presupuesto en Modificaciones · tope de bonificación en diff de Presupuesto ·
 `<details>` cerrados en Revisión Ítem SEP (probar en Chromium real, no TestClient) ·
 Prof. radicular oculta en Goteo/Micro (dic-2026; sigue en Aspersión/Carrete) · factor de salidas múltiples
-(Christiansen) en terciaria/lateral · `/admin/prueba-modelos` Haiku 4.5 vs 5.5 (dic-2026, detalle en historial).
+(Christiansen) en terciaria/lateral · **cambio de modelos (9-dic-2026): todo Sonnet → Sonnet 5.5
+"medium", todo Haiku → Haiku 5.5 "low"; el usuario evalúa calidad en 3-4 proyectos** (pruebas en
+`/admin/prueba-modelos` y `/admin/prueba-sonnet`; volver atrás = constantes en analyzer.py).
 
 **Bloqueado:** chequeos FV en Memoria Completa — falta perfil solar horario (8.760 valores) que solo
 está en `dimensionamiento_fotovoltaico_v26.html`. **Fuera de alcance:** cultivos vía Kc mensual (son del
@@ -64,7 +66,7 @@ Dimensionamiento Fotovoltaico).
 
 ## Stack
 
-- FastAPI + Jinja2 · PostgreSQL Railway (persiste) · Claude Sonnet 5 (visión) + Sonnet 4.6 (texto)
+- FastAPI + Jinja2 · PostgreSQL Railway (persiste) · Claude Sonnet 5.5 + Haiku 5.5 (extracciones)
 - Archivos PDF/Excel: guardados en tabla `archivos` de PostgreSQL (sobreviven deploys)
 - Auth: JWT + bcrypt · Extracción: PyMuPDF, python-docx, openpyxl
 
@@ -106,7 +108,7 @@ static/          Apps hermanas standalone (HTML único, sin build), se abren des
 - Toma los documentos del ítem (por `tipo_doc`)
 - Documentos con texto: texto truncado inteligentemente (75% inicio + 25% final)
 - Documentos imagen/escaneados: hasta 10 páginas por visión (PLANOS siempre por visión)
-- Modelo: Sonnet 5 si el ítem incluye imágenes, Sonnet 4.6 si es texto puro
+- Modelo: Sonnet 5.5 effort "medium" (con o sin imágenes, dic-2026)
 - Bases del concurso cacheadas como 2° bloque del system prompt
 - Resultado: observaciones tageadas con `item` + `item_nombre`, guardadas en proyecto
 
