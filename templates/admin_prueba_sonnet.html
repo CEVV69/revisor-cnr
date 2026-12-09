@@ -3,7 +3,7 @@
 {% block content %}
 <h1 style="margin-bottom:1rem;">Prueba de modelos: revisión de un ítem</h1>
 <div class="card" style="margin-bottom:1rem;">
-  <form method="post" action="/admin/prueba-sonnet" style="display:flex; gap:0.6rem; align-items:center;"
+  <form method="post" action="/admin/prueba-sonnet" style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;"
         onsubmit="this.querySelector('button').disabled=true;">
     <select name="proyecto_id" required style="flex:2;" title="Proyecto ya revisado. No se modifica.">
       {% for p in proyectos %}<option value="{{ p.id }}" {% if p.id == ultimo.proyecto_id %}selected{% endif %}>{{ p.codigo_sep or '' }} — {{ p.nombre or p.id }}</option>{% endfor %}
@@ -12,7 +12,10 @@
       {% for k, n in items %}<option value="{{ k }}" {% if k == ultimo.item_key %}selected{% endif %}>{{ n }}</option>{% endfor %}
     </select>
     <button type="submit" class="btn btn-primary btn-sm" {% if ultimo.estado == 'en_curso' %}disabled{% endif %}
-            title="Corre el análisis del ítem con {{ modelos|join(', ') }}. Costo real de API; no guarda nada en el proyecto.">Comparar</button>
+            title="Corre el análisis del ítem con los modelos marcados. Costo real de API; no guarda nada en el proyecto.">Comparar</button>
+    <div style="flex-basis:100%; display:flex; gap:1rem; font-size:0.85rem;" title="La revisión guardada ya es la referencia del modelo actual: marcarlo de nuevo es pagarlo dos veces">
+      {% for i, nombre, marcado in modelos %}<label><input type="checkbox" name="modelo" value="{{ i }}" {% if marcado %}checked{% endif %}> {{ nombre }}</label>{% endfor %}
+    </div>
   </form>
 </div>
 
@@ -27,6 +30,7 @@
     <h2 style="margin:0; border:none; padding:0; font-size:1rem;">{{ ultimo.proyecto }} — {{ ultimo.nombre_item }}</h2>
     <button type="button" id="btn-copiar" class="btn btn-primary btn-sm" title="Copia costos y todas las observaciones (las guardadas y las de cada modelo)">Copiar para Claude</button>
   </div>
+  <p class="text-muted" style="font-size:0.82rem; margin:0 0 0.4rem;">Costo guardado del ítem: {% if ultimo.costo_guardado %}USD {{ '%.4f'|format(ultimo.costo_guardado) }} (suma de todas sus revisiones){% else %}sin registro{% endif %}</p>
   <table style="font-size:0.85rem;">
     <thead><tr><th>Modelo</th><th>USD</th><th>Entrada / salida</th><th>Caché leído / creado</th><th>Segundos</th><th>Obs.</th><th></th></tr></thead>
     <tbody>{% for r in ultimo.resultados %}

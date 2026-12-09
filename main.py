@@ -6751,7 +6751,7 @@ def _etiqueta_modelo(m, effort):
     return f"{m} ({effort})" if effort else m
 
 
-async def _correr_prueba_sonnet(proyecto_id: str, item_key: str):
+async def _correr_prueba_sonnet(proyecto_id: str, item_key: str, modelos: list):
     import copy
     import analyzer as _an
     estado = {"estado": "en_curso", "proyecto_id": proyecto_id, "item_key": item_key,
@@ -6774,14 +6774,20 @@ async def _correr_prueba_sonnet(proyecto_id: str, item_key: str):
             return {"modelo": _etiqueta_modelo(modelo, effort), "obs": obs, "error": err,
                     "seg": round(time.time() - t0, 1), "costo": dict(acc)}
 
-        res = await asyncio.gather(*[una(m, e) for m, e in MODELOS_PRUEBA_SONNET])
+        res = await asyncio.gather(*[una(m, e) for m, e in modelos])
+        # Costo ya registrado del ítem en el proyecto: SUMA de todas sus revisiones (si se
+        # reanalizó, cuenta varias). Línea base sin volver a pagar el modelo actual.
+        costo_guardado = ((proyecto.get("costo_api") or {}).get("items") or {}).get(item_key)
         guardadas = [{"severidad": o.get("severidad", ""), "estado": o.get("estado", ""),
                       "texto": o.get("texto", "")}
                      for o in proyecto.get("observaciones", []) if o.get("item") == item_key]
         nombre_item = ITEMS_SEP.get(item_key, {}).get("nombre", item_key)
         L = [f"PRUEBA SONNET — proyecto {proyecto.get('codigo_sep') or proyecto_id} — ítem {nombre_item}",
-             "Costo incluye extracciones Haiku del ítem (iguales en los 3). Caché: un modelo con "
-             "caché ya escrita por uso reciente parte con ventaja; ver cache_leido/cache_creado.", ""]
+             "Costo incluye extracciones Haiku del ítem, si las hay. Caché: un modelo con "
+             "caché ya escrita por uso reciente parte con ventaja; ver cache_leido/cache_creado.",
+             "Revisión guardada: hecha con Sonnet 4.6 si el ítem es solo texto, Sonnet 5 si incluye "
+             "imágenes/planos (regla de la app al momento de revisar). Costo guardado del ítem: "
+             + (f"USD {costo_guardado:.4f} (suma de todas sus revisiones)" if costo_guardado else "sin registro"), ""]
         for r in res:
             c = r["costo"]
             L.append(f"{r['modelo']}: USD {c['usd']:.4f} · entrada {c['input']} · salida {c['output']} · "
@@ -6795,7 +6801,7 @@ async def _correr_prueba_sonnet(proyecto_id: str, item_key: str):
             L += ["", f"== {r['modelo']} ({len(r['obs'])} obs)"]
             L += [f"{i}. ({o['severidad']}) {o['texto']}" for i, o in enumerate(r["obs"], 1)] or ["- ninguna"]
         estado.update({"estado": "listo", "fin": _ahora().isoformat(), "resultados": res,
-                       "guardadas": guardadas, "nombre_item": nombre_item,
+                       "guardadas": guardadas, "nombre_item": nombre_item, "costo_guardado": costo_guardado,
                        "proyecto": f"{proyecto.get('codigo_sep') or ''} {proyecto.get('nombre') or ''}".strip(),
                        "texto_copiar": "\n".join(L)})
     except Exception as e:
@@ -6815,7 +6821,8 @@ async def admin_prueba_sonnet(request: Request):
     return templates.TemplateResponse("admin_prueba_sonnet.html", {
         "request": request, "user": user, "proyectos": proyectos, "ultimo": ultimo or {},
         "items": [(k, v["nombre"]) for k, v in ITEMS_SEP.items()],
-        "modelos": [_etiqueta_modelo(m, e) for m, e in MODELOS_PRUEBA_SONNET]})
+        "modelos": [(i, _etiqueta_modelo(m, e), m == "claude-sonnet-5-5")
+                    for i, (m, e) in enumerate(MODELOS_PRUEBA_SONNET)]})
 
 
 @app.post("/admin/prueba-sonnet")
@@ -6827,12 +6834,16 @@ async def admin_prueba_sonnet_correr(request: Request):
     proyecto_id, item_key = form.get("proyecto_id") or "", form.get("item_key") or ""
     if item_key not in ITEMS_SEP or not await asyncio.to_thread(db.get_proyecto, proyecto_id):
         raise HTTPException(status_code=404)
+    modelos = [MODELOS_PRUEBA_SONNET[int(i)] for i in form.getlist("modelo")
+               if i.isdigit() and int(i) < len(MODELOS_PRUEBA_SONNET)]
+    if not modelos:
+        return RedirectResponse(url="/admin/prueba-sonnet", status_code=302)
     ultimo = await asyncio.to_thread(db.get_prueba_modelos) or {}
     if ultimo.get("estado") != "en_curso" or not _tareas_fondo:
         await asyncio.to_thread(db.save_prueba_modelos, {
             "estado": "en_curso", "proyecto_id": proyecto_id, "item_key": item_key,
             "inicio": _ahora().isoformat()})
-        tarea = asyncio.create_task(_correr_prueba_sonnet(proyecto_id, item_key))
+        tarea = asyncio.create_task(_correr_prueba_sonnet(proyecto_id, item_key, modelos))
         _tareas_fondo.add(tarea)
         tarea.add_done_callback(_tareas_fondo.discard)
     return RedirectResponse(url="/admin/prueba-sonnet", status_code=302)

@@ -8318,7 +8318,8 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
 
 ## Prueba Sonnet 4.6 / 5 / 5.5 en revisión de ítem (dic-2026)
 - `/admin/prueba-sonnet` (enlace en Diagnóstico): corre `analizar_item` de un ítem ya revisado con
-  los 3 modelos (5.5 con effort "medium"), en segundo plano, sin tocar el proyecto. Resultado en la
+  los modelos marcados (por defecto solo 5.5 "medium": la revisión guardada ya es la referencia del
+  modelo actual, con su costo en `costo_api.items`), en segundo plano, sin tocar el proyecto. Resultado en la
   base (`prueba_modelos`), con observaciones guardadas del revisor (y su estado) como referencia y
   botón "Copiar para Claude".
 - `analyzer._modelo_analisis` (ContextVar) solo afecta `_analizar_grupo`. Precio Sonnet 5.5 agregado.
