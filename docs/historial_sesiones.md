@@ -8300,3 +8300,13 @@ un valor diario promedio, no motor agronómico multi-cultivo).
 
 
 Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos" en el menú Apps (externa, `abrirAppExterna`); Prof. radicular oculta en Goteo/Microaspersión en `calculos.html` (clase `campo-prof-radicular`; el dato se sigue guardando y extrayendo con IA; los informes ya lo omitían en alta frecuencia; export `.json` sin cambios; Aspersión/Carrete lo siguen usando para truncar capas).
+
+## Prueba Haiku 4.5 vs Haiku 5.5 en extracciones (dic-2026)
+- `/admin/prueba-modelos` (enlace en Diagnóstico): corre hidráulica, agronómica, FV, presupuesto
+  general, partidas y resumen con ambos modelos en paralelo, sin guardar en el proyecto; muestra
+  costo, tokens, tiempo, campos distintos y JSON. Una "llamada de prueba" mínima muestra si la API
+  rechaza al modelo (las extracciones se tragan sus errores y devuelven {}).
+- `analyzer._modelo_extraccion` (ContextVar) + `_kw_haiku()`: solo esas 6 extracciones; fuera de la
+  prueba siguen en `MODELO_HAIKU`. Haiku 5.5 va con `output_config.effort="low"` y +4000 de
+  max_tokens (su pensamiento cuenta en max_tokens). Precio 5.5 en `PRECIOS_USD_POR_MTOK`.
+- Decisión de adoptar 5.5 pendiente de que el usuario revise resultados en 2-3 proyectos reales.

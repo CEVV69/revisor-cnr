@@ -6591,6 +6591,126 @@ async def admin_diagnostico(request: Request):
     })
 
 
+# ─── Prueba Haiku 4.5 vs 5.5 en extracciones (dic-2026) ───────────────────────
+# Corre las 6 extracciones Haiku de un proyecto con ambos modelos y las muestra lado a lado.
+# NO guarda nada en el proyecto: el costo solo queda en el log de Railway (etiquetas habituales).
+
+def _aplanar(d, pref=""):
+    if isinstance(d, dict):
+        out = {}
+        for k, v in d.items():
+            out.update(_aplanar(v, f"{pref}.{k}" if pref else str(k)))
+        return out
+    if isinstance(d, list):
+        out = {}
+        for i, v in enumerate(d):
+            out.update(_aplanar(v, f"{pref}[{i}]"))
+        return out or {pref: "[]"}
+    return {pref: d}
+
+
+def _norm_valor(v):
+    if v in (None, "", [], {}):
+        return None
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return round(float(v), 4)
+    if isinstance(v, str):
+        t = v.strip().lower()
+        try:
+            return round(float(t.replace(",", ".")), 4)
+        except ValueError:
+            return t
+    return v
+
+
+@app.get("/admin/prueba-modelos", response_class=HTMLResponse)
+async def admin_prueba_modelos(request: Request):
+    user = get_current_user(request)
+    if not user or user.get("rol") != "admin":
+        return RedirectResponse(url="/")
+    proyectos = await asyncio.to_thread(db.get_proyectos_ligero, ["id", "codigo_sep", "nombre"])
+    return templates.TemplateResponse("admin_prueba_modelos.html", {
+        "request": request, "user": user, "proyectos": proyectos, "resultado": None})
+
+
+@app.post("/admin/prueba-modelos", response_class=HTMLResponse)
+async def admin_prueba_modelos_correr(request: Request):
+    import analyzer as _an
+    user = get_current_user(request)
+    if not user or user.get("rol") != "admin":
+        return RedirectResponse(url="/")
+    form = await request.form()
+    proyecto_id = form.get("proyecto_id") or ""
+    proyecto = await asyncio.to_thread(db.get_proyecto, proyecto_id)
+    if not proyecto:
+        raise HTTPException(status_code=404)
+    vc = proyecto.get("verificacion_calculos", {})
+    n_sistemas = _n_sistemas_proyecto(vc)
+    concurso = await asyncio.to_thread(db.get_concurso, _extraer_concurso_id(proyecto.get("codigo_sep", "")))
+    bases_texto = concurso.get("bases_texto", "") if concurso else ""
+    await asyncio.to_thread(_restaurar_archivos_necesarios, proyecto_id, proyecto.get("documentos", []))
+    docs = await _con_texto(proyecto_id, proyecto.get("documentos", []))
+    d_hid = _solo_version_vigente(_documentos_para_verificacion("hidraulico", docs))
+    d_agro = _solo_version_vigente(_documentos_para_verificacion("agronomico", docs))
+    d_fv = _solo_version_vigente(_documentos_para_verificacion("energetico", docs))
+    d_ppto = _solo_version_vigente([d for d in docs if d.get("tipo_doc") == "presupuesto"])
+    tareas = [
+        ("Hidráulica", d_hid, lambda: _extraer_datos_hidraulicos(d_hid, n_sistemas=n_sistemas)),
+        ("Agronómica", d_agro, lambda: _extraer_datos_agronomicos(d_agro, n_sistemas=n_sistemas)),
+        ("Fotovoltaica", d_fv, lambda: _extraer_datos_fv(d_fv)),
+        ("Presupuesto general", d_ppto, lambda: extraer_presupuesto_general(d_ppto)),
+        ("Partidas de presupuesto", d_ppto, lambda: _an._extraer_partidas_presupuesto(d_ppto)),
+        ("Resumen del proyecto", docs, lambda: resumir_proyecto(
+            documentos=docs, bases_texto=bases_texto,
+            concurso_id=_extraer_concurso_id(proyecto.get("codigo_sep", "")))),
+    ]
+    modelos = [_an.MODELO_HAIKU, _an.MODELO_HAIKU_55]
+
+    async def una(modelo, fn):
+        _an._modelo_extraccion.set(modelo)
+        acc = iniciar_costo()
+        t0 = time.time()
+        try:
+            r, err = await fn(), ""
+        except Exception as e:
+            r, err = {}, f"{type(e).__name__}: {e}"
+        return {"datos": r, "error": err, "seg": round(time.time() - t0, 1), "costo": dict(acc)}
+
+    async def sonda(modelo):
+        # Llamada mínima para que un rechazo de la API (p. ej. parámetro no aceptado) se vea acá:
+        # las extracciones capturan sus errores y devuelven {} sin decir por qué.
+        _an._modelo_extraccion.set(modelo)
+        try:
+            await asyncio.to_thread(_an._get_client().messages.create,
+                                    **_an._kw_haiku(20), messages=[{"role": "user", "content": "Responde OK"}])
+            return ""
+        except Exception as e:
+            return f"{type(e).__name__}: {e}"
+
+    sondas = await asyncio.gather(*[sonda(m) for m in modelos])
+    activas = [t for t in tareas if t[1]]
+    res = await asyncio.gather(*[una(m, t[2]) for t in activas for m in modelos])
+    filas, tot = [], {m: {"usd": 0.0, "seg": 0.0, "output": 0} for m in modelos}
+    for i, (nombre, _, _) in enumerate(activas):
+        a, b = res[2 * i], res[2 * i + 1]
+        fa, fb = _aplanar(a["datos"]), _aplanar(b["datos"])
+        difs = [(k, fa.get(k), fb.get(k)) for k in sorted(set(fa) | set(fb))
+                if _norm_valor(fa.get(k)) != _norm_valor(fb.get(k))]
+        for m, r in zip(modelos, (a, b)):
+            tot[m]["usd"] += r["costo"]["usd"]; tot[m]["seg"] = max(tot[m]["seg"], r["seg"])
+            tot[m]["output"] += r["costo"]["output"]
+        filas.append({"nombre": nombre, "a": a, "b": b, "n_campos": len(set(fa) | set(fb)), "difs": difs,
+                      "json_a": json.dumps(a["datos"], ensure_ascii=False, indent=1),
+                      "json_b": json.dumps(b["datos"], ensure_ascii=False, indent=1)})
+    omitidas = [t[0] for t in tareas if not t[1]]
+    proyectos = await asyncio.to_thread(db.get_proyectos_ligero, ["id", "codigo_sep", "nombre"])
+    return templates.TemplateResponse("admin_prueba_modelos.html", {
+        "request": request, "user": user, "proyectos": proyectos, "proyecto_id": proyecto_id,
+        "resultado": {"filas": filas, "modelos": modelos, "tot": tot, "omitidas": omitidas,
+                      "sondas": dict(zip(modelos, sondas)),
+                      "proyecto": f"{proyecto.get('codigo_sep') or ''} {proyecto.get('nombre') or ''}".strip()}})
+
+
 # ─── Administración de concursos ─────────────────────────────────────────────
 
 @app.get("/admin/concursos", response_class=HTMLResponse)

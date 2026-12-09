@@ -64,6 +64,7 @@ def _texto_respuesta(response) -> str:
 # a mano (no hay forma de que el código lo detecte solo).
 PRECIOS_USD_POR_MTOK = {
     "claude-haiku-4-5":   {"in": 1.00, "out":  5.00, "cache_w": 2.00, "cache_r": 0.10},
+    "claude-haiku-5-5":   {"in": 0.10, "out":  0.50, "cache_w": 0.20, "cache_r": 0.01},  # ≤100K prompt
     "claude-sonnet-5":    {"in": 2.00, "out": 10.00, "cache_w": 4.00, "cache_r": 0.20},
     "claude-sonnet-4-6":  {"in": 3.00, "out": 15.00, "cache_w": 6.00, "cache_r": 0.30},
 }
@@ -81,6 +82,26 @@ PRECIOS_USD_POR_MTOK = {
 # contexto pero comparten el mismo objeto dict, así que las llamadas anidadas (las extracciones de
 # Haiku, la invalidación cruzada) suman en el acumulador de su operación sin trabajo extra.
 _costo_acumulado: contextvars.ContextVar = contextvars.ContextVar("_costo_acumulado", default=None)
+
+
+# Prueba Haiku 4.5 vs 5.5 en extracciones (dic-2026, /admin/prueba-modelos). Override del modelo
+# de extracción SOLO para la operación en curso; fuera de la prueba es None → MODELO_HAIKU.
+# Haiku 5.5 piensa por defecto y ese pensamiento cuenta en max_tokens: se baja a effort "low" y
+# se da holgura de tokens para que el JSON no salga truncado. No acepta temperature ni prefill
+# (las extracciones no usan ninguno de los dos).
+MODELO_HAIKU_55 = "claude-haiku-5-5"
+_modelo_extraccion: contextvars.ContextVar = contextvars.ContextVar("_modelo_extraccion", default=None)
+
+
+def _modelo_haiku() -> str:
+    return _modelo_extraccion.get() or MODELO_HAIKU
+
+
+def _kw_haiku(max_tokens: int) -> dict:
+    m = _modelo_haiku()
+    if m == MODELO_HAIKU_55:
+        return {"model": m, "max_tokens": max_tokens + 4000, "output_config": {"effort": "low"}}
+    return {"model": m, "max_tokens": max_tokens}
 
 
 def iniciar_costo() -> dict:
@@ -1775,10 +1796,10 @@ EXPEDIENTE:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
-            model=MODELO_HAIKU, max_tokens=MAX_TOKENS_EXTRACCION * n,
+            **_kw_haiku(MAX_TOKENS_EXTRACCION * n),
             messages=[{"role": "user", "content": prompt}],
         )
-        _log_uso("2 · Chequeo · extracción hidráulica", response, MODELO_HAIKU)
+        _log_uso("2 · Chequeo · extracción hidráulica", response, _modelo_haiku())
         data = _extraer_json_simple(_texto_respuesta(response))
         sistemas = data.get("sistemas")
         if not isinstance(sistemas, list) or not sistemas:
@@ -2043,10 +2064,10 @@ EXPEDIENTE:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
-            model=MODELO_HAIKU, max_tokens=MAX_TOKENS_EXTRACCION * n,
+            **_kw_haiku(MAX_TOKENS_EXTRACCION * n),
             messages=[{"role": "user", "content": prompt}],
         )
-        _log_uso("2 · Chequeo · extracción agronómica", response, MODELO_HAIKU)
+        _log_uso("2 · Chequeo · extracción agronómica", response, _modelo_haiku())
         data = _extraer_json_simple(_texto_respuesta(response))
         sistemas = data.get("sistemas")
         if not isinstance(sistemas, list) or not sistemas:
@@ -3170,10 +3191,10 @@ EXPEDIENTE:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
-            model=MODELO_HAIKU, max_tokens=MAX_TOKENS_EXTRACCION,
+            **_kw_haiku(MAX_TOKENS_EXTRACCION),
             messages=[{"role": "user", "content": prompt}],
         )
-        _log_uso("2 · Chequeo · extracción fotovoltaica", response, MODELO_HAIKU)
+        _log_uso("2 · Chequeo · extracción fotovoltaica", response, _modelo_haiku())
         return _completar_datos_fv_desde_reporte(_extraer_json_simple(_texto_respuesta(response)))
     except Exception as e:
         print(f"⚠️ _extraer_datos_fv: {e}")
@@ -3337,10 +3358,10 @@ PRESUPUESTO:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
-            model=MODELO_HAIKU, max_tokens=4000,   # presupuestos pueden tener muchas partidas
+            **_kw_haiku(4000),   # presupuestos pueden tener muchas partidas
             messages=[{"role": "user", "content": prompt}],
         )
-        _log_uso("3 · Revisión · partidas de presupuesto", response, MODELO_HAIKU)
+        _log_uso("3 · Revisión · partidas de presupuesto", response, _modelo_haiku())
         return _extraer_json_tolerante(_texto_respuesta(response))
     except Exception as e:
         print(f"⚠️ _extraer_partidas_presupuesto: {e}")
@@ -3519,10 +3540,10 @@ PRESUPUESTO:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
-            model=MODELO_HAIKU, max_tokens=4000,   # presupuestos pueden tener muchas filas
+            **_kw_haiku(4000),   # presupuestos pueden tener muchas filas
             messages=[{"role": "user", "content": prompt}],
         )
-        _log_uso("3 · Revisión · presupuesto general (resumen)", response, MODELO_HAIKU)
+        _log_uso("3 · Revisión · presupuesto general (resumen)", response, _modelo_haiku())
         data = _extraer_json_tolerante(_texto_respuesta(response))
         # Lo que devuelve la IA se SANEA antes de guardarse: un monto como texto ("1.234.567")
         # quedaría persistido y rompería (TypeError al restar) las páginas Respuestas y
@@ -4684,11 +4705,10 @@ Responde SOLO el JSON, sin texto adicional."""
     # de Haiku — se corrige acá para bajar costo sin perder calidad.
     response = await asyncio.to_thread(
         client.messages.create,
-        model=MODELO_HAIKU,
-        max_tokens=3000,
+        **_kw_haiku(3000),
         messages=[{"role": "user", "content": prompt}],
     )
-    _log_uso("1 · Resumen del proyecto", response, MODELO_HAIKU)
+    _log_uso("1 · Resumen del proyecto", response, _modelo_haiku())
 
     content = _texto_respuesta(response)
     datos = {}

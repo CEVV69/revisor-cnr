@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Prueba de modelos — Revisor CNR{% endblock %}
+{% block content %}
+<h1 style="margin-bottom:1rem;">Prueba de modelos: extracciones</h1>
+<div class="card" style="margin-bottom:1rem;">
+  <form method="post" action="/admin/prueba-modelos" style="display:flex; gap:0.6rem; align-items:center;"
+        onsubmit="this.querySelector('button').disabled=true; this.querySelector('button').textContent='Corriendo… (1-3 min)';">
+    <select name="proyecto_id" required style="flex:1;" title="Corre las 6 extracciones con Haiku 4.5 y Haiku 5.5. No guarda nada en el proyecto; el costo es real (API).">
+      {% for p in proyectos %}<option value="{{ p.id }}" {% if p.id == proyecto_id %}selected{% endif %}>{{ p.codigo_sep or '' }} — {{ p.nombre or p.id }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm">Comparar</button>
+  </form>
+</div>
+
+{% if resultado %}
+{% set m0, m1 = resultado.modelos[0], resultado.modelos[1] %}
+<div class="card" style="margin-bottom:1rem;">
+  <h2 style="margin:0 0 0.5rem; border:none; padding:0; font-size:1rem;">{{ resultado.proyecto }}</h2>
+  <table style="font-size:0.88rem;">
+    <thead><tr><th></th><th>{{ m0 }}</th><th>{{ m1 }}</th></tr></thead>
+    <tbody>
+      <tr><td>Costo total USD</td><td>{{ '%.4f'|format(resultado.tot[m0].usd) }}</td><td>{{ '%.4f'|format(resultado.tot[m1].usd) }}</td></tr>
+      <tr><td>Tokens de salida</td><td>{{ resultado.tot[m0].output }}</td><td>{{ resultado.tot[m1].output }}</td></tr>
+      <tr><td>Tiempo (más lenta, s)</td><td>{{ resultado.tot[m0].seg }}</td><td>{{ resultado.tot[m1].seg }}</td></tr>
+      <tr><td>Llamada de prueba</td><td>{{ resultado.sondas[m0] or 'OK' }}</td><td>{{ resultado.sondas[m1] or 'OK' }}</td></tr>
+    </tbody>
+  </table>
+  {% if resultado.omitidas %}<p class="text-muted" style="font-size:0.82rem; margin:0.5rem 0 0;">Sin documentos: {{ resultado.omitidas|join(', ') }}</p>{% endif %}
+</div>
+
+{% for f in resultado.filas %}
+<div class="card" style="margin-bottom:1rem;">
+  <h2 style="margin:0 0 0.4rem; border:none; padding:0; font-size:1rem;">{{ f.nombre }}
+    <span class="text-muted" style="font-weight:400; font-size:0.82rem;">— campos distintos: {{ f.difs|length }} de {{ f.n_campos }}</span></h2>
+  <table style="font-size:0.82rem; margin-bottom:0.5rem;">
+    <thead><tr><th></th><th>{{ m0 }}</th><th>{{ m1 }}</th></tr></thead>
+    <tbody>
+      <tr><td>USD</td><td>{{ '%.4f'|format(f.a.costo.usd) }}</td><td>{{ '%.4f'|format(f.b.costo.usd) }}</td></tr>
+      <tr><td>Tokens entrada / salida</td><td>{{ f.a.costo.input }} / {{ f.a.costo.output }}</td><td>{{ f.b.costo.input }} / {{ f.b.costo.output }}</td></tr>
+      <tr><td>Segundos</td><td>{{ f.a.seg }}</td><td>{{ f.b.seg }}</td></tr>
+      {% if f.a.error or f.b.error %}<tr><td>Error</td><td>{{ f.a.error }}</td><td>{{ f.b.error }}</td></tr>{% endif %}
+    </tbody>
+  </table>
+  {% if f.difs %}
+  <details open><summary style="cursor:pointer; font-size:0.85rem;">Diferencias</summary>
+    <table style="font-size:0.8rem; table-layout:fixed; width:100%;">
+      <colgroup><col style="width:40%"><col style="width:30%"><col style="width:30%"></colgroup>
+      <thead><tr><th>Campo</th><th>{{ m0 }}</th><th>{{ m1 }}</th></tr></thead>
+      <tbody>{% for k, va, vb in f.difs %}<tr><td style="word-break:break-all;">{{ k }}</td><td style="word-break:break-word;">{{ va if va is not none else '—' }}</td><td style="word-break:break-word;">{{ vb if vb is not none else '—' }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </details>
+  {% endif %}
+  <details><summary style="cursor:pointer; font-size:0.85rem;">JSON completo</summary>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+      <pre style="font-size:0.75rem; overflow:auto; max-height:500px;">{{ f.json_a }}</pre>
+      <pre style="font-size:0.75rem; overflow:auto; max-height:500px;">{{ f.json_b }}</pre>
+    </div>
+  </details>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}
