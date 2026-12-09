@@ -125,8 +125,17 @@ def _log_uso(etiqueta: str, response, modelo: str) -> None:
         costo = ""
         usd = 0.0
         if p:
+            # Escritura de caché según TTL (dic-2026: la Consulta usa 5 min = 1,25× input; el resto
+            # 1 h = 2×). La API desglosa en `usage.cache_creation`; si no viene, se asume 1 h.
+            cc = getattr(u, "cache_creation", None)
+            c5m = getattr(cc, "ephemeral_5m_input_tokens", None) if cc else None
+            c1h = getattr(cc, "ephemeral_1h_input_tokens", None) if cc else None
+            if c5m is not None or c1h is not None:
+                costo_w = (c5m or 0) * p["in"] * 1.25 + (c1h or 0) * p["cache_w"]
+            else:
+                costo_w = cache_creado * p["cache_w"]
             usd = (u.input_tokens * p["in"] + u.output_tokens * p["out"]
-                   + cache_creado * p["cache_w"] + cache_leido * p["cache_r"]) / 1_000_000
+                   + costo_w + cache_leido * p["cache_r"]) / 1_000_000
             costo = f" ≈ USD {usd:.4f}"
         else:
             costo = " ≈ USD ? (modelo sin precio en PRECIOS_USD_POR_MTOK)"
@@ -4023,7 +4032,10 @@ DOCUMENTOS DEL GRUPO (texto):
                                               "data": b64}})
 
     # Sonnet 5 solo si el ítem incluye imágenes (planos o documentos escaneados) — mayor
-    # resolución (2576px) justifica el mayor costo. Ítems de texto puro usan Sonnet 4.6.
+    # resolución (2576px). Ítems de texto puro usan Sonnet 4.6. Ojo (auditoría dic-2026): por
+    # token Sonnet 5 es MÁS BARATO que Sonnet 4.6 (USD 2/10 vs 3/15); lo que encarece al primero
+    # es el razonamiento adaptativo (más tokens de salida) y las imágenes. Cada modelo tiene su
+    # propia caché, así que el prefijo SYSTEM_PROMPT+bases se escribe una vez por modelo.
     hay_imagenes = any(b.get("type") == "image" for b in content_blocks)
     modelo_analisis = MODELO_SONNET if hay_imagenes else MODELO_SONNET_TEXTO
 
@@ -4037,8 +4049,7 @@ DOCUMENTOS DEL GRUPO (texto):
             model=modelo_analisis,
             max_tokens=max_tokens,
             system=system_con_cache,
-            messages=[{"role": "user", "content": content_blocks}],
-            extra_headers={"anthropic-beta": "prompt-caching-2024-07-31"}
+            messages=[{"role": "user", "content": content_blocks}]
         ) as stream:
             return stream.get_final_message()
 
@@ -4598,8 +4609,7 @@ Reglas del marcador:
         model=MODELO_SONNET_TEXTO,
         max_tokens=8000,   # holgado: el chat también debe escribir el marcador ACCION_JSON
         system=system_con_cache,
-        messages=mensajes,
-        extra_headers={"anthropic-beta": "prompt-caching-2024-07-31"}
+        messages=mensajes
     )
     _log_uso(f"7 · Debatir con la IA · '{nombre}'", response, MODELO_SONNET_TEXTO)
     texto_crudo = _texto_respuesta(response)
@@ -5162,29 +5172,28 @@ async def consultar_expediente(pregunta: str, documentos: list) -> str:
     if not contexto_docs:
         return "No hay documentos con texto extraíble en este expediente. Sube los archivos y asegúrate de que tengan contenido legible."
 
-    prompt = f"""Un revisor CNR tiene la siguiente consulta sobre este expediente:
-
-PREGUNTA DEL REVISOR:
-{pregunta}
-
-DOCUMENTOS DISPONIBLES EN EL EXPEDIENTE:
-{contexto_docs}
-
-Responde la pregunta del revisor de forma clara y fundamentada, citando la normativa CNR aplicable cuando corresponda.
-Si la respuesta requiere revisar algo que no está en los documentos disponibles, indícalo explícitamente.
-Sé directo y práctico — el revisor necesita saber qué hacer con esta información."""
+    # dic-2026: los documentos van en un bloque de sistema CACHEADO y la pregunta al final, en
+    # el mensaje — antes la pregunta iba ANTES de los documentos, así que cada pregunta nueva
+    # sobre el mismo expediente reenviaba ~20k tokens de documentos a precio completo. Ahora las
+    # preguntas de seguimiento (dentro de 5 min) los leen de la caché a 0,1×. TTL 5 min (escritura
+    # 1,25×) y no 1 h (2×): las consultas llegan en ráfagas, y con una sola pregunta el sobrecosto
+    # es mínimo. El de 1 h (SYSTEM_PROMPT) va primero, como exige la API (TTL largo antes que corto).
+    contexto_cache = (f"DOCUMENTOS DISPONIBLES EN EL EXPEDIENTE:\n{contexto_docs}\n\n"
+                      "Responde la pregunta del revisor de forma clara y fundamentada, citando la "
+                      "normativa CNR aplicable cuando corresponda.\nSi la respuesta requiere revisar "
+                      "algo que no está en los documentos disponibles, indícalo explícitamente.\n"
+                      "Sé directo y práctico — el revisor necesita saber qué hacer con esta información.")
+    prompt = f"Un revisor CNR tiene la siguiente consulta sobre este expediente:\n\nPREGUNTA DEL REVISOR:\n{pregunta}"
 
     response = await asyncio.to_thread(
         client.messages.create,
         model=MODELO_SONNET_TEXTO,
         max_tokens=4000,
-        system=[{
-            "type": "text",
-            "text": SYSTEM_PROMPT,
-            "cache_control": {"type": "ephemeral", "ttl": "1h"}
-        }],
-        messages=[{"role": "user", "content": prompt}],
-        extra_headers={"anthropic-beta": "prompt-caching-2024-07-31"}
+        system=[
+            {"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral", "ttl": "1h"}},
+            {"type": "text", "text": contexto_cache, "cache_control": {"type": "ephemeral"}},
+        ],
+        messages=[{"role": "user", "content": prompt}]
     )
     _log_uso("8 · Consulta al expediente", response, MODELO_SONNET_TEXTO)
     texto = _texto_respuesta(response)
@@ -5710,8 +5719,7 @@ Responde SOLO este JSON, sin texto adicional:
     def _stream_final(max_tokens):
         with client.messages.stream(
             model=modelo_analisis, max_tokens=max_tokens, system=system_con_cache,
-            messages=[{"role": "user", "content": content_blocks}],
-            extra_headers={"anthropic-beta": "prompt-caching-2024-07-31"}
+            messages=[{"role": "user", "content": content_blocks}]
         ) as stream:
             return stream.get_final_message()
 
@@ -5908,8 +5916,7 @@ usa el obs_id tal cual aparece arriba):
     def _stream_final(max_tokens):
         with client.messages.stream(
             model=modelo_analisis, max_tokens=max_tokens, system=system_con_cache,
-            messages=[{"role": "user", "content": content_blocks}],
-            extra_headers={"anthropic-beta": "prompt-caching-2024-07-31"}
+            messages=[{"role": "user", "content": content_blocks}]
         ) as stream:
             return stream.get_final_message()
 

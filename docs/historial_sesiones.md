@@ -1,3 +1,37 @@
+## Sesión dic-2026 — AUDITORÍA 2 (código muerto, coherencia, caché de la API)
+
+**Código muerto:** ninguno — barrido propio (funciones/constantes de módulo sin referencias en .py ni
+templates, templates y estáticos sin uso, funciones JS sin llamadas): 0. pyflakes: solo un `import
+time` duplicado en main.py (eliminado). Parámetros sin uso: `bases_texto`/`concurso_id` de
+`resumir_proyecto` (inocuo, no tocado).
+
+**Corregido — pérdida de datos por guardar copia vieja tras esperar a la IA** (patrón "C" de la
+auditoría sep-2026, que quedó pendiente fuera de alcance). Las rutas cargaban el proyecto/concurso,
+esperaban 10 s–minutos a la IA y guardaban la copia del inicio, pisando lo escrito entretanto:
+- `_manejar_chat` (chat de ítem): borraba observaciones de un lote "Revisar todos" que terminara
+  durante el chat. Ahora recarga y reaplica historial/acción sobre la copia fresca.
+- `extraer_metodologia_consultor_route`, `consultar_post`: idem.
+- `consolidar_concurso` (19 llamadas, minutos) y `extraer_doc_obligatorios`: perdían el feedback
+  agregado por `add_feedback_concurso` mientras corrían. `consolidar_consultores`: idem por consultor.
+- Verificado con TestClient + IA simulada que escribe en la BD durante la llamada: todo se conserva.
+
+**Caché / tokens (aplicado, sin cambio de calidad):**
+- Header `anthropic-beta: prompt-caching-2024-07-31` eliminado (5 llamadas): el caching es estable.
+- `consultar_expediente`: la pregunta iba ANTES de ~90k caracteres de documentos → cada pregunta los
+  pagaba completos. Ahora documentos en bloque de sistema cacheado (TTL 5 min) y pregunta en el
+  mensaje: las preguntas de seguimiento leen a 0,1×.
+- `_log_uso`: costo de escritura según TTL real (`usage.cache_creation` 5m = 1,25×, 1h = 2×).
+
+**Propuesto, pendiente de decisión del usuario (cambia modelo → puede cambiar calidad):**
+Haiku 4.5 → Haiku 5.5 en extracciones (10× más barato por token); Sonnet 4.6 → Sonnet 5.5 en
+texto y unificar con visión (una sola caché del prefijo SYSTEM_PROMPT+bases ≈35–40k tokens, en vez
+de una por modelo). Requiere medir con 2–3 proyectos reales antes de adoptar.
+
+**Revisado y NO cambiado:** TTL 1h del análisis por ítem (cubre pausas entre proyectos del mismo
+concurso); invalidación cruzada (contenido variable antes de las reglas, ~1k tokens: no compensa);
+cola del chat sin caché (turnos cortos); `add_feedback_concurso` lee-modifica-escribe sin bloqueo
+entre peticiones (ventana de ms, riesgo bajo).
+
 ## Sesión dic-2026 — Diseñador de Riego v135 → v136
 
 Reemplazo en `static/` (v135 eliminada; referencias en `_apps_menu.html`, `calculos_riego.py`,

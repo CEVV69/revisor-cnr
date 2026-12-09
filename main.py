@@ -24,7 +24,6 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 from markupsafe import Markup
 import html as html_lib
-import time
 from fastapi.templating import Jinja2Templates
 import uvicorn
 from dotenv import load_dotenv
@@ -2330,6 +2329,14 @@ async def _manejar_chat(request: Request, proyecto_id: str, tipo: str, key: str,
             respuesta = ("La IA no devolvió una respuesta (posible corte por respuesta muy larga). "
                          "Intenta reformular la pregunta de forma más breve o vuelve a enviarla.")
 
+        # Copia FRESCA tras la IA (dic-2026, mismo patrón que las rutas /extraer): la respuesta
+        # tarda 10-60 s y en ese lapso pudo terminar un análisis en segundo plano (lote) o el
+        # revisor aprobar observaciones — guardar la copia cargada al inicio las pisaría.
+        proyecto = (await asyncio.to_thread(db.get_proyecto, proyecto_id))
+        if not proyecto:
+            raise ValueError("proyecto no encontrado")
+        historial = list((proyecto.get("item_chats") or {}).get(key) or [])
+
         # Si la IA decidió aplicar un cambio concreto a la observación, aplicarlo de verdad.
         modificado = False
         accion = resultado.get("accion")
@@ -2338,7 +2345,7 @@ async def _manejar_chat(request: Request, proyecto_id: str, tipo: str, key: str,
 
         historial.append({"rol": "revisor", "texto": mensaje, "fecha": _ahora().isoformat()})
         historial.append({"rol": "ia", "texto": respuesta, "fecha": _ahora().isoformat()})
-        proyecto["item_chats"][key] = historial[-40:]   # conservar últimos 40 turnos
+        proyecto.setdefault("item_chats", {})[key] = historial[-40:]   # conservar últimos 40 turnos
         _registrar_costo(proyecto, "chat", acc_costo)
         (await asyncio.to_thread(db.save_proyecto, proyecto))
     except Exception as e:
@@ -3283,6 +3290,10 @@ async def extraer_metodologia_consultor_route(request: Request, proyecto_id: str
     # Devuelve una lista (un dict por sistema); acá se pide uno solo.
     conceptos = (await extraer_metodologia_consultor(docs_grupo, [sistema_riego]))[0]
 
+    # Copia fresca tras la IA — no pisar lo guardado mientras se extraía.
+    proyecto = (await asyncio.to_thread(db.get_proyecto, proyecto_id))
+    if not proyecto:
+        raise HTTPException(status_code=404)
     proyecto.setdefault("verificacion_calculos", {})
     mc_bloque = proyecto["verificacion_calculos"].setdefault("metodologia_consultor", {})
     sistemas_mc = list(mc_bloque.get("sistemas") or [])
@@ -4429,6 +4440,10 @@ async def consultar_post(request: Request, proyecto_id: str, pregunta: str = For
     acc_costo = iniciar_costo()
     respuesta = await consultar_expediente(pregunta, documentos_con_texto)
 
+    # Copia fresca tras la IA — no pisar lo guardado mientras se respondía.
+    proyecto = (await asyncio.to_thread(db.get_proyecto, proyecto_id))
+    if not proyecto:
+        raise HTTPException(status_code=404)
     consulta = {
         "id": str(uuid.uuid4())[:8],
         "pregunta": pregunta,
@@ -6727,6 +6742,8 @@ async def extraer_doc_obligatorios(request: Request, concurso_id: str):
         return RedirectResponse(url=f"/admin/concursos/{concurso_id}?error=sin_bases", status_code=302)
 
     resultado = await extraer_documentos_obligatorios(concurso["bases_texto"], TIPO_DOC_LABELS_OBLIGATORIOS)
+    # Copia fresca tras la IA — el feedback del concurso puede haber crecido entretanto.
+    concurso = (await asyncio.to_thread(db.get_concurso, concurso_id)) or concurso
     concurso["documentos_obligatorios"] = resultado["obligatorios"]
     concurso["documentos_obligatorios_referencia"] = resultado["referencia"]
     concurso["documentos_obligatorios_revisado"] = False   # requiere VB explícito antes de advertir
@@ -6784,6 +6801,9 @@ async def consolidar_concurso(request: Request, concurso_id: str):
         print(traceback.format_exc())
         raise HTTPException(status_code=500, detail=f"Error al consolidar aprendizaje: {str(e)}")
 
+    # Copia fresca: las 19 llamadas tardan minutos y entretanto el feedback del concurso sigue
+    # creciendo (`add_feedback_concurso` al aprobar/descartar) — guardar la copia del inicio lo borraría.
+    concurso = (await asyncio.to_thread(db.get_concurso, concurso_id)) or concurso
     concurso["criterios_aprendidos"] = criterios
     concurso["criterios_fecha"] = _ahora().isoformat()
     (await asyncio.to_thread(db.save_concurso, concurso))
@@ -7064,6 +7084,8 @@ async def consolidar_consultores(request: Request):
         for c in (await asyncio.to_thread(db.get_all_consultores)):
             perfil = await consolidar_perfil_consultor(c.get("feedback", []), c.get("nombre", ""))
             if perfil:
+                # Copia fresca: el feedback del consultor pudo crecer durante la llamada.
+                c = (await asyncio.to_thread(db.get_consultor, c["key"])) or c
                 c["perfil"] = perfil
                 c["perfil_fecha"] = _ahora().isoformat()
                 (await asyncio.to_thread(db.save_consultor, c))
