@@ -611,8 +611,11 @@ document.addEventListener("change", function(e) {
         <span style="display:flex; align-items:center; gap:0.35rem;">Pérd. cabezal (m)
           <input type="number" step="any" class="input-sin-flechas" id="{{ sp }}perdida_cabezal" name="{{ sp }}perdida_cabezal" value="{{ hsis.perdida_cabezal_m if hsis.perdida_cabezal_m is not none else '' }}" style="width:68px;">
         </span>
+        <span style="display:flex; align-items:center; gap:0.35rem;" title="Electrobomba sumergible: profundidad desde la que eleva el agua (nivel dinámico en el pozo). Se suma a la AMT calc. — no incluirla en el Desnivel.">Prof. bomba (m)
+          <input type="number" step="any" class="input-sin-flechas" id="{{ sp }}prof_bomba" name="{{ sp }}prof_bomba" value="{{ hsis.prof_bomba_m if hsis.prof_bomba_m is not none else '' }}" style="width:68px;">
+        </span>
         <span style="display:flex; align-items:center; gap:0.4rem; font-weight:600; margin-left:auto;"
-              title="AMT calc. = Σ Hf de los tramos + Desnivel + Pérdida en cabezal — no incluye succión aparte ni margen de seguridad">
+              title="AMT calc. = Σ Hf de los tramos + Desnivel + Pérdida en cabezal + Presión del emisor + Prof. bomba — no incluye margen de seguridad">
           AMT calc. (m) <span id="{{ sp }}amt_calculada" class="text-muted" style="font-weight:400;">{{ hsis.amt_calculada_m if hsis.amt_calculada_m is not none else '—' }}</span>
         </span>
       </div>
@@ -2100,10 +2103,12 @@ document.addEventListener("change", function(e) {
     var desnivel = numVal(sp + "desnivel");
     var perdCabezal = numVal(sp + "perdida_cabezal");
     var presionEmisor = numVal(sp + "presion_emisor_mca");
+    var profBomba = numVal(sp + "prof_bomba");
     var amtTotal = hfTotal, amtHuboDato = hfHuboDato;
     if (desnivel !== null) { amtTotal += desnivel; amtHuboDato = true; }
     if (perdCabezal !== null) { amtTotal += perdCabezal; amtHuboDato = true; }
     if (presionEmisor !== null) { amtTotal += presionEmisor; amtHuboDato = true; }
+    if (profBomba !== null) { amtTotal += profBomba; amtHuboDato = true; }
     setHtml(sp + "amt_calculada", amtHuboDato ? fmt(amtTotal, 2) : "—");
     var notaLlenado = document.getElementById(sp + "nota-llenado");
     if (notaLlenado) notaLlenado.style.display = hayLlenado ? "" : "none";

@@ -2870,10 +2870,11 @@ async def pagina_calculos(request: Request, proyecto_id: str):
             "caudal_bombeo_ls": (s or {}).get("caudal_bombeo_ls"),
             "desnivel_m": (s or {}).get("desnivel_m"),
             "perdida_cabezal_m": (s or {}).get("perdida_cabezal_m"),
+            "prof_bomba_m": (s or {}).get("prof_bomba_m"),
             "amt_calculada_m": calculos_riego.amt_calculada_m(
                 calculos_riego.anotar_salidas_multiples(tramos, agro_i),
                 (s or {}).get("desnivel_m"), (s or {}).get("perdida_cabezal_m"),
-                agro_norm["sistemas"][i].get("presion_emisor_mca")),
+                agro_norm["sistemas"][i].get("presion_emisor_mca"), (s or {}).get("prof_bomba_m")),
         })
     fv = verif.get("energetico", {})
 
@@ -3020,6 +3021,7 @@ async def calculos_guardar_hidraulico(request: Request, proyecto_id: str):
             "caudal_bombeo_ls": _num_form(form, f"{sp}caudal_bombeo"),
             "desnivel_m": _num_form(form, f"{sp}desnivel"),
             "perdida_cabezal_m": _num_form(form, f"{sp}perdida_cabezal"),
+            "prof_bomba_m": _num_form(form, f"{sp}prof_bomba"),
         })
 
     validado = form.get("validar") == "on"
@@ -3200,9 +3202,10 @@ async def informe_calculo_completo(request: Request, proyecto_id: str):
             "caudal_bombeo_ls": (hid_s or {}).get("caudal_bombeo_ls"),
             "desnivel_m": (hid_s or {}).get("desnivel_m"),
             "perdida_cabezal_m": (hid_s or {}).get("perdida_cabezal_m"),
+            "prof_bomba_m": (hid_s or {}).get("prof_bomba_m"),
             "amt_calculada_m": calculos_riego.amt_calculada_m(
                 calculos_riego.anotar_salidas_multiples(tramos_raw, agro), (hid_s or {}).get("desnivel_m"), (hid_s or {}).get("perdida_cabezal_m"),
-                agro.get("presion_emisor_mca")),
+                agro.get("presion_emisor_mca"), (hid_s or {}).get("prof_bomba_m")),
         })
 
     fv = verif.get("energetico") or {}
@@ -3297,9 +3300,10 @@ async def informe_calculo(request: Request, proyecto_id: str, idx: int):
         "caudal_bombeo_ls": (hid_sistema or {}).get("caudal_bombeo_ls"),
         "desnivel_m": (hid_sistema or {}).get("desnivel_m"),
         "perdida_cabezal_m": (hid_sistema or {}).get("perdida_cabezal_m"),
+        "prof_bomba_m": (hid_sistema or {}).get("prof_bomba_m"),
         "amt_calculada_m": calculos_riego.amt_calculada_m(
             calculos_riego.anotar_salidas_multiples(tramos_raw, agro), (hid_sistema or {}).get("desnivel_m"), (hid_sistema or {}).get("perdida_cabezal_m"),
-            agro.get("presion_emisor_mca")),
+            agro.get("presion_emisor_mca"), (hid_sistema or {}).get("prof_bomba_m")),
         "fv": fv, "fv_calc": fv_calc,
         "fecha_informe": _ahora().strftime("%d/%m/%Y"),
         "mc": mc, "mc_fecha": (mc_guardado or {}).get("fecha"),

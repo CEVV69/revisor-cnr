@@ -298,10 +298,13 @@ def tramos_en_ruta_critica(tramos: list) -> list:
     return incluido
 
 
-def amt_calculada_m(tramos: list, desnivel_m: float = None, perdida_cabezal_m: float = None, presion_emisor_mca: float = None) -> float:
+def amt_calculada_m(tramos: list, desnivel_m: float = None, perdida_cabezal_m: float = None, presion_emisor_mca: float = None,
+                    prof_bomba_m: float = None) -> float:
     """AMT/CDT calculada = Σ Hf de los tramos de la RUTA CRÍTICA (ver `tramos_en_ruta_critica`) +
     desnivel del área de riego + pérdidas de carga en el cabezal de control + presión de
-    operación del emisor (goteros/aspersores/cañón según el sistema).
+    operación del emisor (goteros/aspersores/cañón según el sistema) + profundidad de la bomba
+    (electrobomba sumergible: altura desde la que eleva el agua en el pozo; dic-2026 — antes el
+    revisor la sumaba al desnivel, que es solo la diferencia de cota del área de riego).
 
     **Ruta crítica, no suma de todos los tramos (ago-2026):** sumar TODOS los tramos declarados
     es correcto solo si describen un único camino en serie (Matriz→Terciaria→Lateral del sector
@@ -333,6 +336,9 @@ def amt_calculada_m(tramos: list, desnivel_m: float = None, perdida_cabezal_m: f
         hubo_dato = True
     if presion_emisor_mca is not None:
         total += presion_emisor_mca
+        hubo_dato = True
+    if prof_bomba_m is not None:
+        total += prof_bomba_m
         hubo_dato = True
     return round(total, 2) if hubo_dato else None
 

@@ -1,3 +1,15 @@
+## Sesión 10-dic-2026 — Chequeo Hidráulico: campo "Prof. bomba" (electrobomba sumergible)
+
+- El revisor sumaba la profundidad de la bomba sumergible al Desnivel (incorrecto: el desnivel es la
+  diferencia de cota del área de riego). Nuevo `prof_bomba_m` por sistema, al final de la fila
+  AMT/Q/Desnivel/Pérd. cabezal; se suma a la AMT calculada.
+- Llegó a los tres lados: `calculos_riego.amt_calculada_m(..., prof_bomba_m)` + recálculo JS en
+  `calculos.html`; ambas Memorias (fila "Profundidad de la bomba (sumergible)" y fórmula); export →
+  `-hs` del Diseñador v139 ("Altura de Succión": "diferencia vertical entre el nivel de agua y la
+  bomba", sumada a su CDT). También la extracción IA (`prof_bomba_m`, "no la sumes al desnivel") y el
+  bloque de verificación hidráulica del análisis. Verificado: guardado, pantalla, recálculo en
+  Chromium, 2 Memorias y export (g-hs=40).
+
 ## Sesión 10-dic-2026 — Presupuesto ve las cotizaciones y facturas (solo para comparar valores)
 
 - Usuario: el ítem Presupuesto observaba "no se adjunta cotización / deberá respaldarse" aunque

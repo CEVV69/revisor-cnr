@@ -1857,7 +1857,9 @@ ej. 0,36) que usó, si los declara; y — una vez por sistema, no por tramo — 
 del caudal de cada tramo individual), el DESNIVEL del área de riego (diferencia de cota entre la
 fuente/bomba y el punto más desfavorable, en metros) y las PÉRDIDAS DE CARGA EN EL CABEZAL de
 control (filtros, válvulas, medidores, etc., en metros — a veces declaradas como "pérdidas
-menores" o "pérdidas localizadas").
+menores" o "pérdidas localizadas"). Si la bomba es SUMERGIBLE (pozo/noria), extrae aparte en
+"prof_bomba_m" la profundidad desde la que eleva el agua (nivel dinámico o profundidad de
+instalación de la bomba que use el consultor en su CDT) — NO la sumes al desnivel.
 
 NO inventes ni calcules nada — si un dato no aparece explícitamente, usa null.
 Responde SOLO este JSON, sin texto adicional:
@@ -1868,7 +1870,7 @@ Responde SOLO este JSON, sin texto adicional:
 "hf_declarada_mca": number|null, "n_salidas_declarado": number|null,
 "f_salidas_declarado": number|null}}],
 "amt_declarada_m": number|null, "caudal_bombeo_ls": number|null,
-"desnivel_m": number|null, "perdida_cabezal_m": number|null}}
+"desnivel_m": number|null, "perdida_cabezal_m": number|null, "prof_bomba_m": number|null}}
 ]}}
 
 EXPEDIENTE:
@@ -2270,16 +2272,19 @@ def _bloque_verificacion_hidraulica_sistema(datos: dict, agro: dict = None) -> s
                           f"sectores no simultáneos) antes de observarla.")
     desnivel = (datos or {}).get("desnivel_m")
     perd_cabezal = (datos or {}).get("perdida_cabezal_m")
-    amt_calc = calculos_riego.amt_calculada_m(tramos, desnivel, perd_cabezal)
+    prof_bomba = (datos or {}).get("prof_bomba_m")
+    amt_calc = calculos_riego.amt_calculada_m(tramos, desnivel, perd_cabezal, prof_bomba_m=prof_bomba)
     if desnivel is not None or perd_cabezal is not None or amt_calc is not None:
         texto += "\n\nDATOS ADICIONALES PARA LA CADENA AMT/CDT:"
         if desnivel is not None:
             texto += f"\n- Desnivel del área de riego declarado: {desnivel} m."
         if perd_cabezal is not None:
             texto += f"\n- Pérdidas de carga en el cabezal de control declaradas: {perd_cabezal} m."
+        if prof_bomba is not None:
+            texto += f"\n- Profundidad de la bomba sumergible: {prof_bomba} m."
         if amt_calc is not None:
             texto += (f"\n- AMT/CDT CALCULADA por la app = Σ Hf de los tramos + desnivel + "
-                       f"pérdida de cabezal = {amt_calc} m (no incluye succión aparte si no está "
+                       f"pérdida de cabezal + prof. bomba = {amt_calc} m (no incluye succión aparte si no está "
                        f"declarada como un tramo más, ni margen de seguridad).")
             if amt is not None and _diferencia_relevante(amt_calc, amt, 15):
                 texto += (f" No coincide con la AMT/CDT declarada ({amt} m) — si la diferencia no "

@@ -248,6 +248,11 @@ def construir(sistema_agro: dict, tramos_hid: list, fv: dict, resumen: dict,
     # ("Dif. de Cota ΔZ [m]" en Aspersión). Mismo dato que Revisor suma en la AMT calculada.
     put("dz", hid_sistema.get("desnivel_m"))
 
+    # Profundidad de la bomba sumergible (dic-2026) → "Altura de Succión [m]" (`-hs`, en los 4
+    # sistemas; el Diseñador la define como "diferencia vertical entre el nivel de agua y la
+    # bomba" y la suma a la CDT, igual que Revisor suma `prof_bomba_m` a la AMT calculada).
+    put("hs", hid_sistema.get("prof_bomba_m"))
+
     # Pérdidas de carga del cabezal de control → "Pérdidas Cabezal [mca]" (`-pcab`). SOLO existe
     # en Goteo y Microaspersión: en Aspersión/Carrete el Diseñador no tiene un campo equivalente
     # (`a-pb` es "Presión Mín. Aspersor" y `c-pb` la presión en la boquilla del cañón — otro dato,
