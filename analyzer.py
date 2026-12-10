@@ -887,7 +887,9 @@ generales/utilidades del proyecto deben ser razonables frente al costo directo t
 aplica un porcentaje decreciente a mayor monto de obra, no un % fijo parejo).
 Verifica además el cumplimiento de estas reglas específicas — señala cualquier ítem que incumpla
 o esté cerca del límite, con el monto y la regla infringida:
-a. Cotizaciones/facturas con menos de 6 meses de antigüedad; precios de obras civiles según DT-18.
+a. Precios de obras civiles según DT-18. Cotizaciones: usa el bloque ANTECEDENTES DE COTIZACIONES
+   Y FACTURAS solo para comparar valores (ver ahí); su vigencia, titular y la falta de respaldo se
+   revisan en el ítem "Cotizaciones y Facturas", NO aquí.
 b. Gastos Generales: deben detallarse si superan el 5% del costo total o UF 150. No corresponde
    GG en ítems subcontratados.
 c. Imprevistos deben ir separados en el presupuesto general.
@@ -920,7 +922,9 @@ con el dimensionamiento declarado. A diferencia de obras civiles, la CNR no tien
 de precios unitarios para equipos eléctricos/FV — la verificación de precio razonable depende de
 las cotizaciones/facturas de respaldo y de la tabla de precios referenciales de la app; observa
 solo si el precio se aparta claramente de esas referencias, no por ausencia de un DT-18
-aplicable.""",
+aplicable. Cotizaciones: usa el bloque ANTECEDENTES DE COTIZACIONES Y FACTURAS solo para comparar
+valores; la falta de respaldo, su vigencia y titular se revisan en el ítem "Cotizaciones y
+Facturas", NO aquí.""",
     },
     "cotizaciones_facturas": {
         "nombre": "Cotizaciones y Facturas",
@@ -932,7 +936,9 @@ proyecto — no debe haber ítems del presupuesto sin respaldo ni compensación 
 boletas de honorarios por elaboración del proyecto deben corresponder al consultor responsable;
 si hay boleta de inspección técnica de obras, el profesional debe ser distinto del que ejecuta la
 obra, sin relación de dependencia laboral ni vínculo societario con el contratista. Verifica
-vigencia razonable de las cotizaciones respecto a la fecha de postulación.""",
+vigencia razonable de las cotizaciones respecto a la fecha de postulación. Este es el ÚNICO ítem
+que observa partidas del presupuesto sin cotización/factura de respaldo (el ítem Presupuesto solo
+compara valores contra ellas, no observa su ausencia).""",
     },
     "declaracion_iva": {
         "nombre": "Declaración No Contribuyente IVA",
@@ -4429,7 +4435,8 @@ async def analizar_item(item_key: str, documentos: list, bases_texto: str = "",
     if not item:
         return {"observaciones": [], "docs_incluidos": [], "sin_documentos": True}
     if item_override is None and item_key in ("presupuesto", "presupuesto_electrico"):
-        contexto_extra = _bloque_antecedentes_iva(documentos, resumen) + (contexto_extra or "")
+        contexto_extra = (_bloque_antecedentes_iva(documentos, resumen)
+                          + _bloque_antecedentes_cotizaciones(documentos) + (contexto_extra or ""))
     if item_key == "coherencia":
         # Usa TODOS los documentos con texto, sin filtrar por tipo (salvo
         # TIPOS_EXCLUIDOS_COHERENCIA — administrativos/financieros, sin señal de coherencia
@@ -5018,6 +5025,53 @@ cuando el postulante acredita poder hacerlo (usuario INDAP, sin inicio de activi
 —reporte SII— o carta firmada renunciando al crédito fiscal). Observa el IVA incluido SOLO si
 estos antecedentes no acreditan esa excepción, o si no hay ninguno. Si la acreditación existe pero
 parece inconsistente (otro RUT o nombre), eso corresponde al ítem de IVA, no a este.
+{chr(10).join(lineas)}
+
+"""
+
+
+MAX_CHARS_COTIZ_DOC = 6000     # tope por cotización/factura inyectada al ítem Presupuesto
+MAX_CHARS_COTIZ_TOTAL = 30000  # tope total del bloque (proyectos reales con 10+ cotizaciones)
+
+
+def _bloque_antecedentes_cotizaciones(documentos: list) -> str:
+    """Cotizaciones y facturas para los ítems de presupuesto (dic-2026, pedido del usuario): el ítem
+    Presupuesto no veía los documentos del ítem "Cotizaciones y Facturas" y observaba "no se adjunta
+    cotización" / "deberá respaldarse" aunque estuvieran en el expediente. División de roles: acá
+    SOLO se comparan valores (precio unitario, cantidad, marca/modelo) contra el presupuesto; la
+    falta de respaldo, vigencia y titular quedan en el ítem Cotizaciones y Facturas. Las escaneadas
+    se nombran (existen) pero no se comparan — sin visión, por costo."""
+    tipos = ("cotizaciones_facturas", "cotizaciones")
+    docs = [d for d in (documentos or []) if d.get("tipo_doc") in tipos]
+    if not docs:
+        return ""
+    legibles, escaneados = [], []
+    for d in docs:
+        texto = (d.get("texto_extraido") or "").strip()
+        nombre = d.get("nombre_original", "") or d.get("filename", "")
+        if texto in ("", "__PDF_ESCANEADO__") or len(texto) < MIN_CHARS_TEXTO:
+            escaneados.append(nombre)
+        else:
+            legibles.append((nombre, texto))
+    lineas = []
+    if legibles:
+        presup = _repartir_presupuesto([min(len(t), MAX_CHARS_COTIZ_DOC) for _, t in legibles],
+                                       MAX_CHARS_COTIZ_TOTAL, minimo=1500)
+        for (nombre, texto), b in zip(legibles, presup):
+            lineas.append(f'- Documento "{nombre}":\n{_truncar_inteligente(texto, min(b, MAX_CHARS_COTIZ_DOC))}')
+    for nombre in escaneados:
+        lineas.append(f'- Documento "{nombre}": escaneado o sin texto legible — EXISTE en el expediente, '
+                      "pero no se pudo leer: no concluyas que falta ni compares sus valores.")
+    return f"""
+{'═'*60}
+ANTECEDENTES DE COTIZACIONES Y FACTURAS — vienen del ítem "Cotizaciones y Facturas"
+{'═'*60}
+Ese ítem se revisa aparte (titular, vigencia, boletas, partidas sin respaldo). Acá NO observes que
+falta una cotización o que una partida "deberá respaldarse": eso es exclusivo de ese ítem. Úsalos
+SOLO para verificar consistencia de valores con el presupuesto: precio unitario, cantidad,
+marca/modelo o especificación de una partida que difiera de su cotización/factura (indica partida,
+valor del presupuesto, valor cotizado y documento). Diferencias menores por IVA, flete o redondeo
+explicables no son observables.
 {chr(10).join(lineas)}
 
 """

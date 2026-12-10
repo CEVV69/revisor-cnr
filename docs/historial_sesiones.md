@@ -1,3 +1,16 @@
+## Sesión 10-dic-2026 — Presupuesto ve las cotizaciones y facturas (solo para comparar valores)
+
+- Usuario: el ítem Presupuesto observaba "no se adjunta cotización / deberá respaldarse" aunque
+  estaban en el ítem Cotizaciones y Facturas (cada ítem ve solo sus documentos).
+- `analyzer._bloque_antecedentes_cotizaciones(documentos)` (mismo patrón que el de IVA): texto de los
+  docs `cotizaciones_facturas`/`cotizaciones` (6.000 car. c/u, 30.000 total, water-filling); los
+  escaneados se nombran ("existe, no comparar"), sin visión por costo. Se antepone en
+  `analizar_item` para `presupuesto` y `presupuesto_electrico` (no Modificaciones).
+- División de roles en checklists: Presupuesto solo compara valores (precio unitario, cantidad,
+  marca/modelo) y NO observa falta de respaldo; regla a. ya no exige vigencia <6 meses (pasa a
+  Cotizaciones). Cotizaciones y Facturas = único ítem que observa partidas sin respaldo.
+- Verificado con `_analizar_grupo` simulado: el bloque llega junto al de IVA. Sin probar con API real.
+
 ## Sesión 10-dic-2026 — Diseñador de Riego v136 → v139 (FV homologado con ITT-02)
 
 - `static/disenador_riego_v139.html` reemplaza a v136 (menú Apps, CLAUDE.md, docstrings). FIELD_IDS y

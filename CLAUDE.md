@@ -48,7 +48,7 @@ auto-descarte, sobreprecios, Ficha) · lectura con IA real del reporte del Explo
 extracción automática de presupuesto en Modificaciones · tope de bonificación en diff de Presupuesto ·
 `<details>` cerrados en Revisión Ítem SEP (probar en Chromium real, no TestClient) ·
 Prof. radicular oculta en Goteo/Micro (dic-2026; sigue en Aspersión/Carrete) · factor de salidas múltiples
-(Christiansen) en terciaria/lateral · export FV al Diseñador v139 (ids nuevos, 10-dic) · **cambio de modelos (9-dic-2026): todo Sonnet → Sonnet 5.5
+(Christiansen) en terciaria/lateral · export FV al Diseñador v139 (ids nuevos, 10-dic) · Presupuesto ve cotizaciones (solo comparar valores, 10-dic) · **cambio de modelos (9-dic-2026): todo Sonnet → Sonnet 5.5
 "medium", todo Haiku → Haiku 5.5 "low"; el usuario evalúa calidad en 3-4 proyectos** (pruebas en
 `/admin/prueba-modelos` y `/admin/prueba-sonnet`; volver atrás = constantes en analyzer.py).
 
