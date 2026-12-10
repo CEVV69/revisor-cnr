@@ -667,7 +667,7 @@ document.addEventListener("change", function(e) {
     </div>
 
     <div style="font-weight:600; font-size:0.85rem; color:var(--text-2); margin-bottom:0.4rem;">Horas de riego promedio/día por mes <span class="text-muted" style="font-weight:400; font-size:0.85em;">— demanda de la bomba; también se exporta al Dimensionamiento Fotovoltaico</span></div>
-    <div class="agro-grid" style="grid-template-columns:repeat(auto-fill, minmax(64px, 1fr)); margin-bottom:0.9rem;">
+    <div class="agro-grid" style="grid-template-columns:repeat(12, minmax(0, 1fr)); margin-bottom:0.9rem;">
       {% for mes in ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'] %}
       <div><label>{{ mes }}</label><input type="number" step="any" id="hmes{{ loop.index0 }}" name="hmes{{ loop.index0 }}" value="{{ fv.horas_mensuales[loop.index0] if fv.horas_mensuales and fv.horas_mensuales[loop.index0] is not none else '' }}"></div>
       {% endfor %}

@@ -1,3 +1,9 @@
+## Sesión 10-dic-2026 — Chequeo FV: 12 meses de horas de riego en una sola fila
+
+`calculos.html`: grilla de horas mensuales `repeat(auto-fill, minmax(64px,1fr))` → `repeat(12, minmax(0,1fr))`
+(siempre 12 columnas; Dic ya no baja de fila). Verificado en Chromium a 1280 y 1440 px: 12 campos de 64 px
+en la misma línea.
+
 ## Sesión 10-dic-2026 — Ajustes UI: fila AMT en una línea + menú Apps se cierra al elegir
 
 - `calculos.html`: inputs Desnivel/Pérd. cabezal/Prof. bomba 68→51 px y gap de la fila 1.1→0.8rem
