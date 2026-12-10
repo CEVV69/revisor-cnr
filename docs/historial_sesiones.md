@@ -1,3 +1,11 @@
+## Sesión 10-dic-2026 — Ajustes UI: fila AMT en una línea + menú Apps se cierra al elegir
+
+- `calculos.html`: inputs Desnivel/Pérd. cabezal/Prof. bomba 68→51 px y gap de la fila 1.1→0.8rem
+  (con solo el ancho faltaban ~17 px: la fila mide 925 px). Verificado en Chromium a 1440 px: "AMT
+  calc." queda en la misma línea.
+- `_apps_menu.html`: listener único (`window._appsMenuCierre`) cierra el `<details>` al hacer clic en
+  una app o fuera del menú. Verificado en Chromium (se abre la pestaña y el menú queda cerrado).
+
 ## Sesión 10-dic-2026 — Chequeo Hidráulico: campo "Prof. bomba" (electrobomba sumergible)
 
 - El revisor sumaba la profundidad de la bomba sumergible al Desnivel (incorrecto: el desnivel es la

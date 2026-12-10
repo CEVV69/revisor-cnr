@@ -598,7 +598,7 @@ document.addEventListener("change", function(e) {
       {% endif %}
       <button type="button" id="{{ sp }}btn-agregar" onclick="agregarTramo('{{ sp }}')"
               class="btn btn-outline btn-sm" style="margin-top:0.5rem; font-size:0.79rem; display:none;">+ Agregar tramo</button>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:1.1rem; margin-top:0.7rem; font-size:0.8rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.8rem; margin-top:0.7rem; font-size:0.8rem;">
         <span style="display:flex; align-items:center; gap:0.35rem;">AMT (m)
           <input type="number" step="any" class="input-sin-flechas" id="{{ sp }}amt_declarada" name="{{ sp }}amt_declarada" value="{{ hsis.amt_declarada_m if hsis.amt_declarada_m is not none else '' }}" style="width:68px;">
         </span>
@@ -606,13 +606,13 @@ document.addEventListener("change", function(e) {
           <input type="number" step="any" class="input-sin-flechas" id="{{ sp }}caudal_bombeo" name="{{ sp }}caudal_bombeo" value="{{ hsis.caudal_bombeo_ls if hsis.caudal_bombeo_ls is not none else '' }}" style="width:68px;">
         </span>
         <span style="display:flex; align-items:center; gap:0.35rem;">Desnivel (m)
-          <input type="number" step="any" class="input-sin-flechas" id="{{ sp }}desnivel" name="{{ sp }}desnivel" value="{{ hsis.desnivel_m if hsis.desnivel_m is not none else '' }}" style="width:68px;">
+          <input type="number" step="any" class="input-sin-flechas" id="{{ sp }}desnivel" name="{{ sp }}desnivel" value="{{ hsis.desnivel_m if hsis.desnivel_m is not none else '' }}" style="width:51px;">
         </span>
         <span style="display:flex; align-items:center; gap:0.35rem;">Pérd. cabezal (m)
-          <input type="number" step="any" class="input-sin-flechas" id="{{ sp }}perdida_cabezal" name="{{ sp }}perdida_cabezal" value="{{ hsis.perdida_cabezal_m if hsis.perdida_cabezal_m is not none else '' }}" style="width:68px;">
+          <input type="number" step="any" class="input-sin-flechas" id="{{ sp }}perdida_cabezal" name="{{ sp }}perdida_cabezal" value="{{ hsis.perdida_cabezal_m if hsis.perdida_cabezal_m is not none else '' }}" style="width:51px;">
         </span>
         <span style="display:flex; align-items:center; gap:0.35rem;" title="Electrobomba sumergible: profundidad desde la que eleva el agua (nivel dinámico en el pozo). Se suma a la AMT calc. — no incluirla en el Desnivel.">Prof. bomba (m)
-          <input type="number" step="any" class="input-sin-flechas" id="{{ sp }}prof_bomba" name="{{ sp }}prof_bomba" value="{{ hsis.prof_bomba_m if hsis.prof_bomba_m is not none else '' }}" style="width:68px;">
+          <input type="number" step="any" class="input-sin-flechas" id="{{ sp }}prof_bomba" name="{{ sp }}prof_bomba" value="{{ hsis.prof_bomba_m if hsis.prof_bomba_m is not none else '' }}" style="width:51px;">
         </span>
         <span style="display:flex; align-items:center; gap:0.4rem; font-weight:600; margin-left:auto;"
               title="AMT calc. = Σ Hf de los tramos + Desnivel + Pérdida en cabezal + Presión del emisor + Prof. bomba — no incluye margen de seguridad">

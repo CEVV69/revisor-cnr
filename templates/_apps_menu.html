@@ -24,4 +24,13 @@ window.abrirAppExterna = window.abrirAppExterna || function(a) {
   var w = window.open(a.href, "app_externa_" + a.textContent.trim().replace(/\W+/g, "_"), "popup=yes,noopener,width=1400,height=900");
   return !w;
 };
+/* Al elegir una app (o hacer clic fuera) el menú se cierra; antes quedaba abierto hasta volver a tocarlo. */
+if (!window._appsMenuCierre) {
+  window._appsMenuCierre = true;
+  document.addEventListener("click", function(e) {
+    document.querySelectorAll("details.apps-menu[open]").forEach(function(d) {
+      if (!d.contains(e.target) || e.target.closest(".apps-menu-item")) d.open = false;
+    });
+  });
+}
 </script>
