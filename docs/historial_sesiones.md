@@ -1,3 +1,17 @@
+## Sesión 10-dic-2026 — Diseñador de Riego v136 → v139 (FV homologado con ITT-02)
+
+- `static/disenador_riego_v139.html` reemplaza a v136 (menú Apps, CLAUDE.md, docstrings). FIELD_IDS y
+  TUBOS sin cambios. El Diseñador adoptó la metodología FV del Revisor/Dimensionamiento FV v26
+  (handoff del 9-dic): Dem mensual, GU del Explorador, kWp_req, %P tope 100 % en todo proyecto,
+  holgura >60 %; además dimensiona arreglo serie/paralelo y cable con fichas (o "valores típicos").
+- `exportar_disenador.py`: FV ahora exporta `fv-pkw, fv-adic, fv-h0..h11, fv-gu, fv-wp, fv-vmp,
+  fv-imp, fv-banco, fv-conexion` (aislado→offgrid, aislado_bat→offgridbat; un valor desconocido el
+  Diseñador lo vuelve ongrid). Ya no exporta hbom/hsp/fp/ct/einv/vsis/diasriego (ignorados) ni
+  `temp` (T° sitio; el Diseñador lo leería como T° máx. de CELDA). Verificado en Chromium:
+  `fvRestore` + `fvCalcular` con el caso de prueba → Dem 7.207,2 kWh, kWp_req 4,99 (= Revisor);
+  13 × 575 Wp por configuración típica, Gen 10.790 kWh.
+- Checklist Diseño Fotovoltaico: memoria con "valores típicos" → exigir fichas reales.
+
 ## Sesión 9-dic-2026 — Chequeo de cálculos: prioridad principal/apoyo + exclusión de documentos
 
 - Problema: cada sección mezclaba todos los tipos de su grupo en un solo texto de 60k (80k FV)

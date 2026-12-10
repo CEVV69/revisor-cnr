@@ -1901,19 +1901,7 @@ function buildPresItems(sys){
     add('p-aspersores','Emisores',`Aspersores (modelo: ${_emisorNombre('a-tipe')}) con trípode`,'Unidad',nAsp*nPost,'Diseño');
     add('p-acc-conduccion','Accesorios','Codos, uniones y accesorios de conducción','Global',1,'');
     add('p-instalacion','Instalación','Mano de obra instalación y puesta en marcha','Global',1,'');
-    (function(){var fvInc=lsGet('dr_fv_include_asp',null);var fR=lsGet('dr_fv_res_asp',null);if(fvInc===true&&fR&&fR.n_real){
-      add('p-fv-panel','Sistema Fotovoltaico','Paneles solares '+fR.wp+'Wp ('+fR.panSerie+' serie × '+fR.panPar+' strings = '+fR.n_real+' unid., '+fd(fR.Ptotal,2)+' kWp total)','Unidad',fR.n_real,'Diseño FV');
-      add('p-fv-inv','Sistema Fotovoltaico','Inversor / VFD solar para bombeo (entrada DC, salida AC trifásica)','Unidad',1,'Diseño FV');
-      add('p-fv-cable-dc','Sistema Fotovoltaico','Cable DC (positivo + negativo), sección '+fR.sec_norm+'mm² Cu, inc. conectores MC4','m',Math.ceil(fR.n_real*fR.panSerie*4),'Diseño FV');
-      add('p-fv-cable-ac','Sistema Fotovoltaico','Cable AC (inversor a tablero/bomba), sección mín. 4mm² Cu','m',30,'Diseño FV');
-      add('p-fv-est','Sistema Fotovoltaico','Estructura de montaje metálica para '+fR.n_real+' paneles (galvanizada, inclinación ajustable)','Global',1,'ITT-04 §4.5.1');
-      add('p-fv-tab-dc','Sistema Fotovoltaico','Tablero DC (combiner box) con fusibles y seccionador DC','Unidad',1,'Diseño FV');
-      add('p-fv-dps-dc','Sistema Fotovoltaico','Protector sobretensión DC (DPS clase II)','Unidad',1,'SEC');
-      add('p-fv-dps-ac','Sistema Fotovoltaico','Protector sobretensión AC (DPS clase II)','Unidad',1,'SEC');
-      add('p-fv-tierra','Sistema Fotovoltaico','Puesta a tierra (jabalina cooper-weld + cable desnudo 16mm²)','Global',1,'SEC');
-      add('p-fv-conduit','Sistema Fotovoltaico','Tubería conduit + fittings (canalización cables DC/AC)','m',Math.ceil(fR.n_real*fR.panSerie*4*0.5),'');
-      add('p-fv-inst','Sistema Fotovoltaico','Mano de obra instalación sistema FV (incl. puesta en servicio)','Global',1,'ITT-04 §4.5.1');
-    }})()
+    fvPresItems('asp',add);
   }
 
   if(sys==='car'){
@@ -1936,19 +1924,7 @@ function buildPresItems(sys){
     add('p-tub-con','Red de Conducción',`Tubería conducción: ${t0.nombre} (tiras de 6m)`,'Tiras 6m',Math.ceil(lTub/6),'Diseño Hidráulico');
     add('p-acc','Accesorios','Codos, uniones, adaptadores y accesorios','Global',1,'');
     add('p-instalacion','Instalación','Mano de obra instalación y puesta en marcha','Global',1,'');
-    (function(){var fvInc=lsGet('dr_fv_include_car',null);var fR=lsGet('dr_fv_res_car',null);if(fvInc===true&&fR&&fR.n_real){
-      add('p-fv-panel','Sistema Fotovoltaico','Paneles solares '+fR.wp+'Wp ('+fR.panSerie+' serie × '+fR.panPar+' strings = '+fR.n_real+' unid., '+fd(fR.Ptotal,2)+' kWp total)','Unidad',fR.n_real,'Diseño FV');
-      add('p-fv-inv','Sistema Fotovoltaico','Inversor / VFD solar para bombeo (entrada DC, salida AC trifásica)','Unidad',1,'Diseño FV');
-      add('p-fv-cable-dc','Sistema Fotovoltaico','Cable DC (positivo + negativo), sección '+fR.sec_norm+'mm² Cu, inc. conectores MC4','m',Math.ceil(fR.n_real*fR.panSerie*4),'Diseño FV');
-      add('p-fv-cable-ac','Sistema Fotovoltaico','Cable AC (inversor a tablero/bomba), sección mín. 4mm² Cu','m',30,'Diseño FV');
-      add('p-fv-est','Sistema Fotovoltaico','Estructura de montaje metálica para '+fR.n_real+' paneles (galvanizada, inclinación ajustable)','Global',1,'ITT-04 §4.5.1');
-      add('p-fv-tab-dc','Sistema Fotovoltaico','Tablero DC (combiner box) con fusibles y seccionador DC','Unidad',1,'Diseño FV');
-      add('p-fv-dps-dc','Sistema Fotovoltaico','Protector sobretensión DC (DPS clase II)','Unidad',1,'SEC');
-      add('p-fv-dps-ac','Sistema Fotovoltaico','Protector sobretensión AC (DPS clase II)','Unidad',1,'SEC');
-      add('p-fv-tierra','Sistema Fotovoltaico','Puesta a tierra (jabalina cooper-weld + cable desnudo 16mm²)','Global',1,'SEC');
-      add('p-fv-conduit','Sistema Fotovoltaico','Tubería conduit + fittings (canalización cables DC/AC)','m',Math.ceil(fR.n_real*fR.panSerie*4*0.5),'');
-      add('p-fv-inst','Sistema Fotovoltaico','Mano de obra instalación sistema FV (incl. puesta en servicio)','Global',1,'ITT-04 §4.5.1');
-    }})()
+    fvPresItems('car',add);
   }
 
   if(sys==='got'){
@@ -1992,19 +1968,7 @@ function buildPresItems(sys){
     add('p-conectores','Sector de Riego','Conectores inicio de lateral y accesorios PE','Global',1,'');
     // OBRAS CIVILES
     // SISTEMA FOTOVOLTAICO
-    (function(){var fvInc=lsGet('dr_fv_include_got',null);var fR=lsGet('dr_fv_res_got',null);if(fvInc===true&&fR&&fR.n_real){
-      add('p-fv-panel','Sistema Fotovoltaico','Paneles solares '+fR.wp+'Wp ('+fR.panSerie+' serie × '+fR.panPar+' strings = '+fR.n_real+' unid., '+fd(fR.Ptotal,2)+' kWp total)','Unidad',fR.n_real,'Diseño FV');
-      add('p-fv-inv','Sistema Fotovoltaico','Inversor / VFD solar para bombeo (entrada DC, salida AC trifásica)','Unidad',1,'Diseño FV');
-      add('p-fv-cable-dc','Sistema Fotovoltaico','Cable DC (positivo + negativo), sección '+fR.sec_norm+'mm² Cu, inc. conectores MC4','m',Math.ceil(fR.n_real*fR.panSerie*4),'Diseño FV');
-      add('p-fv-cable-ac','Sistema Fotovoltaico','Cable AC (inversor a tablero/bomba), sección mín. 4mm² Cu','m',30,'Diseño FV');
-      add('p-fv-est','Sistema Fotovoltaico','Estructura de montaje metálica para '+fR.n_real+' paneles (galvanizada, inclinación ajustable)','Global',1,'ITT-04 §4.5.1');
-      add('p-fv-tab-dc','Sistema Fotovoltaico','Tablero DC (combiner box) con fusibles y seccionador DC','Unidad',1,'Diseño FV');
-      add('p-fv-dps-dc','Sistema Fotovoltaico','Protector sobretensión DC (DPS clase II)','Unidad',1,'SEC');
-      add('p-fv-dps-ac','Sistema Fotovoltaico','Protector sobretensión AC (DPS clase II)','Unidad',1,'SEC');
-      add('p-fv-tierra','Sistema Fotovoltaico','Puesta a tierra (jabalina cooper-weld + cable desnudo 16mm²)','Global',1,'SEC');
-      add('p-fv-conduit','Sistema Fotovoltaico','Tubería conduit + fittings (canalización cables DC/AC)','m',Math.ceil(fR.n_real*fR.panSerie*4*0.5),'');
-      add('p-fv-inst','Sistema Fotovoltaico','Mano de obra instalación sistema FV (incl. puesta en servicio)','Global',1,'ITT-04 §4.5.1');
-    }})()
+    fvPresItems('got',add);
   
     // OBRAS CIVILES
         const longZanja=lMat+(lTer*nST||0);
@@ -2055,19 +2019,7 @@ function buildPresItems(sys){
     add('pm-zanja','Obras Civiles',`Excavación de zanja (0.3m ancho × 0.5m prof.) para ${fd(longZanja,0)}m de tubería`,'m³',Math.ceil(longZanja*0.3*0.5),'');
     add('pm-relleno','Obras Civiles','Tapado y compactación de zanja','m³',Math.ceil(longZanja*0.3*0.5),'');
     add('pm-instalacion','Instalación','Mano de obra instalación y puesta en marcha','Global',1,'');
-    (function(){var fvInc=lsGet('dr_fv_include_mic',null);var fR=lsGet('dr_fv_res_mic',null);if(fvInc===true&&fR&&fR.n_real){
-      add('pm-fv-panel','Sistema Fotovoltaico','Paneles solares '+fR.wp+'Wp ('+fR.panSerie+' serie × '+fR.panPar+' strings = '+fR.n_real+' unid., '+fd(fR.Ptotal,2)+' kWp total)','Unidad',fR.n_real,'Diseño FV');
-      add('pm-fv-inv','Sistema Fotovoltaico','Inversor / VFD solar para bombeo (entrada DC, salida AC trifásica)','Unidad',1,'Diseño FV');
-      add('pm-fv-cable-dc','Sistema Fotovoltaico','Cable DC (positivo + negativo), sección '+fR.sec_norm+'mm² Cu, inc. conectores MC4','m',Math.ceil(fR.n_real*fR.panSerie*4),'Diseño FV');
-      add('pm-fv-cable-ac','Sistema Fotovoltaico','Cable AC (inversor a tablero/bomba), sección mín. 4mm² Cu','m',30,'Diseño FV');
-      add('pm-fv-est','Sistema Fotovoltaico','Estructura de montaje metálica para '+fR.n_real+' paneles (galvanizada, inclinación ajustable)','Global',1,'ITT-04 §4.5.1');
-      add('pm-fv-tab-dc','Sistema Fotovoltaico','Tablero DC (combiner box) con fusibles y seccionador DC','Unidad',1,'Diseño FV');
-      add('pm-fv-dps-dc','Sistema Fotovoltaico','Protector sobretensión DC (DPS clase II)','Unidad',1,'SEC');
-      add('pm-fv-dps-ac','Sistema Fotovoltaico','Protector sobretensión AC (DPS clase II)','Unidad',1,'SEC');
-      add('pm-fv-tierra','Sistema Fotovoltaico','Puesta a tierra (jabalina cooper-weld + cable desnudo 16mm²)','Global',1,'SEC');
-      add('pm-fv-conduit','Sistema Fotovoltaico','Tubería conduit + fittings (canalización cables DC/AC)','m',Math.ceil(fR.n_real*fR.panSerie*4*0.5),'');
-      add('pm-fv-inst','Sistema Fotovoltaico','Mano de obra instalación sistema FV (incl. puesta en servicio)','Global',1,'ITT-04 §4.5.1');
-    }})()
+    fvPresItems('mic',add);
   }
   // Letrero CNR siempre incluido (IL-08 obligatorio)
   var _yaLetrero=items.some(function(it){return (it.desc||'').toLowerCase().indexOf('letrero')>=0;});
@@ -2414,7 +2366,7 @@ function calcHidA(){let totalHf=0,rows='',warns='',_maxQA=0;const _itemsA=[];doc
     ])}
     ${fbox('Potencia del Equipo de Bombeo',[
       {eq:`P [HP] = Q [l/s] × H [mca] / (75 × η) = ${fd(qSis,3)} × ${fd(cdt,2)} / (75 × 0,65)`,res:`${fd(potHP,2)} HP`},
-      {eq:`P mínima recomendada (×1,20)`,res:`${fd((potHP*1.2),2)} HP = ${fd((potHP*1.2*0.7355),2)} kW`}
+      {eq:`P mínima de motor recomendada (×1,20 factor de servicio sobre la P hidráulica)`,res:`${fd((potHP*1.2),2)} HP = ${fd((potHP*1.2*0.7457),2)} kW`}
     ])}
     <div class="mg" style="margin-top:8px">
       ${mcard('CDT Total',fd(cdt,2),'mca','warn')}
@@ -2812,7 +2764,7 @@ function calcHidC(){let totalHf=0,rows='',warnsC='',_maxQC=0;const _itemsC=[];do
     </div>
     ${fbox('Potencia del Equipo de Bombeo',[
       {eq:`P [HP] = Q [l/s] × H [mca] / (75 × η) = ${fd(qSis,3)} × ${fd(cdt,2)} / (75 × 0,65)`,res:`${fd(potHP,2)} HP`},
-      {eq:`P mínima recomendada (×1,20)`,res:`${fd((potHP*1.2),2)} HP`}
+      {eq:`P mínima de motor recomendada (×1,20 factor de servicio sobre la P hidráulica)`,res:`${fd((potHP*1.2),2)} HP`}
     ])}
     <div class="mg" style="margin-top:8px">
       ${mcard('CDT Total',fd(cdt,2),'mca','warn')}
@@ -3060,14 +3012,14 @@ function calcHidG(){
     ${fbox('Potencia Bomba',[
       {eq:'P[HP] = Q[l/s] × H[mca] / (75 × η)',sub:'η=0,65'},
       {eq:'P = '+qSis.toFixed(3)+' × '+cdt.toFixed(2)+' / (75 × '+fd(eta_g||0.45,2)+')',res:potHP.toFixed(3)+' HP'},
-      {eq:'P mínima recomendada (×1,20)',res:(potHP*1.2).toFixed(3)+' HP = '+(potHP*1.2*0.7355).toFixed(3)+' kW'}
+      {eq:'P mínima de motor recomendada (×1,20 factor de servicio sobre la P hidráulica)',res:(potHP*1.2).toFixed(3)+' HP = '+(potHP*1.2*0.7457).toFixed(3)+' kW'}
     ])}
     <div class="mg" style="margin-top:10px">
       ${mcard('CDT Total',fd(cdt,2),'mca','warn')}
       ${mcard('Q Sistema',fd(qSis*60,1),'L/min')}
       ${mcard('P Mínima',fd(potHP*1.2,3),'HP','warn')}
     </div>
-    ${fd(al('✓ Electrobomba requerida: Q = '+(qSis*3.6),3)+' m³/hr · H = '+cdt.toFixed(2)+' mca · Motor mín.: '+(potHP*1.2).toFixed(3)+' HP ('+( potHP*1.2*0.7355).toFixed(3)+' kW)','ok')}
+    ${fd(al('✓ Electrobomba requerida: Q = '+(qSis*3.6),3)+' m³/hr · H = '+cdt.toFixed(2)+' mca · Motor mín.: '+(potHP*1.2).toFixed(3)+' HP ('+( potHP*1.2*0.7457).toFixed(3)+' kW)','ok')}
   </div>`;
 
   setTimeout(function(){renderSectores('got');},50);}
@@ -3247,15 +3199,15 @@ function buildInfHtml(sys){
   let cdtBlock='';
   if(hid&&hid.cdt){
     cdtBlock=`<div class="cdt-hl"><div><h3>Carga Dinámica Total (CDT)</h3><div class="big">${fd(hid.cdt,1)} <span style="font-size:.95rem;color:var(--slate)">m.c.a.</span></div></div><div class="ctx" style="font-size:.71rem;color:var(--slate);max-width:320px;line-height:1.5">Presión que debe generar la bomba para operar el sistema. Incluye presión base (${hid.pb||'—'} mca) + pérdidas en tuberías + altura de succión (${hid.hs||'—'} m) + diferencia de cota + margen de seguridad.</div></div>
-    <div class="cdt-g"><div class="cdt-i"><div class="ci-l">Caudal</div><div class="ci-v">${fd((hid.qSis*3.6),1)}</div><div class="ci-u">m³/hr · ${fd(hid.qSis,2)} l/s</div></div><div class="cdt-i"><div class="ci-l">Pot. estimada</div><div class="ci-v">${fd(hid.potHP,2)}</div><div class="ci-u">HP · ${fd((hid.potHP*0.7355),2)} kW</div></div><div class="cdt-i"><div class="ci-l">Pot. mínima recomendada</div><div class="ci-v">${fd((hid.potHP*1.2),2)}</div><div class="ci-u">HP mínimo</div></div></div>`;
+    <div class="cdt-g"><div class="cdt-i"><div class="ci-l">Caudal</div><div class="ci-v">${fd((hid.qSis*3.6),1)}</div><div class="ci-u">m³/hr · ${fd(hid.qSis,2)} l/s</div></div><div class="cdt-i"><div class="ci-l">Pot. estimada</div><div class="ci-v">${fd(hid.potHP,2)}</div><div class="ci-u">HP · ${fd((hid.potHP*0.7457),2)} kW</div></div><div class="cdt-i"><div class="ci-l">Pot. mínima recomendada</div><div class="ci-v">${fd((hid.potHP*1.2),2)}</div><div class="ci-u">HP mínimo</div></div></div>`;
   }
 
   // EQUIPO BOMBEO
   let sec5body='';
   if(hid&&hid.cdt){
     const tipoBomba=sys==='got'?'Electrobomba sumergible (Pedrollo, Grundfos o similar)':sys==='car'?'Motobomba diesel con motor Perkins y bomba Rovatti o similar':'Motobomba diesel o eléctrica';
-    const recBomba=`Seleccionar ${tipoBomba} cuya curva H-Q pase por el punto de operación Q = ${fd((hid.qSis*3.6),1)} m³/hr · H = ${fd(hid.cdt,0)} mca. La potencia mínima del motor debe ser ${fd((hid.potHP*1.2),2)} HP (${fd((hid.potHP*1.2*0.7355),2)} kW). Se recomienda verificar el punto de operación en la curva de rendimiento del fabricante y solicitar curva característica de la bomba seleccionada.`;
-    sec5body=irow('Caudal de Diseño',(hid.qSis*3.6).toFixed(1)+' m³/hr = '+(hid.qSis*60).toFixed(1)+' l/min','','')+irow('Altura Manométrica (CDT)',hid.cdt.toFixed(1),'mca','')+irow('Potencia Mínima Motor',(hid.potHP*1.2).toFixed(2),'HP = '+(hid.potHP*1.2*0.7355).toFixed(2)+' kW','')+ifull(`<div class="inf-desc" style="background:transparent;border:none;padding:0;font-style:normal;color:var(--slate)">${recBomba}</div>`);
+    const recBomba=`Seleccionar ${tipoBomba} cuya curva H-Q pase por el punto de operación Q = ${fd((hid.qSis*3.6),1)} m³/hr · H = ${fd(hid.cdt,0)} mca. La potencia mínima del motor debe ser ${fd((hid.potHP*1.2),2)} HP (${fd((hid.potHP*1.2*0.7457),2)} kW). Se recomienda verificar el punto de operación en la curva de rendimiento del fabricante y solicitar curva característica de la bomba seleccionada.`;
+    sec5body=irow('Caudal de Diseño',(hid.qSis*3.6).toFixed(1)+' m³/hr = '+(hid.qSis*60).toFixed(1)+' l/min','','')+irow('Altura Manométrica (CDT)',hid.cdt.toFixed(1),'mca','')+irow('Potencia Mínima Motor',(hid.potHP*1.2).toFixed(2),'HP = '+(hid.potHP*1.2*0.7457).toFixed(2)+' kW','')+ifull(`<div class="inf-desc" style="background:transparent;border:none;padding:0;font-style:normal;color:var(--slate)">${recBomba}</div>`);
   }
 
   // PRESUPUESTO
@@ -3359,21 +3311,7 @@ function buildInfHtml(sys){
   ${isec(2,'Disponibilidad de Aguas','',sec2body)}
   ${isec(3,'Diseño Agronómico',agroDesc,sec3body)}
   ${isec(4,'Diseño Hidráulico',hidDesc,sec4body+cdtBlock)}
-  ${(()=>{
-    const fvInc = lsGet('dr_fv_include_'+sys, null);
-    const fvRes = lsGet('dr_fv_res_'+sys, null);
-    if (!fvInc || !fvRes || !fvRes.n_real) return '';
-    return isec('5b','Sistema de Energización Fotovoltaica',
-      'Dimensionamiento del campo solar para alimentar la electrobomba.',
-      irow('Paneles solares requeridos', fvRes.n_real, 'unidades', 'Configuración: '+fvRes.panSerie+'S × '+fvRes.panPar+'P')
-      +irow('Potencia pico instalada', fd(fvRes.Ptotal,2), 'kWp', '')
-      +irow('Potencia bomba', fd(fvRes.pkw,3), 'kW = '+fd(fvRes.pkw/0.7355,2)+' HP', '')
-      +irow('Horas bombeo', fd(fvRes.hbom,1), 'hr/día', '')
-      +irow('HSP sitio', fd(fvRes.hsp,1), 'hr/día', 'Horas Sol Pico')
-      +irow('Configuración CC', fd(fvRes.Vcampo,0)+' V / '+fd(fvRes.Icampo,2)+' A', '', '')
-      +irow('Cable DC recomendado', fvRes.sec_norm, 'mm² Cu', '')
-    );
-  })()}
+  ${fvInformeResumen(sys)}
   ${isec(5,'Elección del Equipo de Bombeo',
       'Selección del equipo de bombeo en función del punto de operación Q–H calculado.',
       sec5body+
@@ -3944,6 +3882,7 @@ function collectFieldData(sys) {
     });
     data['__capas'+_p.toUpperCase()] = { capas: capas };
   }
+  data.__fv = fvCollect(sys); // Fotovoltaica: datos, recurso solar y resultados quedan dentro del proyecto
   return data;
 }
 
@@ -3997,6 +3936,8 @@ function restoreFieldData(sys, data) {
     (sys === 'asp' ? calcCapasA : calcCapasC)();
   }
   if (sys === 'got') { calcBulbo(); calcSalidasG(); }
+  fvRestore(sys, data);
+  if (document.getElementById(sys[0]+'-fv-ui')?.offsetParent) renderFVUI(sys);
 }
 
 function restoreTramos(pfx, tramos) {
@@ -5007,43 +4948,7 @@ function buildDetalleHtml(sys) {
   // ══════════════════════════════
   //  FOTOVOLTAICA (si fue calculada)
   // ══════════════════════════════
-  const fvIncD = lsGet('dr_fv_include_'+sys, null);
-  const fvRes = lsGet('dr_fv_res_'+sys, null);
-  if (fvIncD === true && fvRes && fvRes.n_real) {
-    let fv_content = tblParam([
-      ['Potencia bomba',        fd(fvRes.pkw,3),      'kW'],
-      ['Horas de bombeo',       fd(fvRes.hbom,1),     'hr/día'],
-      ['HSP (Horas Sol Pico)',  fd(fvRes.hsp,1),      'hr/día'],
-      ['Factor de pérdidas',    fvRes.fp,              '0-1'],
-      ['Panel solar',           fvRes.wp+' Wp / Vmp='+fvRes.vmp+' V / Imp='+fvRes.imp+' A', ''],
-      ['Temperatura máx. sitio',fd(fvRes.temp,0),     '°C'],
-      ['Coef. temp. Pmax',      fvRes.ct,              '%/°C'],
-      ['Eficiencia inversor',   fvRes.einv,            '%'],
-      ['Tensión CC sistema',    fvRes.vsis,            'V'],
-    ]);
-    fv_content += fline('Energía diaria requerida',
-      'E_día = P_bomba × H_bombeo',
-      fd(fvRes.pkw,3)+' × '+fd(fvRes.hbom,1),
-      fd(fvRes.E_dia,3)+' kWh/día', '');
-    fv_content += fline('Corrección por temperatura',
-      'Derating = 1 + (Ct/100) × (T − 25)',
-      '1 + ('+fvRes.ct+'/100) × ('+fvRes.temp+'−25)',
-      fd(fvRes.derating,4)+' → Wp efectivo: '+fd(fvRes.wp_eff,1)+' Wp', '');
-    fv_content += fline('Número de paneles',
-      'N = ⌈(E_día/Fp/η_inv) / (Wp_ef/1000 × HSP)⌉',
-      '⌈'+fd(fvRes.E_gen,3)+' / ('+fd(fvRes.wp_eff,1)+'/1000 × '+fd(fvRes.hsp,1)+')⌉',
-      fvRes.n_pan+' paneles mínimos', '');
-    fv_content += fline('Configuración campo FV',
-      'Serie × Paralelo = ⌊V_sis/Vmp⌋ × ⌈N/Serie⌉',
-      '⌊'+fvRes.vsis+'/'+fvRes.vmp+'⌋ × ⌈'+fvRes.n_pan+'/'+fvRes.panSerie+'⌉',
-      fvRes.panSerie+'S × '+fvRes.panPar+'P = '+fvRes.n_real+' paneles = '+fd(fvRes.Ptotal,2)+' kWp',
-      'V campo: '+fd(fvRes.Vcampo,0)+' V | I campo: '+fd(fvRes.Icampo,2)+' A');
-    fv_content += fline('Cable DC',
-      'Sección = ρ × L × I / ΔV_max',
-      'ρ=1/58 Ω·mm²/m | L=50m | ΔV≤2%',
-      'S calculada: '+fd((1/58*50*fvRes.Icampo)/(fvRes.Vcampo*0.02),2)+' mm² → Normalizada: '+fvRes.sec_norm+' mm²', '');
-    secciones += secCalc(nSec++, 'Energización Fotovoltaica', fv_content);
-  }
+  { const _fvDet=fvInformeDetalle(sys,fline,tblParam); if(_fvDet) secciones += secCalc(nSec++, 'Energización Fotovoltaica — Análisis de generación vs. energía requerida (ITT-02 §4.5.1)', _fvDet); }
 
   if (!secciones) return '';
 
@@ -5066,357 +4971,743 @@ function buildDetalleHtml(sys) {
 // ════════════════════════════════════════════════════════════════
 //  FOTOVOLTAICA — Diseño energización solar
 // ════════════════════════════════════════════════════════════════
-function renderFVUI(sys) {
-  var elId = {asp:'a-fv-ui', car:'c-fv-ui', got:'g-fv-ui', mic:'m-fv-ui'}[sys];
-  var el   = document.getElementById(elId);
-  if (!el) { setTimeout(function(){ renderFVUI(sys); }, 100); return; }
+// ════════════════════════════════════════════════════════════════
+//  FOTOVOLTAICA v137 — Dimensionamiento homologado con Revisor CNR y
+//  Dimensionamiento FV v26 (Excel oficial CNR). Etapa de DISEÑO.
+//  Normativa: ITT-02 §4.5.1 (Instructivos de Tecnificación 2017) y
+//  Manual de Tecnificación 2017 §6.2. %P según ITT-02 4.5.1.2.
+// ════════════════════════════════════════════════════════════════
+const FV_DIAS=[31,29,31,30,31,30,31,31,30,31,30,31]; // feb=29 fijo (Excel CNR); SOLO módulo FV
+const FV_MES3=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const FV_HORAS_DEF=[6,7,8,9,10,11,12,13,14,15,16,17,18,19];
+const FV_HP_KW=0.7457;          // HP mecánico → kW
+const FV_BAT_EF=0.85, FV_BAT_DOD=0.40; // criterio Dimensionamiento FV v26
+const FV_VH_DATA={"eto":{"Aguas Blancas":[217.0,184.8,182.9,159.0,145.7,129.0,133.3,142.6,153.0,182.9,195.0,213.9],"Algarrobal":[201.5,168.0,158.1,123.0,102.3,84.0,89.9,99.2,120.0,148.8,174.0,198.4],"Algarrobo (Coquimbo)":[198.4,165.2,151.9,117.0,89.9,75.0,74.4,86.8,108.0,142.6,168.0,195.3],"Algarrobo (Valparaíso)":[127.1,103.6,96.1,69.0,52.7,39.0,40.3,49.6,63.0,89.9,108.0,124.0],"Algorta":[192.2,165.2,164.3,135.0,124.0,108.0,108.5,120.9,135.0,161.2,174.0,192.2],"Altamira":[198.4,170.8,173.6,150.0,136.4,126.0,130.2,139.5,147.0,170.5,180.0,198.4],"Alto BíoBío":[136.4,114.8,99.2,81.0,49.6,36.0,37.2,46.5,60.0,89.9,111.0,133.3],"Alto De Jahuel":[186.0,151.2,133.3,93.0,68.2,48.0,49.6,62.0,84.0,120.9,153.0,182.9],"Alto del Carmen":[241.8,201.6,189.1,138.0,117.8,99.0,102.3,111.6,135.0,176.7,207.0,238.7],"Amazac":[170.5,148.4,151.9,138.0,133.3,120.0,133.3,133.3,138.0,155.0,159.0,170.5],"Ancud":[102.3,81.2,71.3,48.0,31.0,21.0,21.7,27.9,42.0,65.1,84.0,102.3],"Anda Colla":[186.0,154.0,142.6,108.0,83.7,69.0,71.3,80.6,102.0,136.4,159.0,182.9],"Angol":[158.1,128.8,111.6,75.0,49.6,33.0,34.1,43.4,66.0,99.2,126.0,155.0],"Angostura":[151.9,126.0,120.9,96.0,80.6,69.0,71.3,77.5,93.0,117.8,132.0,148.8],"Angosture":[151.9,128.8,124.0,105.0,89.9,84.0,83.7,89.9,99.0,117.8,132.0,151.9],"Antofagasta":[161.2,134.4,130.2,105.0,89.9,75.0,80.6,83.7,99.0,124.0,141.0,158.1],"Antuco":[155.0,128.8,111.6,81.0,55.8,39.0,40.3,49.6,66.0,99.2,126.0,151.9],"Aquada de la Pólvora":[201.5,173.6,173.6,156.0,148.8,132.0,139.5,142.6,153.0,173.6,183.0,201.5],"Arauco":[127.1,103.6,93.0,66.0,46.5,36.0,37.2,46.5,63.0,89.9,105.0,124.0],"Arica":[155.0,131.6,124.0,99.0,80.6,69.0,68.2,77.5,93.0,117.8,135.0,151.9],"Artificio":[161.2,131.6,117.8,84.0,62.0,45.0,46.5,55.8,78.0,108.5,132.0,158.1],"Aventura":[204.6,176.4,176.7,150.0,139.5,120.0,127.1,136.4,150.0,173.6,186.0,204.6],"Azapa Chico":[164.3,140.0,133.3,108.0,89.9,78.0,77.5,89.9,102.0,130.2,144.0,161.2],"Bahía Manza":[108.5,86.8,74.4,51.0,34.1,27.0,24.8,31.0,45.0,68.2,87.0,105.4],"Balmaceda":[148.8,117.6,102.3,72.0,49.6,36.0,34.1,43.4,63.0,93.0,117.0,142.6],"Baquedano":[204.6,173.6,176.7,150.0,133.3,117.0,124.0,133.3,144.0,167.4,183.0,201.5],"Batuco":[192.2,156.8,136.4,96.0,68.2,51.0,49.6,62.0,87.0,127.1,156.0,189.1],"Blanca Estela":[186.0,159.6,161.2,144.0,139.5,129.0,133.3,136.4,144.0,164.3,171.0,186.0],"Buchupureo":[130.2,106.4,96.1,69.0,49.6,36.0,37.2,46.5,63.0,89.9,111.0,130.2],"Buenaventura":[198.4,170.8,170.5,147.0,130.2,114.0,117.8,127.1,141.0,167.4,180.0,198.4],"Buill":[99.2,78.4,68.2,42.0,24.8,18.0,18.6,27.9,39.0,62.0,81.0,96.1],"Buin":[179.8,145.6,130.2,90.0,65.1,48.0,46.5,58.9,84.0,117.8,147.0,176.7],"Buli":[189.1,151.2,130.2,87.0,58.9,42.0,40.3,52.7,75.0,114.7,147.0,179.8],"Bulnes":[189.1,151.2,130.2,87.0,58.9,42.0,40.3,49.6,75.0,111.6,147.0,179.8],"Cabildo":[167.4,137.2,124.0,90.0,68.2,51.0,49.6,62.0,81.0,111.6,138.0,161.2],"Cabrero":[182.9,145.6,127.1,84.0,58.9,39.0,37.2,49.6,72.0,108.5,144.0,173.6],"Cabrito":[220.1,184.8,170.5,132.0,111.6,96.0,96.1,105.4,126.0,164.3,189.0,217.0],"Calama":[201.5,173.6,176.7,156.0,139.5,123.0,142.6,139.5,150.0,170.5,183.0,198.4],"Calbuco":[105.0,86.0,74.0,51.0,34.0,24.0,24.0,34.0,45.0,68.0,87.0,105.0],"Caldera":[151.9,128.8,124.0,99.0,83.7,72.0,74.4,80.6,96.0,120.9,135.0,151.9],"Calle Larga":[195.3,159.6,142.6,102.0,74.4,57.0,55.8,68.2,90.0,130.2,159.0,189.1],"Camarones":[182.9,156.8,161.2,135.0,127.1,114.0,117.8,127.1,138.0,161.2,168.0,182.9],"Campamento Esmeralda":[195.3,168.0,170.5,138.0,127.1,114.0,114.7,127.1,138.0,164.3,177.0,195.3],"Canchas":[192.2,165.2,164.3,138.0,124.0,105.0,111.6,120.9,135.0,158.1,174.0,192.2],"Canela Baja":[158.1,131.6,120.9,90.0,71.3,57.0,58.9,68.2,84.0,114.7,135.0,155.0],"Canitas":[111.6,89.6,77.5,54.0,34.1,24.0,24.8,34.1,48.0,71.3,93.0,108.5],"Canteras":[158.1,126.0,108.5,72.0,49.6,36.0,37.2,46.5,66.0,99.2,126.0,151.9],"Cañete":[133.3,109.2,96.1,66.0,46.5,36.0,37.2,46.5,63.0,89.9,111.0,130.2],"Capitan Pastene":[142.6,114.8,99.2,69.0,43.4,30.0,31.0,40.3,60.0,93.0,117.0,139.5],"Carahue":[133.3,106.4,93.0,63.0,43.4,30.0,31.0,40.3,57.0,86.8,108.0,130.2],"Carampangue":[133.3,109.2,96.1,66.0,46.5,36.0,34.1,46.5,63.0,89.9,111.0,130.2],"Caren":[223.2,184.8,167.4,129.0,96.1,78.0,77.5,93.0,114.0,158.1,189.0,220.1],"Carrera Pinto":[204.6,173.6,170.5,150.0,130.2,114.0,120.9,127.1,141.0,167.4,183.0,201.5],"Carrizal Bajo":[151.9,126.0,117.8,90.0,74.4,60.0,62.0,71.3,87.0,111.6,132.0,148.8],"Carrizalillo":[145.7,120.4,111.6,84.0,68.2,54.0,55.8,62.0,78.0,105.4,123.0,142.6],"Cartagena":[124.0,103.6,93.0,69.0,52.7,39.0,40.3,49.6,63.0,89.9,105.0,124.0],"Casablanca":[151.9,123.2,111.6,78.0,55.8,42.0,43.4,55.8,75.0,105.4,126.0,148.8],"Caserón":[170.5,142.8,133.3,105.0,86.8,69.0,71.3,83.7,102.0,130.2,150.0,170.5],"Casma":[117.8,98.0,83.7,57.0,37.2,30.0,27.9,37.2,51.0,77.5,96.0,117.8],"Castilla":[195.3,162.4,155.0,120.0,102.3,84.0,86.8,99.2,117.0,148.8,171.0,192.2],"Castro":[96.1,75.6,65.1,42.0,27.9,18.0,18.6,24.8,39.0,62.0,78.0,93.0],"Catalina":[201.5,173.6,173.6,153.0,148.8,138.0,139.5,142.6,153.0,173.6,183.0,198.4],"Catapilco":[139.5,114.8,105.4,75.0,55.8,45.0,43.4,52.7,72.0,99.2,117.0,136.4],"Catemu":[179.8,145.6,130.2,90.0,65.1,48.0,46.5,62.0,84.0,117.8,147.0,176.7],"Cauquenes":[176.7,142.8,124.0,87.0,58.9,42.0,43.4,52.7,75.0,108.5,141.0,170.5],"Central":[210.8,182.0,182.9,156.0,142.6,126.0,136.4,139.5,153.0,176.7,192.0,210.8],"Cerillos":[167.4,137.2,127.1,93.0,71.3,57.0,58.9,68.2,87.0,117.8,141.0,164.3],"Cerrillos":[207.7,179.2,182.9,153.0,139.5,126.0,130.2,139.5,150.0,176.7,189.0,207.7],"Cerritos Bayos":[207.7,179.2,182.9,159.0,151.9,135.0,139.5,148.8,159.0,179.8,189.0,204.6],"Cerro Negro":[226.3,193.2,195.3,165.0,148.8,132.0,136.4,148.8,162.0,189.1,204.0,223.2],"Chaitén":[99.2,78.4,68.2,45.0,31.0,24.0,21.7,27.9,39.0,62.0,81.0,96.1],"Chanar":[189.1,156.8,145.7,108.0,89.9,72.0,74.4,83.7,102.0,136.4,159.0,186.0],"Chanco":[136.4,112.0,102.3,72.0,49.6,39.0,37.2,46.5,66.0,93.0,114.0,136.4],"Chanquiuque":[145.7,117.6,105.4,75.0,55.8,42.0,40.3,52.7,72.0,99.2,123.0,142.6],"Chañaral":[158.1,134.4,127.1,102.0,83.7,72.0,74.4,83.7,99.0,124.0,141.0,158.1],"Chépica":[192.2,156.8,136.4,93.0,65.1,48.0,46.5,58.9,81.0,120.9,153.0,182.9],"Cherquenco":[136.4,112.0,96.1,63.0,43.4,33.0,31.0,40.3,57.0,86.8,111.0,133.3],"Chiapa":[151.9,131.6,139.5,129.0,124.0,117.0,127.1,127.1,129.0,139.5,141.0,151.9],"Chigualoco":[139.5,114.8,105.4,81.0,62.0,51.0,49.6,58.9,75.0,99.2,120.0,136.4],"Chiguayante":[142.6,117.6,102.3,72.0,49.6,39.0,37.2,49.6,66.0,96.1,117.0,139.5],"Chile Chico":[158.1,123.2,108.5,75.0,49.6,33.0,31.0,43.4,63.0,96.1,123.0,151.9],"Chillán":[186.0,151.2,130.2,87.0,58.9,42.0,43.4,52.7,78.0,114.7,150.0,179.8],"Chimbarongo":[189.1,154.0,133.3,93.0,65.1,48.0,46.5,58.9,81.0,120.9,153.0,182.9],"China":[151.9,134.4,139.5,129.0,130.2,123.0,133.3,133.3,135.0,145.7,144.0,155.0],"Cholchol":[151.9,123.2,105.4,69.0,46.5,33.0,31.0,40.3,60.0,93.0,120.0,145.7],"Chollay":[226.3,190.4,179.8,138.0,114.7,99.0,102.3,111.6,132.0,173.6,198.0,223.2],"Chonchi":[96.0,75.0,65.0,45.0,27.0,21.0,18.0,27.0,39.0,58.0,78.0,93.0],"Choros Bajos":[133.3,109.2,102.3,75.0,58.9,45.0,46.5,55.8,72.0,96.1,114.0,130.2],"Chorrillos":[158.1,134.4,136.4,114.0,105.4,93.0,96.1,102.3,111.0,130.2,141.0,158.1],"Chuquicamata":[189.1,165.2,164.3,147.0,139.5,126.0,142.6,133.3,144.0,161.2,171.0,186.0],"Cifuncho":[161.2,137.2,130.2,105.0,89.9,75.0,77.5,83.7,99.0,124.0,141.0,161.2],"Cobquecura":[130.2,106.4,96.1,69.0,49.6,36.0,37.2,46.5,63.0,93.0,108.0,130.2],"Cochrane":[133.3,106.4,93.0,66.0,46.5,36.0,31.0,40.3,57.0,83.7,105.0,130.2],"Codegua":[189.1,151.2,133.3,96.0,68.2,51.0,49.6,62.0,84.0,120.9,153.0,182.9],"Coelemu":[151.9,123.2,108.5,75.0,52.7,39.0,40.3,49.6,69.0,102.3,126.0,148.8],"Coihueco":[176.7,142.8,124.0,84.0,55.8,42.0,40.3,52.7,75.0,111.6,141.0,170.5],"Coinco":[182.9,151.2,130.2,90.0,65.1,48.0,46.5,58.9,81.0,120.9,150.0,179.8],"Colbún":[179.8,145.6,127.1,87.0,58.9,45.0,43.4,55.8,78.0,114.7,147.0,176.7],"Colina":[195.3,159.6,139.5,99.0,71.3,51.0,49.6,62.0,87.0,127.1,159.0,189.1],"Collipulli":[158.1,128.8,108.5,75.0,49.6,33.0,34.1,43.4,63.0,96.1,126.0,151.9],"Coltauco":[182.9,148.4,130.2,93.0,65.1,48.0,46.5,58.9,81.0,117.8,147.0,176.7],"Combarabala":[210.8,176.4,161.2,123.0,93.0,78.0,80.6,89.9,114.0,151.9,180.0,210.8],"Concepción":[136.4,112.0,99.2,69.0,49.6,39.0,37.2,46.5,66.0,93.0,114.0,133.3],"Concon":[133.3,109.2,99.2,72.0,52.7,42.0,40.3,49.6,66.0,93.0,111.0,130.2],"Condoriaco":[198.4,165.2,151.9,117.0,96.1,81.0,80.6,93.0,111.0,142.6,168.0,195.3],"Constitución":[136.4,112.0,102.3,72.0,52.7,42.0,40.3,49.6,69.0,96.1,114.0,133.3],"Contulmo":[133.3,109.2,93.0,63.0,43.4,30.0,31.0,40.3,57.0,86.8,108.0,130.2],"Copiapó":[195.3,162.4,158.1,123.0,105.4,87.0,89.9,102.3,120.0,151.9,171.0,192.2],"Coquimbo":[139.5,114.8,105.4,78.0,62.0,48.0,49.6,58.9,75.0,102.3,120.0,136.4],"Coronel":[133.3,109.2,96.1,69.0,46.5,36.0,37.2,46.5,63.0,89.9,111.0,130.2],"Coronel De Maule":[164.3,131.6,114.7,81.0,55.8,42.0,40.3,52.7,72.0,105.4,132.0,158.1],"Corral":[127.0,103.0,86.0,60.0,37.0,27.0,27.0,37.0,51.0,80.0,102.0,124.0],"Corral Muñoz":[167.4,140.0,130.2,102.0,83.7,75.0,74.4,80.6,93.0,124.0,141.0,164.3],"Corte Alto":[120.9,98.0,83.7,57.0,40.3,30.0,31.0,37.2,51.0,77.5,99.0,117.8],"Coyhaique":[136.4,112.0,99.2,69.0,49.6,36.0,34.1,43.4,63.0,89.9,114.0,133.3],"Cuevitas (Antofagasta)":[201.5,170.8,170.5,144.0,127.1,111.0,117.8,124.0,138.0,164.3,180.0,198.4],"Cuevitas (Atacama)":[170.5,142.8,133.3,105.0,93.0,84.0,83.7,89.9,102.0,127.1,144.0,167.4],"Cunco":[139.5,114.8,99.2,69.0,46.5,36.0,37.2,43.4,60.0,89.9,114.0,136.4],"Cuncumen":[220.1,179.2,164.3,123.0,96.1,78.0,77.5,89.9,114.0,155.0,183.0,210.8],"Curacautin":[139.5,114.8,96.1,69.0,46.5,36.0,34.1,43.4,60.0,89.9,114.0,136.4],"Curacaví":[173.6,142.8,127.1,87.0,62.0,45.0,46.5,58.9,81.0,114.7,144.0,170.5],"Curaco":[96.1,75.6,65.1,42.0,27.9,18.0,18.6,24.8,39.0,58.9,78.0,93.0],"Curanilahue":[139.5,114.8,102.3,69.0,49.6,36.0,37.2,46.5,63.0,93.0,114.0,136.4],"Curarrehue":[124.0,103.0,86.0,60.0,43.0,33.0,31.0,43.0,54.0,80.0,102.0,120.0],"Curepto":[155.0,126.0,111.6,78.0,55.8,39.0,40.3,52.7,72.0,105.4,129.0,151.9],"Curicó":[182.9,148.4,130.2,90.0,62.0,45.0,43.4,55.8,78.0,117.8,147.0,179.8],"Dalcahue":[96.1,75.6,65.1,42.0,27.9,18.0,18.6,24.8,39.0,62.0,78.0,93.0],"Diego de Almagro":[142.0,120.0,120.0,102.0,96.0,90.0,89.0,93.0,102.0,114.0,126.0,139.0],"Domeyko":[204.6,170.8,155.0,117.0,96.1,75.0,80.6,89.9,111.0,145.7,174.0,201.5],"Donihue":[179.8,148.4,130.2,90.0,65.1,51.0,49.6,58.9,81.0,117.8,147.0,176.7],"El Canelillo":[127.1,103.6,96.1,69.0,52.7,39.0,40.3,49.6,63.0,89.9,108.0,124.0],"El Canelo":[127.1,106.4,96.1,69.0,52.7,39.0,40.3,49.6,63.0,89.9,108.0,127.1],"El Carmen":[182.9,145.6,124.0,84.0,55.8,39.0,37.2,49.6,72.0,108.5,144.0,173.6],"El Chanar":[217.0,179.2,167.4,135.0,105.4,90.0,93.0,105.4,123.0,158.1,186.0,217.0],"El Cobre":[167.4,142.8,139.5,114.0,96.1,84.0,86.8,93.0,108.0,133.3,147.0,167.4],"El Corral":[213.9,182.0,170.5,138.0,114.7,93.0,96.1,105.4,126.0,161.2,186.0,210.8],"El Melon":[158.1,128.8,114.7,84.0,62.0,48.0,46.5,58.9,78.0,108.5,132.0,155.0],"El Monte":[176.7,145.6,130.2,90.0,65.1,48.0,46.5,58.9,81.0,117.8,144.0,173.6],"El Penon":[161.2,134.4,124.0,90.0,71.3,57.0,58.9,68.2,87.0,114.7,138.0,158.1],"El Quisco":[124.0,103.6,93.0,69.0,52.7,39.0,40.3,49.6,63.0,86.8,105.0,124.0],"El Salvador":[198.4,170.8,167.4,150.0,136.4,123.0,127.1,133.3,144.0,167.4,180.0,198.4],"El Tabo":[124.0,103.6,93.0,69.0,52.7,39.0,40.3,49.6,63.0,86.8,105.0,120.9],"El Tamba":[201.5,168.0,155.0,117.0,89.9,75.0,74.4,86.8,108.0,145.7,171.0,198.4],"El Ternerito":[173.6,145.6,136.4,111.0,96.1,90.0,89.9,89.9,105.0,133.3,150.0,170.5],"El Toro":[223.2,187.6,179.8,141.0,114.7,99.0,102.3,114.7,132.0,170.5,195.0,220.1],"El Transito":[238.7,196.0,189.1,147.0,117.8,102.0,102.3,114.7,138.0,176.7,207.0,235.6],"El Yeco":[127.1,106.4,96.1,69.0,52.7,39.0,40.3,49.6,66.0,89.9,108.0,127.1],"Empedrado":[170.5,140.0,124.0,84.0,58.9,45.0,43.4,55.8,75.0,111.6,138.0,167.4],"Ercilla":[151.9,123.2,105.4,72.0,46.5,33.0,31.0,43.4,63.0,93.0,120.0,148.8],"Espantajos":[142.6,120.4,111.6,87.0,68.2,57.0,58.9,68.2,81.0,105.4,123.0,139.5],"Esperanza":[158.1,128.8,111.6,72.0,49.6,33.0,34.1,43.4,63.0,96.1,126.0,155.0],"Esquina Borracha":[189.1,151.2,133.3,93.0,65.1,48.0,46.5,58.9,81.0,117.8,150.0,179.8],"Est. Villa Alegre":[195.3,156.8,136.4,93.0,65.1,45.0,43.4,55.8,78.0,117.8,153.0,186.0],"Estación Agua Verde":[201.5,173.6,173.6,147.0,136.4,123.0,127.1,133.3,147.0,170.5,183.0,201.5],"Ex Oficina Santa Luisa":[189.1,162.4,161.2,141.0,130.2,117.0,120.9,127.1,135.0,161.2,174.0,189.1],"Florida":[158.1,128.8,111.6,78.0,55.8,39.0,37.2,49.6,69.0,102.3,126.0,151.9],"Freire":[145.7,117.6,99.2,66.0,43.4,30.0,31.0,40.3,57.0,89.9,117.0,142.6],"Freirina":[155.0,128.8,120.9,90.0,71.3,57.0,58.9,68.2,84.0,111.6,132.0,151.9],"Fresia":[114.7,92.4,80.6,54.0,37.2,27.0,27.9,34.1,48.0,74.4,93.0,111.6],"Frutillar":[117.8,98.0,83.7,57.0,37.2,30.0,27.9,37.2,51.0,74.4,96.0,114.7],"Futaleufú":[111.0,89.0,77.0,51.0,34.0,27.0,21.0,31.0,45.0,68.0,90.0,108.0],"Futrono":[117.8,95.2,80.6,54.0,37.2,30.0,27.9,37.2,48.0,74.4,93.0,114.7],"Galvarino":[148.8,120.4,105.4,69.0,46.5,30.0,31.0,40.3,60.0,93.0,120.0,145.7],"Gorbea":[139.5,114.8,96.1,66.0,40.3,27.0,27.9,37.2,57.0,86.8,114.0,136.4],"Graneros":[182.9,148.4,130.2,93.0,65.1,51.0,49.6,58.9,81.0,117.8,147.0,176.7],"Gualpin":[124.0,100.8,86.8,60.0,40.3,30.0,31.0,37.2,54.0,80.6,102.0,120.9],"Guanta":[232.5,193.2,179.8,138.0,114.7,105.0,102.3,108.5,129.0,170.5,195.0,223.2],"Guaquen":[133.3,109.2,102.3,75.0,55.8,45.0,43.4,52.7,69.0,93.0,114.0,130.2],"Guatulame":[210.8,173.6,161.2,117.0,89.9,72.0,74.4,83.7,111.0,148.8,180.0,207.7],"Higuerita":[217.0,184.8,176.7,141.0,124.0,105.0,111.6,120.9,138.0,170.5,192.0,217.0],"Hijuelas":[176.7,142.8,127.1,90.0,65.1,48.0,46.5,58.9,81.0,114.7,144.0,170.5],"Hualañé":[176.7,142.8,127.1,87.0,62.0,45.0,43.4,55.8,78.0,114.7,144.0,173.6],"Hualpencillo":[133.3,109.2,99.2,69.0,49.6,36.0,37.2,46.5,66.0,93.0,111.0,133.3],"Hualqui":[148.8,120.4,105.4,72.0,49.6,36.0,37.2,46.5,66.0,99.2,123.0,145.7],"Huara":[195.3,165.2,170.5,141.0,127.1,114.0,114.7,130.2,141.0,167.4,177.0,195.3],"Huasco":[148.8,123.2,114.7,87.0,68.2,54.0,55.8,65.1,81.0,108.5,126.0,145.7],"Huentelauquen":[139.5,117.6,108.5,81.0,65.1,51.0,52.7,58.9,75.0,102.3,120.0,136.4],"Huepil":[164.3,134.4,114.7,78.0,52.7,39.0,37.2,46.5,66.0,102.3,132.0,158.1],"Huiscapi":[139.5,112.0,96.1,66.0,43.4,33.0,31.0,40.3,57.0,86.8,111.0,136.4],"Humberstone":[198.4,170.8,170.5,144.0,127.1,114.0,117.8,130.2,144.0,167.4,177.0,198.4],"Iglesia Colorado":[220.1,184.8,179.8,153.0,127.1,114.0,114.7,130.2,147.0,176.7,198.0,220.1],"Illapel":[179.8,148.4,136.4,105.0,77.5,66.0,65.1,74.4,96.0,130.2,153.0,176.7],"Iloca":[136.4,114.8,102.3,72.0,52.7,42.0,40.3,49.6,69.0,96.1,114.0,136.4],"Imilac":[161.2,140.0,139.5,120.0,114.7,102.0,105.4,108.5,120.0,136.4,147.0,161.2],"Inca De Oro":[207.7,176.4,179.8,153.0,139.5,123.0,127.1,136.4,150.0,176.7,189.0,207.7],"Incoguosi":[176.7,145.6,133.3,102.0,80.6,63.0,65.1,77.5,93.0,127.1,150.0,173.6],"Inés Chica":[179.8,156.8,158.1,135.0,127.1,114.0,117.8,120.9,132.0,151.9,162.0,179.8],"Iquique":[155.0,128.8,124.0,99.0,83.7,72.0,74.4,80.6,96.0,120.9,135.0,151.9],"Isla De Maipo":[182.9,148.4,130.2,93.0,65.1,48.0,46.5,58.9,84.0,117.8,150.0,176.7],"Isla de Pascua":[221.0,197.0,170.0,132.0,97.0,74.0,79.0,106.0,149.0,163.0,185.0,217.0],"Isla Negra":[124.0,103.6,96.1,69.0,52.7,39.0,40.3,49.6,63.0,86.8,105.0,124.0],"Jose Manuel Balmaceda":[189.1,165.2,167.4,147.0,142.6,132.0,133.3,136.4,147.0,167.4,174.0,189.1],"La Calera":[161.2,131.6,117.8,84.0,62.0,45.0,43.4,55.8,75.0,108.5,132.0,158.1],"La Campana":[223.2,187.6,173.6,138.0,111.6,93.0,96.1,105.4,129.0,167.4,195.0,220.1],"La Compania":[182.9,148.4,133.3,93.0,65.1,51.0,49.6,62.0,84.0,120.9,150.0,179.8],"La Estrella":[170.5,137.2,124.0,87.0,62.0,51.0,49.6,58.9,78.0,111.6,138.0,164.3],"La Guardia":[195.3,165.2,155.0,123.0,108.5,102.0,99.2,105.4,120.0,148.8,168.0,192.2],"La Higuera":[133.3,109.2,102.3,75.0,58.9,45.0,46.5,55.8,72.0,96.1,114.0,130.2],"La Ligua":[139.5,114.8,102.3,75.0,55.8,42.0,43.4,52.7,69.0,96.1,117.0,136.4],"La Negra":[182.9,154.0,151.9,123.0,111.6,96.0,96.1,108.5,123.0,145.7,159.0,179.8],"La Pintana":[179.8,145.6,130.2,90.0,65.1,48.0,46.5,58.9,81.0,117.8,147.0,176.7],"La Rioja":[192.2,165.2,164.3,141.0,127.1,111.0,117.8,124.0,135.0,161.2,174.0,192.2],"La Serena":[142.6,117.6,108.5,81.0,65.1,51.0,52.7,62.0,78.0,105.4,123.0,142.6],"La Union":[124.0,100.8,86.8,60.0,40.3,30.0,31.0,37.2,54.0,80.6,99.0,120.9],"Lacaile":[210.8,182.0,182.9,153.0,142.6,126.0,133.3,142.6,153.0,179.8,192.0,210.8],"Lago Rancho":[117.8,95.2,80.6,54.0,37.2,27.0,27.9,34.1,48.0,74.4,96.0,114.7],"Lago Verde":[133.3,109.2,96.1,66.0,46.5,36.0,34.1,43.4,60.0,86.8,108.0,130.2],"Laguna Blanca":[117.8,95.2,83.7,57.0,40.3,27.0,27.9,34.1,51.0,74.4,93.0,114.7],"Lagunas":[195.3,168.0,167.4,144.0,124.0,108.0,117.8,127.1,138.0,164.3,180.0,195.3],"Laja":[167.4,137.2,117.8,78.0,52.7,36.0,37.2,46.5,69.0,105.4,135.0,164.3],"Lampa":[189.1,151.2,133.3,93.0,65.1,48.0,46.5,58.9,84.0,124.0,153.0,182.9],"Lanco":[136.4,112.0,96.1,63.0,40.3,30.0,31.0,40.3,57.0,86.8,111.0,133.3],"Las Cabras":[173.6,140.0,124.0,90.0,65.1,51.0,49.6,62.0,81.0,114.7,141.0,167.4],"Las Cruces":[124.0,103.6,93.0,69.0,52.7,39.0,40.3,49.6,63.0,86.8,105.0,120.9],"Las Hortencias":[139.5,114.8,96.1,66.0,43.4,33.0,31.0,40.3,57.0,86.8,114.0,136.4],"Las Minas Del Prado":[173.6,140.0,124.0,87.0,58.9,48.0,46.5,55.8,75.0,111.6,141.0,167.4],"Las Ramadas":[217.0,179.2,164.3,126.0,96.1,84.0,86.8,93.0,114.0,155.0,180.0,210.8],"Latorre":[198.4,170.8,170.5,144.0,130.2,114.0,114.7,127.1,141.0,164.3,177.0,198.4],"Lautaro":[145.7,117.6,102.3,69.0,43.4,33.0,34.1,43.4,60.0,93.0,117.0,142.6],"Lebu":[127.1,106.4,96.1,69.0,49.6,39.0,40.3,46.5,63.0,89.9,105.0,127.1],"Lican Ray":[127.1,103.6,89.9,60.0,40.3,33.0,31.0,37.2,54.0,80.6,105.0,124.0],"Licantén":[145.7,120.4,108.5,78.0,55.8,42.0,40.3,52.7,72.0,99.2,123.0,142.6],"Limache":[158.1,128.8,114.7,81.0,58.9,45.0,43.4,55.8,78.0,108.5,132.0,155.0],"Linares":[189.1,151.2,133.3,90.0,62.0,45.0,43.4,52.7,78.0,117.8,150.0,182.9],"Litueche":[161.2,131.6,117.8,84.0,62.0,48.0,46.5,55.8,75.0,105.4,132.0,155.0],"Llanos":[220.1,187.6,186.0,156.0,139.5,123.0,127.1,139.5,153.0,179.8,195.0,217.0],"Llanquihue":[117.8,95.2,83.7,57.0,37.2,27.0,27.9,37.2,48.0,74.4,96.0,114.7],"Llay-Llay":[186.0,151.2,133.3,93.0,65.1,48.0,46.5,58.9,81.0,117.8,150.0,179.8],"Loanco":[127.1,106.4,96.1,69.0,49.6,39.0,40.3,49.6,63.0,89.9,108.0,127.1],"Lolol":[173.6,140.0,124.0,84.0,58.9,45.0,43.4,55.8,78.0,111.6,141.0,167.4],"Loncoche":[136.4,112.0,93.0,63.0,37.2,27.0,24.8,34.1,54.0,83.7,111.0,133.3],"Loncopangue":[145.7,117.6,102.3,72.0,49.6,36.0,37.2,49.6,63.0,93.0,117.0,142.6],"Longaví":[189.1,154.0,133.3,90.0,62.0,45.0,43.4,55.8,78.0,117.8,150.0,182.9],"Longmilla":[173.6,145.6,136.4,102.0,83.7,66.0,68.2,80.6,99.0,130.2,150.0,173.6],"Lonquimay":[133.3,106.4,89.9,60.0,37.2,27.0,27.9,34.1,51.0,80.6,105.0,127.1],"Lontue":[192.2,154.0,133.3,93.0,65.1,45.0,43.4,55.8,81.0,117.8,153.0,182.9],"Los Álamos":[142.6,114.8,102.3,72.0,52.7,39.0,40.3,49.6,66.0,96.1,117.0,139.5],"Los Andes":[189.1,156.8,139.5,99.0,71.3,54.0,52.7,65.1,90.0,127.1,156.0,186.0],"Los Ángeles":[167.4,134.4,117.8,78.0,52.7,39.0,37.2,46.5,69.0,102.3,132.0,161.2],"Los Caserones":[167.4,140.0,133.3,108.0,93.0,87.0,86.8,89.9,102.0,127.1,144.0,164.3],"Los Chacayes":[201.5,168.0,161.2,132.0,117.8,114.0,111.6,114.7,126.0,158.1,174.0,198.4],"Los Cuartitos":[158.1,131.6,124.0,102.0,83.7,81.0,80.6,83.7,96.0,120.9,135.0,155.0],"Los Lagos":[133.3,109.2,93.0,60.0,40.3,30.0,27.9,37.2,54.0,83.7,105.0,127.1],"Los Laureles":[142.6,117.6,99.2,69.0,43.4,33.0,34.1,43.4,60.0,89.9,114.0,139.5],"Los Loros":[229.4,196.0,189.1,150.0,133.3,114.0,117.8,133.3,150.0,182.9,204.0,229.4],"Los Muermos":[108.5,89.6,77.5,54.0,37.2,27.0,27.9,34.1,48.0,71.3,90.0,108.5],"Los Niches":[186.0,154.0,136.4,93.0,68.2,51.0,49.6,62.0,84.0,120.9,153.0,182.9],"Los Pellines":[117.8,95.2,83.7,57.0,37.2,30.0,27.9,37.2,51.0,74.4,96.0,114.7],"Los Realitos":[139.5,117.6,111.6,90.0,80.6,72.0,74.4,77.5,87.0,105.4,120.0,136.4],"Los Sauces":[148.8,120.4,102.3,69.0,43.4,33.0,31.0,43.4,63.0,96.1,123.0,145.7],"Los Vientos":[204.6,176.4,182.9,153.0,142.6,126.0,133.3,139.5,153.0,173.6,186.0,201.5],"Los Vilos":[130.2,109.2,102.3,78.0,58.9,48.0,49.6,55.8,72.0,93.0,111.0,130.2],"Lota":[133.3,109.2,96.1,66.0,46.5,36.0,37.2,46.5,63.0,89.9,111.0,133.3],"Lumaco":[148.8,120.4,105.4,72.0,46.5,33.0,34.1,43.4,63.0,93.0,120.0,145.7],"Lynch":[201.5,173.6,173.6,147.0,133.3,120.0,120.9,130.2,144.0,170.5,183.0,201.5],"Machali":[182.9,151.2,133.3,93.0,68.2,51.0,52.7,62.0,84.0,120.9,150.0,179.8],"Mafil":[133.3,109.2,93.0,60.0,40.3,30.0,31.0,40.3,57.0,83.7,108.0,133.3],"Maipo":[179.8,148.4,130.2,90.0,65.1,48.0,46.5,58.9,84.0,117.8,150.0,176.7],"Maitencillo (Coquimbo)":[139.5,114.8,108.5,81.0,65.1,51.0,52.7,58.9,75.0,99.2,117.0,136.4],"Maitencillo (Valparaíso)":[130.2,106.4,99.2,72.0,55.8,42.0,43.4,52.7,66.0,93.0,111.0,127.1],"Malalcahuello":[133.3,109.2,96.1,69.0,46.5,39.0,37.2,46.5,60.0,86.8,108.0,130.2],"Malalhue":[133.3,106.4,89.9,60.0,37.2,27.0,27.9,37.2,54.0,83.7,108.0,130.2],"Malloa":[192.2,154.0,136.4,96.0,65.1,48.0,46.5,58.9,81.0,120.9,153.0,186.0],"Mamina":[179.8,156.8,161.2,144.0,142.6,132.0,139.5,139.5,147.0,164.3,168.0,179.8],"Marchihue":[173.6,140.0,127.1,90.0,65.1,51.0,49.6,58.9,81.0,114.7,144.0,167.4],"María Elena":[201.5,173.6,170.5,144.0,136.4,117.0,127.1,133.3,147.0,170.5,183.0,198.4],"María Pinto":[182.9,148.4,130.2,90.0,65.1,48.0,46.5,58.9,81.0,117.8,147.0,176.7],"Mariquina":[133.3,106.4,93.0,63.0,40.3,30.0,27.9,37.2,54.0,83.7,108.0,130.2],"Matancilas":[204.6,168.0,155.0,120.0,93.0,84.0,80.6,93.0,111.0,148.8,174.0,201.5],"Matancillo":[176.7,148.4,139.5,117.0,99.2,90.0,86.8,96.1,108.0,136.4,153.0,176.7],"Maule":[198.4,159.6,139.5,96.0,65.1,48.0,46.5,58.9,81.0,120.9,156.0,189.1],"Maullín":[105.4,86.8,74.4,48.0,31.0,21.0,21.7,31.0,45.0,68.2,87.0,105.4],"Mejillones":[155.0,131.6,130.2,108.0,93.0,84.0,86.8,93.0,102.0,124.0,138.0,155.0],"Melipeuco":[136.4,109.2,96.1,66.0,46.5,36.0,34.1,46.5,57.0,86.8,111.0,130.2],"Melipilla":[170.5,140.0,124.0,87.0,65.1,48.0,46.5,58.9,81.0,114.7,141.0,167.4],"Milipueco":[133.3,112.0,96.1,69.0,46.5,39.0,37.2,46.5,57.0,86.8,108.0,130.2],"Minico":[161.2,131.6,111.6,75.0,49.6,36.0,34.1,43.4,66.0,99.2,129.0,155.0],"Mirasol":[127.1,103.6,96.1,69.0,52.7,39.0,40.3,49.6,66.0,89.9,108.0,124.0],"Molina":[192.2,154.0,136.4,93.0,65.1,45.0,43.4,55.8,81.0,120.9,153.0,186.0],"Monte Grande":[226.3,187.6,173.6,132.0,99.2,84.0,80.6,93.0,117.0,161.2,189.0,223.2],"Monte Patria":[207.7,170.8,155.0,117.0,86.8,72.0,71.3,83.7,108.0,145.7,177.0,204.6],"Monturaqui":[148.8,128.8,133.3,117.0,111.6,99.0,102.3,108.5,114.0,130.2,135.0,148.8],"Mulchen":[161.2,128.8,108.5,72.0,46.5,33.0,34.1,43.4,63.0,96.1,126.0,155.0],"Mulcolpue":[108.5,86.8,74.4,51.0,34.1,27.0,24.8,31.0,45.0,68.2,87.0,105.4],"Nacimiento":[167.4,134.4,114.7,78.0,49.6,36.0,34.1,46.5,69.0,102.3,132.0,161.2],"Nancagua":[189.1,154.0,133.3,93.0,65.1,48.0,46.5,58.9,81.0,120.9,153.0,182.9],"Negreiros":[192.2,165.2,164.3,138.0,120.9,105.0,111.6,120.9,135.0,161.2,174.0,189.1],"Negrete":[176.7,140.0,120.9,81.0,55.8,36.0,37.2,46.5,69.0,102.3,135.0,167.4],"Nehuentue":[124.0,100.8,89.9,63.0,46.5,36.0,37.2,43.4,57.0,83.7,102.0,120.9],"Neurara":[148.8,128.8,130.2,114.0,108.5,99.0,102.3,105.4,114.0,127.1,135.0,148.8],"Ninhue":[179.8,142.8,127.1,87.0,58.9,42.0,40.3,52.7,75.0,111.6,141.0,173.6],"Nogales":[158.1,128.8,114.7,84.0,62.0,45.0,46.5,55.8,75.0,108.5,132.0,155.0],"Nos":[179.8,145.6,130.2,90.0,65.1,48.0,46.5,58.9,81.0,117.8,147.0,176.7],"Nueva Imperial":[145.7,117.6,102.3,66.0,43.4,33.0,31.0,40.3,60.0,89.9,117.0,142.6],"Nuevo Juncal":[182.9,156.8,158.1,138.0,130.2,117.0,120.9,124.0,135.0,155.0,165.0,182.9],"Ñiquén":[182.9,145.6,127.1,87.0,58.9,45.0,43.4,55.8,75.0,114.7,144.0,176.7],"Oficina Alemania":[201.5,173.6,170.5,147.0,145.7,135.0,136.4,139.5,150.0,173.6,183.0,201.5],"Oficina Angela":[182.9,156.8,155.0,132.0,114.7,99.0,102.3,114.7,126.0,155.0,168.0,182.9],"Oficina Anita":[213.9,184.8,186.0,159.0,145.7,126.0,133.3,142.6,156.0,179.8,195.0,210.8],"Oficina Ballena":[201.5,173.6,173.6,153.0,151.9,141.0,142.6,145.7,156.0,176.7,186.0,201.5],"Oficina Chile":[198.4,173.6,170.5,153.0,151.9,141.0,142.6,142.6,153.0,176.7,183.0,201.5],"Oficina Perseverencia":[220.1,187.6,192.2,162.0,155.0,138.0,145.7,155.0,165.0,189.1,201.0,217.0],"Oficina Salinitas":[195.3,168.0,167.4,147.0,142.6,129.0,130.2,133.3,144.0,167.4,177.0,195.3],"Oficina San Martin":[217.0,184.8,182.9,159.0,145.7,129.0,136.4,145.7,156.0,179.8,195.0,213.9],"Ojeda":[182.9,156.8,155.0,129.0,117.8,102.0,108.5,114.7,129.0,151.9,165.0,179.8],"Olivar":[186.0,151.2,136.4,96.0,68.2,54.0,52.7,62.0,84.0,124.0,153.0,182.9],"Ollague":[139.5,123.2,127.1,114.0,108.5,102.0,105.4,105.4,111.0,124.0,129.0,139.5],"Olmué":[164.3,134.4,120.9,87.0,62.0,45.0,46.5,58.9,78.0,111.6,138.0,164.3],"Osorno":[124.0,100.8,86.8,57.0,37.2,27.0,27.9,37.2,51.0,80.6,102.0,120.9],"Ovalle":[189.1,156.8,142.6,105.0,83.7,66.0,65.1,77.5,99.0,133.3,159.0,186.0],"Pabellón":[217.0,182.0,179.8,141.0,127.1,108.0,111.6,127.1,141.0,170.5,192.0,217.0],"Pachingo":[148.8,123.2,114.7,84.0,68.2,54.0,55.8,62.0,78.0,105.4,126.0,145.7],"Padre Hurtado":[179.8,145.6,130.2,90.0,65.1,48.0,46.5,58.9,81.0,117.8,147.0,176.7],"Padre Las Casas":[142.6,114.8,99.2,66.0,43.4,33.0,34.1,40.3,60.0,89.9,114.0,139.5],"Paihuano":[213.9,176.4,164.3,126.0,99.2,87.0,86.8,99.2,117.0,155.0,183.0,210.8],"Pailahueque":[151.9,123.2,105.4,69.0,46.5,33.0,31.0,40.3,60.0,93.0,120.0,145.7],"Paillaco":[127.1,103.6,89.9,63.0,40.3,30.0,31.0,37.2,54.0,80.6,102.0,124.0],"Paine":[192.2,156.8,136.4,96.0,68.2,51.0,49.6,49.6,84.0,124.0,153.0,186.0],"Paipote":[204.6,173.6,167.4,132.0,111.6,93.0,96.1,111.6,129.0,161.2,180.0,204.6],"Palca":[111.6,98.0,102.3,93.0,93.0,84.0,93.0,89.9,93.0,102.3,105.0,111.6],"Palena":[124.0,98.0,80.6,54.0,31.0,21.0,21.7,27.9,48.0,74.4,96.0,120.9],"Palestina":[220.1,187.6,186.0,159.0,142.6,123.0,130.2,139.5,153.0,182.9,195.0,217.0],"Palmilla":[186.0,148.4,130.2,93.0,65.1,51.0,49.6,58.9,84.0,120.9,150.0,176.7],"Pama":[207.7,170.8,158.1,123.0,93.0,78.0,80.6,89.9,114.0,148.8,180.0,207.7],"Pampa":[164.3,140.0,136.4,111.0,96.1,87.0,86.8,93.0,108.0,130.2,147.0,164.3],"Pampa Anita":[195.3,168.0,173.6,150.0,142.6,129.0,133.3,136.4,147.0,170.5,180.0,195.3],"Pampa Ossa":[151.9,131.6,133.3,114.0,111.6,99.0,105.4,108.5,117.0,133.3,138.0,151.9],"Pan de Azúcar":[161.2,134.4,130.2,102.0,86.8,78.0,77.5,83.7,99.0,124.0,141.0,158.1],"Panguecillo":[210.8,176.4,161.2,123.0,93.0,78.0,80.6,86.8,111.0,148.8,180.0,207.7],"Panguipuilli":[130.2,106.4,89.9,60.0,40.3,27.0,27.9,37.2,51.0,80.6,105.0,127.1],"Panimavida":[186.0,148.4,130.2,87.0,62.0,45.0,43.4,55.8,78.0,114.7,147.0,179.8],"Panquehue":[186.0,151.2,136.4,96.0,68.2,51.0,52.7,62.0,87.0,124.0,153.0,179.8],"Papudo":[130.2,109.2,99.2,72.0,55.8,42.0,43.4,52.7,69.0,93.0,108.0,127.1],"Paradero Barazarte":[204.6,173.6,173.6,144.0,130.2,114.0,117.8,127.1,141.0,164.3,180.0,201.5],"Paradero El Desierto":[217.0,184.8,182.9,156.0,139.5,120.0,127.1,136.4,150.0,176.7,192.0,213.9],"Paredones":[142.6,117.6,105.4,75.0,52.7,39.0,37.2,49.6,69.0,99.2,120.0,142.6],"Parga":[111.6,89.6,77.5,51.0,34.1,24.0,24.8,34.1,48.0,71.3,93.0,108.5],"Parral":[192.2,154.0,133.3,93.0,62.0,45.0,43.4,55.8,78.0,117.8,150.0,182.9],"Patrerillo":[173.6,145.6,136.4,108.0,93.0,84.0,83.7,89.9,102.0,130.2,150.0,170.5],"Pedegua":[167.4,137.2,127.1,90.0,68.2,54.0,52.7,65.1,84.0,114.7,141.0,164.3],"Pedernales":[158.1,137.2,133.3,114.0,105.4,96.0,99.2,99.2,111.0,130.2,141.0,158.1],"Pedro de Valdivia":[198.4,173.6,173.6,147.0,133.3,120.0,124.0,133.3,147.0,170.5,183.0,198.4],"Pehuen":[136.4,112.0,99.2,69.0,52.7,39.0,40.3,49.6,66.0,93.0,111.0,133.3],"Peine":[192.2,165.2,167.4,144.0,139.5,126.0,130.2,136.4,150.0,167.4,177.0,189.1],"Pelarco":[192.2,154.0,136.4,93.0,65.1,45.0,43.4,55.8,81.0,120.9,153.0,186.0],"Pelequen":[195.3,156.8,139.5,96.0,68.2,51.0,49.6,58.9,84.0,120.9,156.0,186.0],"Pelluhue":[139.0,114.0,102.0,72.0,52.0,39.0,37.0,46.0,66.0,96.0,117.0,136.0],"Pemuco":[179.8,142.8,124.0,84.0,55.8,39.0,37.2,49.6,72.0,108.5,141.0,170.5],"Pencahue":[186.0,151.2,133.3,93.0,65.1,48.0,46.5,58.9,81.0,120.9,150.0,179.8],"Penco":[133.3,109.2,99.2,72.0,52.7,39.0,40.3,49.6,66.0,93.0,114.0,133.3],"Peñaflor":[179.8,145.6,130.2,90.0,65.1,48.0,46.5,58.9,81.0,117.8,147.0,173.6],"Peralillo":[179.8,145.6,130.2,90.0,65.1,51.0,49.6,62.0,81.0,117.8,147.0,173.6],"Perquenco":[145.7,117.6,102.3,69.0,46.5,36.0,34.1,43.4,60.0,93.0,117.0,142.6],"Petorca":[189.1,156.8,142.6,105.0,80.6,66.0,65.1,74.4,96.0,133.3,156.0,186.0],"Petrohue":[105.4,86.8,74.4,51.0,34.1,27.0,27.9,34.1,45.0,68.2,87.0,102.3],"Peulla":[111.6,92.4,77.5,54.0,37.2,27.0,24.8,34.1,45.0,71.3,90.0,108.5],"Peumo":[186.0,151.2,133.3,93.0,68.2,51.0,49.6,62.0,84.0,120.9,150.0,179.8],"Pica":[223.2,193.2,195.3,171.0,158.1,141.0,151.9,158.1,168.0,192.2,207.0,220.1],"Pichidegua":[179.8,148.4,130.2,93.0,68.2,51.0,49.6,62.0,84.0,117.8,147.0,176.7],"Pichilemu":[130.2,109.2,99.2,72.0,52.7,39.0,40.3,49.6,66.0,93.0,111.0,130.2],"Pillanlelbun":[145.7,117.6,102.3,69.0,43.4,33.0,34.1,43.4,60.0,89.9,117.0,139.5],"Pintacura":[179.8,148.4,139.5,102.0,80.6,66.0,68.2,77.5,99.0,130.2,153.0,176.7],"Pintados":[201.5,173.6,176.7,150.0,133.3,117.0,124.0,133.3,147.0,173.6,186.0,198.4],"Pinto":[179.8,145.6,124.0,84.0,58.9,42.0,40.3,52.7,75.0,111.6,141.0,173.6],"Pirehueico":[105.4,86.8,74.4,51.0,37.2,30.0,31.0,37.2,48.0,71.3,87.0,102.3],"Pirque":[189.1,154.0,136.4,93.0,68.2,48.0,49.6,62.0,84.0,124.0,153.0,182.9],"Pisagua":[170.5,145.6,139.5,114.0,102.3,90.0,89.9,96.1,111.0,136.4,150.0,167.4],"Pitrufquen":[145.7,117.6,99.2,69.0,43.4,30.0,31.0,40.3,57.0,89.9,117.0,139.5],"Piuquenes":[136.4,112.0,105.4,84.0,68.2,63.0,62.0,68.2,78.0,99.2,114.0,133.3],"Placilla":[139.5,114.8,105.4,75.0,55.8,42.0,43.4,52.7,69.0,96.1,117.0,139.5],"Placilla de Caracoles":[189.1,162.4,167.4,147.0,139.5,126.0,133.3,136.4,144.0,164.3,171.0,186.0],"Planta Aconcahua":[217.0,187.6,192.2,165.0,155.0,138.0,148.8,151.9,165.0,189.1,201.0,217.0],"Pocillas":[192.2,151.2,133.3,93.0,62.0,45.0,43.4,55.8,78.0,114.7,150.0,179.8],"Polcura":[155.0,128.8,108.5,78.0,52.7,39.0,40.3,49.6,66.0,99.2,126.0,151.9],"Pomaire":[173.6,142.8,127.1,90.0,65.1,51.0,49.6,62.0,81.0,117.8,144.0,170.5],"Poposo":[170.5,142.8,136.4,108.0,93.0,81.0,80.6,89.9,105.0,133.3,150.0,167.4],"Port De Cantarito":[130.2,109.2,105.4,87.0,77.5,69.0,71.3,74.4,84.0,99.2,114.0,127.1],"Portezuelo":[176.7,145.6,124.0,84.0,58.9,42.0,40.3,49.6,72.0,111.6,141.0,170.5],"Porvenir":[108.5,89.6,77.5,51.0,34.1,24.0,21.7,31.0,45.0,68.2,90.0,108.5],"Potrerillos":[179.8,154.0,155.0,129.0,120.9,105.0,111.6,117.8,129.0,148.8,162.0,176.7],"Pozo Almonte":[195.3,168.0,170.5,144.0,127.1,111.0,117.8,130.2,141.0,167.4,177.0,195.3],"Primavera":[120.9,98.0,86.8,60.0,40.3,27.0,24.8,34.1,48.0,74.4,99.0,120.9],"Pua":[148.8,120.4,102.3,69.0,46.5,36.0,34.1,43.4,63.0,93.0,120.0,142.6],"Puauiro de Nunez":[220.1,187.6,192.2,168.0,151.9,135.0,145.7,151.9,162.0,189.1,201.0,217.0],"Puchuncaví":[133.3,109.2,99.2,72.0,55.8,42.0,40.3,52.7,69.0,93.0,114.0,130.2],"Pucon":[130.2,109.2,96.1,75.0,52.7,45.0,43.4,52.7,60.0,86.8,108.0,130.2],"Pueblo Hundido":[204.6,176.4,173.6,147.0,133.3,117.0,120.9,133.3,147.0,173.6,186.0,204.6],"Puente Alto":[186.0,151.2,133.3,93.0,65.1,48.0,46.5,58.9,84.0,120.9,153.0,182.9],"Puerto Aisén":[114.7,95.2,83.7,60.0,43.4,36.0,31.0,40.3,54.0,77.5,96.0,111.6],"Puerto Aldea":[136.4,114.8,105.4,78.0,62.0,48.0,49.6,58.9,72.0,99.2,117.0,136.4],"Puerto Chacabuco":[117.8,98.0,86.8,60.0,43.4,33.0,31.0,40.3,54.0,80.6,99.0,114.7],"Puerto Cisnes":[117.8,95.2,83.7,60.0,43.4,36.0,34.1,43.4,54.0,77.5,96.0,114.7],"Puerto Flamenco":[158.1,134.4,127.1,102.0,83.7,72.0,74.4,80.6,99.0,124.0,141.0,158.1],"Puerto Ingeniero Ibáñez":[145.7,117.6,102.3,72.0,49.6,36.0,34.1,43.4,63.0,93.0,117.0,142.6],"Puerto Montt":[117.8,95.2,80.6,57.0,37.2,27.0,27.9,34.1,48.0,74.4,93.0,114.7],"Puerto Natales":[114.7,92.4,83.7,60.0,43.4,27.0,24.8,37.2,51.0,74.4,93.0,111.6],"Puerto Octay":[117.8,95.2,83.7,57.0,40.3,30.0,27.9,37.2,51.0,74.4,96.0,114.7],"Puerto Puyuguapi":[120.9,100.8,86.8,63.0,43.4,36.0,34.1,43.4,57.0,80.6,99.0,117.8],"Puerto Rio Tranquilo":[130.2,103.6,93.0,66.0,46.5,36.0,34.1,43.4,57.0,83.7,105.0,127.1],"Puerto Saavedra":[124.0,100.8,89.9,63.0,43.4,33.0,34.1,43.4,57.0,83.7,102.0,124.0],"Puerto Varas":[117.8,95.2,83.7,54.0,37.2,27.0,27.9,34.1,48.0,74.4,96.0,114.7],"Puerto Williams":[86.8,70.0,68.2,51.0,40.3,33.0,31.0,37.2,45.0,62.0,72.0,83.7],"Pumanque":[164.3,134.4,117.8,84.0,58.9,42.0,40.3,52.7,75.0,108.5,135.0,161.2],"Punitaqui":[186.0,154.0,139.5,102.0,77.5,63.0,65.1,74.4,96.0,130.2,156.0,182.9],"Punta Arenas":[111.6,89.6,80.6,54.0,1.2,27.0,0.8,1.1,48.0,71.3,90.0,108.5],"Punta De Díaz":[198.4,165.2,155.0,117.0,99.2,84.0,86.8,96.1,117.0,148.8,171.0,195.3],"Puntillas":[192.2,165.2,164.3,144.0,130.2,117.0,124.0,130.2,141.0,164.3,174.0,189.1],"Puquios":[229.4,193.2,195.3,162.0,148.8,135.0,139.5,151.9,162.0,189.1,207.0,226.3],"Puren":[139.5,114.8,99.2,66.0,43.4,30.0,31.0,40.3,60.0,89.9,114.0,136.4],"Purranque":[120.9,98.0,83.7,60.0,40.3,30.0,31.0,37.2,51.0,77.5,99.0,117.8],"Putaendo":[198.4,162.4,148.8,108.0,80.6,69.0,65.1,74.4,96.0,136.4,162.0,192.2],"Putre":[124.0,109.2,114.7,105.0,102.3,96.0,105.4,102.3,105.0,114.7,117.0,124.0],"Putu":[142.6,117.6,105.4,75.0,52.7,42.0,40.3,52.7,69.0,99.2,120.0,142.6],"Puyehue":[114.7,92.4,77.5,51.0,34.1,27.0,24.8,34.1,48.0,71.3,93.0,111.6],"Quebrada De Cordova":[124.0,103.6,93.0,69.0,52.7,39.0,40.3,49.6,63.0,86.8,105.0,124.0],"Quebrada Honda":[155.0,128.8,117.8,87.0,68.2,54.0,55.8,65.1,84.0,111.6,132.0,155.0],"Quebrada Seca":[155.0,131.6,124.0,96.0,80.6,66.0,71.3,77.5,93.0,117.8,135.0,155.0],"Quebraditas":[192.2,159.6,148.8,120.0,89.9,78.0,77.5,86.8,105.0,139.5,162.0,189.1],"Queilen":[93.0,75.6,65.1,42.0,27.9,21.0,18.6,24.8,39.0,58.9,75.0,89.9],"Queilén":[93.0,72.0,65.0,42.0,24.0,18.0,18.0,24.0,39.0,58.0,75.0,89.0],"Quellon":[99.2,78.4,68.2,45.0,27.9,21.0,18.6,27.9,39.0,62.0,81.0,96.1],"Quellón":[99.0,81.0,68.0,45.0,27.0,21.0,18.0,27.0,39.0,62.0,81.0,96.0],"Quemchi":[105.0,84.0,71.0,48.0,31.0,21.0,21.0,27.0,42.0,65.0,84.0,102.0],"Quilaco":[148.8,120.4,105.4,72.0,46.5,36.0,34.1,43.4,63.0,93.0,120.0,145.7],"Quilicura":[189.1,154.0,136.4,93.0,65.1,48.0,46.5,58.9,84.0,124.0,156.0,186.0],"Quilitapia":[204.6,170.8,155.0,117.0,96.1,78.0,80.6,89.9,114.0,148.8,177.0,201.5],"Quillagua":[207.7,179.2,182.9,162.0,155.0,141.0,145.7,158.1,165.0,186.0,192.0,207.7],"Quillaicillo":[142.6,117.6,108.5,81.0,65.1,51.0,52.7,62.0,75.0,102.3,120.0,139.5],"Quilleco":[151.9,123.2,105.4,72.0,46.5,36.0,37.2,43.4,63.0,96.1,123.0,148.8],"Quillen":[145.7,117.6,102.3,69.0,46.5,33.0,34.1,43.4,60.0,89.9,117.0,142.6],"Quillon":[176.7,140.0,124.0,84.0,55.8,39.0,37.2,49.6,72.0,108.5,138.0,170.5],"Quillota":[151.9,126.0,111.6,81.0,58.9,45.0,43.4,55.8,75.0,105.4,126.0,148.8],"Quilpue":[148.8,120.4,108.5,78.0,55.8,42.0,43.4,55.8,72.0,102.3,126.0,145.7],"Quinchao":[96.0,75.0,65.0,42.0,27.0,18.0,18.0,24.0,39.0,58.0,78.0,93.0],"Quino":[155.0,126.0,105.4,72.0,46.5,33.0,34.1,43.4,63.0,96.1,123.0,148.8],"Quinta De Tilcoco":[186.0,154.0,133.3,93.0,65.1,51.0,49.6,58.9,84.0,120.9,153.0,182.9],"Quintay":[127.1,106.4,96.1,69.0,52.7,39.0,40.3,49.6,66.0,89.9,108.0,127.1],"Quintero":[127.1,106.4,96.1,72.0,52.7,42.0,40.3,49.6,66.0,89.9,108.0,124.0],"Quirihue":[161.2,131.6,114.7,81.0,55.8,42.0,40.3,52.7,72.0,105.4,132.0,158.1],"Racalhue":[145.7,117.6,102.3,69.0,46.5,33.0,34.1,43.4,60.0,93.0,117.0,142.6],"Radal":[145.7,117.6,99.2,69.0,43.4,36.0,34.1,43.4,60.0,89.9,117.0,139.5],"Rafael":[148.8,123.2,108.5,75.0,52.7,39.0,40.3,49.6,69.0,99.2,123.0,148.8],"Ramadilla":[204.6,173.6,167.4,132.0,114.7,102.0,102.3,114.7,132.0,161.2,180.0,204.6],"Rancagua":[182.9,151.2,133.3,93.0,68.2,51.0,49.6,62.0,84.0,120.9,150.0,179.8],"Ranquil":[164.3,131.6,114.7,78.0,52.7,39.0,37.2,49.6,69.0,105.4,132.0,158.1],"Rapel":[220.1,182.0,167.4,129.0,99.2,84.0,83.7,93.0,117.0,158.1,189.0,217.0],"Rapelco":[167.4,134.4,117.8,78.0,52.7,36.0,34.1,46.5,66.0,102.3,132.0,161.2],"Rauco":[179.8,145.6,127.1,87.0,62.0,45.0,43.4,55.8,78.0,114.7,147.0,176.7],"Refresco":[204.6,176.4,176.7,156.0,148.8,138.0,142.6,145.7,156.0,176.7,186.0,204.6],"Renaico":[170.5,137.2,117.8,78.0,55.8,36.0,37.2,46.5,66.0,102.3,132.0,161.2],"Rengo":[189.1,154.0,133.3,93.0,65.1,48.0,46.5,58.9,84.0,120.9,153.0,182.9],"Reñaca":[133.3,109.2,99.2,72.0,52.7,42.0,40.3,49.6,69.0,93.0,114.0,130.2],"Requinoa":[186.0,151.2,133.3,93.0,68.2,51.0,49.6,62.0,84.0,120.9,153.0,182.9],"Rere":[161.2,131.6,114.7,78.0,52.7,39.0,37.2,46.5,69.0,102.3,129.0,155.0],"Resguardo De Copiapó":[232.5,196.0,189.1,147.0,124.0,102.0,105.4,120.9,141.0,176.7,207.0,229.4],"Retiro":[192.2,154.0,133.3,93.0,62.0,45.0,43.4,55.8,78.0,117.8,150.0,182.9],"Reumen":[130.2,106.4,89.9,60.0,40.3,30.0,31.0,37.2,54.0,80.6,105.0,127.1],"Riachuelo":[124.0,100.8,86.8,57.0,37.2,27.0,27.9,37.2,51.0,80.6,102.0,120.9],"Rinconada":[198.4,159.6,142.6,99.0,71.3,54.0,52.7,65.1,90.0,130.2,159.0,192.2],"Rio Bueno":[120.9,98.0,83.7,57.0,40.3,30.0,31.0,37.2,51.0,77.5,99.0,117.8],"Río Claro":[192.2,156.8,136.4,93.0,65.1,48.0,46.5,58.9,81.0,120.9,153.0,186.0],"Rio Frio (Antofagasta)":[148.8,126.0,127.1,108.0,99.2,90.0,93.0,96.1,105.0,120.9,132.0,145.7],"Rio Frio (Los Lagos)":[111.6,89.6,77.5,54.0,34.1,27.0,24.8,34.1,48.0,71.3,93.0,108.5],"Río Hurtado":[207.7,170.8,158.1,117.0,93.0,78.0,77.5,89.9,114.0,148.8,177.0,204.6],"Río Ibañez":[142.6,114.8,99.2,69.0,49.6,36.0,31.0,43.4,60.0,89.9,114.0,139.5],"Rio Negro":[120.9,98.0,86.8,57.0,37.2,30.0,27.9,37.2,51.0,77.5,99.0,120.9],"Rocas De Santo Domin":[124.0,103.6,93.0,69.0,52.7,39.0,40.3,49.6,63.0,86.8,105.0,124.0],"Romeral":[192.2,154.0,133.3,93.0,62.0,45.0,43.4,55.8,81.0,120.9,153.0,186.0],"Rosario":[186.0,151.2,133.3,93.0,65.1,51.0,49.6,58.9,84.0,120.9,150.0,182.9],"Rosario del Llano":[201.5,170.8,167.4,141.0,124.0,105.0,108.5,120.9,138.0,164.3,180.0,201.5],"Rucapequen":[189.1,151.2,130.2,87.0,58.9,42.0,40.3,52.7,75.0,114.7,147.0,179.8],"Sagrada Familia":[186.0,148.4,130.2,90.0,62.0,45.0,46.5,55.8,81.0,117.8,150.0,179.8],"Salamanca":[192.2,159.6,145.7,111.0,83.7,72.0,68.2,80.6,102.0,139.5,165.0,189.1],"Samo Alto":[213.9,176.4,164.3,126.0,105.4,84.0,86.8,96.1,120.0,155.0,183.0,210.8],"San Antonio":[127.1,103.6,93.0,69.0,52.7,39.0,40.3,49.6,63.0,89.9,105.0,124.0],"San Carlos":[189.1,151.2,130.2,87.0,58.9,42.0,40.3,52.7,75.0,114.7,150.0,182.9],"San Clemente":[192.2,156.8,136.4,93.0,65.1,45.0,43.4,55.8,78.0,117.8,153.0,186.0],"San Esteban":[195.3,159.6,142.6,102.0,77.5,60.0,58.9,71.3,93.0,130.2,162.0,189.1],"San Fabian De Alico":[173.6,142.8,124.0,90.0,62.0,48.0,46.5,58.9,75.0,111.6,141.0,167.4],"San Felipe":[189.1,154.0,136.4,99.0,71.3,54.0,52.7,65.1,90.0,127.1,156.0,182.9],"San Félix":[213.9,176.4,164.3,126.0,102.3,87.0,86.8,99.2,123.0,158.1,186.0,213.9],"San Fernando":[189.1,154.0,136.4,93.0,65.1,48.0,46.5,58.9,81.0,120.9,153.0,182.9],"San Francisco De Lim":[155.0,126.0,114.7,81.0,58.9,45.0,43.4,55.8,75.0,105.4,129.0,151.9],"San Francisco De Mostazal":[192.2,154.0,136.4,96.0,68.2,51.0,49.6,62.0,84.0,120.9,153.0,182.9],"San Gregorio":[189.1,154.0,133.3,90.0,62.0,45.0,43.4,52.7,78.0,114.7,150.0,182.9],"San Ignacio":[189.1,151.2,130.2,87.0,58.9,42.0,40.3,49.6,72.0,111.6,147.0,179.8],"San Javier":[195.3,156.8,136.4,93.0,65.1,48.0,46.5,58.9,81.0,120.9,153.0,186.0],"San José De Maipo":[195.3,156.8,142.6,102.0,74.4,57.0,55.8,68.2,90.0,130.2,159.0,186.0],"San Juan":[201.5,173.6,173.6,147.0,136.4,123.0,127.1,133.3,147.0,170.5,183.0,201.5],"San Juan de la Costa":[120.9,98.0,83.7,54.0,34.1,24.0,24.8,34.1,48.0,77.5,99.0,117.8],"San Luis":[182.9,148.4,130.2,93.0,65.1,48.0,46.5,58.9,84.0,117.8,150.0,176.7],"San Nicolas":[192.2,154.0,133.3,90.0,58.9,42.0,40.3,52.7,75.0,114.7,150.0,182.9],"San Pablo":[120.9,98.0,83.7,57.0,40.3,30.0,31.0,37.2,51.0,77.5,99.0,117.8],"San Patricio":[139.5,112.0,96.1,66.0,43.4,33.0,31.0,40.3,57.0,86.8,111.0,136.4],"San Pedro":[151.9,123.2,108.5,75.0,52.7,39.0,40.3,49.6,72.0,102.3,126.0,148.8],"San Pedro De Alcanta":[161.2,128.8,114.7,81.0,55.8,42.0,40.3,52.7,72.0,105.4,132.0,158.1],"San Pedro de Atacama":[195.3,168.0,170.5,153.0,142.6,129.0,139.5,139.5,153.0,173.6,180.0,195.3],"San Rafael":[195.3,156.8,139.5,93.0,65.1,48.0,46.5,58.9,81.0,120.9,153.0,186.0],"San Rosendo":[164.3,134.4,114.7,78.0,52.7,36.0,37.2,46.5,69.0,102.3,132.0,161.2],"San Sebastian":[124.0,103.6,93.0,69.0,52.7,39.0,40.3,49.6,63.0,89.9,105.0,124.0],"San Vicente De Tagua Tagua":[186.0,151.2,133.3,90.0,65.1,48.0,46.5,58.9,81.0,120.9,150.0,182.9],"Santa Bárbara":[148.8,120.4,105.4,72.0,46.5,36.0,34.1,43.4,63.0,93.0,120.0,145.7],"Santa Cruz":[186.0,151.2,133.3,93.0,65.1,51.0,46.5,58.9,81.0,120.9,150.0,179.8],"Santa Juana":[145.7,120.4,105.4,69.0,46.5,33.0,34.1,46.5,66.0,96.1,120.0,145.7],"Santa María":[192.2,156.8,139.5,99.0,71.3,57.0,55.8,68.2,90.0,127.1,156.0,186.0],"Santiago":[186.0,151.2,133.3,93.0,65.1,48.0,46.5,58.9,84.0,120.9,153.0,182.9],"Sauzal":[186.0,151.2,133.3,90.0,65.1,48.0,46.5,58.9,81.0,117.8,150.0,179.8],"Selva Oscura":[142.6,114.8,99.2,66.0,43.4,33.0,34.1,43.4,60.0,89.9,117.0,139.5],"Sewell":[179.8,151.2,139.5,105.0,83.7,69.0,68.2,80.6,93.0,124.0,147.0,173.6],"Sierra Gorda":[217.0,187.6,189.1,159.0,151.9,132.0,139.5,145.7,159.0,186.0,195.0,213.9],"Socompa":[127.1,112.0,114.7,102.0,99.2,90.0,96.1,96.1,102.0,111.6,117.0,127.1],"Talagante":[176.7,145.6,130.2,90.0,65.1,48.0,46.5,58.9,81.0,117.8,147.0,173.6],"Talca":[189.1,154.0,133.3,93.0,65.1,48.0,46.5,58.9,81.0,120.9,153.0,182.9],"Talcahuano":[133.3,109.2,99.2,69.0,49.6,39.0,37.2,46.5,66.0,93.0,111.0,130.2],"Talcamavida":[148.8,120.4,105.4,72.0,49.6,36.0,37.2,46.5,66.0,96.1,123.0,145.7],"Taltal":[167.4,140.0,133.3,105.0,86.8,75.0,74.4,83.7,99.0,127.1,144.0,164.3],"Tarapaca":[204.6,176.4,182.9,162.0,151.9,135.0,148.8,155.0,162.0,182.9,192.0,204.6],"Temuco":[145.7,117.6,102.3,66.0,43.4,30.0,31.0,40.3,60.0,89.9,117.0,142.6],"Teno":[189.1,154.0,133.3,93.0,65.1,48.0,46.5,55.8,81.0,117.8,153.0,182.9],"Teodoro Schmidt":[130.2,106.4,93.0,60.0,40.3,30.0,31.0,37.2,57.0,83.7,105.0,127.1],"Tierra Amarilla":[210.8,176.4,170.5,132.0,114.7,96.0,99.2,114.7,129.0,164.3,183.0,207.7],"Tigeral":[170.5,137.2,117.8,78.0,55.8,36.0,37.2,46.5,66.0,102.3,132.0,161.2],"Til Til":[192.2,156.8,136.4,96.0,65.1,51.0,49.6,62.0,84.0,124.0,156.0,186.0],"Toco":[204.6,176.4,176.7,153.0,142.6,126.0,133.3,139.5,153.0,176.7,186.0,204.6],"Toconao":[189.1,162.4,167.4,147.0,139.5,126.0,133.3,139.5,150.0,167.4,174.0,186.0],"Tocopilla":[145.7,123.2,117.8,96.0,80.6,69.0,71.3,77.5,90.0,114.7,129.0,145.7],"Toltén":[120.9,98.0,86.8,57.0,37.2,27.0,27.9,34.1,51.0,77.5,99.0,120.9],"Tome":[136.4,112.0,99.2,72.0,49.6,39.0,40.3,49.6,66.0,93.0,114.0,133.3],"Tongoy":[139.5,114.8,105.4,81.0,62.0,51.0,49.6,58.9,75.0,99.2,120.0,136.4],"Totoral":[161.2,134.4,127.1,99.0,83.7,69.0,71.3,80.6,96.0,124.0,141.0,158.1],"Totoralillo":[136.4,114.8,105.4,78.0,62.0,48.0,49.6,58.9,75.0,99.2,117.0,136.4],"Traiguen":[155.0,126.0,108.5,72.0,46.5,33.0,31.0,40.3,63.0,96.1,123.0,148.8],"Treguaco":[158.0,128.0,111.0,78.0,52.0,39.0,40.0,49.0,72.0,105.0,129.0,155.0],"Tres Cruces":[179.8,148.4,139.5,102.0,83.7,66.0,68.2,77.5,96.0,130.2,153.0,176.7],"Tubul":[124.0,103.6,93.0,66.0,49.6,36.0,37.2,46.5,63.0,89.9,105.0,124.0],"Tucapel":[161.2,131.6,111.6,78.0,52.7,36.0,37.2,46.5,66.0,99.2,129.0,155.0],"Turiza":[186.0,159.6,164.3,144.0,133.3,120.0,127.1,136.4,144.0,167.4,174.0,186.0],"Umagata":[176.7,154.0,155.0,138.0,130.2,111.0,130.2,130.2,138.0,155.0,165.0,176.7],"Uribe":[182.9,154.0,151.9,126.0,111.6,96.0,99.2,108.5,123.0,148.8,162.0,179.8],"Valdivia (Coquimbo)":[220.1,179.2,167.4,129.0,96.1,84.0,80.6,93.0,117.0,155.0,186.0,213.9],"Valdivia (Los Ríos)":[127.1,103.6,89.9,57.0,37.2,27.0,27.9,34.1,51.0,80.6,102.0,124.0],"Vallenar":[186.0,154.0,145.7,111.0,89.9,72.0,74.4,86.8,108.0,139.5,162.0,182.9],"Valparaíso":[133.3,109.2,99.2,72.0,52.7,39.0,40.3,49.6,66.0,93.0,114.0,133.3],"Vichuquen":[151.9,123.2,108.5,75.0,52.7,39.0,40.3,49.6,72.0,102.3,126.0,148.8],"Victoria":[148.8,120.4,105.4,69.0,46.5,33.0,34.1,43.4,60.0,93.0,120.0,145.7],"Vicuña":[204.6,170.8,155.0,117.0,89.9,72.0,71.3,86.8,108.0,145.7,174.0,201.5],"Vilcún":[142.6,114.8,99.2,66.0,43.4,33.0,34.1,43.4,57.0,89.9,114.0,136.4],"Villa Alegre":[195.3,156.8,139.5,93.0,65.1,48.0,46.5,55.8,81.0,120.9,153.0,186.0],"Villa Alhue":[182.9,148.4,130.2,90.0,65.1,48.0,46.5,58.9,81.0,117.8,147.0,176.7],"Villa Industrial":[102.3,89.6,93.0,84.0,83.7,75.0,80.6,80.6,84.0,93.0,96.0,102.3],"Villa Mercedes":[158.1,126.0,108.5,72.0,49.6,36.0,34.1,46.5,66.0,96.1,126.0,151.9],"Villarrica":[136.4,112.0,96.1,66.0,46.5,36.0,37.2,46.5,57.0,86.8,111.0,133.3],"Vina Del Mar":[136.4,112.0,102.3,72.0,52.7,42.0,40.3,49.6,69.0,96.1,114.0,133.3],"Vizcachitas":[207.7,176.4,161.2,123.0,102.3,84.0,86.8,99.2,117.0,151.9,180.0,207.7],"Yerba Buena":[220.1,187.6,179.8,141.0,130.2,111.0,114.7,127.1,144.0,176.7,195.0,220.1],"Yerbas Buenas":[189.1,154.0,133.3,90.0,62.0,45.0,43.4,52.7,78.0,117.8,150.0,182.9],"Yumbel":[176.7,140.0,124.0,84.0,55.8,39.0,37.2,49.6,72.0,108.5,138.0,167.4],"Yungay":[170.5,137.2,117.8,78.0,52.7,39.0,37.2,46.5,69.0,105.4,135.0,164.3],"Zapallar (Coquimbo)":[217.0,179.2,164.3,126.0,93.0,78.0,77.5,86.8,111.0,151.9,180.0,210.8],"Zapallar (Valparaíso)":[130.2,109.2,99.2,72.0,55.8,42.0,43.4,52.7,69.0,93.0,111.0,130.2],"Zapiga":[186.0,156.8,155.0,129.0,111.6,96.0,102.3,111.6,126.0,155.0,168.0,182.9]},"kc":{"Acelga":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.7,0.8,0.85,1.0,0.95],"Ají":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.5,0.78,1.05,1.0,0.9],"Ajo":[0.2,0.2,0.2,0.2,0.7,0.8,0.85,0.95,1.0,1.0,0.85,0.75],"Alcachofa":[0.95,0.9,0.2,0.45,0.65,0.75,0.8,0.8,0.9,0.95,0.95,0.95],"Alfalfa":[1.1,1.1,0.95,0.4,0.4,0.4,0.4,0.4,0.9,0.9,1.1,1.1],"Almendro":[0.9,0.8,0.75,0.65,0.4,0.4,0.4,0.4,0.55,0.65,0.75,0.9],"Apio":[1.0,0.96,0.7,0.2,0.2,0.2,0.2,0.79,0.93,1.0,1.01,1.01],"Arándano":[0.49,0.49,0.36,0.2,0.2,0.2,0.2,0.2,0.2,0.21,0.35,0.5],"Arroz":[1.2,1.2,1.2,0.75,0.2,0.2,0.2,0.2,0.2,1.05,1.1,1.15],"Arveja":[0.2,0.2,0.2,0.2,0.5,0.83,1.15,1.1,0.5,0.2,0.2,0.2],"Avellano Europeo":[1.1,0.87,0.65,0.2,0.2,0.2,0.2,0.5,0.7,0.9,1.1,1.1],"Avena":[0.2,0.2,0.2,0.2,0.4,0.8,1.0,1.15,1.15,1.15,0.75,0.33],"Berenjena":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.5,0.73,0.95,0.95,0.2],"Betarraga":[0.2,0.2,0.2,0.2,0.25,0.75,1.15,0.95,0.8,0.2,0.2,0.2],"Brócoli":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.5,0.7,1.05,0.8,0.2],"Camote":[0.8,0.5,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.42,1.0,1.1],"Caqui":[1.1,1.1,1.1,0.87,0.65,0.4,0.4,0.4,0.5,0.5,0.7,0.9],"Castaño Europeo":[1.1,1.1,0.87,0.65,0.4,0.4,0.4,0.4,0.5,0.7,0.9,1.1],"Cebada":[0.2,0.2,0.2,0.2,0.2,0.25,0.55,0.75,0.95,1.15,0.8,0.25],"Cebolla guarda":[0.2,0.75,0.33,0.2,0.2,0.4,0.55,0.75,0.95,1.15,1.1,1.0],"Cebolla temprana":[1.0,1.0,1.0,0.2,0.2,0.7,0.7,0.85,0.85,0.95,1.0,1.0],"Centeno":[0.33,0.2,0.2,0.2,0.2,0.4,0.82,1.0,1.15,1.15,1.15,0.75],"Cerezo":[0.75,0.5,0.5,0.4,0.4,0.4,0.4,0.82,0.99,1.15,1.15,1.15],"Chirimoyo":[0.7,0.7,0.85,0.85,0.95,1.0,1.0,1.0,1.0,0.75,0.2,0.2],"Choclo":[1.15,0.8,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.45,0.8,1.15],"Ciruelo europeo":[0.7,0.65,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.6,0.85,0.9],"Ciruelo japonés":[0.7,0.65,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.6,0.85,0.9],"Clementina":[0.75,0.75,0.8,0.8,0.8,0.85,0.85,0.85,0.85,0.85,0.8,0.8],"Coliflor":[0.9,1.05,0.95,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.7],"Damasco":[0.9,0.8,0.75,0.65,0.4,0.4,0.4,0.4,0.55,0.65,0.75,0.9],"Duraznero fresco":[1.06,1.01,0.55,0.15,0.2,0.2,0.2,0.53,0.53,0.62,0.98,1.07],"Duraznero conservero":[1.06,1.01,0.55,0.15,0.2,0.2,0.2,0.53,0.53,0.62,0.98,1.07],"Espárrago":[0.69,0.75,0.61,0.36,0.2,0.2,0.2,0.2,0.2,0.45,0.51,0.55],"Espinaca":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.25,0.85,0.9,0.85,0.5],"Frambuesa":[0.8,0.82,0.7,0.36,0.2,0.2,0.2,0.2,0.2,0.4,0.48,0.5],"Frutilla":[0.6,0.6,0.4,0.4,0.4,0.4,0.4,0.63,0.85,0.85,0.8,0.75],"Garbanzo":[0.2,0.2,0.2,0.2,0.2,0.8,0.8,1.05,1.05,0.2,0.2,0.2],"Guindo agrio":[1.03,0.78,0.6,0.4,0.4,0.4,0.4,0.4,0.5,0.66,0.84,1.03],"Haba":[0.2,0.7,0.79,0.93,1.0,1.0,0.96,0.2,0.2,0.2,0.3,0.3],"Huerta casera":[0.9,0.8,0.75,0.65,0.4,0.4,0.4,0.4,0.55,0.65,0.75,0.9],"Kiwi":[1.05,1.05,1.05,0.2,0.2,0.2,0.2,0.2,0.2,0.73,1.05,1.05],"Lechuga":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.5,0.8,0.9,0.9,0.9],"Lenteja":[0.2,0.2,0.2,0.2,0.4,0.8,0.8,0.8,1.05,1.05,0.3,0.2],"Lima":[0.75,0.75,0.8,0.8,0.8,0.85,0.85,0.85,0.85,0.85,0.8,0.8],"Limón sutil":[0.75,0.75,0.8,0.8,0.8,0.85,0.85,0.85,0.85,0.85,0.8,0.8],"Limonero":[0.75,0.75,0.8,0.8,0.8,0.85,0.85,0.85,0.85,0.85,0.8,0.8],"Lúcuma":[0.6,0.6,0.65,0.75,0.85,0.85,0.85,0.82,0.78,0.75,0.75,0.6],"Maiz":[0.84,0.48,0.2,0.2,0.2,0.2,0.2,0.2,0.45,0.83,1.2,1.2],"Mandarina":[0.6,0.6,0.62,0.64,0.65,0.65,0.65,0.65,0.65,0.64,0.64,0.62],"Manzano rojo":[1.16,1.13,0.98,0.54,0.54,0.54,0.54,0.54,0.54,0.65,0.98,1.16],"Manzano verde":[1.16,1.13,0.98,0.54,0.54,0.54,0.54,0.54,0.54,0.65,0.98,1.16],"Maravilla":[1.0,0.75,0.25,0.2,0.2,0.2,0.2,0.2,0.2,0.25,0.75,1.15],"Melón":[0.75,0.75,0.2,0.2,0.2,0.2,0.2,0.4,0.6,0.8,1.0,1.0],"Membrillo":[1.08,1.08,0.96,0.83,0.4,0.4,0.4,0.4,0.5,0.6,0.68,0.88],"Moras":[0.78,0.5,0.4,0.4,0.4,0.4,0.4,0.4,0.55,0.8,1.05,1.05],"Naranjo":[0.72,0.7,0.68,0.7,0.66,0.65,0.64,0.66,0.68,0.7,0.71,0.72],"Nectarino":[0.9,0.8,0.75,0.65,0.4,0.4,0.4,0.4,0.55,0.65,0.75,0.9],"Níspero":[0.7,0.5,0.4,0.4,0.4,0.4,0.4,0.58,0.72,0.86,0.98,0.98],"Nogal":[1.07,1.06,0.99,0.8,0.2,0.2,0.2,0.53,0.53,0.58,0.91,1.07],"Olivo":[0.65,0.65,0.65,0.65,0.6,0.5,0.5,0.5,0.6,0.6,0.65,0.65],"Orégano":[0.5,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.55,0.9,1.05,0.8],"Palto":[0.75,0.75,0.75,0.75,0.75,0.65,0.65,0.65,0.65,0.65,0.75,0.75],"Papa":[0.77,0.74,0.59,0.2,0.2,0.2,0.2,0.2,0.2,0.25,0.41,0.7],"Pepino ensalada":[1.0,0.85,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.6,0.8],"Pepino dulce":[1.0,0.85,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.6,0.8],"Peral asiatico":[1.16,1.13,0.98,0.54,0.54,0.54,0.54,0.54,0.54,0.65,0.98,1.16],"Peral europeo":[1.16,1.13,0.98,0.54,0.54,0.54,0.54,0.54,0.54,0.65,1.05,1.16],"Perejil":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.25,0.85,0.9,0.85],"Pimiento":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.5,0.9,1.0,0.9],"Pistacho":[1.19,1.12,0.87,0.5,0.4,0.4,0.4,0.4,0.4,0.33,0.93,1.17],"Pomelo":[0.75,0.75,0.8,0.8,0.8,0.85,0.85,0.85,0.85,0.85,0.8,0.8],"Poroto interno":[0.9,0.8,0.2,0.2,0.2,0.2,0.5,0.7,0.86,1.0,0.9,0.85],"Poroto granado":[0.5,0.2,0.2,0.2,0.2,0.2,0.5,0.2,0.5,0.9,0.9,0.7],"Poroto verde":[0.4,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.5,0.9,0.9,0.7],"Rábano":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.8,0.85,0.85,0.85,0.75],"Raps":[0.8,0.7,0.1,0.1,0.1,0.1,0.1,0.1,0.5,0.7,0.8,1.0],"Remolacha":[0.85,0.85,0.8,0.7,0.5,0.1,0.1,0.1,0.5,0.7,0.8,0.85],"Repollito bruselas":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.7,0.75,1.05,1.05,1.05],"Repollo":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.8,0.9,0.9,0.9],"Sandía":[0.5,0.2,0.2,0.2,0.2,0.2,0.45,0.6,0.75,1.0,1.0,0.75],"Soya":[0.3,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.5,1.1,0.85],"Tabaco":[0.45,0.45,0.3,0.2,0.2,0.2,0.2,0.2,0.2,0.35,0.35,0.4],"Tomate interno":[1.0,0.8,0.5,0.2,0.2,0.2,0.2,0.68,0.92,1.15,1.15,1.0],"Tomate industrial":[1.0,0.8,0.5,0.2,0.2,0.2,0.2,0.68,0.92,1.15,1.15,1.0],"Trebol alejandrino":[0.8,0.7,0.55,0.4,0.4,0.4,0.4,0.4,0.5,0.55,0.7,0.75],"Trebol blanco":[1.15,1.15,0.4,0.4,0.4,0.4,0.4,0.55,0.55,1.05,1.05,1.05],"Trebol ladino":[1.15,1.15,1.15,0.4,0.4,0.4,0.4,0.4,0.55,0.55,1.05,1.05],"Trebol rosado":[0.8,0.7,0.55,0.4,0.4,0.4,0.4,0.4,0.4,0.55,0.7,0.75],"Trigo blanco":[0.2,0.2,0.2,0.2,0.5,0.7,0.85,1.06,1.1,1.1,1.0,0.7],"Trigo candeal":[0.2,0.2,0.2,0.2,0.5,0.7,0.85,1.06,1.1,1.1,1.0,0.7],"Tuna":[0.55,0.55,0.55,0.55,0.5,0.4,0.4,0.5,0.5,0.5,0.55,0.55],"Uva de mesa":[0.85,0.7,0.6,0.5,0.4,0.4,0.4,0.4,0.4,0.6,0.7,0.85],"Viñas blancos":[1.0,0.7,0.6,0.5,0.4,0.4,0.4,0.4,0.4,0.6,0.8,1.0],"Viñas tintos":[1.0,0.7,0.6,0.5,0.4,0.4,0.4,0.4,0.45,0.6,0.8,1.0],"Viñas psiqueros":[1.0,0.7,0.6,0.5,0.4,0.4,0.4,0.4,0.4,0.6,0.8,1.0],"Zanahoria":[0.2,0.2,0.2,0.2,0.75,0.8,1.0,1.0,0.7,0.4,0.2,0.2],"Zapallo italiano":[0.75,0.2,0.2,0.2,0.2,0.2,0.2,0.45,0.6,0.75,1.0,0.75],"Zapallo":[0.75,0.75,0.2,0.2,0.2,0.2,0.2,0.2,0.25,0.6,0.75,1.0]}};
+const FV_CULTIVOS=Object.keys(FV_VH_DATA.kc).sort((a,b)=>a.localeCompare(b,'es'));
+const FV_ESTACIONES=Object.keys(FV_VH_DATA.eto).sort((a,b)=>a.localeCompare(b,'es'));
+const FV_TRIMESTRES=[['anual','Anual (12 meses)'],['q1','Trim. 1 · Ene-Mar'],['q2','Trim. 2 · Abr-Jun'],
+  ['q3','Trim. 3 · Jul-Sep'],['q4','Trim. 4 · Oct-Dic'],['q1q2','Trim. 1-2 · Ene-Jun'],
+  ['q2q3','Trim. 2-3 · Abr-Sep'],['q3q4','Trim. 3-4 · Jul-Dic'],['q4q1','Trim. 4-1 · Oct-Mar']];
+const FV_MESES_TRIM={q1:[0,1,2],q2:[3,4,5],q3:[6,7,8],q4:[9,10,11],
+  q1q2:[0,1,2,3,4,5],q2q3:[3,4,5,6,7,8],q3q4:[6,7,8,9,10,11],q4q1:[9,10,11,0,1,2]};
+const FV_CONEX={ongrid:'Conectado a red (Ley 21.118, Generación Distribuida)',offgrid:'Aislado — bombeo solar directo',offgridbat:'Aislado con banco de baterías'};
+function fvQuartil(arr,p){const a=arr.slice().sort((x,y)=>x-y);const idx=p*(a.length-1),lo=Math.floor(idx),hi=Math.ceil(idx);return lo===hi?a[lo]:a[lo]+(a[hi]-a[lo])*(idx-lo);}
+// Kc mensual MIDESO/CNR: anual = curva calendario; trimestres = [mín, mediana, Q3, máx] (igual que Scall y FV v26)
+function fvKcPorTrimestre(kcAnual,tri){
+  if(!tri||tri==='anual') return kcAnual.slice();
+  const out=Array(12).fill(0);
+  const min=fvQuartil(kcAnual,0),q2=fvQuartil(kcAnual,.5),q3=fvQuartil(kcAnual,.75),max=fvQuartil(kcAnual,1);
+  const meses=FV_MESES_TRIM[tri]||[];
+  const seq=meses.length===3?[min,max,q3]:[min,q2,q3,max,max,q3];
+  meses.forEach((m,i)=>out[m]=seq[i]);
+  return out;
+}
+function fvKcEtiqueta(c){const k=FV_VH_DATA.kc[c]||[];if(!k.length)return c;const mn=Math.min(...k),mx=Math.max(...k);return c+' — Kc '+fd(mn,2)+' a '+fd(mx,2)+' (máx. '+FV_MES3[k.indexOf(mx)]+')';}
+function fvNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();}
+function fvEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
-  var incluye = lsGet('dr_fv_include_'+sys, null);
+// ── Importador del Explorador Solar (portado sin cambios de Dimensionamiento FV v26) ──
+function fvSplitRows(txt){return txt.replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(Boolean)
+  .map(l=>{const sep=l.includes('\t')?'\t':(l.includes(';')?';':',');return l.split(sep).map(c=>c.trim());});}
+const fvNumOf=c=>{const t=String(c).replace(/\s/g,'').replace(/\.(?=\d{3}\b)/g,'').replace(',','.');return /^-?\d*\.?\d+([eE][-+]?\d+)?$/.test(t)?parseFloat(t):NaN;};
+const FV_MES_NOMBRES=[['enero','ene'],['febrero','feb'],['marzo','mar'],['abril','abr'],['mayo','may'],['junio','jun'],
+  ['julio','jul'],['agosto','ago'],['septiembre','setiembre','sep','set'],['octubre','oct'],['noviembre','nov'],['diciembre','dic']];
+function fvMesIdx(label){const s=fvNorm(label);for(let i=0;i<12;i++)if(FV_MES_NOMBRES[i].includes(s))return i;return -1;}
+function fvLimpiarColExtra(v){
+  if(v.length===24||v.length===14) return v;
+  if(v.length===25||v.length===15){const resto=v.slice(1),suma=resto.reduce((a,b)=>a+b,0),prom=suma/resto.length;
+    const tol=x=>Math.max(1e-6,Math.abs(x)*0.02);
+    if(Math.abs(v[0]-prom)<tol(prom)||Math.abs(v[0]-suma)<tol(suma)) return resto;}
+  return v;
+}
+function fvImportarGU(txt,kwp){
+  const rows=fvSplitRows(txt);
+  if(!rows.length) return {err:'No hay datos que leer.'};
+  if(!(kwp>0)) return {err:'Indique la potencia (kWp) simulada en el Explorador Solar. Si la tabla ya viene por cada 1 kWp, escriba 1.'};
+  const porMes=new Array(12).fill(null);
+  for(const r of rows){const idx=fvMesIdx(r[0]);if(idx<0)continue;
+    const ns=fvLimpiarColExtra(r.slice(1).map(fvNumOf).filter(isFinite));
+    if(ns.length===14||ns.length===24) porMes[idx]=ns;}
+  if(porMes.every(v=>v!==null)){const L=porMes[0].length;
+    if(porMes.every(v=>v.length===L)){const g=porMes.map(v=>v.map(x=>x/kwp));
+      return {gu:g,horas:L===14?FV_HORAS_DEF.slice():[...Array(24).keys()],nota:'Tabla resumen por mes ('+L+' horas)'};}}
+  const mat=rows.map(r=>{const ns=r.map(fvNumOf);let i=0;while(i<ns.length&&!isFinite(ns[i]))i++;
+    return fvLimpiarColExtra(ns.slice(i).filter(x=>isFinite(x)));}).filter(v=>v.length>=10);
+  if(mat.length===12){const L=mat[0].length;
+    if(mat.every(v=>v.length===L)&&(L===14||L===24||L>=10&&L<=24)){const g=mat.map(v=>v.map(x=>x/kwp));
+      return {gu:g,horas:L===14?FV_HORAS_DEF.slice():(L===24?[...Array(24).keys()]:[...Array(L).keys()].map(i=>i+6)),nota:'Matriz de 12 meses × '+L+' horas'};}}
+  let headerIdx=-1,colV=-1;const lim=Math.min(rows.length,250);
+  for(let i=0;i<lim;i++){const r=rows[i];if(r.length<4)continue;if(!/^(fecha|date)/i.test(String(r[0]).trim()))continue;
+    const low=r.map(c=>String(c).toLowerCase().trim());
+    let idx=low.findIndex(c=>/^(pv|gen|generacion|generación|energia|energía|output)$/.test(c));
+    if(idx<0) idx=low.findIndex(c=>/gener|energ|salida|output|kwh/.test(c));
+    if(idx>=0){headerIdx=i;colV=idx;break;}}
+  if(headerIdx<0){for(let i=0;i<lim;i++){const r=rows[i];if(r.length<4)continue;
+    const idx=r.findIndex(c=>/^(pv|gen|generacion|generación|energia|energía|output)$/i.test(String(c).trim()));
+    if(idx>=0){headerIdx=i;colV=idx;break;}}}
+  if(headerIdx<0){for(let i=0;i<lim;i++){const low=rows[i].map(c=>String(c).toLowerCase());
+    if(low.some(c=>c.includes('fecha')||c.includes('date'))){const idx=low.findIndex(c=>/gener|energ|salida|output|kwh/.test(c));
+      if(idx>=0){headerIdx=i;colV=idx;break;}}}}
+  let start=headerIdx>=0?headerIdx+1:0;
+  if(headerIdx<0){for(let i=0;i<lim;i++){if(/\d{4}[-\/]\d{1,2}[-\/]\d{1,2}/.test(rows[i][0]||'')){start=i;break;}}}
+  const acc={},cnt={};
+  for(let i=start;i<rows.length;i++){const r=rows[i];if(!r.length)continue;let mes=null,hora=null;
+    for(const c of r){const dm=String(c).match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})|(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+      if(dm&&mes===null){mes=dm[2]?+dm[2]-1:+dm[5]-1;}
+      const hm=String(c).match(/^(\d{1,2}):(\d{2})/);if(hm&&hora===null)hora=+hm[1];
+      const dt=String(c).match(/[T ](\d{1,2}):(\d{2})/);if(dt&&hora===null)hora=+dt[1];}
+    if(mes===null||hora===null||mes<0||mes>11||hora<0||hora>23)continue;
+    let v=NaN;if(colV>=0)v=fvNumOf(r[colV]);
+    if(!isFinite(v)){const ns=r.map(fvNumOf).filter(isFinite);v=ns.length?ns[ns.length-1]:NaN;}
+    if(!isFinite(v))continue;const k=mes*24+hora;acc[k]=(acc[k]||0)+v;cnt[k]=(cnt[k]||0)+1;}
+  const tot=Object.keys(acc).length;
+  if(tot<24) return {err:'No se reconoció el formato. Se esperaba la "Tabla resumen" del Explorador Solar (12 meses × 14 o 24 horas) o una serie horaria con fecha, hora y generación.'};
+  const g=[];for(let m=0;m<12;m++){const row=[];for(let h=0;h<24;h++){const k=m*24+h;row.push(cnt[k]?(acc[k]/cnt[k])/kwp:0);}g.push(row);}
+  return {gu:g,horas:[...Array(24).keys()],nota:'Serie horaria promediada ('+tot+' combinaciones mes-hora)'};
+}
 
-  // Si aún no decidió, mostrar la pregunta
-  if (incluye === null) {
-    // Usar createElement para evitar problemas de innerHTML con addEventListener
-    var wrapQ = document.createElement('div');
-    wrapQ.style.cssText = 'text-align:center;padding:30px 20px';
+// ── Estado (se guarda dentro del proyecto vía collectFieldData/restoreFieldData → __fv) ──
+const FV_KEYS=['pkw','etamot','adic','gu','wp','conexion','etosrc','est','cult','tri','voc','isc','vmp','imp','bvoc','bvmp','tmin','tmax','vmax','vmppmin','imax','ldc','lac','banco','gukwp'];
+function fvGet(sys){return lsGet('dr_fv_'+sys,{})||{};}
+function fvSetSt(sys,st){lsSet('dr_fv_'+sys,st);}
+function fvHid(sys){return sys==='asp'?R.AH:sys==='car'?R.CH:sys==='mic'?R.MH:R.GH;}
+function fvNum(x){const n=parseFloat(String(x==null?'':x).replace(',','.'));return isFinite(n)?n:null;}
 
-    var icoQ = document.createElement('div');
-    icoQ.style.cssText = 'font-size:1.4rem;margin-bottom:12px';
-    icoQ.textContent = '☀️';
+// Datos que vienen del diseño (agronómico + hidráulico + bomba)
+function fvDiseno(sys){
+  const p=sys[0], el=id=>document.getElementById(id);
+  const supId={got:'g-sup',mic:'m-sup',asp:'a-strie',car:'c-supr'}[sys];
+  const ef=(parseFloat(el(p+'-ef')?.value)||({got:90,mic:85,asp:75,car:75}[sys]))/100;
+  const sup=parseFloat(el(supId)?.value)||0;
+  const hid=fvHid(sys)||{};
+  const bQ=parseFloat(el(p+'-bomb-q')?.value)||0, bHP=parseFloat(el(p+'-bomb-hp')?.value)||0;
+  const q=bQ>0?bQ:(hid.qM3h||(hid.qSis?hid.qSis*3.6:0));
+  const qSrc=bQ>0?'caudal nominal de la bomba seleccionada':'caudal de operación del diseño hidráulico';
+  const eto=[];let etoOk=true;for(let m=0;m<12;m++){const v=parseFloat(el(p+'e'+m)?.value);if(!isFinite(v))etoOk=false;eto.push(isFinite(v)?v:0);}
+  if(!eto.some(v=>v>0)) etoOk=false;
+  const em=etoMax(p+'eto');
+  const mesCrit=MESES.indexOf(em.mes);
+  const kcDis=getKcVal(p);
+  const potHPcalc=(hid.potHP||0)*1.2;
+  const perIni=parseInt(el(p+'-per-ini')?.value||'9'), perFin=parseInt(el(p+'-per-fin')?.value||'4');
+  const enPer=m=>{const mm=m+1;return perIni<=perFin?(mm>=perIni&&mm<=perFin):(mm>=perIni||mm<=perFin);};
+  const hrsDisp=parseFloat(el(p+'-hrs')?.value)||0;
+  const cult=el(p+'-cult')?.value||'';
+  const kcSel=el(p+'-kc'); const kcTxt=kcSel&&kcSel.selectedIndex>=0?(kcSel.options[kcSel.selectedIndex]?.text||''):'';
+  return {ef,sup,q,qSrc,bHP,hid,eto,etoOk,mesCrit:mesCrit<0?0:mesCrit,kcDis,potHPcalc,perIni,perFin,enPer,hrsDisp,cult,kcTxt};
+}
+// Cultivo de la curva Kc: el elegido, o el que calce por nombre con el cultivo / Kc del diseño
+function fvCultDefault(d){
+  const cands=[d.cult,d.kcTxt.split('—')[0],d.kcTxt.split('/')[0]].map(fvNorm).filter(Boolean);
+  for(const c of cands){const f=FV_CULTIVOS.find(k=>fvNorm(k)===c);if(f)return f;}
+  for(const c of cands){const f=FV_CULTIVOS.find(k=>c.includes(fvNorm(k))||fvNorm(k).includes(c));if(f)return f;}
+  return FV_CULTIVOS[0];
+}
 
-    var tituloQ = document.createElement('div');
-    tituloQ.style.cssText = 'font-weight:700;font-size:1rem;color:#1e3a5f;margin-bottom:8px';
-    tituloQ.textContent = '¿El proyecto considera Energización Fotovoltaica?';
+// P1 eléctrica absorbida por la electrobomba
+function fvP1Sugerida(sys,st){
+  const d=fvDiseno(sys); const eta=fvNum(st.etamot)||0.85;
+  if(d.bHP>0) return {kw:d.bHP*FV_HP_KW/eta, hp:d.bHP, src:'motor seleccionado',eta};
+  if(d.potHPcalc>0) return {kw:d.potHPcalc*FV_HP_KW/eta, hp:d.potHPcalc, src:'potencia mínima de motor del diseño hidráulico (P_hidráulica × 1,20 de factor de servicio)',eta};
+  return {kw:0,hp:0,src:'sin datos de bomba',eta};
+}
 
-    var subQ = document.createElement('div');
-    subQ.style.cssText = 'font-size:.8rem;color:#555;margin-bottom:22px;line-height:1.5';
-    subQ.innerHTML = 'El sistema fotovoltaico es opcional. Si no lo considera, este paso se omitirá<br>en el presupuesto e informe del proyecto.';
+// Horas de riego mensuales derivadas del diseño
+function fvHorasDiseno(sys,st){
+  const d=fvDiseno(sys);
+  const useDis=(st.etosrc||'diseno')==='diseno';
+  const est=st.est&&FV_VH_DATA.eto[st.est]?st.est:null;
+  const eto=useDis?d.eto:(est?FV_VH_DATA.eto[est]:Array(12).fill(0));
+  const cult=st.cult&&FV_VH_DATA.kc[st.cult]?st.cult:fvCultDefault(d);
+  const kc=fvKcPorTrimestre(FV_VH_DATA.kc[cult]||Array(12).fill(0),st.tri||'anual');
+  const rows=[];
+  for(let m=0;m<12;m++){
+    const etcDia=FV_DIAS[m]>0?eto[m]*kc[m]/FV_DIAS[m]:0;      // mm/día
+    const vol=d.ef>0?etcDia*10/d.ef*d.sup:0;                   // m³/día
+    const h=d.q>0?vol/d.q:0;                                   // h/día
+    rows.push({eto:eto[m],kc:kc[m],etcDia,vol,h,enPer:d.enPer(m)});
+  }
+  const kcMidCrit=kc[d.mesCrit];
+  const kcDif=d.kcDis>0?Math.abs(kcMidCrit-d.kcDis)/d.kcDis*100:0;
+  return {rows,cult,tri:st.tri||'anual',etoSrc:useDis?'diseno':'estacion',est,d,kcMidCrit,kcDif,etoOkSrc:useDis?d.etoOk:!!est};
+}
 
-    var rowQ = document.createElement('div');
-    rowQ.style.cssText = 'display:flex;gap:12px;justify-content:center';
-
-    var btnSi = document.createElement('button');
-    btnSi.style.cssText = 'padding:12px 32px;border-radius:9px;border:none;background:#2563eb;color:#fff;font-size:.9rem;font-weight:700;cursor:pointer';
-    btnSi.textContent = '☀️ Sí, incluir FV';
-    btnSi.onclick = (function(s){ return function(){ lsSet('dr_fv_include_'+s, true); renderFVUI(s); }; })(sys);
-
-    var btnNo = document.createElement('button');
-    btnNo.style.cssText = 'padding:12px 32px;border-radius:9px;border:1.5px solid #ddd;background:#fff;color:#555;font-size:.9rem;font-weight:700;cursor:pointer';
-    btnNo.textContent = '⏭ No, omitir';
-    btnNo.onclick = (function(s){ return function(){ lsSet('dr_fv_include_'+s, false); renderFVUI(s); }; })(sys);
-
-    rowQ.appendChild(btnSi);
-    rowQ.appendChild(btnNo);
-    wrapQ.appendChild(icoQ);
-    wrapQ.appendChild(tituloQ);
-    wrapQ.appendChild(subQ);
-    wrapQ.appendChild(rowQ);
-    el.innerHTML = '';
-    el.appendChild(wrapQ);
+// ── UI ──
+function fvInp(pfx,id,lbl,val,unit,step,tip,extra,ph){
+  return '<div class="f"><label>'+lbl+(tip?'<span class="tip" onclick="showTip(this)" title="'+fvEsc(tip)+'">?</span>':'')+'</label>'
+    +'<div class="ig"><input id="'+pfx+'-fv-'+id+'" type="number" step="'+(step||'any')+'" value="'+fvEsc(val==null?'':val)+'"'+(ph!=null?' placeholder="'+fvEsc(ph)+'"':'')+' '+(extra||'')+'><span class="isuf">'+(unit||'')+'</span></div></div>';
+}
+// Si el diseño aún no se recalculó en esta sesión (R vacío tras abrir el proyecto), se recalcula en silencio
+function fvEnsureCalc(sys){
+  const hid=fvHid(sys);
+  if(hid&&(hid.qM3h>0||hid.qSis>0)) return;
+  const seq={asp:['calcAA','calcAspP','calcHidA'],car:['calcCA','calcCarP','calcHidC'],got:['calcGA','calcGE','calcHidG'],mic:['calcMA','calcME','calcHidM']}[sys]||[];
+  seq.forEach(fn=>{try{if(typeof window[fn]==='function') window[fn]();}catch(e){}});
+}
+// Qué falta para calcular, y dónde se ingresa
+function fvFaltantes(sys,st){
+  const d=fvDiseno(sys), f=[];
+  if(!(fvNum(st.pkw)>0)) f.push('P1 de la bomba (punto 1; se precarga desde el motor del paso Hidráulico)');
+  if(!(st.guMat||fvNum(st.gu)>0)) f.push('recurso solar: pegue o cargue la tabla del Explorador Solar y pulse Procesar (punto 3)');
+  if(!(fvNum(st.wp)>0)) f.push('potencia del panel (punto 4)');
+  const hs=(st.h||[]).map(x=>fvNum(x)||0);
+  if(!hs.some(h=>h>0)){
+    const why=[];
+    if(!(d.q>0)) why.push('caudal de la bomba: calcule el paso Hidráulico o ingrese el Q de la bomba seleccionada');
+    if(!(d.sup>0)) why.push('superficie regada (paso Proyecto/Agronómico)');
+    if((st.etosrc||'diseno')==='diseno'&&!d.etoOk) why.push('ETo mensual del Diseño Agronómico');
+    f.push('horas de riego (punto 2)'+(why.length?' — falta '+why.join('; '):''));
+  }
+  return f;
+}
+function fvModal(titulo,html){
+  let ov=document.getElementById('modal-fv');
+  if(!ov){ov=document.createElement('div');ov.className='modal-overlay';ov.id='modal-fv';
+    ov.onclick=e=>{if(e.target===ov)ov.classList.remove('v');};document.body.appendChild(ov);}
+  ov.innerHTML='<div class="modal-box" style="max-width:1080px"><div class="modal-head"><h2>'+titulo+'</h2><div class="mh-btns"><button class="pbtn pbtn-x" onclick="document.getElementById(\'modal-fv\').classList.remove(\'v\')">✕ Cerrar</button></div></div>'
+    +'<div class="modal-scroll" style="overflow:auto;padding:16px 18px">'+html+'</div></div>';
+  ov.classList.add('v');
+}
+function fvVerTabla(sys){
+  const st=fvGet(sys); if(!st.guMat) return;
+  const hs=st.guHoras||FV_HORAS_DEF;
+  let t='<p style="font-size:.74rem;color:var(--slate);margin-bottom:10px">Energía media (kWh) que entrega 1 kWp instalado en cada hora, por mes. Última columna: total del día. Fuente: Explorador Solar — '+fvEsc(st.guNota||'')+' · '+fd(st.gukwp,3)+' kWp simulados.</p>'
+    +'<div style="overflow:auto"><table class="rt" style="font-size:.66rem"><tr><th>Mes</th>'+hs.map(x=>'<th>'+x+'</th>').join('')+'<th>Día</th></tr>';
+  st.guMat.forEach((row,m)=>{t+='<tr><td>'+FV_MES3[m]+'</td>'+row.map(v=>'<td>'+fd(v,3)+'</td>').join('')+'<td><b>'+fd(row.reduce((a,b)=>a+b,0),2)+'</b></td></tr>';});
+  t+='</table></div><p style="font-size:.74rem;margin-top:8px">GU = Σ (total del día × días del mes) = <b>'+fd(fvGuAnual(st.guMat),1)+' kWh/kWp·año</b></p>';
+  fvModal('☀️ Recurso solar del predio — Explorador Solar',t);
+}
+function fvHorasModal(sys){
+  const st=fvLeerUI(sys), hd=fvHorasDiseno(sys,st), d=hd.d, p=sys[0];
+  const est=st.etosrc==='estacion';
+  let h='<div style="font-size:.74rem;color:var(--slate);line-height:1.55;margin-bottom:10px">Horas[m] = Vol_día[m] / Q_bomba · Vol_día = ETc_día × 10 / Ef × Sup · ETc_día = ETo_mes × Kc / días. '
+   +'Datos del diseño: Ef = <b>'+fd(d.ef*100,0)+' %</b>, Sup = <b>'+fd(d.sup,2)+' ha</b>, Q = <b>'+fd(d.q,2)+' m³/hr</b> ('+d.qSrc+'). Meses fuera del Período de Riego → 0.</div>'
+   +'<div class="fg" style="grid-template-columns:1fr 1fr 2fr 1fr">'
+   +'<div class="f"><label>Fuente de ETo</label><select id="'+p+'-fv-etosrc" onchange="fvHorasCambio(\''+sys+'\')"><option value="diseno"'+(!est?' selected':'')+'>Diseño Agronómico</option><option value="estacion"'+(est?' selected':'')+'>Estación CNR</option></select></div>'
+   +'<div class="f"><label>Estación</label><input id="'+p+'-fv-est" list="fv-est-list" value="'+fvEsc(st.est||'')+'" '+(est?'':'disabled ')+'onchange="fvHorasCambio(\''+sys+'\')"></div>'
+   +'<div class="f"><label>Curva Kc (MIDESO/CNR)</label><select id="'+p+'-fv-cult" onchange="fvHorasCambio(\''+sys+'\')">'+FV_CULTIVOS.map(c=>'<option value="'+fvEsc(c)+'"'+(c===hd.cult?' selected':'')+'>'+fvEsc(fvKcEtiqueta(c))+'</option>').join('')+'</select></div>'
+   +'<div class="f"><label>Temporada</label><select id="'+p+'-fv-tri" onchange="fvHorasCambio(\''+sys+'\')">'+FV_TRIMESTRES.map(t=>'<option value="'+t[0]+'"'+(t[0]===(st.tri||'anual')?' selected':'')+'>'+t[1]+'</option>').join('')+'</select></div></div>'
+   +'<div style="font-size:.7rem;font-family:var(--mono);color:var(--slate);margin:-6px 0 10px">Kc mensual MIDESO/CNR de «'+fvEsc(hd.cult)+'» (Ene→Dic, sin temporada): '+(FV_VH_DATA.kc[hd.cult]||[]).map(k=>fd(k,2)).join(' · ')+'</div>'
+   +'<div style="overflow-x:auto"><table class="rt" style="font-size:.7rem"><tr><th></th>'+FV_MES3.map(m=>'<th>'+m+'</th>').join('')+'</tr>'
+   +'<tr><td>ETo mm/mes</td>'+hd.rows.map(r=>'<td>'+fd(r.eto,0)+'</td>').join('')+'</tr>'
+   +'<tr><td>Kc</td>'+hd.rows.map(r=>'<td>'+fd(r.kc,2)+'</td>').join('')+'</tr>'
+   +'<tr><td>ETc mm/día</td>'+hd.rows.map(r=>'<td>'+fd(r.etcDia,2)+'</td>').join('')+'</tr>'
+   +'<tr><td>Vol. m³/día</td>'+hd.rows.map(r=>'<td>'+fd(r.vol,1)+'</td>').join('')+'</tr>'
+   +'<tr><td><b>Horas calc.</b></td>'+hd.rows.map(r=>'<td style="'+(r.enPer?'font-weight:700':'color:var(--mist)')+'">'+fd(r.enPer?r.h:0,2)+'</td>').join('')+'</tr>'
+   +'<tr><td>Horas actuales</td>'+(st.h||[]).map(x=>'<td>'+fd(fvNum(x)||0,2)+'</td>').join('')+'</tr></table></div>';
+  if(hd.kcDif>15) h+=al('⚠ En '+MESES[d.mesCrit]+' (mes crítico) la curva da Kc = '+fd(hd.kcMidCrit,2)+' y el diseño agronómico usa Kc = '+fd(d.kcDis,2)+'. Revise cultivo/temporada.','w');
+  if(!(d.q>0)) h+=al('✗ Falta el caudal de la bomba: calcule el paso Hidráulico o ingrese el Q de la bomba seleccionada.','e');
+  h+='<div class="bn" style="margin-top:12px"><button class="btn bp" onclick="fvAdoptarHoras(\''+sys+'\')">↓ Usar estas horas</button></div>';
+  fvModal('🌱 Cálculo de horas de riego desde el diseño',h);
+}
+function fvHorasCambio(sys){const st=fvLeerUI(sys);fvSetSt(sys,st);fvHorasModal(sys);autoSaveProject(sys);}
+function renderFVUI(sys){
+  var elId={asp:'a-fv-ui',car:'c-fv-ui',got:'g-fv-ui',mic:'m-fv-ui'}[sys];
+  var el=document.getElementById(elId);
+  if(!el){setTimeout(function(){renderFVUI(sys);},100);return;}
+  var incluye=lsGet('dr_fv_include_'+sys,null);
+  if(incluye===null){
+    el.innerHTML='<div style="text-align:center;padding:30px 20px"><div style="font-size:1.4rem;margin-bottom:12px">☀️</div>'
+      +'<div style="font-weight:700;font-size:1rem;color:#1e3a5f;margin-bottom:8px">¿El proyecto considera Energización Fotovoltaica?</div>'
+      +'<div style="font-size:.8rem;color:#555;margin-bottom:22px;line-height:1.5">El sistema fotovoltaico es opcional. Si no lo considera, este paso se omitirá<br>en el presupuesto e informe del proyecto.</div>'
+      +'<div style="display:flex;gap:12px;justify-content:center">'
+      +'<button style="padding:12px 32px;border-radius:9px;border:none;background:#2563eb;color:#fff;font-size:.9rem;font-weight:700;cursor:pointer" onclick="lsSet(\'dr_fv_include_'+sys+'\',true);renderFVUI(\''+sys+'\');autoSaveProject(\''+sys+'\')">☀️ Sí, incluir FV</button>'
+      +'<button style="padding:12px 32px;border-radius:9px;border:1.5px solid #ddd;background:#fff;color:#555;font-size:.9rem;font-weight:700;cursor:pointer" onclick="lsSet(\'dr_fv_include_'+sys+'\',false);renderFVUI(\''+sys+'\');autoSaveProject(\''+sys+'\')">⏭ No, omitir</button></div></div>';
     return;
   }
-
-  // Si decidió NO incluir FV
-  if (incluye === false) {
-    var noWrap = document.createElement('div');
-    noWrap.style.cssText = 'text-align:center;padding:20px;color:#888';
-    var noIco = document.createElement('div');
-    noIco.style.cssText = 'font-size:1.2rem;margin-bottom:6px';
-    noIco.textContent = '⏭';
-    var noTxt = document.createElement('div');
-    noTxt.style.cssText = 'font-size:.82rem';
-    noTxt.textContent = 'Sistema fotovoltaico no incluido en este proyecto.';
-    var noBtn = document.createElement('button');
-    noBtn.style.cssText = 'margin-top:12px;padding:7px 16px;border-radius:7px;border:1px solid #ddd;background:#fff;color:#555;cursor:pointer;font-size:.78rem';
-    noBtn.textContent = '↩ Cambiar decisión';
-    noBtn.onclick = (function(s){ return function(){ lsSet('dr_fv_include_'+s, null); renderFVUI(s); }; })(sys);
-    noWrap.appendChild(noIco);
-    noWrap.appendChild(noTxt);
-    noWrap.appendChild(noBtn);
-    el.innerHTML = '';
-    el.appendChild(noWrap);
+  if(incluye===false){
+    el.innerHTML='<div style="text-align:center;padding:20px;color:#888"><div style="font-size:1.2rem;margin-bottom:6px">⏭</div>'
+      +'<div style="font-size:.82rem">Sistema fotovoltaico no incluido en este proyecto.</div>'
+      +'<button style="margin-top:12px;padding:7px 16px;border-radius:7px;border:1px solid #ddd;background:#fff;color:#555;cursor:pointer;font-size:.78rem" onclick="fvReset(\''+sys+'\')">↩ Cambiar decisión</button></div>';
     return;
   }
+  fvEnsureCalc(sys);
+  var p=sys[0], st=fvGet(sys), d=fvDiseno(sys), sug=fvP1Sugerida(sys,st);
+  if(st.pkw==null||st.pkw===''||!(fvNum(st.pkw)>0)){ if(sug.kw>0) st.pkw=+sug.kw.toFixed(3); }
+  if(!st.cult) st.cult=fvCultDefault(d);
+  if(!st.est) st.est=FV_ESTACIONES.includes('Santiago')?'Santiago':FV_ESTACIONES[0];
+  if(!st.h||st.h.length!==12||!st.h.some(x=>+x>0)){ const hd=fvHorasDiseno(sys,st); st.h=hd.rows.map(r=>r.enPer?+r.h.toFixed(2):0); }
+  fvSetSt(sys,st);
+  if(!document.getElementById('fv-est-list')){const dl=document.createElement('datalist');dl.id='fv-est-list';dl.innerHTML=FV_ESTACIONES.map(e=>'<option value="'+fvEsc(e)+'">').join('');document.body.appendChild(dl);}
+  var on='oninput="fvOnInput(\''+sys+'\')"', onc='onchange="fvOnInput(\''+sys+'\')"';
+  var modo=st.conexion||'ongrid';
+  var h='<div style="background:var(--frost);border:1px solid var(--ice);border-radius:8px;padding:9px 13px;margin-bottom:12px;font-size:.74rem;color:var(--slate);line-height:1.5;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">'
+    +'<span><strong style="color:var(--blue-mid)">ITT-02 §4.5.1</strong> — el sistema debe generar el 100 % de la energía anual del bombeo, con el recurso del Explorador Solar en el punto del proyecto.</span>'
+    +'<a href="https://solar.minenergia.cl/fotovoltaico" target="_blank" rel="noopener" class="btn bp" style="padding:5px 11px;font-size:.72rem;text-decoration:none">🔆 Explorador Solar</a></div>';
+  // 1 Bomba
+  h+='<div class="sl">1 · Electrobomba</div><div class="fg fg3">'
+    +fvInp(p,'pkw','P1 eléctrica',st.pkw,'kW','.001','Potencia que el motor toma de la red/variador: HP del motor × 0,7457 / η. Si la ficha del motor indica P1, ingrésela.',on)
+    +fvInp(p,'etamot','Eficiencia motor η',st.etamot!=null&&st.etamot!==''?st.etamot:'0.85','0–1','.01','Potencia al eje (placa) → potencia eléctrica absorbida.',on)
+    +fvInp(p,'adic','Consumos adicionales',st.adic!=null&&st.adic!==''?st.adic:'5','%','1','Variador/controlador, tablero, etc. Típico 5 %.',on)
+    +'</div>'+(sug.kw>0&&Math.abs(sug.kw-(fvNum(st.pkw)||0))>0.0005?'<div style="font-size:.7rem;color:var(--slate);margin:-10px 0 12px">Desde el diseño: '+fd(sug.hp,2)+' HP ('+sug.src+') × 0,7457 / '+fd(sug.eta,2)+' = '+fd(sug.kw,3)+' kW <button class="btn bs" style="padding:2px 8px;font-size:.66rem" onclick="fvUsarP1(\''+sys+'\')">usar</button></div>':'');
+  // 2 Horas
+  h+='<div class="sl" style="display:flex;align-items:center;gap:8px">2 · Horas de riego promedio por día de cada mes <button class="btn bs" style="margin-left:auto;padding:3px 10px;font-size:.68rem" onclick="fvHorasModal(\''+sys+'\')">🌱 Ver cálculo de horas</button></div>'
+    +'<div style="display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-bottom:16px">'
+    +FV_MES3.map((m,i)=>'<div style="text-align:center"><div style="font-size:.62rem;font-family:var(--mono);color:var(--slate);margin-bottom:2px">'+m+'</div><input id="'+p+'-fv-h'+i+'" type="number" step=".1" value="'+fvEsc(st.h[i])+'" style="width:100%;padding:6px 2px;text-align:center;font-size:.74rem" '+on+'></div>').join('')
+    +'</div>';
+  // 3 Recurso solar
+  h+='<div class="sl">3 · Recurso solar del predio (Explorador Solar)</div>';
+  if(st.guMat) h+='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:7px 12px;margin-bottom:6px;font-size:.74rem;color:var(--ok)">'
+      +'<span style="flex:1">✓ '+fvEsc(st.guNota||'Tabla importada')+' · GU = <b>'+fd(fvGuAnual(st.guMat),1)+'</b> kWh/kWp·año · '+fd(fvGuAnual(st.guMat)/366,2)+' kWh/kWp·día</span>'
+      +'<button class="btn bs" style="padding:3px 10px;font-size:.68rem" onclick="fvVerTabla(\''+sys+'\')">Ver tabla</button>'
+      +'<button class="btn bs" style="padding:3px 10px;font-size:.68rem" onclick="fvGuBorrar(\''+sys+'\')">Quitar</button></div>';
+  else h+='<div style="font-size:.72rem;color:var(--slate);margin-bottom:6px">Pegue o cargue la <b>Tabla resumen</b> (hoja «pv») del Explorador Solar y pulse Procesar. De ella salen GU y el perfil horario.</div>';
+  h+='<textarea id="'+p+'-fv-gupaste" rows="4" style="width:100%;font-family:var(--mono);font-size:.68rem;border:1.5px solid var(--fog);border-radius:6px;padding:6px;white-space:pre;overflow:auto" placeholder="Pegue aquí la tabla del Explorador Solar…">'+fvEsc(fvGuTexto(st))+'</textarea>'
+    +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 4px">'
+    +'<span style="font-size:.72rem">kWp simulados</span><input id="'+p+'-fv-gukwp" type="number" step="any" value="'+fvEsc(st.gukwp||1)+'" style="width:80px">'
+    +'<input type="file" id="'+p+'-fv-gufile" accept=".csv,.txt,.tsv,.xlsx,.xls" style="display:none" onchange="fvGuFile(\''+sys+'\',this)">'
+    +'<button class="btn bs" style="padding:5px 10px;font-size:.72rem" onclick="document.getElementById(\''+p+'-fv-gufile\').click()">📂 Cargar archivo</button>'
+    +'<button class="btn bp" style="padding:5px 10px;font-size:.72rem" onclick="fvGuProcesar(\''+sys+'\')">Procesar</button>'
+    +'</div><div id="'+p+'-fv-gumsg" style="font-size:.72rem;color:var(--mist);margin-bottom:14px"></div>';
+  // 4 Diseño
+  h+='<div class="sl">4 · Diseño del sistema</div><div class="fg'+(modo==='offgridbat'?' fg3':'')+'">'
+    +'<div class="f"><label>Conexión</label><select id="'+p+'-fv-conexion" '+onc+'>'+Object.keys(FV_CONEX).map(k=>'<option value="'+k+'"'+(modo===k?' selected':'')+'>'+FV_CONEX[k]+'</option>').join('')+'</select></div>'
+    +fvInp(p,'wp','Potencia del panel',st.wp||'575','Wp','5','',on)
+    +(modo==='offgridbat'?fvInp(p,'banco','Banco seleccionado',st.banco||'','kWh','.1','Capacidad comercial ≥ banco requerido. Vacío = se informa el requerido.',on):'')
+    +'</div>';
+  // 5 Detalle eléctrico (opcional)
+  const tp=fvTipicos(st);
+  h+='<details id="'+p+'-fv-det"'+(st._detOpen?' open':'')+' ontoggle="fvDetToggle(\''+sys+'\',this.open)" style="border:1px solid var(--ice);border-radius:8px;padding:8px 12px;margin-bottom:14px">'
+    +'<summary style="cursor:pointer;font-size:.76rem;font-weight:600;color:var(--blue-mid)">5 · Detalle eléctrico (opcional) — arreglo serie/paralelo y cable</summary>'
+    +'<div style="font-size:.7rem;color:var(--slate);margin:8px 0">Campos vacíos = <b>valores típicos de referencia</b> (gris) según los Wp del panel y la potencia de la bomba. Con las fichas del panel y del variador, ingrese los valores reales.</div>'
+    +'<div class="fg" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px">'
+    +fvInp(p,'voc','Voc panel',st.voc,'V','.01','Tensión en vacío (ficha del panel)',on,fd(tp.voc,1))
+    +fvInp(p,'isc','Isc panel',st.isc,'A','.01','Corriente de cortocircuito (ficha del panel)',on,fd(tp.isc,1))
+    +fvInp(p,'vmp','Vmp panel',st.vmp,'V','.01','Tensión de máxima potencia (ficha del panel)',on,fd(tp.vmp,1))
+    +fvInp(p,'imp','Imp panel',st.imp,'A','.01','Corriente de máxima potencia (ficha del panel)',on,fd(tp.imp,1))
+    +fvInp(p,'bvoc','β Voc',st.bvoc,'%/°C','.01','Coeficiente de temperatura de Voc (ficha del panel)',on,fd(tp.bvoc,2))
+    +fvInp(p,'bvmp','β Vmp',st.bvmp,'%/°C','.01','Coeficiente de temperatura de Vmp ≈ de Pmax (ficha del panel)',on,fd(tp.bvmp,2))
+    +fvInp(p,'tmin','T mín. sitio',st.tmin,'°C','1','Temperatura mínima del lugar: con frío la tensión del panel sube',on,fd(tp.tmin,0))
+    +fvInp(p,'tmax','T máx. celda',st.tmax,'°C','1','Temperatura del panel en verano (≈ T ambiente + 30 °C): con calor la tensión baja',on,fd(tp.tmax,0))
+    +fvInp(p,'vmax','V máx. equipo',st.vmax,'V','1','Tensión DC máxima de entrada (ficha del variador)',on,fd(tp.vmax,0))
+    +fvInp(p,'vmppmin','V mín. MPPT',st.vmppmin,'V','1','Tensión DC mínima para potencia plena (ficha del variador)',on,fd(tp.vmppmin,0))
+    +fvInp(p,'imax','I máx. equipo',st.imax,'A','.1','Corriente DC máxima de entrada (ficha del variador). Vacío = se informa la corriente que debe admitir.',on,'—')
+    +'<div></div>'
+    +fvInp(p,'ldc','Dist. campo → equipo',st.ldc,'m','1','Distancia real (un sentido) para el cable DC',on,'30')
+    +fvInp(p,'lac','Dist. equipo → bomba',st.lac,'m','1','Solo para cantidades del presupuesto',on,'30')
+    +'</div></details>';
+  h+='<div style="display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap">'
+    +'<button class="btn bp" onclick="calcFV(\''+sys+'\')">Calcular Sistema FV</button>'
+    +'<button class="btn bc" onclick="fvExportJSON(\''+sys+'\')" title="JSON riego-cnr-proyecto para abrir en la app Dimensionamiento FV">⬇ JSON app Dimensionamiento FV</button>'
+    +'<button class="btn bs" onclick="fvReset(\''+sys+'\')">↩ Cambiar decisión</button>'
+    +'</div><div id="'+p+'-fv-res"></div>';
+  el.innerHTML=h;
+  calcFV(sys,true);
+}
+function fvGuTexto(st){
+  if(st._guTxt) return st._guTxt;
+  if(!st.guMat) return '';
+  const k=fvNum(st.gukwp)||1, hs=st.guHoras||FV_HORAS_DEF;
+  return 'Mes;'+hs.join(';')+'\n'+st.guMat.map((row,m)=>MESES[m]+';'+row.map(v=>String(+(v*k).toFixed(4)).replace('.',',')).join(';')).join('\n');
+}
+function fvDetToggle(sys,o){const st=fvGet(sys);st._detOpen=!!o;fvSetSt(sys,st);}
+// Valores típicos de referencia (se usan solo si el campo está vacío)
+function fvTipicos(st){
+  const wp=fvNum(st.wp)||575, pB=fvNum(st.pkw)||0;
+  const vmp=wp>=500?43.0:wp>=380?33.5:30.5, voc=wp>=500?51.5:wp>=380?40.5:37.5;
+  const imp=wp/vmp, isc=imp*1.06;
+  const mono=pB>0&&pB<=2.2;
+  return {vmp,voc,imp,isc,bvoc:-0.27,bvmp:-0.35,tmin:-5,tmax:70,vmax:mono?450:800,vmppmin:mono?250:450,mono};
+}
+function fvLeerUI(sys){
+  const p=sys[0], st=fvGet(sys);
+  FV_KEYS.forEach(k=>{const e=document.getElementById(p+'-fv-'+k);if(e)st[k]=e.value;});
+  const hs=[];for(let m=0;m<12;m++){const e=document.getElementById(p+'-fv-h'+m);hs.push(e?(fvNum(e.value)||0):(st.h?st.h[m]:0));}
+  st.h=hs;
+  const ta=document.getElementById(p+'-fv-gupaste'); if(ta) st._guTxt=ta.value;
+  const gk=document.getElementById(p+'-fv-gukwp'); if(gk) st.gukwp=gk.value;
+  fvSetSt(sys,st); return st;
+}
+var _fvTimer={};
+function fvOnInput(sys){
+  const p=sys[0], prev=fvGet(sys), st=fvLeerUI(sys);
+  const rerender=prev.etosrc!==st.etosrc||prev.conexion!==st.conexion;
+  if(rerender){renderFVUI(sys);autoSaveProject(sys);return;}
+  clearTimeout(_fvTimer[sys]);_fvTimer[sys]=setTimeout(()=>{calcFV(sys,true);autoSaveProject(sys);},250);
+}
+function fvUsarP1(sys){const st=fvLeerUI(sys);const s=fvP1Sugerida(sys,st);st.pkw=+s.kw.toFixed(3);fvSetSt(sys,st);renderFVUI(sys);autoSaveProject(sys);}
+function fvAdoptarHoras(sys){const st=fvLeerUI(sys);const hd=fvHorasDiseno(sys,st);st.h=hd.rows.map(r=>r.enPer?+r.h.toFixed(2):0);fvSetSt(sys,st);document.getElementById('modal-fv')?.classList.remove('v');renderFVUI(sys);autoSaveProject(sys);showToast('✓ Horas del diseño aplicadas');}
+function fvGuAnual(mat){let t=0;for(let m=0;m<12;m++)t+=mat[m].reduce((a,b)=>a+b,0)*FV_DIAS[m];return t;}
+function fvGuProcesar(sys){
+  const p=sys[0];const st=fvLeerUI(sys);
+  const txt=document.getElementById(p+'-fv-gupaste')?.value||'';
+  const kwp=fvNum(document.getElementById(p+'-fv-gukwp')?.value)||0;
+  const res=fvImportarGU(txt,kwp);
+  const msg=document.getElementById(p+'-fv-gumsg');
+  if(res.err){if(msg)msg.innerHTML='<span style="color:var(--err)">'+fvEsc(res.err)+'</span>';return;}
+  st.guMat=res.gu.map(r=>r.map(v=>+v.toFixed(5)));st.guHoras=res.horas;st.guNota=res.nota;st.gukwp=kwp;st.gu=+fvGuAnual(st.guMat).toFixed(1);delete st._reemplazar;
+  fvSetSt(sys,st);renderFVUI(sys);autoSaveProject(sys);showToast('✓ Recurso solar importado');
+}
+function fvGuBorrar(sys){const st=fvLeerUI(sys);delete st.guMat;delete st.guHoras;delete st.guNota;delete st._reemplazar;delete st._guTxt;st.gu='';fvSetSt(sys,st);renderFVUI(sys);autoSaveProject(sys);}
+function fvGuFile(sys,inp){
+  const p=sys[0],f=inp.files[0];if(!f)return;const msg=document.getElementById(p+'-fv-gumsg');
+  const rd=new FileReader();
+  if(/\.xlsx?$/i.test(f.name)){
+    const go=()=>{rd.onload=()=>{try{const wb=XLSX.read(rd.result,{type:'array'});
+        const nom=wb.SheetNames.find(n=>/^pv$/i.test(n.trim()))||wb.SheetNames.find(n=>/pv|fotovolt|gener/i.test(n))||wb.SheetNames[0];
+        document.getElementById(p+'-fv-gupaste').value=XLSX.utils.sheet_to_csv(wb.Sheets[nom],{FS:';'});
+        if(msg)msg.textContent='Archivo «'+f.name+'» · hoja «'+nom+'» cargada. Pulse Procesar tabla.';}
+      catch(e){if(msg)msg.innerHTML='<span style="color:var(--err)">No se pudo leer el Excel: '+fvEsc(e.message||e)+'</span>';}};
+      rd.readAsArrayBuffer(f);};
+    if(typeof XLSX!=='undefined') go();
+    else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+      s.onload=go;s.onerror=()=>{if(msg)msg.innerHTML='<span style="color:var(--err)">Sin conexión para leer Excel: abra el archivo, copie la hoja «pv» y péguela en el cuadro.</span>';};
+      document.head.appendChild(s);}
+  } else {rd.onload=()=>{document.getElementById(p+'-fv-gupaste').value=rd.result;if(msg)msg.textContent='Archivo «'+f.name+'» cargado. Pulse Procesar tabla.';};rd.readAsText(f,'utf-8');}
+  inp.value='';
+}
+function fvReset(sys){lsSet('dr_fv_include_'+sys,null);renderFVUI(sys);autoSaveProject(sys);}
 
-  // incluye === true → mostrar formulario completo
-  // Usar datos de la bomba seleccionada por el usuario (no la teórica)
-  var pfx    = sys[0];
-  var fvData = lsGet('dr_fv_'+sys, {});
-  // Bomba elegida por el usuario: HP y Q
-  var bombHP_sel = parseFloat(document.getElementById(pfx+'-bomb-hp')?.value)||0;
-  var bombQ_sel  = parseFloat(document.getElementById(pfx+'-bomb-q')?.value)||0;
-  // Convertir HP→kW de la bomba seleccionada
-  var potKW_bomb = bombHP_sel>0 ? +(bombHP_sel*0.7355).toFixed(3) : 0;
-  // Si no hay bomba seleccionada, usar la calculada
-  var hid    = sys==='asp'?R.AH : sys==='car'?R.CH : sys==='mic'?R.MH : R.GH;
-  var potHP_calc = (hid&&hid.potHP?hid.potHP:0)*1.2;
-  var potKW  = potKW_bomb > 0 ? potKW_bomb : +(potHP_calc*0.7355).toFixed(3);
-  var potHP  = bombHP_sel > 0 ? bombHP_sel : +(potHP_calc).toFixed(2);
-  // Caudal: usar el Q nominal de la bomba elegida (ya en m³/hr)
-  var bombH_sel  = parseFloat(document.getElementById(pfx+'-bomb-h')?.value)||0;
-  var qM3h   = bombQ_sel > 0 ? bombQ_sel
-               : (hid && hid.qM3h ? +(hid.qM3h.toFixed(2)) : 0);
-  // CDT: usar la H nominal de la bomba elegida si existe
-  var cdt    = bombH_sel  > 0 ? bombH_sel
-               : (hid && hid.cdt  ? +(hid.cdt.toFixed(1))  : 0);
-
-  var fvHtml = '';
-
-  // Banner de info
-  fvHtml += '<div style="background:#f0f4ff;border:1px solid #d0dff0;border-radius:10px;'
-        + 'padding:12px 15px;margin-bottom:14px;font-size:.78rem;color:#4a5568;line-height:1.6">'
-        + '<strong style="color:#2563eb">Diseño de energización fotovoltaica</strong><br>'
-        + 'Complete los parámetros para dimensionar el sistema solar que alimentará la electrobomba.'
-        + '<br><a href="https://solar.minenergia.cl/fotovoltaico" target="_blank" rel="noopener"'
-        + ' style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 12px;'
-        + 'border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.75rem;font-weight:600">'
-        + '🔆 Explorador Solar Minenergia.cl</a>';
-  if (potKW > 0) {
-    fvHtml += '<br><strong>Potencia mínima de la bomba: ' + fd(potKW,3) + ' kW (' + fd(potHP,3) + ' HP)</strong> — según diseño hidráulico.';
-  }
-  fvHtml += '</div>';
-
-  // Sección: Datos del Sistema de Bombeo
-  fvHtml += '<div class="sl">Datos del Sistema de Bombeo</div>'
-        + '<div class="fg">'
-        + '<div class="f"><label>Pot. Bomba [kW] <span class="lu">(auto)</span></label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-pkw" type="number" step=".001" placeholder="0" value="'+(fvData.pkw||potKW||'')+'"><span class="isuf">kW</span></div></div>'
-        + '<div class="f"><label>Horas de Bombeo [hr/día]</label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-hbom" type="number" step=".5" placeholder="8" value="'+(fvData.hbom||'8')+'"><span class="isuf">hr</span></div></div>'
-        + '<div class="f"><label>Días de Riego al Año<span class="tip" onclick="showTip(this)" title="Días efectivos de riego en el año (no 365 — la mayoría de los cultivos no riega todos los meses). Usado para el Balance Anual Energético del Manual CNR-Ministerio de Energía.">?</span></label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-diasriego" type="number" step="1" placeholder="150" value="'+(fvData.diasriego||'150')+'"><span class="isuf">días</span></div></div>'
-        + '<div class="f"><label>Caudal Sistema [m³/hr] <span class="lu">(auto)</span></label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-qm3" type="number" step=".01" placeholder="0" value="'+(fvData.qm3||qM3h||'')+'"><span class="isuf">m³/hr</span></div></div>'
-        + '<div class="f"><label>CDT Sistema [mca] <span class="lu">(auto)</span></label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-cdt" type="number" step=".1" placeholder="0" value="'+(fvData.cdt||cdt||'')+'"><span class="isuf">mca</span></div></div>'
-        + '</div>';
-
-  // Sección: Radiación Solar
-  fvHtml += '<div class="sl">Radiación Solar</div>'
-        + '<div class="fg">'
-        + '<div class="f"><label>HSP — Horas Sol Pico [hr/día]</label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-hsp" type="number" step=".1" placeholder="5.5" value="'+(fvData.hsp||'5.5')+'"><span class="isuf">hr</span></div></div>'
-        + '<div class="f"><label>Temperatura máxima sitio [°C]</label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-temp" type="number" step="1" placeholder="35" value="'+(fvData.temp||'35')+'"><span class="isuf">°C</span></div></div>'
-        + '<div class="f"><label>Factor de pérdidas del sistema</label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-fp" type="number" step=".01" placeholder="0.80" value="'+(fvData.fp||'0.80')+'"><span class="isuf">0-1</span></div></div>'
-        + '</div>';
-
-  // Sección: Panel Solar
-  fvHtml += '<div class="sl">Panel Solar</div>'
-        + '<div class="fg">'
-        + '<div class="f"><label>Potencia pico panel [Wp]</label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-wp" type="number" step="5" placeholder="550" value="'+(fvData.wp||'550')+'"><span class="isuf">Wp</span></div></div>'
-        + '<div class="f"><label>Tensión Vmp panel [V]</label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-vmp" type="number" step=".1" placeholder="41.7" value="'+(fvData.vmp||'41.7')+'"><span class="isuf">V</span></div></div>'
-        + '<div class="f"><label>Corriente Imp panel [A]</label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-imp" type="number" step=".1" placeholder="13.2" value="'+(fvData.imp||'13.2')+'"><span class="isuf">A</span></div></div>'
-        + '<div class="f"><label>Coef. temp. Pmax [%/°C]</label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-ct" type="number" step=".01" placeholder="-0.35" value="'+(fvData.ct||'-0.35')+'"><span class="isuf">%/°C</span></div></div>'
-        + '</div>';
-
-  // Sección: Inversor
-  fvHtml += '<div class="sl">Inversor / Variador de Frecuencia</div>'
-        + '<div class="fg">'
-        + '<div class="f"><label>Tipo de inversor</label>'
-        + '<select id="'+pfx+'-fv-tinv">'
-        + '<option value=""'+((!fvData.tinv||fvData.tinv==='')?'  selected':'')+'>Variador de frecuencia (VFD)</option>'
-        + '<option value="mppt"'+(fvData.tinv==='mppt'?' selected':'')+'>Inversor bomba MPPT directo</option>'
-        + '<option value="bat"'+(fvData.tinv==='bat'?' selected':'')+'>Sistema con baterías</option>'
-        + '</select></div>'
-        + '<div class="f"><label>Eficiencia inversor [%]</label>'
-        + '<div class="ig"><input id="'+pfx+'-fv-einv" type="number" step="1" placeholder="95" value="'+(fvData.einv||'95')+'"><span class="isuf">%</span></div></div>'
-        + '<div class="f"><label>Tensión sistema CC [V]<span class="tip" onclick="showTip(this)" title="Debe coincidir con el rango de tensión CC de entrada del inversor/variador elegido (ver ficha técnica) — NO es un valor libre. Bombas chicas (≤3HP) suelen usar variadores de 96-220V; medianas (3-10HP) 220-480V; grandes (>10HP) 480-1000V. Una tensión alta con pocos paneles fuerza un mínimo en serie que puede sobredimensionar el sistema muy por encima de lo que la energía diaria realmente necesita.">?</span></label>'
-        + '<select id="'+pfx+'-fv-vsis">'
-        + '<option value="48"'+(fvData.vsis==='48'?' selected':'')+'>48 V (bombas muy chicas, ≤1HP)</option>'
-        + '<option value="96"'+(fvData.vsis==='96'?' selected':'')+'>96 V (bombas chicas, 1-2HP)</option>'
-        + '<option value="150"'+(fvData.vsis==='150'?' selected':'')+'>150 V (bombas chicas-medianas)</option>'
-        + '<option value="220"'+(fvData.vsis==='220'?' selected':'')+'>220 V (bombas medianas, 2-5HP)</option>'
-        + '<option value="300"'+(fvData.vsis==='300'?' selected':'')+'>300 V</option>'
-        + '<option value="380"'+(fvData.vsis==='380'?' selected':'')+'>380 V (bombas 5-10HP)</option>'
-        + '<option value="480"'+((fvData.vsis||'480')==='480'?' selected':'')+'>480 V (bombas grandes, >10HP)</option>'
-        + '<option value="600"'+(fvData.vsis==='600'?' selected':'')+'>600 V</option>'
-        + '<option value="800"'+(fvData.vsis==='800'?' selected':'')+'>800 V</option>'
-        + '<option value="1000"'+(fvData.vsis==='1000'?' selected':'')+'>1000 V</option>'
-        + '</select></div>'
-        + '</div>';
-
-  // Sección: Tipo de Conexión (Manual CNR-Ministerio de Energía §5.1)
-  fvHtml += '<div class="sl">Tipo de Conexión <span class="tip" onclick="showTip(this)" title="Determina el criterio de verificación del Balance Anual: on-grid (Ley N°21.118 Generación Distribuida) exige que la generación anual NO supere el 100% del consumo anual de la electrobomba. Sistemas aislados (bombeo solar directo, con variador o con baterías) usan otro criterio (potencia instantánea vs P1).">?</span></div>'
-        + '<div class="fg">'
-        + '<div class="f"><label>Conexión del sistema</label>'
-        + '<select id="'+pfx+'-fv-conexion">'
-        + '<option value="aislado"'+((fvData.conexion||'aislado')==='aislado'?' selected':'')+'>Aislado (off-grid, sin inyección a red)</option>'
-        + '<option value="ongrid"'+(fvData.conexion==='ongrid'?' selected':'')+'>Conectado a red (Ley Generación Distribuida)</option>'
-        + '</select></div>'
-        + '</div>';
-
-  // Botones
-  fvHtml += '<div style="display:flex;gap:8px;margin:14px 0;flex-wrap:wrap">'
-        + '<button class="btn bp" onclick="calcFV(\''+sys+'\')">Calcular Sistema FV</button>'
-        + '<button class="btn bc" onclick="saveFVData(\''+sys+'\')">Guardar datos</button>'
-        + '<button class="btn bs" onclick="fvReset(\''+sys+'\')">↩ Cambiar decisión</button>'
-        + '</div>'
-        + '<div id="'+pfx+'-fv-res" style="margin-top:6px"></div>';
-
-  el.innerHTML = fvHtml;
-
-  // Si ya hay datos guardados, recalcular automáticamente
-  if (fvData.pkw) {
-    setTimeout(function(){ calcFV(sys); }, 150);
-  }
+// ── Bombeo directo: kWp mínimo que mueve la bomba en todas las horas de riego (FV v26) ──
+function fvPotMinDirecta(G,horas,pB,fp){
+  if(!(pB>0)||!horas.some(h=>h>0)||!G) return 0;
+  let lo=0.01,hi=0.01,it=0;
+  const def=P=>{let t=0;for(let m=0;m<12;m++){if(horas[m]<=0)continue;let d=0;
+    for(let h=0;h<G[m].length;h++) if(G[m][h]*P*fp>pB) d++; t+=Math.max(horas[m]-d,0);} return t;};
+  while(def(hi)>1e-9&&it++<40) hi*=2;
+  if(it>=40) return NaN;
+  for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(def(mid)>1e-9)lo=mid;else hi=mid;}
+  return hi;
+}
+// ── Configuración serie/paralelo según ficha del equipo ──
+function fvConfig(st,nMin){
+  const tp=fvTipicos(st), gv=(k)=>{const n=fvNum(st[k]);return n==null?tp[k]:n;};
+  const usaTip=['voc','isc','vmp','imp','bvoc','bvmp','tmin','tmax','vmax','vmppmin'].filter(k=>fvNum(st[k])==null);
+  const voc=gv('voc'),isc=gv('isc'),vmp=gv('vmp'),imp=gv('imp'),bvoc=gv('bvoc'),bvmp=gv('bvmp'),tmin=gv('tmin'),tmax=gv('tmax'),vmax=gv('vmax'),vmin=gv('vmppmin');
+  const imax=fvNum(st.imax);
+  const vocFrio=voc*(1+bvoc/100*(tmin-25)), vmpCal=vmp*(1+bvmp/100*(tmax-25));
+  const sMax=Math.floor(vmax/vocFrio+1e-9), sMin=Math.max(1,Math.ceil(vmin/vmpCal-1e-9));
+  const base={vocFrio,vmpCal,sMax,sMin,voc,isc,vmp,imp,bvoc,bvmp,tmin,tmax,vmax,vmin,imax,usaTip,tipico:usaTip.length>0,mono:tp.mono};
+  if(sMin>sMax) return Object.assign(base,{ok:false,err:'No existe un N° de paneles en serie que cumpla a la vez V máx. ('+fd(vmax,0)+' V) y V mín. MPPT ('+fd(vmin,0)+' V). Revise panel o variador.'});
+  let best=null;
+  for(let s=sMin;s<=sMax;s++){const pp=Math.max(1,Math.ceil(nMin/s));const t=s*pp;const okI=imax>0?pp*isc<=imax*1.0000001:true;
+    const c={s,p:pp,t,okI};
+    if(!best||(c.okI&&!best.okI)||(c.okI===best.okI&&(c.t<best.t||(c.t===best.t&&c.s>best.s)))) best=c;}
+  return Object.assign(base,best,{ok:best.okI,err:best.okI?null:'La corriente de '+best.p+' ramas en paralelo ('+fd(best.p*isc,1)+' A) supera la I máx. de entrada del equipo ('+fd(imax,1)+' A). Use un equipo de mayor corriente o con más entradas MPPT.',
+    voc_s:best.s*vocFrio,vmp_s:best.s*vmpCal,isc_p:best.p*isc,imp_p:best.p*imp});
+}
+function fvSeccion(L,I,V){ // ida y vuelta, ρ_Cu = 1/56 Ω·mm²/m (cobre a temperatura de operación), ΔV ≤ 2 %
+  if(!(L>0&&I>0&&V>0)) return null;
+  const dV=V*0.02, s=2*L*I/(56*dV);
+  const norm=[4,6,10,16,25,35,50,70,95,120].find(x=>x>=s)||150;
+  return {L,I,V,dV,s,norm,dVreal:2*L*I/(56*norm),pct:2*L*I/(56*norm)/V*100};
 }
 
-function calcFV(sys) {
-  const pfx = sys[0];
-  const g  = id => parseFloat(document.getElementById(pfx+'-fv-'+id)?.value)||0;
-  const gs = id => document.getElementById(pfx+'-fv-'+id)?.value||'';
-  // Auto-completar kW desde el cálculo hidráulico si el campo está vacío
-  const _hid=sys==='asp'?R.AH:sys==='car'?R.CH:sys==='mic'?R.MH:R.GH;
-  const _pkwEl=document.getElementById(pfx+'-fv-pkw');
-  if(_hid&&_hid.potHP&&_pkwEl&&(!_pkwEl.value||_pkwEl.value==='0')){
-    _pkwEl.value=(_hid.potHP*0.7457).toFixed(2); // HP → kW
+// ── Cálculo principal ──
+function calcFV(sys,silencioso){
+  const p=sys[0], st=document.getElementById(p+'-fv-pkw')?fvLeerUI(sys):fvGet(sys);
+  const resEl=document.getElementById(p+'-fv-res');
+  const r=fvCalcular(sys,st);
+  if(!r){const f=fvFaltantes(sys,st);if(resEl)resEl.innerHTML=al('Para calcular falta: <br>• '+(f.length?f.join('<br>• '):'revisar los datos de entrada')+'','w');lsSet('dr_fv_res_'+sys,null);if(!silencioso)showToast('⚠ Faltan datos para el cálculo FV');return;}
+  if(!window.R) window.R={}; window.R['FV_'+sys]=r; lsSet('dr_fv_res_'+sys,r);
+  if(resEl) resEl.innerHTML=fvResultadosHTML(sys,r);
+  if(!silencioso) showToast('✓ Sistema FV calculado');
+}
+function fvCalcular(sys,st){
+  const pB=fvNum(st.pkw)||0, adic=fvNum(st.adic); const ad=adic==null?5:adic;
+  const horas=(st.h||[]).map(x=>fvNum(x)||0); const wp=fvNum(st.wp)||0;
+  const modo=st.conexion||'ongrid', G=st.guMat||null;
+  const guAnual=G?fvGuAnual(G):(fvNum(st.gu)||0);
+  if(!(pB>0)||!(wp>0)||!(guAnual>0)||horas.length!==12||!horas.some(h=>h>0)) return null;
+  const r={sys,pB,adic:ad,horas,wp,modo,guAnual,guDiaProm:guAnual/366,tieneMat:!!G,guNota:st.guNota||'',etamot:fvNum(st.etamot)||0.85};
+  r.fp=modo==='offgridbat'?0.98:1; // 2 % pérdidas de regulación con baterías (FV v26)
+  r.demDia=horas.map(h=>h*pB*(1+ad/100));
+  r.demMes=r.demDia.map((d,m)=>d*FV_DIAS[m]);
+  r.demAnual=r.demMes.reduce((a,b)=>a+b,0);
+  if(G){r.guDia=G.map(row=>row.reduce((a,b)=>a+b,0));r.horasSol=G.map(row=>row.filter(g=>g>0).length);}
+  else {r.guDia=null;r.horasSol=null;}
+  r.errores=[];r.avisos=[];
+  if(modo!=='ongrid'&&!G){r.errores.push('El modo aislado necesita el perfil horario del Explorador Solar (tabla 12 meses × horas). Importe la tabla en el punto 2.');}
+  // mes crítico (el que más kWp exige)
+  r.crit=0;if(r.guDia){let peor=-1;for(let m=0;m<12;m++){const need=r.guDia[m]>0?r.demDia[m]/r.guDia[m]:0;if(need>peor){peor=need;r.crit=m;}}}
+  r.kwpRed=r.demAnual/guAnual;
+  r.kwpBat=r.guDia&&r.guDia[r.crit]>0?r.demDia[r.crit]/(r.guDia[r.crit]*r.fp):NaN;
+  r.kwpDir=(modo==='offgrid'&&G)?fvPotMinDirecta(G,horas,pB,r.fp):NaN;
+  r.kwpReq=modo==='ongrid'?r.kwpRed:modo==='offgridbat'?r.kwpBat:r.kwpDir;
+  if(!(r.kwpReq>0)) {r.kwpReq=r.kwpRed; if(modo!=='ongrid') r.errores.push('No se pudo calcular la potencia mínima para el modo aislado; se muestra la del balance anual como referencia.');}
+  r.nEner=Math.ceil(r.kwpReq*1000/wp-1e-9); r.kwpEner=r.nEner*wp/1000;
+  r.cfg=fvConfig(st,r.nEner);
+  r.nPan=(r.cfg&&r.cfg.t)?Math.max(r.cfg.t,r.nEner):r.nEner;
+  r.kwpInst=r.nPan*wp/1000;
+  r.porConfig=r.nPan>r.nEner;
+  r.genAnual=r.kwpInst*guAnual*r.fp;
+  r.genMes=G?G.map((row,m)=>row.reduce((a,b)=>a+b,0)*r.kwpInst*r.fp*FV_DIAS[m]):null;
+  r.pPct=r.demAnual>0?r.genAnual/r.demAnual*100:NaN; r.pAplic=Math.min(r.pPct,100);
+  r.holgura=(r.kwpInst/r.kwpReq-1)*100;
+  // chequeo horario (aislado)
+  if(G){
+    r.horasDisp=G.map(row=>row.filter(g=>g*r.kwpInst*r.fp>pB).length);
+    r.horasDef=horas.map((h,m)=>h===0?null:Math.max(h-r.horasDisp[m],0));
+    r.defHoras=r.horasDef.reduce((a,b)=>a+(b||0),0);
+    r.bancoMes=r.horasDef.map(dd=>dd===null?null:(pB*Math.round(dd))/FV_BAT_EF/FV_BAT_DOD);
+    r.bancoReq=r.bancoMes[r.crit];
   }
-  const pkw  = g('pkw');   // kW
-  const hbom = g('hbom');  // hr/día
-  const hsp  = g('hsp');   // HSP
-  const fp   = g('fp')||0.80;
-  const wp   = g('wp');    // Wp por panel
-  const vmp  = g('vmp');   // V
-  const imp  = g('imp');   // A
-  const ct   = g('ct');    // %/°C
-  const temp = g('temp');  // °C
-  const einv = (g('einv')||95)/100;
-  const vsis = parseFloat(gs('vsis'))||480;
-  const diasRiego = g('diasriego')||150;
-  const conexion = gs('conexion')||'aislado';
-
-  if (!pkw || !hsp || !wp) { showToast('⚠ Complete los datos básicos'); return; }
-
-  // ── Energía requerida ──
-  const E_dia = pkw * hbom;             // kWh/día
-  const PR    = fp * einv;              // Performance Ratio total (fp × η_inv)
-  // E_panel_neta: energía neta que produce 1 panel/día considerando temperatura y PR
-  // N = ceil(E_dia / (Wp_ef/1000 × HSP × PR))
-
-  // ── Corrección por temperatura ──
-  const dT    = temp - 25;             // diferencia respecto a STC (25°C)
-  const derating = 1 + (ct/100)*dT;   // factor (típico 0.896 a 35°C con ct=-0.35)
-  const wp_eff = wp * derating;        // Wp efectivo por panel a temperatura local
-
-  // ── Número de paneles ──
-  const E_panel = wp_eff / 1000 * hsp * PR; // kWh neto/panel/día (incluye PR = fp × einv)
-  const n_pan   = Math.ceil(E_dia / E_panel);
-
-  // ── Configuración serie/paralelo ──
-  const panSerie = Math.max(1, Math.floor(vsis / vmp));
-  const panPar   = Math.ceil(n_pan / panSerie);
-  const n_real   = panSerie * panPar;
-  const Ptotal   = n_real * wp / 1000; // kWp total real
-
-  // ── Corriente del campo ──
-  const Icampo   = panPar * imp;       // A en paralelo
-  const Vcampo   = panSerie * vmp;     // V en serie
-
-  // ── Cálculo del cable ──
-  // Pérdida máxima recomendada: 2% de Vcampo
-  // Sección = ρ × L_max × I / (ΔV_max)  con ρ_Cu=1/58 Ω·mm²/m
-  // L_max asumida: 50m (distancia típica campo→inversor)
-  const L_cable = 50; // m (estimado)
-  const dV_max  = Vcampo * 0.02;
-  const seccion = (1/58 * L_cable * Icampo) / dV_max;
-  const sec_norm = seccion <= 4 ? 4 : seccion <= 6 ? 6 : seccion <= 10 ? 10 :
-                   seccion <= 16 ? 16 : seccion <= 25 ? 25 : seccion <= 35 ? 35 :
-                   seccion <= 50 ? 50 : 70;
-
-  // ── Balance Anual Energético (Manual CNR-Ministerio de Energía §5.1) ──
-  const Gen_dia_real = E_panel * n_real;
-  const Gen_anual     = Gen_dia_real * 365;
-  const Consumo_anual = pkw * hbom * diasRiego;
-  const balanceAnual  = Consumo_anual>0 ? (Gen_anual/Consumo_anual*100) : 0;
-  const balanceOk     = conexion!=='ongrid' || balanceAnual<=100;
-
-  // Guardar resultados
-  const R_FV = {pkw,hbom,diasriego:diasRiego,conexion,hsp,fp,wp,vmp,imp,ct,temp,einv,vsis,
-                E_dia,n_pan,panSerie,panPar,n_real,Ptotal,
-                wp_eff,derating,Icampo,Vcampo,sec_norm,
-                Gen_dia_real,Gen_anual,Consumo_anual,balanceAnual,balanceOk};
-  if (!window.R) window.R = {};
-  window.R['FV_'+sys] = R_FV;
-  lsSet('dr_fv_res_'+sys, R_FV);
-
-  const resEl = document.getElementById(pfx+'-fv-res');
-  if (!resEl) return;
-
-  resEl.innerHTML = `
-  <div class="calc-section">
-    <div class="cs-title">Resultados — Diseño Fotovoltaico</div>
-    ${fbox('Energía Requerida',[
-      {eq:'E_día = P_bomba × H_bombeo = '+fd(pkw,3)+' kW × '+fd(hbom,1)+' hr',res:fd(E_dia,3)+' kWh/día'},
-      {eq:'PR = Fp × η_inv = '+fp+' × '+fd(einv,3),res:fd(PR,3)},
-      {eq:'E_campo = E_día × 1 (sin divisores extra)',res:fd(E_dia,3)+' kWh/día'},
-      {note:'Fp=factor de pérdidas del sistema (suciedad, sombras, cableado) | η_inv=eficiencia inversor'}
-    ])}
-    ${fbox('Corrección por Temperatura',[
-      {eq:'Derating = 1 + (Ct/100) × (T_max − 25) = 1 + ('+ct+'/100) × ('+temp+'−25)',res:fd(derating,4)},
-      {eq:'Wp_efectivo = '+wp+' × '+fd(derating,4),res:fd(wp_eff,1)+' Wp/panel'},
-      {note:'Temperatura STC = 25°C | Temperatura máxima sitio = '+temp+'°C'}
-    ])}
-    ${fbox('Número de Paneles',[
-      {eq:'E_panel_neta = (Wp_ef/1000)×HSP×PR = ('+fd(wp_eff,1)+'/1000)×'+fd(hsp,1)+'×'+fd(PR,3),res:fd(E_panel,4)+' kWh/panel/día'},
-      {eq:'N_paneles = ⌈E_día / E_panel_neta⌉ = ⌈'+fd(E_dia,3)+' / '+fd(E_panel,4)+'⌉',res:n_pan+' paneles (mínimo)'},
-    ])}
-    ${fbox('Configuración del Campo FV',[
-      {eq:'Paneles en serie = ⌊V_sistema / Vmp⌋ = ⌊'+vsis+' / '+vmp+'⌋',res:panSerie+' paneles/string'},
-      {eq:'Strings en paralelo = ⌈N_paneles / N_serie⌉ = ⌈'+n_pan+'/'+panSerie+'⌉',res:panPar+' strings'},
-      {eq:'Total paneles (config. real) = '+panSerie+' × '+panPar,res:n_real+' paneles = '+fd(Ptotal,2)+' kWp'},
-      {note:'Voltaje campo: '+fd(Vcampo,0)+' V | Corriente campo: '+fd(Icampo,2)+' A'},
-    ])}
-    ${fbox('Cableado DC (Campo → Inversor)',[
-      {eq:'Sección = ρ × L × I / ΔV_max (L='+L_cable+'m, ΔV≤2%)',res:'S_calc='+fd(seccion,2)+' mm²'},
-      {eq:'Sección normalizada recomendada',res:sec_norm+' mm² (cobre)'},
-      {note:'ρ_Cu=1/58 Ω·mm²/m | Pérdida máxima: 2% de '+fd(Vcampo,0)+' V = '+fd(dV_max,1)+' V'}
-    ])}
-    <div class="mg" style="margin-top:10px">
-      ${mcard('N° Paneles',n_real,'paneles','warn')}
-      ${mcard('kWp total',fd(Ptotal,2),'kWp')}
-      ${mcard('Config.',panSerie+'S × '+panPar+'P','')}
-      ${mcard('Cable DC',sec_norm,'mm²')}
-      ${mcard('V campo',fd(Vcampo,0),'V CC')}
-      ${mcard('I campo',fd(Icampo,2),'A CC')}
-    </div>
-    ${al('☀️ Sistema: '+n_real+' paneles de '+wp+'Wp ('+panSerie+' en serie × '+panPar+' strings) → '+fd(Ptotal,2)+' kWp — Config. CC: '+fd(Vcampo,0)+' V / '+fd(Icampo,2)+' A','ok')}
-  </div>
-  <div class="calc-section" style="margin-top:10px">
-    <div class="cs-title">Balance Anual Energético <span style="font-weight:400;font-size:.72rem;color:var(--slate)">(Manual de Inspección y Revisión de Sistemas Fotovoltaicos, CNR-Ministerio de Energía §5.1)</span></div>
-    ${fbox('Generación vs Consumo Anual',[
-      {eq:'Generación_día = E_panel_neta × N_paneles = '+fd(E_panel,4)+' × '+n_real,res:fd(Gen_dia_real,3)+' kWh/día'},
-      {eq:'Generación_anual = Generación_día × 365',res:fd(Gen_anual,0)+' kWh/año'},
-      {eq:'Consumo_anual = P_bomba × H_bombeo × Días_riego = '+fd(pkw,3)+' × '+fd(hbom,1)+' × '+diasRiego,res:fd(Consumo_anual,0)+' kWh/año'},
-      {eq:'Balance Anual = Generación_anual / Consumo_anual × 100%',res:fd(balanceAnual,1)+' %'},
-      {note:'El parque genera los 365 días del año; la bomba solo consume los días efectivos de riego declarados.'}
-    ])}
-    ${conexion==='ongrid'
-      ? (balanceOk
-          ? al('✓ Balance Anual = '+fd(balanceAnual,1)+'% ≤ 100%. Cumple el criterio del Manual CNR para sistemas conectados a la red (Ley de Generación Distribuida): "el balance anual no debe superar el 100%".','ok')
-          : al('⚠ Balance Anual = '+fd(balanceAnual,1)+'% > 100%. El Manual CNR-Ministerio de Energía establece que, para sistemas conectados a la red (Ley de Generación Distribuida), el balance anual NO debe superar el 100% — el parque está sobredimensionado respecto al consumo de la electrobomba. Reduzca N° de paneles o revise los días/horas de riego declarados.','w'))
-      : al('ℹ Sistema aislado: el criterio de 100% no aplica (es exclusivo de sistemas conectados a la red). Para sistemas aislados, el Manual recomienda verificar la potencia instantánea del generador FV contra P1 de la electrobomba en las horas de riego, o usar el software del fabricante de la bomba si el sistema acumula agua.','i')}
-  </div>`;
+  r.banco=fvNum(st.banco);
+  // cables
+  r.ldc=fvNum(st.ldc)||30; r.lac=fvNum(st.lac)||30; r.ldcTip=fvNum(st.ldc)==null;
+  if(r.cfg&&r.cfg.s) r.cabDC=fvSeccion(r.ldc,r.cfg.p*r.cfg.imp,r.cfg.s*r.cfg.vmp);
+  // verificaciones de diseño (los mismos umbrales que usa el revisor)
+  const v=(e,t,dd)=>r.checks.push({e,t,d:dd}); r.checks=[];
+  const mal=[];horas.forEach((h,m)=>{if(h>24)mal.push(FV_MES3[m]);});
+  if(mal.length) v('err','Horas de riego imposibles','Superan 24 h/día en: '+mal.join(', ')+'.');
+  else v('ok','Horas de riego ≤ 24 h/día',horas.filter(h=>h>0).length+' meses con riego, máximo '+fd(Math.max(...horas),1)+' h/día.');
+  if(r.guDiaProm<2||r.guDiaProm>9) v('warn','Recurso solar fuera de rango esperable','GU/366 = '+fd(r.guDiaProm,2)+' kWh/kWp·día (en Chile se espera 3–7). Revise los kWp simulados al importar.');
+  else v('ok','Recurso solar en rango','GU/366 = '+fd(r.guDiaProm,2)+' kWh/kWp·día.');
+  v(r.kwpInst>=r.kwpReq*0.999?'ok':'err','Potencia instalada vs requerida',fd(r.kwpInst,3)+' kWp instalados frente a '+fd(r.kwpReq,3)+' kWp requeridos.');
+  if(r.holgura>60) v('warn','Sobredimensionamiento > 60 %','Holgura '+fd(r.holgura,1)+' %. Solo se acepta por tamaños comerciales de equipos: justifíquelo en la memoria.');
+  else v('ok','Holgura de diseño','Holgura '+fd(r.holgura,1)+' %'+(r.porConfig?' (aumento por configuración serie/paralelo del arreglo).':' (por redondeo a paneles enteros).'));
+  v(r.pPct>=100?'ok':'err','Cobertura anual %P','Generación '+fd(r.genAnual,0)+' kWh/año frente a demanda '+fd(r.demAnual,0)+' kWh/año → %P = '+fd(r.pPct,1)+' %; %P aplicable = '+fd(r.pAplic,1)+' % (ITT-02 4.5.1.2, máximo 100 %).');
+  if(G){
+    const solt=[];horas.forEach((h,m)=>{if(h>r.horasSol[m])solt.push(FV_MES3[m]+' ('+fd(h,1)+' h vs '+r.horasSol[m]+' h de sol)');});
+    if(solt.length) v(modo==='offgrid'?'err':'warn','Riego fuera del horario solar',solt.join(' · ')+(modo==='ongrid'?'. Aceptable: la red respalda el consumo.':modo==='offgridbat'?'. Esas horas se cubren con baterías.':'. Sin red ni baterías no es realizable.'));
+    if(modo!=='ongrid'){
+      if(r.defHoras>1e-6){const ms=[];r.horasDef.forEach((x,m)=>{if(x>1e-6)ms.push(FV_MES3[m]+' '+fd(x,1)+' h');});
+        v(modo==='offgridbat'?'warn':'err','Horas de riego sin potencia solar suficiente','Con '+fd(r.kwpInst,2)+' kWp la generación no supera '+fd(pB,2)+' kW en: '+ms.join(', ')+(modo==='offgridbat'?'. Se cubren con el banco de baterías.':'.'));}
+      else v('ok','Potencia instantánea suficiente','La generación supera '+fd(pB,2)+' kW durante todas las horas de riego.');
+    }
+    if(modo==='offgridbat'){
+      if(r.bancoReq==null) v('warn','Banco de baterías','El mes crítico no tiene riego.');
+      else if(r.banco>0&&r.banco<r.bancoReq*0.999) v('err','Banco de baterías insuficiente','Seleccionado '+fd(r.banco,1)+' kWh frente a '+fd(r.bancoReq,1)+' kWh requeridos.');
+      else v('ok','Banco de baterías','Requerido '+fd(r.bancoReq,1)+' kWh'+(r.banco>0?' · seleccionado '+fd(r.banco,1)+' kWh':'')+'.');
+    }
+  }
+  const d=fvDiseno(sys);
+  if(d.hrsDisp>0){const ex=[];horas.forEach((h,m)=>{if(h>d.hrsDisp+1e-9)ex.push(FV_MES3[m]+' '+fd(h,1)+' h');});
+    if(ex.length) v('warn','Horas de riego sobre las disponibles del diseño','Superan las '+fd(d.hrsDisp,1)+' h/día de riego disponibles en: '+ex.join(', ')+'. Revise turnos/sectores o el caudal de la bomba.');}
+  const hd=fvHorasDiseno(sys,st); r.hd={cult:hd.cult,tri:hd.tri,etoSrc:hd.etoSrc,est:hd.est,rows:hd.rows,kcMidCrit:hd.kcMidCrit,kcDif:hd.kcDif,
+    ef:d.ef,sup:d.sup,q:d.q,qSrc:d.qSrc,kcDis:d.kcDis,mesCrit:d.mesCrit,hrsDisp:d.hrsDisp};
+  if(hd.kcDif>15) v('warn','Kc mensual vs Kc de diseño','En '+MESES[d.mesCrit]+' (mes crítico del diseño) la curva MIDESO da Kc = '+fd(hd.kcMidCrit,2)+' y el diseño agronómico usa Kc = '+fd(d.kcDis,2)+' (diferencia '+fd(hd.kcDif,0)+' %). Revise el cultivo/temporada elegidos para la curva.');
+  if(r.cfg&&r.cfg.err) v('err','Configuración del arreglo',r.cfg.err);
+  if(r.cfg&&r.cfg.s&&!(r.cfg.imax>0)) v('info','Corriente del campo','El variador debe admitir al menos '+fd(r.cfg.isc_p,1)+' A DC de entrada ('+r.cfg.p+' ramas × Isc).');
+  if(r.cfg&&r.cfg.tipico) v('info','Detalle eléctrico con valores típicos','Se usaron valores de referencia en: '+r.cfg.usaTip.join(', ')+(r.ldcTip?', distancia campo → equipo':'')+'. Reemplácelos por los de las fichas del panel y del variador.');
+  r.errores.forEach(e=>v('err','Modo aislado',e));
+  r.veredicto=r.checks.some(c=>c.e==='err')?'err':r.checks.some(c=>c.e==='warn')?'warn':'ok';
+  return r;
 }
 
-function saveFVData(sys) {
-  const pfx = sys[0];
-  const ids = ['pkw','hbom','diasriego','hsp','fp','wp','vmp','imp','ct','temp','einv','vsis','tinv','conexion'];
-  const data = {};
-  ids.forEach(id => {
-    const el = document.getElementById(pfx+'-fv-'+id);
-    if (el) data[id] = el.value;
-  });
-  lsSet('dr_fv_'+sys, data);
-  showToast('✓ Datos fotovoltaicos guardados');
+function fvTablaMeses(r){
+  let t='<div style="overflow-x:auto"><table class="rt" style="font-size:.68rem"><tr><th></th>'+FV_MES3.map(m=>'<th>'+m+'</th>').join('')+'<th>Año</th></tr>'
+   +'<tr><td>Horas [h/día]</td>'+r.horas.map(h=>'<td>'+fd(h,1)+'</td>').join('')+'<td></td></tr>'
+   +'<tr><td>Dem. [kWh/día]</td>'+r.demDia.map(x=>'<td>'+fd(x,1)+'</td>').join('')+'<td></td></tr>'
+   +'<tr><td>Dem. [kWh/mes]</td>'+r.demMes.map(x=>'<td>'+fd(x,0)+'</td>').join('')+'<td><b>'+fd(r.demAnual,0)+'</b></td></tr>';
+  if(r.genMes) t+='<tr><td>Gen. [kWh/mes]</td>'+r.genMes.map(x=>'<td>'+fd(x,0)+'</td>').join('')+'<td><b>'+fd(r.genAnual,0)+'</b></td></tr>';
+  return t+'</table></div>';
+}
+function fvResultadosHTML(sys,r){
+  const c=r.cfg||{};
+  let h='';
+  h+=fbox('Demanda de energía del bombeo',[
+    {eq:'Dem_día[m] = Horas[m] × P1 × (1 + Adic) = Horas[m] × '+fd(r.pB,3)+' × '+fd(1+r.adic/100,2),res:'ver tabla mensual'},
+    {eq:'Dem_anual = Σ Dem_día[m] × días[m]  (febrero = 29 días, criterio Excel CNR)',res:fd(r.demAnual,1)+' kWh/año'}]);
+  h+=fvTablaMeses(r);
+  h+=fbox('Potencia requerida y N° de paneles',[
+    {eq:'GU (Explorador Solar)'+(r.tieneMat?' = Σ generación horaria × días':''),res:fd(r.guAnual,1)+' kWh/kWp·año ('+fd(r.guDiaProm,2)+'/día)'},
+    r.modo==='ongrid'?{eq:'kWp_req = Dem_anual / GU = '+fd(r.demAnual,1)+' / '+fd(r.guAnual,1),res:fd(r.kwpReq,3)+' kWp'}
+    :r.modo==='offgridbat'?{eq:'kWp_req = Dem_día[mes crítico] / (GU_día × fp) = '+fd(r.demDia[r.crit],2)+' / ('+fd(r.guDia?r.guDia[r.crit]:0,3)+' × '+r.fp+') — '+MESES[r.crit],res:fd(r.kwpReq,3)+' kWp'}
+    :{eq:'kWp_req = mínimo que supera P1 en todas las horas de riego (búsqueda sobre el perfil horario)',res:fd(r.kwpReq,3)+' kWp'},
+    {eq:'N = ⌈kWp_req × 1000 / Wp⌉ = ⌈'+fd(r.kwpReq*1000,0)+' / '+r.wp+'⌉',res:r.nEner+' paneles'},
+    r.porConfig?{eq:'Ajuste por configuración del arreglo '+c.s+'S × '+c.p+'P',res:r.nPan+' paneles'}:{eq:'',res:''},
+    {eq:'kWp_inst = '+r.nPan+' × '+r.wp+' / 1000',res:fd(r.kwpInst,3)+' kWp'}].filter(x=>x.eq));
+  h+=fbox('Análisis de generación vs. energía requerida (ITT-02 §4.5.1)',[
+    {eq:'Gen_anual = kWp_inst × GU'+(r.fp<1?' × fp':'')+' = '+fd(r.kwpInst,3)+' × '+fd(r.guAnual,1)+(r.fp<1?' × '+r.fp:''),res:fd(r.genAnual,0)+' kWh/año'},
+    {eq:'%P = Gen_anual / Dem_anual = '+fd(r.genAnual,0)+' / '+fd(r.demAnual,0),res:fd(r.pPct,1)+' % → aplicable '+fd(r.pAplic,1)+' %'},
+    {eq:'Holgura = kWp_inst / kWp_req − 1',res:fd(r.holgura,1)+' %'},
+    {note:'ITT-02 4.5.1.2: el %P aplicable nunca es mayor que 1 (100 %); el sobredimensionamiento solo se acepta por tamaños comerciales de equipos.'}]);
+  if(c.s){h+=fbox('Configuración del arreglo FV'+(c.tipico?' — con valores típicos de referencia':' (fichas del panel y del equipo)'),[
+    {eq:'Voc a T mín = '+fd(c.voc,2)+' × (1 + '+c.bvoc+'/100 × ('+c.tmin+'−25))',res:fd(c.vocFrio,2)+' V'},
+    {eq:'Vmp a T máx = '+fd(c.vmp,2)+' × (1 + '+c.bvmp+'/100 × ('+c.tmax+'−25))',res:fd(c.vmpCal,2)+' V'},
+    {eq:'N_serie ∈ [⌈'+fd(c.vmin,0)+'/'+fd(c.vmpCal,2)+'⌉ ; ⌊'+fd(c.vmax,0)+'/'+fd(c.vocFrio,2)+'⌋] = ['+c.sMin+' ; '+c.sMax+'] → elegido',res:c.s+' en serie'},
+    {eq:'N_paralelo = ⌈'+r.nEner+' / '+c.s+'⌉',res:c.p+' ramas'},
+    {eq:'Voc string (frío) = '+fd(c.voc_s,1)+' V ≤ '+fd(c.vmax,0)+' V · Vmp string (calor) = '+fd(c.vmp_s,1)+' V ≥ '+fd(c.vmin,0)+' V',res:'✓'},
+    c.imax>0?{eq:'Isc campo = '+c.p+' × '+fd(c.isc,2)+' = '+fd(c.isc_p,2)+' A ≤ '+fd(c.imax,1)+' A',res:c.okI?'✓':'✗'}:{eq:'Isc campo = '+c.p+' × '+fd(c.isc,2)+' (el variador debe admitirla)',res:fd(c.isc_p,2)+' A'}]);}
+  if(r.cabDC) h+=fbox('Conductor DC campo → equipo',[
+    {eq:'S = 2 × L × I / (56 × ΔV) = 2 × '+fd(r.cabDC.L,0)+' × '+fd(r.cabDC.I,2)+' / (56 × '+fd(r.cabDC.dV,2)+')',res:fd(r.cabDC.s,2)+' mm² → '+r.cabDC.norm+' mm² Cu'},
+    {eq:'Caída real con '+r.cabDC.norm+' mm²',res:fd(r.cabDC.pct,2)+' % (≤ 2 %)'}]);
+  if(r.modo==='offgridbat'&&r.bancoReq!=null) h+=fbox('Banco de baterías',[
+    {eq:'Banco = P1 × horas sin sol útil ('+MESES[r.crit]+') / 0,85 / 0,40 = '+fd(r.pB,2)+' × '+Math.round(r.horasDef[r.crit]||0)+' / 0,85 / 0,40',res:fd(r.bancoReq,1)+' kWh'},
+    {note:'85 % de eficiencia y 40 % de profundidad de descarga útil (criterio Dimensionamiento FV).'}]);
+  let top='<div class="calc-section"><div class="cs-title">Dimensionamiento energético — ITT-02 §4.5.1</div><div class="mg">'+mcard('Dem. anual',fd(r.demAnual,0),'kWh/año')+mcard('kWp req.',fd(r.kwpReq,2),'kWp')
+    +mcard('Paneles',r.nPan+' × '+r.wp,'Wp','warn')+mcard('kWp inst.',fd(r.kwpInst,2),'kWp')+mcard('Gen. anual',fd(r.genAnual,0),'kWh/año')
+    +mcard('%P',fd(r.pPct,1),'% (aplic. '+fd(r.pAplic,0)+' %)',r.pPct>=100?'ok':'err')+(c.s?mcard('Arreglo',c.s+'S × '+c.p+'P',''):'')+(r.cabDC?mcard('Cable DC',r.cabDC.norm,'mm²'):'')+'</div>';
+  top+='<div style="margin-top:10px">'+r.checks.map(x=>al((x.e==='ok'?'✓ ':x.e==='warn'?'⚠ ':x.e==='info'?'ℹ ':'✗ ')+'<strong>'+x.t+'</strong> — '+x.d,x.e==='ok'?'ok':x.e==='warn'?'w':x.e==='info'?'i':'e')).join('')+'</div>';
+  h=top+'<details style="margin-top:10px"><summary style="cursor:pointer;font-size:.76rem;font-weight:600;color:var(--blue-mid)">Ver memoria de cálculo</summary>'+h+'</details></div>';
+  return h;
 }
 
+// ── Exportar JSON riego-cnr-proyecto (abre en Dimensionamiento FV) ──
+function fvExportJSON(sys){
+  const st=fvLeerUI(sys), r=fvCalcular(sys,st), d=fvDiseno(sys);
+  const metodo={got:5,mic:5,asp:3,car:3}[sys];
+  const doc={formato:'riego-cnr-proyecto',version:1,app:'disenador-riego',generadoEn:new Date().toISOString(),
+    bombeo:{potenciaKW:fvNum(st.pkw),consumosAdicionalesPct:fvNum(st.adic)??5,caudalDisenoLs:d.q>0?+(d.q/3.6).toFixed(4):null,horasRiegoDiarias:(st.h||[]).map(x=>fvNum(x)||0),
+      verificacionKc:{estacion:st.etosrc==='estacion'&&st.est?st.est:null,cultivos:[{cultivo:st.cult||fvCultDefault(d),trimestre:st.tri||'anual',metodo,superficieHa:d.sup,kcFijo:false,kcValor:1}]}},
+    fotovoltaico:{tipoGeneracion:st.conexion||'ongrid',potenciaPropuestaKWp:r?+r.kwpInst.toFixed(4):null,numPaneles:r?r.nPan:null,potenciaPanelWp:fvNum(st.wp),
+      bancoBateriasKWh:(st.conexion==='offgridbat'&&r)?(r.banco>0?r.banco:(r.bancoReq!=null?+r.bancoReq.toFixed(2):null)):0,mesCritico:'auto'}};
+  if(st.guMat) doc.fotovoltaico.recursoSolar={kwp:1,horas:st.guHoras||FV_HORAS_DEF,matriz:st.guMat,nota:st.guNota||''};
+  if(r) doc.resultados={potenciaRequeridaKWp:+r.kwpReq.toFixed(4),demandaAnualKWh:+r.demAnual.toFixed(2),generacionAnualKWh:+r.genAnual.toFixed(2),coberturaAnualPct:+r.pPct.toFixed(2),mesCriticoDetectado:MESES[r.crit]};
+  const nm=(document.getElementById(sys[0]+'-prop')?.value||'proyecto').trim().replace(/[^\w\-áéíóúñÁÉÍÓÚÑ ]+/g,'').replace(/\s+/g,'_');
+  const b=new Blob([JSON.stringify(doc,null,2)],{type:'application/json'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='Fotovoltaico-'+nm+'.json';document.body.appendChild(a);a.click();a.remove();
+  showToast('✓ JSON exportado para Dimensionamiento FV');
+}
 
-function fvReset(sys){ lsSet('dr_fv_include_'+sys, null); renderFVUI(sys); }
+// ── Persistencia en el proyecto + compatibilidad con ids antiguos del Revisor ──
+function fvCollect(sys){const st=Object.assign({},fvGet(sys));delete st._guTxt;delete st._reemplazar;return {include:lsGet('dr_fv_include_'+sys,null),st,res:lsGet('dr_fv_res_'+sys,null)};}
+function fvRestore(sys,data){
+  const p=sys[0];
+  const prevSt=fvGet(sys);
+  if(data.__fv){lsSet('dr_fv_include_'+sys,data.__fv.include===undefined?null:data.__fv.include);fvSetSt(sys,data.__fv.st||{});lsSet('dr_fv_res_'+sys,data.__fv.res||null);return;}
+  // ids planos (Revisor CNR): nuevos y antiguos
+  const keys=Object.keys(data).filter(k=>k.indexOf(p+'-fv-')===0);
+  if(keys.length){
+    const st={},g=k=>data[p+'-fv-'+k];
+    FV_KEYS.forEach(k=>{if(g(k)!==undefined&&g(k)!=='')st[k]=String(g(k));});
+    const hs=[];let hayH=false;for(let m=0;m<12;m++){const v=g('h'+m);if(v!==undefined&&v!=='')hayH=true;hs.push(fvNum(v)||0);}
+    if(hayH) st.h=hs;
+    if(st.conexion==='aislado') st.conexion='offgrid';
+    if(st.conexion&&!FV_CONEX[st.conexion]) st.conexion='ongrid';
+    if(st.tmax===undefined&&g('temp')!==undefined&&g('temp')!=='') st.tmax=String(g('temp')); // fv-temp antiguo → T máx.
+    // fv-hbom, fv-diasriego, fv-hsp, fv-fp, fv-ct, fv-einv, fv-vsis, fv-tinv: sin equivalente en la metodología ITT-02 → se ignoran
+    lsSet('dr_fv_include_'+sys,true);fvSetSt(sys,st);lsSet('dr_fv_res_'+sys,null);return;
+  }
+  // Datos guardados por v136 o anterior (formato HSP): se migra lo que tiene equivalente
+  if(prevSt&&prevSt.hbom!==undefined){
+    const st={};['pkw','wp','vmp','imp'].forEach(k=>{if(prevSt[k])st[k]=prevSt[k];});
+    st.conexion=prevSt.conexion==='ongrid'?'ongrid':'offgrid'; if(prevSt.temp) st.tmax=prevSt.temp;
+    fvSetSt(sys,st);lsSet('dr_fv_res_'+sys,null);return;
+  }
+  // proyecto sin datos FV: no heredar los de otro proyecto
+  lsSet('dr_fv_include_'+sys,null);fvSetSt(sys,{});lsSet('dr_fv_res_'+sys,null);
+}
+// %P para Verificación (paso 9)
+function calcErnc(sys){
+  const r=lsGet('dr_fv_res_'+sys,null);
+  if(!r||!(r.demAnual>0)) return null;
+  const pPct=Math.min(1,r.genAnual/r.demAnual);
+  return {pPct,pPctPct:+(pPct*100).toFixed(1),kwhAnio:+r.genAnual.toFixed(0),kwhTemporada:+r.demAnual.toFixed(0),meses:r.horas.filter(h=>h>0).length};
+}
+// Ítems de presupuesto
+function fvPresItems(sys,add){
+  const inc=lsGet('dr_fv_include_'+sys,null), r=lsGet('dr_fv_res_'+sys,null);
+  if(inc!==true||!r||!r.nPan) return;
+  const c=r.cfg||{}, cfgTxt=c.s?' ('+c.s+' serie × '+c.p+' ramas)':'';
+  const ldc=r.ldc>0?r.ldc:30, lac=r.lac>0?r.lac:30, secDC=r.cabDC?r.cabDC.norm:6;
+  const G='Sistema Fotovoltaico';
+  add('p-fv-panel',G,'Panel fotovoltaico '+r.wp+' Wp'+cfgTxt+' — '+fd(r.kwpInst,2)+' kWp','Unidad',r.nPan,'ITT-02 §4.5.1');
+  add('p-fv-inv',G,r.modo==='ongrid'?'Inversor / variador solar con conexión a red (entrada DC, salida AC)':'Variador solar para bombeo (entrada DC, salida AC trifásica)','Unidad',1,'Diseño FV');
+  if(r.modo==='offgridbat') add('p-fv-bat',G,'Banco de baterías '+fd(r.banco>0?r.banco:r.bancoReq,1)+' kWh + regulador de carga','Global',1,'Diseño FV');
+  add('p-fv-est',G,'Estructura de soporte metálica galvanizada para '+r.nPan+' paneles (según plano de estructura)','Global',1,'ITT-02 §4.5.1');
+  add('p-fv-cable-dc',G,'Cable solar DC '+secDC+' mm² Cu (positivo y negativo) + conectores MC4','m',Math.ceil(2*ldc+(c.p||1)*4),'Diseño FV');
+  add('p-fv-cable-ac',G,'Cable AC equipo → tablero/bomba','m',Math.ceil(lac),'Diseño FV');
+  add('p-fv-conduit',G,'Canalización (conduit, fittings, zanja) cables DC/AC','m',Math.ceil(ldc+lac),'');
+  add('p-fv-tab-dc',G,'Tablero DC: fusibles por rama, seccionador DC'+(c.p>1?' (combiner '+c.p+' ramas)':''),'Unidad',1,'SEC');
+  add('p-fv-dps-dc',G,'Descargador de sobretensión DC (DPS clase II)','Unidad',1,'SEC');
+  add('p-fv-ac',G,'Tablero AC: interruptor termomagnético, diferencial y DPS AC','Unidad',1,'SEC');
+  add('p-fv-tierra',G,'Puesta a tierra (electrodo, conductor 16 mm², barra equipotencial de estructura)','Global',1,'SEC');
+  if(r.modo==='ongrid') add('p-fv-empalme',G,'Medidor bidireccional / adecuación de empalme (Ley 21.118)','Global',1,'Ley 21.118');
+  add('p-fv-sec',G,r.modo==='ongrid'?'Tramitación SEC y distribuidora (F4, TE4, protocolo de conexión) — instalador SEC autorizado':'Declaración TE1 ante SEC — instalador SEC autorizado','Global',1,'SEC');
+  add('p-fv-inst',G,'Mano de obra de instalación y puesta en servicio del sistema FV','Global',1,'ITT-02 §4.5.1');
+}
+
+// ── Informe: sección resumida (informe principal) y desarrollo completo (detalle de cálculos) ──
+function fvTramites(modo){
+  return modo==='ongrid'
+    ?'Conexión a red (Ley 21.118): Formulario F4 a la distribuidora al inicio de obra; declaración TE4 en la SEC y Protocolo de Conexión a la Red en la recepción. Instalación ejecutada y declarada por instalador eléctrico SEC autorizado.'
+    :'Sistema aislado: declaración TE1 inscrita en la SEC en la recepción de obras. Instalación ejecutada y declarada por instalador eléctrico SEC autorizado.';
+}
+function fvInformeResumen(sys){
+  const inc=lsGet('dr_fv_include_'+sys,null), r=lsGet('dr_fv_res_'+sys,null);
+  if(inc!==true||!r||!r.nPan) return '';
+  const c=r.cfg||{};
+  return isec('5b','Análisis de generación vs. energía requerida (ITT-02 §4.5.1)',
+    'Sistema de energización fotovoltaica dimensionado para generar el 100 % de la energía anual que requiere el bombeo, con el recurso solar del Explorador Solar (Ministerio de Energía) en el punto del proyecto.',
+    irow('Tipo de conexión',FV_CONEX[r.modo],'','')
+    +irow('Potencia eléctrica bomba P1',fd(r.pB,3),'kW','+ '+fd(r.adic,0)+' % consumos adicionales')
+    +irow('Demanda anual de energía',fd(r.demAnual,0),'kWh/año',r.horas.filter(h=>h>0).length+' meses de riego')
+    +irow('Generación específica GU',fd(r.guAnual,1),'kWh/kWp·año','Explorador Solar')
+    +irow('Potencia requerida',fd(r.kwpReq,3),'kWp','')
+    +irow('Paneles',r.nPan+' × '+r.wp+' Wp = '+fd(r.kwpInst,3),'kWp',c.s?'Arreglo '+c.s+' en serie × '+c.p+' ramas':'')
+    +irow('Generación anual',fd(r.genAnual,0),'kWh/año','')
+    +irow('%P (ITT-02 4.5.1.2)',fd(r.pPct,1)+' % → aplicable '+fd(r.pAplic,1)+' %','','Holgura '+fd(r.holgura,1)+' %')
+    +(r.cabDC?irow('Conductor DC',r.cabDC.norm,'mm² Cu','L = '+fd(r.cabDC.L,0)+' m, caída '+fd(r.cabDC.pct,2)+' %'):'')
+    +(r.modo==='offgridbat'&&r.bancoReq!=null?irow('Banco de baterías',fd(r.banco>0?r.banco:r.bancoReq,1),'kWh','Requerido '+fd(r.bancoReq,1)+' kWh'):'')
+  );
+}
+function fvInformeDetalle(sys,fline,tblParam){
+  const inc=lsGet('dr_fv_include_'+sys,null), r=lsGet('dr_fv_res_'+sys,null);
+  if(inc!==true||!r||!r.nPan) return '';
+  const c=r.cfg||{}, hd=r.hd||{rows:[]};
+  const P=t=>'<p style="margin:6px 0;text-align:justify">'+t+'</p>';
+  const H=t=>'<div style="font-weight:700;color:var(--navy);margin:14px 0 4px;font-size:.8rem">'+t+'</div>';
+  const tb=(head,rows,foot)=>'<div style="overflow-x:auto;margin:8px 0;page-break-inside:avoid"><table class="hw-table" style="font-size:.66rem"><thead><tr>'+head.map(x=>'<th style="padding:4px 5px;background:#1e3a5f;color:#fff;font-family:monospace">'+x+'</th>').join('')+'</tr></thead><tbody>'
+    +rows.map(rw=>'<tr>'+rw.map((x,i)=>'<td style="padding:3px 5px;border-bottom:1px solid #dde5f0;font-family:monospace;text-align:'+(i?'right':'left')+'">'+x+'</td>').join('')+'</tr>').join('')
+    +(foot?'<tr>'+foot.map((x,i)=>'<td style="padding:4px 5px;font-weight:700;font-family:monospace;text-align:'+(i?'right':'left')+';border-top:2px solid #1e3a5f">'+x+'</td>').join('')+'</tr>':'')+'</tbody></table></div>';
+  let s='';
+  s+=H('1. Marco normativo');
+  s+=P('El sistema se diseña según los Instructivos de Tecnificación 2017 (ITT-02 §4.5.1) y el Manual de Tecnificación 2017 (§6.2): la capacidad de generación del predio se obtiene del Explorador Solar del Ministerio de Energía en el punto GPS del proyecto, y el sistema debe generar el 100 % de la energía requerida anualmente por el bombeo'+(r.modo==='ongrid'?'':' (sistema aislado: además debe entregar la potencia de la bomba en cada hora de riego)')+'. El porcentaje de ERNC %P (ITT-02 4.5.1.2) es la energía ERNC generada en el año dividida por la energía requerida en la temporada de riego; el %P aplicable nunca es mayor que 100 %, y el sobredimensionamiento solo se acepta por tamaños comerciales de equipos.');
+  s+=H('2. Potencia eléctrica de la electrobomba');
+  s+=P('La potencia de diseño es la potencia eléctrica absorbida por el motor (P1), obtenida de la potencia al eje dividida por la eficiencia del motor (η = '+fd(r.etamot,2)+'). A ella se suman los consumos adicionales del variador/controlador y tablero ('+fd(r.adic,0)+' %).');
+  s+=fline('Potencia de diseño','P_diseño = P1 × (1 + Adic)',fd(r.pB,3)+' kW × '+fd(1+r.adic/100,2),fd(r.pB*(1+r.adic/100),3)+' kW','');
+  s+=H('3. Horas de riego promedio por mes');
+  s+=P('Las horas de operación de cada mes se obtienen del propio diseño del proyecto: la evapotranspiración del cultivo con la curva de Kc mensual MIDESO/CNR («'+fvEsc(hd.cult)+'», temporada '+fvEsc((FV_TRIMESTRES.find(t=>t[0]===hd.tri)||[,'anual'])[1])+'), la ETo mensual '+(hd.etoSrc==='estacion'?'de la estación «'+fvEsc(hd.est)+'» (base CNR, 561 estaciones)':'del Diseño Agronómico')+', la eficiencia del método de riego (Ef = '+fd(hd.ef*100,0)+' %), la superficie regada ('+fd(hd.sup,2)+' ha) y el '+hd.qSrc+' ('+fd(hd.q,2)+' m³/hr). Los meses sin riego se dejan en 0 h.');
+  s+=fline('Volumen y horas de riego','ETc_día = ETo_mes × Kc / días ; Vol_día = ETc_día × 10 / Ef × Sup ; Horas = Vol_día / Q_bomba','','','Las horas adoptadas pueden diferir de las calculadas cuando el proyectista las ajusta (se informan ambas).');
+  s+=tb(['Mes','ETo mm/mes','Kc','ETc mm/día','Vol m³/día','Horas calc.','Horas adopt.'],
+    hd.rows.map((x,m)=>[FV_MES3[m],fd(x.eto,1),fd(x.kc,2),fd(x.etcDia,2),fd(x.vol,1),fd(x.h,2),fd(r.horas[m],2)]));
+  if(hd.kcDif>15) s+=P('<em>Nota: en '+MESES[hd.mesCrit]+' (mes crítico del diseño agronómico) la curva mensual da Kc = '+fd(hd.kcMidCrit,2)+', distinto del Kc de diseño '+fd(hd.kcDis,2)+' (DT-05). El diseño hidráulico se mantiene con el Kc de diseño; la curva se usa solo para distribuir la demanda a lo largo del año.</em>');
+  s+=H('4. Recurso solar del predio');
+  s+=P('La generación por cada kWp instalado se obtuvo del Explorador Solar (Ministerio de Energía) en el punto del proyecto'+(r.guNota?' ('+fvEsc(r.guNota)+')':'')+'. La generación específica anual GU ya incluye inclinación, temperatura y pérdidas del sistema simulado, por lo que no se aplican factores adicionales (HSP, PR ni derating).');
+  s+=fline('Generación específica anual','GU = Σ generación diaria por kWp × días del mes',r.tieneMat?'':'valor del reporte del Explorador Solar',fd(r.guAnual,1)+' kWh/kWp·año = '+fd(r.guDiaProm,2)+' kWh/kWp·día','Rango esperable en Chile: 3 a 7 kWh/kWp·día.');
+  if(r.guDia) s+=tb(['Mes'].concat(FV_MES3),[['kWh/kWp·día'].concat(r.guDia.map(x=>fd(x,2))),['Horas con sol'].concat(r.horasSol.map(x=>''+x))]);
+  s+=H('5. Demanda de energía del bombeo');
+  s+=fline('Demanda diaria y anual','Dem_día[m] = Horas[m] × P1 × (1 + Adic) ; Dem_anual = Σ Dem_día[m] × días[m]','febrero = 29 días (criterio Excel CNR)',fd(r.demAnual,1)+' kWh/año','');
+  s+=tb(['Mes','Horas h/día','Dem. kWh/día','Días','Dem. kWh/mes'].concat(r.genMes?['Gen. kWh/mes','Saldo kWh']:[]),
+    r.horas.map((h,m)=>[FV_MES3[m],fd(h,2),fd(r.demDia[m],2),''+FV_DIAS[m],fd(r.demMes[m],1)].concat(r.genMes?[fd(r.genMes[m],1),fd(r.genMes[m]-r.demMes[m],1)]:[])),
+    ['Total','','','366',fd(r.demAnual,1)].concat(r.genMes?[fd(r.genAnual,1),fd(r.genAnual-r.demAnual,1)]:[]));
+  s+=H('6. Potencia requerida y número de paneles');
+  if(r.modo==='ongrid') s+=fline('Potencia requerida (conexión a red)','kWp_req = Dem_anual / GU',fd(r.demAnual,1)+' / '+fd(r.guAnual,1),fd(r.kwpReq,3)+' kWp','La red respalda el consumo horario; el criterio es el balance anual.');
+  else if(r.modo==='offgridbat') s+=fline('Potencia requerida (aislado con baterías)','kWp_req = Dem_día[mes crítico] / (GU_día × fp)',fd(r.demDia[r.crit],2)+' / ('+fd(r.guDia[r.crit],3)+' × '+r.fp+') — '+MESES[r.crit],fd(r.kwpReq,3)+' kWp','Mes crítico = el que más kWp exige. fp = 0,98 (2 % de pérdidas de regulación).');
+  else s+=fline('Potencia requerida (bombeo solar directo)','kWp_req = mínima potencia con la que GU_hora × kWp > P1 en todas las horas de riego','búsqueda por bisección sobre el perfil horario del Explorador Solar',fd(r.kwpReq,3)+' kWp','Con ella el sol alcanza a mover la bomba durante toda la jornada de riego de cada mes.');
+  s+=fline('Número de paneles','N = ⌈kWp_req × 1000 / Wp⌉','⌈'+fd(r.kwpReq*1000,1)+' / '+r.wp+'⌉',r.nEner+' paneles'+(r.porConfig?' → '+r.nPan+' por configuración del arreglo':''),'');
+  s+=fline('Potencia instalada','kWp_inst = N × Wp / 1000',r.nPan+' × '+r.wp+' / 1000',fd(r.kwpInst,3)+' kWp','');
+  s+=H('7. Análisis de generación vs. energía requerida (ITT-02 §4.5.1)');
+  s+=fline('Generación anual','Gen_anual = kWp_inst × GU'+(r.fp<1?' × fp':''),fd(r.kwpInst,3)+' × '+fd(r.guAnual,1)+(r.fp<1?' × '+r.fp:''),fd(r.genAnual,1)+' kWh/año','');
+  s+=fline('Porcentaje de ERNC (ITT-02 4.5.1.2)','%P = Gen_anual / Dem_anual ; %P aplicable = mín(%P ; 100 %)',fd(r.genAnual,1)+' / '+fd(r.demAnual,1),fd(r.pPct,1)+' % → %P aplicable '+fd(r.pAplic,1)+' %','');
+  s+=fline('Holgura de dimensionamiento','Holgura = kWp_inst / kWp_req − 1',fd(r.kwpInst,3)+' / '+fd(r.kwpReq,3)+' − 1',fd(r.holgura,1)+' %',
+    r.holgura>60?'Holgura sobre 60 %: el sobredimensionamiento se justifica solo por tamaño comercial del equipo.':(r.porConfig?'El exceso proviene de completar ramas iguales del arreglo (tamaño/configuración comercial).':'El exceso proviene de redondear a paneles enteros (tamaño comercial).'));
+  if(r.modo!=='ongrid'&&r.horasDisp){
+    s+=H('8. Verificación horaria del sistema aislado');
+    s+=P('Con '+fd(r.kwpInst,2)+' kWp se verifica, mes a mes, en cuántas horas la potencia generada supera la P1 de la bomba ('+fd(r.pB,2)+' kW), contra las horas de riego adoptadas.');
+    s+=tb(['Mes','Horas riego','Horas con sol','Horas con P > P1','Déficit h'],r.horas.map((h,m)=>[FV_MES3[m],fd(h,1),''+r.horasSol[m],''+r.horasDisp[m],h>0?fd(r.horasDef[m],1):'—']));
+    if(r.modo==='offgridbat'&&r.bancoReq!=null) s+=fline('Banco de baterías','Banco = P1 × horas sin sol útil del mes crítico / 0,85 / 0,40',fd(r.pB,2)+' × '+Math.round(r.horasDef[r.crit]||0)+' / 0,85 / 0,40 — '+MESES[r.crit],fd(r.bancoReq,1)+' kWh'+(r.banco>0?' → seleccionado '+fd(r.banco,1)+' kWh':''),'85 % de eficiencia y 40 % de profundidad de descarga útil.');
+  }
+  s+=H((r.modo!=='ongrid'?'9':'8')+'. Configuración del arreglo fotovoltaico');
+  if(c.s){
+    s+=P('El número de paneles en serie se fija con la ficha del variador/inversor: la tensión de circuito abierto en la mañana más fría no debe superar la tensión máxima de entrada, y la tensión de máxima potencia con la celda caliente debe quedar sobre el mínimo de la ventana MPPT. Las ramas en paralelo no deben superar la corriente máxima de entrada.');
+    if(c.tipico) s+=P('<em>Valores típicos de referencia en: '+c.usaTip.join(', ')+'. Deben confirmarse con las fichas técnicas del panel y del variador seleccionados.</em>');
+    s+=tblParam([['Panel',r.wp+' Wp · Voc '+fd(c.voc,2)+' V · Isc '+fd(c.isc,2)+' A · Vmp '+fd(c.vmp,2)+' V · Imp '+fd(c.imp,2)+' A',''],
+      ['Coeficientes de temperatura','β_Voc '+c.bvoc+' %/°C · β_Vmp '+c.bvmp+' %/°C',''],['Temperaturas de diseño','T mín. sitio '+c.tmin+' °C · T máx. celda '+c.tmax+' °C',''],
+      ['Equipo (entrada DC)','V máx. '+fd(c.vmax,0)+' V · V mín. MPPT '+fd(c.vmin,0)+' V'+(c.imax>0?' · I máx. '+fd(c.imax,1)+' A':''),'']]);
+    s+=fline('Tensión máxima del string','N_serie × Voc × (1 + β_Voc × (T_mín − 25)) ≤ V_máx',c.s+' × '+fd(c.vocFrio,2),fd(c.voc_s,1)+' V ≤ '+fd(c.vmax,0)+' V ✓','');
+    s+=fline('Tensión mínima del string','N_serie × Vmp × (1 + β_Vmp × (T_máx − 25)) ≥ V_mín MPPT',c.s+' × '+fd(c.vmpCal,2),fd(c.vmp_s,1)+' V ≥ '+fd(c.vmin,0)+' V ✓','Rango admisible de paneles en serie: '+c.sMin+' a '+c.sMax+'.');
+    s+=c.imax>0?fline('Corriente del campo','N_paralelo × Isc ≤ I_máx',c.p+' × '+fd(c.isc,2),fd(c.isc_p,2)+' A '+(c.okI?'≤':'>')+' '+fd(c.imax,1)+' A '+(c.okI?'✓':'✗'),''):fline('Corriente del campo','I_campo = N_paralelo × Isc',c.p+' × '+fd(c.isc,2),fd(c.isc_p,2)+' A','El variador seleccionado debe admitir esta corriente DC de entrada.');
+    s+=fline('Arreglo adoptado','N_total = N_serie × N_paralelo ≥ N',c.s+' × '+c.p,c.t+' paneles','');
+  } else s+=P('<em>Configuración pendiente: falta la ficha del panel o del equipo.</em>');
+  if(r.cabDC){
+    s+=H((r.modo!=='ongrid'?'10':'9')+'. Conductores');
+    s+=fline('Conductor DC campo → equipo','S = 2 × L × I / (ρ⁻¹ × ΔV), ρ_Cu = 1/56 Ω·mm²/m, ΔV ≤ 2 %','2 × '+fd(r.cabDC.L,0)+' × '+fd(r.cabDC.I,2)+' / (56 × '+fd(r.cabDC.dV,2)+')',fd(r.cabDC.s,2)+' mm² → '+r.cabDC.norm+' mm² Cu (caída real '+fd(r.cabDC.pct,2)+' %)','I = corriente de máxima potencia del campo; V = tensión de máxima potencia del string.');
+    if(r.lac>0) s+=P('Conductor AC equipo → tablero/bomba: '+fd(r.lac,0)+' m, a dimensionar por el instalador SEC según corriente nominal del motor y caída ≤ 3 %.');
+  }
+  const nn=(r.modo!=='ongrid'?10:9)+(r.cabDC?1:0);
+  s+=H(nn+'. Protecciones, puesta a tierra y estructura');
+  s+=P('El proyecto eléctrico incluye: fusibles por rama y seccionador DC en tablero DC'+(c.p>1?' (combiner de '+c.p+' ramas)':'')+'; descargadores de sobretensión DC y AC (clase II); interruptor termomagnético y diferencial AC; puesta a tierra de la estructura y de los equipos con barra equipotencial; y estructura de soporte metálica galvanizada para '+r.nPan+' paneles. ITT-02 §4.5.1 exige plano de la estructura de soporte y plano del proyecto eléctrico; '+(r.modo==='offgrid'?'no requiere inversor de red (variador solar de bombeo)':'se incluye el '+(r.modo==='ongrid'?'inversor/variador con conexión a red':'variador y el regulador de baterías')) +'. El proyecto eléctrico debe ser firmado por un instalador eléctrico autorizado por la SEC.');
+  s+=H((nn+1)+'. Trámites');
+  s+=P(fvTramites(r.modo));
+  s+=H('Resumen para revisión');
+  s+=tblParam([['Demanda anual de energía',fd(r.demAnual,1),'kWh/año'],['Potencia instalada',fd(r.kwpInst,3),'kWp'],['Paneles',r.nPan+' × '+r.wp+' Wp',''],
+    ['Generación específica GU',fd(r.guAnual,1),'kWh/kWp·año'],['Generación anual',fd(r.genAnual,1),'kWh/año'],['%P (ITT-02 4.5.1.2)',fd(r.pPct,1)+' % (aplicable '+fd(r.pAplic,1)+' %)','']]);
+  return s;
+}
+
 
 // ── Calculadora flotante ──
 function toggleCalc() {
@@ -5634,32 +5925,6 @@ function checkDerEvt(pfx){
   }
 }
 
-function calcErnc(sys){
-  var pfxM={got:'g',asp:'a',car:'c',mic:'m'}[sys]||sys[0];
-  var fvRes=lsGet('dr_fv_res_'+sys,null);
-  if(!fvRes||!fvRes.n_real) return null;
-  // Energía ERNC generada por el sistema FV (kWh/año)
-  var kwhAnio=(fvRes.pkw||0)*(fvRes.hsp||5)*(fvRes.n_real||0)*365/1000;
-  // Si el sistema FV solo cubre la temporada de riego, usar solo ese período
-  // Período de riego: campos pfx-per-ini / pfx-per-fin
-  var perIni=parseInt(document.getElementById(pfxM+'-per-ini')?.value||9);
-  var perFin=parseInt(document.getElementById(pfxM+'-per-fin')?.value||4);
-  // Meses de la temporada (de perIni a perFin, cruzando año si es necesario)
-  var meses=perFin>=perIni ? perFin-perIni+1 : 12-perIni+1+perFin;
-  var diasTemporada=meses*30;
-  // Energía total requerida en la temporada (kWh)
-  var hbom=fvRes.hbom||0;
-  var pkwBomba=fvRes.pkw||0;
-  var kwhTemporada=pkwBomba*hbom*diasTemporada;
-  if(kwhTemporada<=0) return null;
-  // kWh ERNC durante la temporada (proporcional)
-  var kwhErncTemp=kwhAnio*(diasTemporada/365);
-  var pPct=Math.min(1, kwhErncTemp/kwhTemporada);
-  // Superficie de postulación corregida (requiere SNR+SENR del balance)
-  // Si no hay balance calculado, solo mostrar el %P
-  return {pPct:pPct, pPctPct:+(pPct*100).toFixed(1), kwhAnio:+kwhAnio.toFixed(0), kwhTemporada:+kwhTemporada.toFixed(0), meses:meses};
-}
-
 function renderVerif(sys){
   var pfxM={got:'g',asp:'a',car:'c',mic:'m'}[sys]||sys[0];
   var el=document.getElementById(pfxM+'-verif-ui');
@@ -5780,8 +6045,8 @@ function renderVerif(sys){
         +'<div style="font-size:.71rem;font-weight:700;color:#0f6e56;font-family:var(--mono);text-transform:uppercase;margin-bottom:4px">ERNC — Cálculo %P (ITT-02 §4.5.1.2)</div>'
         +'<div style="font-size:.78rem;color:var(--navy);line-height:1.7">'
         +'%P = ERNC generada / Energía total temporada = '
-        +erncRes.kwhErncTemp+'... kWh / '+erncRes.kwhTemporada+' kWh = <strong>'+erncRes.pPctPct+'%</strong><br>'
-        +'Temporada de riego: '+erncRes.meses+' meses<br>'
+        +erncRes.kwhAnio+' kWh/año / '+erncRes.kwhTemporada+' kWh/temporada → %P aplicable = <strong>'+erncRes.pPctPct+'%</strong><br>'
+        +'Meses con riego: '+erncRes.meses+'<br>'
         +'<strong>Superficie postulación corregida = (SNR+SENR) × (1 + '+erncRes.pPctPct+'%)</strong><br>'
         +'<span style="font-size:.7rem;color:var(--mist)">El factor (1+%P) se aplica en el software Ley 18.450 al ingresar el proyecto. %P máximo = 100%.</span>'
         +'</div>'
@@ -6731,7 +6996,7 @@ function calcHidM(){
     ])
     +fbox('Potencia bomba',[
       {eq:'P[HP]=Q×H/(75×'+fd(eta_m||0.45,2)+')='+qSis.toFixed(3)+'×'+cdt.toFixed(2)+'/(75×0,65)',res:potHP.toFixed(3)+' HP'},
-      {eq:'P mínima (×1,20)',res:(potHP*1.2).toFixed(3)+' HP = '+(potHP*1.2*0.7355).toFixed(3)+' kW'}
+      {eq:'P mínima de motor (×1,20 factor de servicio)',res:(potHP*1.2).toFixed(3)+' HP = '+(potHP*1.2*0.7457).toFixed(3)+' kW'}
     ])
     +'<div class="mg">'+mcard('CDT',fd(cdt,2),'mca (=Pb+Hf+pseg)','warn')+mcard('P min.',fd(potHP*1.2,3),'HP','warn')+'</div>'
     +'</div>';

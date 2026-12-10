@@ -1,5 +1,5 @@
 """Exporta los datos del Chequeo de Cálculos al formato de archivo del Diseñador de Riego
-(la app hermana del mismo usuario, `disenador_riego_v136.html`), para poder abrirlo ahí y seguir
+(la app hermana del mismo usuario, `disenador_riego_v139.html`), para poder abrirlo ahí y seguir
 evaluando aspectos que no cubre Revisor CNR — sin recargar Revisor con esos cálculos.
 
 REGLA: solo se exportan los datos que Revisor efectivamente tiene (extraídos/validados en el
@@ -335,18 +335,30 @@ def construir(sistema_agro: dict, tramos_hid: list, fv: dict, resumen: dict,
             if c_val is not None:
                 put(suf_c, c_val)
 
-    # ── Dimensionamiento fotovoltaico (mismos sufijos en ambas apps) ──
-    # nov-2026: el Chequeo ya NO pide hbom/hsp/fp/vmp/imp/ct/temp/einv/vsis/días de riego (usa la
-    # metodología del Dimensionamiento Fotovoltaico: demanda mensual vs generación anual del Explorador Solar,
-    # ver `calculos_riego.verificacion_fv_anual`), pero los proyectos guardados antes los traen y
-    # `main._fv_preservar_legado` los conserva — siguen exportándose al Diseñador para no perderlos.
-    # Los datos nuevos (generación específica anual, generación declarada) no tienen campo en el
-    # Diseñador v135 (confirmado: no hay `fv-gu`/`fv-gen`); van en el .json del Dimensionamiento FV.
-    for suf in ("pkw", "hbom", "hsp", "fp", "wp", "vmp", "imp", "ct", "temp", "einv", "vsis",
-                "diasriego", "conexion"):
-        # dias_riego en Revisor → diasriego en el Diseñador (sin guión bajo)
-        fv_key = "dias_riego" if suf == "diasriego" else suf
-        put(f"fv-{suf}", fv.get(fv_key))
+    # ── Fotovoltaico (Diseñador v139: misma metodología ITT-02 §4.5.1 que el Revisor) ──
+    # dic-2026: ids confirmados en `fvRestore()`/`FV_KEYS` de static/disenador_riego_v139.html.
+    # Se exportan pkw, adic, h0..h11 (horas/día por mes), gu (kWh/kWp·año; el Diseñador solo lo
+    # usa si no trae la tabla horaria del Explorador), wp, vmp, imp, banco y conexion.
+    # `conexion`: Revisor guarda ongrid | aislado | aislado_bat; el Diseñador acepta
+    # ongrid | offgrid | offgridbat (un valor desconocido lo convierte en ongrid, por eso se mapea).
+    # NO se exportan los datos legados hbom/hsp/fp/ct/einv/vsis/días de riego (el Diseñador ya no
+    # los usa y los ignora) ni `temp`: en el Revisor era la T° máxima del SITIO y el Diseñador lo
+    # leería como `tmax`, que ahora es la T° máxima de CELDA (≈70 °C) — sería un dato erróneo.
+    # Sin campo en el Diseñador: N° de paneles/kWp/generación declarados (el Diseñador los calcula).
+    put("fv-pkw", fv.get("pkw"))
+    put("fv-adic", fv.get("adic"))
+    horas = fv.get("horas_mensuales") or []
+    if any(h for h in horas if h):
+        for m in range(12):
+            h = horas[m] if m < len(horas) else None
+            fields[f"{p}-fv-h{m}"] = _s(h) or "0"
+    put("fv-gu", fv.get("gu_anual"))
+    for suf in ("wp", "vmp", "imp"):
+        put(f"fv-{suf}", fv.get(suf))
+    put("fv-banco", (fv.get("declarado") or {}).get("banco_baterias_kwh"))
+    conexion = {"ongrid": "ongrid", "aislado": "offgrid",
+                "aislado_bat": "offgridbat"}.get((fv.get("conexion") or "").lower())
+    put("fv-conexion", conexion)
 
     # ── Tramos de impulsión (solo Aspersión/Carrete usan la lista genérica l/q) ──
     if sys_code in _SYS_CON_TRAMOS:

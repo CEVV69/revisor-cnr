@@ -805,6 +805,10 @@ desproporcionado (muy por sobre lo requerido) también es observable y debe just
 verifica con la metodología del Dimensionamiento Fotovoltaico: demanda mensual de la bomba (horas de riego
 por mes × potencia) contra la generación anual por kWp del Explorador Solar (kWp requeridos,
 cobertura anual, %P); el modo aislado hora a hora no lo recalcula la app.
+Si la memoria declara "valores típicos" para el panel, el variador/inversor (Voc, Vmp, Isc, ventana
+MPPT, tensión/corriente máxima de entrada), las temperaturas o la distancia del cableado, observa y
+exige las fichas técnicas reales de los equipos propuestos y el arreglo serie/paralelo verificado
+con ellas: con datos típicos el N° de paneles por configuración no está respaldado.
 El proyecto eléctrico debe estar firmado por profesional acreditado SEC y detallar
 cubicación/precios de sus componentes (postes, cable de conducción, subestación, elementos de
 protección y medida, costos de tramitación SEC). Verifica certificación/tramitación SEC según
