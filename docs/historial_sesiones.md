@@ -1,3 +1,20 @@
+## Sesión 15-dic-2026 — Bug: Chequeo dejaba fuera la memoria principal (filtro de "versión vigente")
+
+- Caso real: expediente creado un día; al siguiente el revisor subió OTRO documento clasificado como
+  Diseño hidráulico (otro nombre, otro contenido). `_solo_version_vigente` (por tipo, solo el día de
+  subida más reciente) tomó el nuevo como versión que reemplaza y dejó fuera la memoria "Diseño
+  agronómico e hidráulico" en Agronómico e Hidráulico: la extracción trajo solo 6 datos.
+- Fix (main.py): `_docs_seccion_calculos(proyecto, grupo, docs)` → [(doc, anterior, incluido)].
+  Si el proyecto sigue en primera revisión (`ESTADOS_PRIMERA_PRESENTACION`: "", En revisión,
+  Pendiente) NO hay versiones: todo es complementario. Después (respuestas del consultor) se mantiene
+  el criterio por día, pero las presentaciones anteriores SE LISTAN en el desplegable, marcadas
+  "(anterior)" y desmarcadas; marcarlas las incluye (`proyecto["calculos_incluidos"][grupo]`; las
+  vigentes desmarcadas siguen en `calculos_excluidos`). Usado por la lista, las 3 rutas Extraer y la
+  página de prueba de modelos (`_docs_extraccion_calculos`). Reemplaza a `_sin_excluidos`.
+- `_etiquetar_versiones_docs` (evaluación de respuestas) no se tocó: ahí sí hay rondas.
+- Verificado con TestClient: En revisión → ambos docs; Resp. Obs.1 → "1 de 2", anterior visible y
+  re-incluible; excluir/incluir persisten.
+
 ## Sesión 10-dic-2026 — Chequeo FV: 12 meses de horas de riego en una sola fila
 
 `calculos.html`: grilla de horas mensuales `repeat(auto-fill, minmax(64px,1fr))` → `repeat(12, minmax(0,1fr))`
