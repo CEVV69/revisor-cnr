@@ -8483,3 +8483,21 @@ sección + prioridad principal/apoyo en la extracción + casillas de exclusión 
   "N archivos" con lista FLOTANTE (no empuja el contenido; se cierra al hacer clic fuera o Esc) de
   enlaces a `/documento/{id}/ver`. Misma selección que la extracción (`docs_seccion` en
   `pagina_calculos`: `_documentos_para_verificacion` + `_solo_version_vigente`).
+
+## Biblioteca normativa completa (16-dic-2026)
+
+Commit 15f4252. Extiende el piloto (b0d04b3/bee0816) a todos los ítems. Inventario y justificación: `docs/inventario_normativa.md`.
+
+- **Común** (`normativa_comun(programa)`): Manual Técnico Tecnificación 2017, Manual Legal 967 (tenencia predios/aguas),
+  FL-05/FL-15; si PA además los Instructivos Técnico y Legal PA 2024 (~75K chars PA / ~39K estándar). Va antepuesto
+  al bloque de bases → se cachea por proyecto, no rompe el caché de SYSTEM_PROMPT.
+- **Por ítem** (`normativa_de_item(item_key, documentos, resumen)`), sin breakpoint propio. Condiciones regex sobre
+  nombre+texto de todos los documentos del expediente: `obras_arte` (compuerta, desarenador...), `acumulacion`
+  (tranque, acumulador, SCALL...), `invernadero`, `laderas` (clase VI/VII, asimilación). `BH_ETO` = tabla ETo del
+  Balance Hídrico MDS filtrada a la región del proyecto (por comuna del resumen o por menciones); sin región se omite.
+- Tamaños típicos (chars): hidrológico ~105K, presupuesto 160-190K, ET 80-120K, eléctrico ~160K, suelos 67-135K.
+  Contexto Sonnet 5.5 = 1M tokens, sobra.
+- DT-09 y DT-20 (resumen subido por el usuario) por OCR Tesseract; DT-06 sin canales/bocatomas/drenaje.
+- Sin documento: declaracion_iva (Manual Legal no trata IVA), pruebas de bombeo solo Res. DGA 1238.
+- Pendiente: medir costo real (logs "Uso [" en Railway) y calibrar ~3,1 chars/token; posible ahorro quitando
+  resúmenes NORMATIVA_CNR redundantes (~USD 0,05) tras medir.
