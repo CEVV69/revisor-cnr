@@ -8495,6 +8495,7 @@ Commit 15f4252. Extiende el piloto (b0d04b3/bee0816) a todos los ítems. Inventa
   nombre+texto de todos los documentos del expediente: `obras_arte` (compuerta, desarenador...), `acumulacion`
   (tranque, acumulador, SCALL...), `invernadero`, `laderas` (clase VI/VII, asimilación). `BH_ETO` = tabla ETo del
   Balance Hídrico MDS filtrada a la región del proyecto (por comuna del resumen o por menciones); sin región se omite.
+- Diseño (y mod_diseno) suma DT-03, Balance Hídrico + ETo regional y DT-06 general (~146K chars).
 - Tamaños típicos (chars): hidrológico ~105K, presupuesto 160-190K, ET 80-120K, eléctrico ~160K, suelos 67-135K.
   Contexto Sonnet 5.5 = 1M tokens, sobra.
 - DT-09 y DT-20 (resumen subido por el usuario) por OCR Tesseract; DT-06 sin canales/bocatomas/drenaje.

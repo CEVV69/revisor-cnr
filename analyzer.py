@@ -493,6 +493,8 @@ CONDICIONES_BIBLIOTECA = {
 }
 _OBRA_CIVIL_ANEXA = ("obras_arte", "acumulacion")
 _BIB_DISENO = ["ITT-03_Diseno_Obras_Tecnificacion", "DT-04_Eficiencia_Ponderada", "DT-05_Kc",
+               "DT-03_Estudios_de_Suelo", "Balance_Hidrico_MDS_2021", "BH_ETO",
+               "DT-06_Especificaciones_Generales_y_Tecnificacion",
                ("ITC-07_Obras_de_Arte", "obras_arte"), ("ITC-08_Obras_de_Acumulacion", "acumulacion"),
                ("Instructivo_Invernaderos_3377_2025", "invernadero")]
 _BIB_PRESUPUESTO = ["ITT-04_Presupuesto_Tecnificacion", "FT-01_Presupuesto", "DT-18_APU",
