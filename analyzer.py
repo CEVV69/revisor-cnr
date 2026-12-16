@@ -460,9 +460,12 @@ Si el documento está correcto o cumple con lo esencial, devuelve lista vacía e
 
 
 # ─── Biblioteca normativa por ítem (piloto dic-2026, solo Análisis Hidrológico) ───────────────
-# Un ítem listado aquí NO recibe los resúmenes globales de `normativa/*.txt` (NORMATIVA_CNR) sino
-# el texto COMPLETO de los documentos de su tema, leídos de `normativa/biblioteca/` (subcarpeta:
-# `cargar_normativa` no la lee). Fuentes: Drive "Manuales e Instructivos CNR" — ITT-01 de los
+# Un ítem listado aquí recibe, ADEMÁS de los resúmenes globales (SYSTEM_PROMPT), el texto COMPLETO
+# de los documentos de su tema, leídos de `normativa/biblioteca/` (subcarpeta: `cargar_normativa`
+# no la lee). Va como ÚLTIMO bloque del system, SIN breakpoint de caché propio: medido 16-dic, poner
+# un system distinto al principio rompía la caché SYSTEM_PROMPT+bases que comparten los 19 ítems
+# (84.748 tokens escritos, USD 0,38 por revisión vs 0,05). El revisor hace ~1 proyecto cada 3-6 h,
+# así que cachear la normativa del ítem (escritura 2×) no se recupera: se paga a precio normal (1×). Fuentes: Drive "Manuales e Instructivos CNR" — ITT-01 de los
 # Instructivos de Tecnificación 2017 (Res. 4598/2017); DT-01 xlsx 08-09-2022 (todas las hojas,
 # filas repetidas agrupadas); DT-02 pdf (solo la fila Q85% de las 125 estaciones). Ítem no listado
 # → se comporta exactamente como antes. Para volver atrás: vaciar el dict.
@@ -485,11 +488,6 @@ def normativa_de_item(item_key: str) -> str:
             "punto (ej. \"ITT-01 §1.2.1\", \"DT-01 hoja MAULE\") en referencia_normativa.\n"
             + "".join(partes))
 
-
-# Mismo SYSTEM_PROMPT pero sin los resúmenes globales: lo usan los ítems de BIBLIOTECA_POR_ITEM.
-assert SYSTEM_PROMPT.count(NORMATIVA_CNR) == 1
-SYSTEM_PROMPT_BIBLIOTECA = SYSTEM_PROMPT.replace(
-    NORMATIVA_CNR, "\n(La normativa de este ítem va completa en un bloque aparte, más abajo.)\n")
 
 
 TIPOS_DOC = {
@@ -4053,14 +4051,8 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
                           f"ESTE GRUPO — verifícalos SIEMPRE, tienen prioridad sobre el resto de "
                           f"la guía:\n{'═'*60}\n{criterios_enfasis.strip()}\n")
 
-    # Ítem con biblioteca normativa: SYSTEM_PROMPT sin resúmenes globales + su normativa completa
-    # como 2° bloque cacheado (igual para todos los proyectos → se reusa entre proyectos).
-    system_con_cache = [{"type": "text",
-                         "text": SYSTEM_PROMPT_BIBLIOTECA if normativa_item else SYSTEM_PROMPT,
+    system_con_cache = [{"type": "text", "text": SYSTEM_PROMPT,
                          "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
-    if normativa_item:
-        system_con_cache.append({"type": "text", "text": normativa_item,
-                                 "cache_control": {"type": "ephemeral", "ttl": "1h"}})
     if bloque_bases.strip():
         system_con_cache.append({"type": "text", "text": bloque_bases,
                                  "cache_control": {"type": "ephemeral", "ttl": "1h"}})
@@ -4080,6 +4072,9 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
                                  "cache_control": {"type": "ephemeral", "ttl": "1h"}})
         bloque_feedback = ""
         bloque_enfasis = ""
+    # Biblioteca normativa del ítem: último bloque, sin cache_control (ver BIBLIOTECA_POR_ITEM).
+    if normativa_item:
+        system_con_cache.append({"type": "text", "text": normativa_item})
 
     revision_nombre = "técnica" if tipo_revision == "tecnica" else "legal"
 
@@ -4771,16 +4766,15 @@ Reglas del marcador:
   solo pregunta, pide una aclaración, o mantienes tu criterio sin ceder, NO incluyas el marcador.
 - Actúa sobre UNA sola observación por respuesta."""
 
-    # Ítem con biblioteca normativa: mismo par de bloques que en _analizar_grupo (ver ahí).
-    system_con_cache = [{"type": "text",
-                         "text": SYSTEM_PROMPT_BIBLIOTECA if normativa_item else SYSTEM_PROMPT,
+    system_con_cache = [{"type": "text", "text": SYSTEM_PROMPT,
                          "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
-    if normativa_item:
-        system_con_cache.append({"type": "text", "text": normativa_item,
-                                 "cache_control": {"type": "ephemeral", "ttl": "1h"}})
     if bloque_bases.strip():
         system_con_cache.append({"type": "text", "text": bloque_bases,
                                  "cache_control": {"type": "ephemeral", "ttl": "1h"}})
+    # Biblioteca normativa del ítem: sin breakpoint propio, queda cacheada junto con contexto_grupo
+    # (el chat repite turnos seguidos sobre el mismo contexto, ahí sí se reusa).
+    if normativa_item:
+        system_con_cache.append({"type": "text", "text": normativa_item})
     system_con_cache.append({"type": "text", "text": contexto_grupo,
                              "cache_control": {"type": "ephemeral", "ttl": "1h"}})
 

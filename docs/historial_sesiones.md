@@ -4,19 +4,21 @@
   Drive. Solo tenía `normativa/*.txt` (17 resúmenes ≤5.000 car., ~51.000 car.) metidos en el
   SYSTEM_PROMPT de TODOS los ítems. El DT-01 ahí era un resumen de 2.000 car. sin tabla por canal.
 - Diseño aprobado: texto completo de cada documento en `normativa/biblioteca/` (subcarpeta → no la
-  carga `cargar_normativa`), asignado por ítem en `BIBLIOTECA_POR_ITEM` (analyzer.py). Un ítem con
-  biblioteca usa `SYSTEM_PROMPT_BIBLIOTECA` (= SYSTEM_PROMPT sin NORMATIVA_CNR) + su normativa como 2°
-  bloque de system cacheado 1h (igual para todos los proyectos). Aplica en `_analizar_grupo` y en
-  `_chatear_grupo`. NO aplica aún en subsanación ni Modificaciones.
+  carga `cargar_normativa`), asignado por ítem en `BIBLIOTECA_POR_ITEM` (analyzer.py), agregado al
+  system del ítem (ver costo abajo). Aplica en `_analizar_grupo` y en `_chatear_grupo`. NO aplica aún en subsanación ni Modificaciones.
 - Decisiones del usuario: sin NCh/ACI/Metalcon (los usan las apps hermanas); FL/FT solo en lo que toca
   agua, tierra y superficie de riego (revisión técnica, no legal); solo versiones vigentes.
 - Piloto Hidrológico (83.000 car.): ITT-01 completo (Instructivos Tecnificación 2017, Res. 4598,
   18.000 car.); DT-01 xlsx 08-09-2022 todas las hojas, filas que difieren en una columna agrupadas con
   " ; " (36.000 car.); DT-02 pdf: solo fila Q85% de las 125 estaciones (29.000 car.; la copia previa en
   `normativa/fuentes/` estaba truncada en la estación 78). Scripts de conversión: openpyxl / PyMuPDF.
-- Costo: el system de Hidrológico pasa de ~64.000 a ~94.000 car. El usuario compara costo (desglose
-  por ítem del proyecto) y calidad en un mismo proyecto antes de extender a otros ítems. Volver atrás:
-  vaciar `BIBLIOTECA_POR_ITEM`.
+- Costo medido (1ª versión): Hidrológico pasó de USD 0,053 a 0,398 por revisión. Log de Railway:
+  cache_creado=84.748 tokens — el system distinto al inicio (SYSTEM_PROMPT_BIBLIOTECA) rompía la caché
+  SYSTEM_PROMPT+bases que comparten los 19 ítems. Además el usuario revisa ~1 proyecto cada 3-6 h: la
+  caché de 1 h NO sirve entre proyectos, solo entre ítems del mismo proyecto. Corregido el mismo día:
+  SYSTEM_PROMPT normal (con resúmenes globales) + normativa del ítem como ÚLTIMO bloque sin
+  cache_control (1×). En el chat va antes de contexto_grupo y se cachea con él. Volver atrás: vaciar
+  `BIBLIOTECA_POR_ITEM`.
 - Pendiente detectado (no tocado): el checklist de "hidrologico" no menciona dos reglas del ITT-01 que
   ahora la IA sí lee: §2 derechos eventuales NO se aceptan salvo zona Sur/Extremo Sur (con factor 0,5), y
   §3.1 aguas lluvia: método racional o Verni-King, ≥30 años de precipitación, Normal/Log-normal/Gumbel/Weibull.
