@@ -43,14 +43,11 @@ primero. Detalle en `docs/historial_sesiones.md` ("Estado detallado al 1-dic-202
 (servido desde `/sw.js`). Si vuelve a caer: pedir captura (código gris) + texto de `/admin/diagnostico`
 (los despliegues salen "NO LIMPIO", no son caídas).
 
-**En prueba, sin confirmar:** Modificaciones (contexto por ítem, Planos con original como referencia,
-auto-descarte, sobreprecios, Ficha) · lectura con IA real del reporte del Explorador y energía FV ·
-extracción automática de presupuesto en Modificaciones · tope de bonificación en diff de Presupuesto ·
-`<details>` cerrados en Revisión Ítem SEP (probar en Chromium real, no TestClient) ·
-Prof. radicular oculta en Goteo/Micro (dic-2026; sigue en Aspersión/Carrete) · factor de salidas múltiples
-(Christiansen) en terciaria/lateral · export FV al Diseñador v139 (ids nuevos, 10-dic) · Presupuesto ve cotizaciones (solo comparar valores, 10-dic) · Prof. bomba sumergible en AMT (10-dic) · Chequeo sin filtro de versión en 1ª revisión, "(anterior)" incluible (15-dic) · **cambio de modelos (9-dic-2026): todo Sonnet → Sonnet 5.5
-"medium", todo Haiku → Haiku 5.5 "low"; el usuario evalúa calidad en 3-4 proyectos** (pruebas en
-`/admin/prueba-modelos` y `/admin/prueba-sonnet`; volver atrás = constantes en analyzer.py).
+**En prueba, sin confirmar:** lista completa en `docs/historial_sesiones.md` ("En prueba al 16-dic-2026").
+Lo principal: **cambio de modelos (9-dic): Sonnet 5.5 "medium" / Haiku 5.5 "low"**, el usuario evalúa en
+3-4 proyectos (volver atrás = constantes en analyzer.py) · **biblioteca normativa por ítem (16-dic), piloto
+solo en Análisis Hidrológico**: `BIBLIOTECA_POR_ITEM` en analyzer.py + `normativa/biblioteca/` (texto completo
+ITT-01, DT-01, DT-02 desde Drive); el usuario compara costo y calidad antes de extender a otros ítems.
 
 **Bloqueado:** chequeos FV en Memoria Completa (falta perfil solar horario, solo en el Dimensionamiento
 FV v26). **Fuera de alcance:** cultivos vía Kc mensual (son del Dimensionamiento Fotovoltaico).

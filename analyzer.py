@@ -459,6 +459,39 @@ para el punto, deja "referencia_normativa" vacía en vez de inventar o citar gu�
 Si el documento está correcto o cumple con lo esencial, devuelve lista vacía en observaciones."""
 
 
+# ─── Biblioteca normativa por ítem (piloto dic-2026, solo Análisis Hidrológico) ───────────────
+# Un ítem listado aquí NO recibe los resúmenes globales de `normativa/*.txt` (NORMATIVA_CNR) sino
+# el texto COMPLETO de los documentos de su tema, leídos de `normativa/biblioteca/` (subcarpeta:
+# `cargar_normativa` no la lee). Fuentes: Drive "Manuales e Instructivos CNR" — ITT-01 de los
+# Instructivos de Tecnificación 2017 (Res. 4598/2017); DT-01 xlsx 08-09-2022 (todas las hojas,
+# filas repetidas agrupadas); DT-02 pdf (solo la fila Q85% de las 125 estaciones). Ítem no listado
+# → se comporta exactamente como antes. Para volver atrás: vaciar el dict.
+BIBLIOTECA_DIR = NORMATIVA_DIR / "biblioteca"
+BIBLIOTECA_POR_ITEM = {
+    "hidrologico": ["ITT-01_Disponibilidad_Aguas", "DT-01_Caudales_85", "DT-02_Estaciones_Q85"],
+}
+
+
+def normativa_de_item(item_key: str) -> str:
+    """Texto completo de los documentos de la biblioteca asignados al ítem ("" si no tiene)."""
+    partes = []
+    for nombre in BIBLIOTECA_POR_ITEM.get(item_key, []):
+        partes.append(f"\n{'='*60}\n{nombre}\n{'='*60}\n"
+                      + (BIBLIOTECA_DIR / f"{nombre}.txt").read_text(encoding="utf-8"))
+    if not partes:
+        return ""
+    return ("NORMATIVA CNR DE ESTE ÍTEM — texto completo de los documentos oficiales. Verifica los "
+            "valores declarados por el consultor contra estas tablas y cita el documento y su "
+            "punto (ej. \"ITT-01 §1.2.1\", \"DT-01 hoja MAULE\") en referencia_normativa.\n"
+            + "".join(partes))
+
+
+# Mismo SYSTEM_PROMPT pero sin los resúmenes globales: lo usan los ítems de BIBLIOTECA_POR_ITEM.
+assert SYSTEM_PROMPT.count(NORMATIVA_CNR) == 1
+SYSTEM_PROMPT_BIBLIOTECA = SYSTEM_PROMPT.replace(
+    NORMATIVA_CNR, "\n(La normativa de este ítem va completa en un bloque aparte, más abajo.)\n")
+
+
 TIPOS_DOC = {
     "memoria_explicativa":    "Memoria explicativa del proyecto",
     "estudio_hidrologico":    "Estudio hidrológico",
@@ -3809,7 +3842,8 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
                           consultor: dict = None, resumen: dict = None,
                           max_chars_total: int = MAX_CHARS_EJE_TOTAL,
                           max_tokens_total: int = MAX_TOKENS_SONNET,
-                          tipo_revision: str = "tecnica", ruta_uploads: str = None) -> dict:
+                          tipo_revision: str = "tecnica", ruta_uploads: str = None,
+                          normativa_item: str = "") -> dict:
     """
     Núcleo de análisis de un grupo de documentos (eje temático o ítem del SEP).
     Cruza los documentos del grupo en UNA llamada; usa texto extraído + VISIÓN para
@@ -4019,8 +4053,14 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
                           f"ESTE GRUPO — verifícalos SIEMPRE, tienen prioridad sobre el resto de "
                           f"la guía:\n{'═'*60}\n{criterios_enfasis.strip()}\n")
 
-    system_con_cache = [{"type": "text", "text": SYSTEM_PROMPT,
+    # Ítem con biblioteca normativa: SYSTEM_PROMPT sin resúmenes globales + su normativa completa
+    # como 2° bloque cacheado (igual para todos los proyectos → se reusa entre proyectos).
+    system_con_cache = [{"type": "text",
+                         "text": SYSTEM_PROMPT_BIBLIOTECA if normativa_item else SYSTEM_PROMPT,
                          "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
+    if normativa_item:
+        system_con_cache.append({"type": "text", "text": normativa_item,
+                                 "cache_control": {"type": "ephemeral", "ttl": "1h"}})
     if bloque_bases.strip():
         system_con_cache.append({"type": "text", "text": bloque_bases,
                                  "cache_control": {"type": "ephemeral", "ttl": "1h"}})
@@ -4576,7 +4616,8 @@ async def analizar_item(item_key: str, documentos: list, bases_texto: str = "",
         consultor=consultor, resumen=resumen,
         max_chars_total=MAX_CHARS_POR_ITEM.get(item_key, MAX_CHARS_EJE_TOTAL),
         max_tokens_total=MAX_TOKENS_POR_ITEM.get(item_key, MAX_TOKENS_SONNET),
-        tipo_revision=tipo_revision, ruta_uploads=ruta_uploads)
+        tipo_revision=tipo_revision, ruta_uploads=ruta_uploads,
+        normativa_item=normativa_de_item(item_key))
 
     # Invalidación cruzada: la tarea ya viene corriendo desde el inicio de la función (ver
     # arriba), acá solo se recoge su resultado junto con el del análisis principal — sigue sin
@@ -4652,7 +4693,8 @@ def _extraer_accion(texto: str) -> tuple:
 
 async def _chatear_grupo(nombre: str, checklist: str, docs_grupo: list, observaciones_grupo: list,
                          historial: list, mensaje: str, bases_texto: str = "",
-                         concurso_id: str = "", max_chars_total: int = 25000) -> dict:
+                         concurso_id: str = "", max_chars_total: int = 25000,
+                         normativa_item: str = "") -> dict:
     """
     Chat de refinamiento sobre un eje/ítem ya revisado. El revisor debate una observación y la
     IA responde con el contexto completo del grupo (documentos + observaciones + bases).
@@ -4729,8 +4771,13 @@ Reglas del marcador:
   solo pregunta, pide una aclaración, o mantienes tu criterio sin ceder, NO incluyas el marcador.
 - Actúa sobre UNA sola observación por respuesta."""
 
-    system_con_cache = [{"type": "text", "text": SYSTEM_PROMPT,
+    # Ítem con biblioteca normativa: mismo par de bloques que en _analizar_grupo (ver ahí).
+    system_con_cache = [{"type": "text",
+                         "text": SYSTEM_PROMPT_BIBLIOTECA if normativa_item else SYSTEM_PROMPT,
                          "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
+    if normativa_item:
+        system_con_cache.append({"type": "text", "text": normativa_item,
+                                 "cache_control": {"type": "ephemeral", "ttl": "1h"}})
     if bloque_bases.strip():
         system_con_cache.append({"type": "text", "text": bloque_bases,
                                  "cache_control": {"type": "ephemeral", "ttl": "1h"}})
@@ -4777,7 +4824,8 @@ async def chatear_item(item_key: str, documentos: list, observaciones_item: list
     max_chars_total = MAX_CHARS_POR_ITEM.get(item_key, 25000)
     return await _chatear_grupo(item["nombre"], item["checklist"], docs_grupo, observaciones_item,
                                 historial, mensaje, bases_texto=bases_texto, concurso_id=concurso_id,
-                                max_chars_total=max_chars_total)
+                                max_chars_total=max_chars_total,
+                                normativa_item=normativa_de_item(item_key))
 
 
 async def resumir_proyecto(documentos: list, bases_texto: str = "", concurso_id: str = "") -> dict:

@@ -1,3 +1,36 @@
+## Sesión 16-dic-2026 — Biblioteca normativa por ítem (piloto: Análisis Hidrológico)
+
+- Pregunta del usuario: ¿la IA usa la carpeta de Drive "Manuales e Instructivos CNR"? No: la app no lee
+  Drive. Solo tenía `normativa/*.txt` (17 resúmenes ≤5.000 car., ~51.000 car.) metidos en el
+  SYSTEM_PROMPT de TODOS los ítems. El DT-01 ahí era un resumen de 2.000 car. sin tabla por canal.
+- Diseño aprobado: texto completo de cada documento en `normativa/biblioteca/` (subcarpeta → no la
+  carga `cargar_normativa`), asignado por ítem en `BIBLIOTECA_POR_ITEM` (analyzer.py). Un ítem con
+  biblioteca usa `SYSTEM_PROMPT_BIBLIOTECA` (= SYSTEM_PROMPT sin NORMATIVA_CNR) + su normativa como 2°
+  bloque de system cacheado 1h (igual para todos los proyectos). Aplica en `_analizar_grupo` y en
+  `_chatear_grupo`. NO aplica aún en subsanación ni Modificaciones.
+- Decisiones del usuario: sin NCh/ACI/Metalcon (los usan las apps hermanas); FL/FT solo en lo que toca
+  agua, tierra y superficie de riego (revisión técnica, no legal); solo versiones vigentes.
+- Piloto Hidrológico (83.000 car.): ITT-01 completo (Instructivos Tecnificación 2017, Res. 4598,
+  18.000 car.); DT-01 xlsx 08-09-2022 todas las hojas, filas que difieren en una columna agrupadas con
+  " ; " (36.000 car.); DT-02 pdf: solo fila Q85% de las 125 estaciones (29.000 car.; la copia previa en
+  `normativa/fuentes/` estaba truncada en la estación 78). Scripts de conversión: openpyxl / PyMuPDF.
+- Costo: el system de Hidrológico pasa de ~64.000 a ~94.000 car. El usuario compara costo (desglose
+  por ítem del proyecto) y calidad en un mismo proyecto antes de extender a otros ítems. Volver atrás:
+  vaciar `BIBLIOTECA_POR_ITEM`.
+- Pendiente detectado (no tocado): el checklist de "hidrologico" no menciona dos reglas del ITT-01 que
+  ahora la IA sí lee: §2 derechos eventuales NO se aceptan salvo zona Sur/Extremo Sur (con factor 0,5), y
+  §3.1 aguas lluvia: método racional o Verni-King, ≥30 años de precipitación, Normal/Log-normal/Gumbel/Weibull.
+
+### En prueba al 16-dic-2026 (movido desde CLAUDE.md)
+Modificaciones (contexto por ítem, Planos con original como referencia,
+auto-descarte, sobreprecios, Ficha) · lectura con IA real del reporte del Explorador y energía FV ·
+extracción automática de presupuesto en Modificaciones · tope de bonificación en diff de Presupuesto ·
+`<details>` cerrados en Revisión Ítem SEP (probar en Chromium real, no TestClient) ·
+Prof. radicular oculta en Goteo/Micro (dic-2026; sigue en Aspersión/Carrete) · factor de salidas múltiples
+(Christiansen) en terciaria/lateral · export FV al Diseñador v139 (ids nuevos, 10-dic) · Presupuesto ve cotizaciones (solo comparar valores, 10-dic) · Prof. bomba sumergible en AMT (10-dic) · Chequeo sin filtro de versión en 1ª revisión, "(anterior)" incluible (15-dic) · **cambio de modelos (9-dic-2026): todo Sonnet → Sonnet 5.5
+"medium", todo Haiku → Haiku 5.5 "low"; el usuario evalúa calidad en 3-4 proyectos** (pruebas en
+`/admin/prueba-modelos` y `/admin/prueba-sonnet`; volver atrás = constantes en analyzer.py).
+
 ## Sesión 15-dic-2026 — Bug: Chequeo dejaba fuera la memoria principal (filtro de "versión vigente")
 
 - Caso real: expediente creado un día; al siguiente el revisor subió OTRO documento clasificado como

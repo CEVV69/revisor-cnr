@@ -1,0 +1,386 @@
+DT-01 — Caudales con 85% de seguridad (disponibilidad hídrica por cuenca/canal). CNR, actualizado al 08-09-2022.
+Uso: se selecciona la cuenca/zona de la fuente del proyecto; si la fuente no aparece, se siguen las Bases Técnicas del concurso.
+Formato: una fila por línea, columnas separadas por ' | '. Filas consecutivas que solo difieren en una columna se agrupan con ' ; ' en esa columna.
+Los decimales usan coma. En las hojas originales los miles de m3/acc./temp. vienen como número entero (ej. 10700 = 10.700 m3/acc./temp.).
+
+=== DT-01 · ARICA Y PARINACOTA ===
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO SAN JOSÉ
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+RÍO SAN JOSÉ VALLE DE AZAPA | Q85 x accionxhora | Todos | 50 | l/s/accion por hora.
+ | Q85 x accion |  | 0,833 | l/s/accion
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO LLUTA
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+RÍO LLUTA | - | Todos | 0,51 | l/s/accion
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO CAMARONES
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+RÍO CAMARONES | Caudal en sección |  | 350 | l/s
+DISPONIBILIDAD HÍDRICA DE LA VERTIENTE JURAMA
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+VERTIENTE JURAMA |  | caudal total | 30 | l/s
+ |  | Q85 x accion | 0,00165344 | l/s/accion
+CAUDALES DE CANALES DE LA XV REGIÓN DE ARICA Y PARINACOTA CON 85% DE PROBABILIDAD DE EXCEDENCIA*
+POBLADO | CANAL | CAUDAL (l/s) | ACCIONES | HORAS |  | QUEBRADA
+PUEBLO DE SOCOROMA, COMUNA DE PUTRE | CANAL DEL PUEBLO DE SOCOROMA | 15 | 11808 | 1968 |  | SOCOROMA - CUENCA RIO LLUTA -SUBCUENCA PUTRE
+ | CANAL MANCARUMA | 15 | 5544 | 924 |  | AROMA MANCARUMA -CUENCA RIO LLUTA -SUBCUENCA QU. PUTRE-SUBCUE.QUE.SOCOROMA
+PUEBLO DE PACHAMA, COMUNA DE PUTRE | CANAL PACHAMA | 15 | 4785 | 797 HR 30 MIN |  | RIO PACHAMA - CUENCA DEL RIO SAN JOSE
+PUEBLO DE ESQUIÑA, COMUNA DE CAMARONES | CANAL CONDUMAYA CUATRO | 30 | 786 | 131 |  | CAMARONES
+LOCALIDAD DE PUTRE , COMUNA DE PUTRE (1)
+Comuna | CANAL | CAUDAL (l/s) | ACCIONES | HORAS | l/s/acc | QUEBRADA
+Comuna Putre | CANAL CUBRIMANI | 314 | 132072 | 22212 | 0,00238 | RIO CUBRIMANI, CUENCA RIO LLUTA
+Comuna Putre | CANAL LLANCOMA | 100 | 79494 | 13249 | 0,00126 | QUEBRADA DE LLANCOMA, CUENCA RIO LLUTA
+Putre | Comunidad de aguas canal Unificación Tolapampa Yactire | 15 | 2304 |  | 0,00651
+Putre | Comunidad de aguas canal Calapampa Ñacojo | 65 | 81552 |  | 0,0008
+Putre | Comunidad de aguas canal Pucará | 15 | 3168 |  | 0,00473
+Putre | Comunidad de aguas canal Murmuntani uno | 10 | 2256 | 376 | 0,00443
+Putre | Comunidad de aguas canal Nequela | 10 | 438 |  | 0,02283
+Putre | Comunidad de aguas canal Lluscuma | 70 | 59256 |  | 0,00118
+Putre | Comunidad de aguas canal Taipilarca | 10 | 5046 |  | 0,00198
+Putre | Comunidad de aguas canal Aquechoco | 65 | 27264 | 4544 | 0,00238
+Putre | Comunidad de aguas canal Calapampa Abajo | 25 | 11424 | 1904 | 0,00219
+Putre | Comunidad de aguas canal Casirca | 65 | 21792 | 3632 | 0,00298
+Putre | Comunidad de aguas canal Colca | 35 | 19296 | 3216 | 0,00181
+Putre | Comunidad de aguas canal Molino | 65 | 31200 | 5200 | 0,00208
+Putre | Comunidad de aguas canal Surunche | 40 | 42912 | 298 días | 0,00093214 | QUEBRADA SURUNCHE O UMAXO, CUENCA RIO LLUTA
+Camarones | Comunidad de aguas canal Umaxo Illapata | 100 | 4026 |  | 0,02484
+LOCALIDAD DE TICNAMAR , COMUNA DE PUTRE (1)
+Comuna | CANAL | CAUDAL (l/s) | ACCIONES | HORAS | l/s/acc | QUEBRADA
+Comuna Putre | CANAL IRANA | 20 | 8478 |  | 0,0024
+
+=== DT-01 · TARAPACA ===
+ | DISPONIBILIDAD HÍDRICA DE LA QUEBRADA DE TARAPACÁ
+ | Comunidad de Aguas | CAUDAL (l/s) | ACCIONES | USUARIOS
+1 | CANALTARAPACA | 40,46 | 287 | 32
+2 | CANAL CAIGUA QUILLAHUASA | 48,47 | 320 | 57
+3 | CANAL MAGES | 71,96 | 435,2 | 69
+4 | CANAL TABLISCA | 30 | 94,5 | 8
+5 | CANAL DEL PUEBLO DE MOCHA | 70 | 756,9 | 127
+6 | CANAL AMAYMAYA | 70 | 621,3 | 89
+7 | CANAL PIJILLACHE | 40 | 127,5 | 19
+8 | CANAL CHITUIZA | 40 | 228 | 18
+9 | CANAL LA BANDA | 30 | 235,5 | 19
+10 | CANAL PARTICULAR DOS O LA POROMA | 30 | 24 | 2
+11 | CANAL PARTICULAR UNO O CAMASA | 30 | 45 | 5
+12 | CANAL ICATA SUR |  | 45 | 5
+13 | CANAL COTOCOLLO | 30 | 46 | 4
+14 | CANAL PURJARA | 30 | 114 | 12
+15 | CANAL GRANDE | 80 | 1634 | 112
+16 | CANAL DEL PUEBLO DE HUAVIÑA | 70 | 573 | 41
+17 | CANAL PINAPINA | 30 | 31,5 | 2
+18 | CANAL PAMPA | 60 | 2506,4 | 243
+19 | CANAL JAMAISA | 4 | 1008 | 11
+20 | CANAL DEL PUEBLO DE LAONZANA | 22 | 1008 | 52
+21 | CANAL PAHUIÑA | 3 | 1008 | 7
+22 | CANAL PUCHURCA | 32 | 1008 | 52
+23 | CANAL LA ISLA | 11 | 849 | 9
+24 | CANAL LA POROMA | 11 | 159 | 4
+25 | CANAL ANCOAQUE | 40 | 2230,5 | 115
+26 | CANAL CAIJLLIGUA O CHIJLLIGUA | 6 | 693 | 15
+27 | CANAL SAUSIPTA | 2 | 303 | 6
+28 | CANAL PACHICA | 0,5 | 153,8 | 62
+
+=== DT-01 · ANTOFAGASTA ===
+N° | COMUNA | BENEFICIARIO | CAUDAL | FUENTE | CUENCA | ACCIONES
+1 | SAN PEDRO DE ATACAMA | ASOCIACION ATACAMEÑA DE AGRICULTORES Y REGANTES DE SAN PEDRO DE ATACAMA | 870 l/s | RIO SAN PEDRO | SALAR DE ATACAMA | no indica
+2 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE RIO GRANDE | 125 l/s | RIO GRANDE | SALAR DE ATACAMA | no indica
+3 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE SOCAIRE | 130 l/s | QUEBRADA CUNO DE SOCAIRE | SALAR DE ATACAMA | no indica
+4 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE SOCAIRE | 5 l/s | VERTIENTE QUEPE | SALAR DE ATACAMA | no indica
+5 | SAN PEDRO DE ATACAMA | ASOCIACION ATACAMEÑA DE AGRICULTORES Y REGANTES DE AGUAS BLANCAS | 110 l/s | QUEBRADA AGUAS BLANCAS | SALAR DE ATACAMA | no indica
+6 | SAN PEDRO DE ATACAMA | COMUNIDAD INDIGENA DE TOCONAO | 65 l/s | QUEBRADA POTOR | SALAR DE ATACAMA | no indica
+7 | SAN PEDRO DE ATACAMA | COMUNIDAD INDIGENA DE TOCONAO | 2,4 l/s | VERTIENTE TAMBILLO | SALAR DE ATACAMA | no indica
+8 | SAN PEDRO DE ATACAMA | ASOCIACION ATACAMEÑA DE TOCONAO | 60 l/s | RIO TOCONAO | SALAR DE ATACAMA | no indica
+9 | SAN PEDRO DE ATACAMA | PEDRO PUCA FLORES Y OTROS | 20 l/s | RIO ZAPAR | SALAR DE ATACAMA | no indica
+10 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE CAMAR | 3,2 l/s | VERTIENTE CAMAR | SALAR DE ATACAMA | no indica
+11 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE CAMAR | 10,4 l/s | VERTIENTE CAMAR | SALAR DE ATACAMA | no indica
+12 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE CAMAR | 2,7 l/s | VERTIENTE PEPINA | SALAR DE ATACAMA | no indica
+13 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE CAMAR | 3,4 l/s | VERTIENTE CORCACTE | SALAR DE ATACAMA | no indica
+14 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE CAMAR | 6,9 l/s | VERTIENTE TURBACA | SALAR DE ATACAMA | no indica
+15 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE PEINE | 18,6 l/s | VERTIENTE OSSA Y VILTE | SALAR DE ATACAMA | no indica
+16 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE PEINE | 1,7 l/s | VERTIENTE TARAJNE | SALAR DE ATACAMA | no indica
+17 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE PEINE | 2,3 l/s | VERTIENTE CHAQUISOQUE | SALAR DE ATACAMA | no indica
+18 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE PEINE | 43 l/s | RIO TULAN | SALAR DE ATACAMA | no indica
+19 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE TALABRE | 100 l/s | RIO NEGRO | ENDORREICA ENTRE FRONTERIZAS Y SALAR DE ATACAMA | no indica
+20 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE TALABRE | 35 l/s | VERTIENTE CHAMACA | ENDORREICA ENTRE FRONTERIZAS Y SALAR DE ATACAMA | no indica
+21 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE TALABRE | 10,8 l/s | QUEBRADA TALABRE | SALAR DE ATACAMA | no indica
+22 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE TALABRE | 12,7 l/s | QUEBRADA CATARPE | SALAR DE ATACAMA | no indica
+23 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE TALABRE | 4,3 l/s | QUEBRADA SALTAR | ENDORREICA ENTRE FRONTERIZAS Y SALAR DE ATACAMA | no indica
+24 | SAN PEDRO DE ATACAMA | COMUNIDAD ATACAMEÑA DE TALABRE | 18,5 l/s | QUEBRADA SALTAR | SALAR DE ATACAMA | no indica
+25 | SAN PEDRO DE ATACAMA | ASOCIACION ATACAMEÑA DE REGANTES Y AGRICULTORES DEL RIO VILAMA | 180 l/s | RIO VILAMA | SALAR DE ATACAMA | no indica
+26 | SAN PEDRO DE ATACAMA | ASOCIACION ATACAMEÑA DE REGANTES Y AGRICULTORES DEL RIO VILAMA | 21 l/s | RIO PURITAMA, SECTOR GUATIN | SALAR DE ATACAMA | no indica
+27 | SAN PEDRO DE ATACAMA | ASOCIACION ATACAMEÑA DE REGANTES Y AGRICULTORES DEL RIO VILAMA | 10 l/s | RIO PURITAMA, SECTOR BAÑOS DE PURITAMA | SALAR DE ATACAMA | no indica
+28 | SAN PEDRO DE ATACAMA | ASOCIACION ATACAMEÑA DE REGANTES Y AGRICULTORES DEL RIO VILAMA | 10 l/s | RIO PURIFICA | SALAR DE ATACAMA | no indica
+29 | CALAMA | COMUNIDAD ATACAMEÑA DE CASPANA | 65 l/s | RIO CASPANA | RIO LOA | no indica
+30 | CALAMA | COMUNIDAD ATACAMEÑA DE CASPANA | 14 l/s | RIO CASPANA | RIO LOA | no indica
+31 | CALAMA | COMUNIDAD ATACAMEÑA DE CASPANA | 14 l/s | VERTIENTE TALICUNA | RIO LOA | no indica
+32 | CALAMA | COMUNIDAD ATACAMEÑA DE CASPANA | 3 l/s | VERTIENTE CHITA 1 | RIO LOA | no indica
+33 | CALAMA | COMUNIDAD ATACAMEÑA DE CASPANA | 3 l/s | VERTIENTE CHITA 2 | RIO LOA | no indica
+34 | CALAMA | COMUNIDAD ATACAMEÑA DE CASPANA | 0,1 l/s | VERTIENTE OJOS DE CHITA | RIO LOA | no indica
+35 | CALAMA | COMUNIDAD ATACAMEÑA DE CASPANA | 6 l/s | VERTIENTE INGAHUASI | RIO LOA | no indica
+36 | CALAMA | COMUNIDAD ATACAMEÑA DE TOCONCE | 100 | RIO TOCONCE | RIO LOA | no indica
+37 | MARIA ELENA | COMUNIDAD AYMARA DE QUILLAGUA | 65.600 m3/año | RIO LOA | RIO LOA | no indica
+38 | MARIA ELENA | COMUNIDAD AYMARA DE QUILLAGUA | 92.000 m3/año | RIO LOA | RIO LOA | no indica
+39 | MARIA ELENA | COMUNIDAD AYMARA DE QUILLAGUA | 14.432 m3/año | RIO LOA | RIO LOA | no indica
+40 | MARIA ELENA | COMUNIDAD AYMARA DE QUILLAGUA | 82.000 m3/año | RIO LOA | RIO LOA | no indica
+41 | MARIA ELENA | COMUNIDAD AYMARA DE QUILLAGUA | 16.400 m3/año | RIO LOA | RIO LOA | no indica
+
+=== DT-01 · COPIAPÓ ===
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO COPIAPÓ
+Distrito | Nombre Canal | Sector | Disponibilidad con 85% de seguridad | Unidad
+Río Jorquera | Comunidad de aguas El Quemado | 1 | 0,18 | l/s/acc.
+ | Comunidad de aguas Tres Chañares ; Comunidad de Aguas Canal Rodeo | 1 | 0,18 | l/s/acc.
+Río Pulido | Canal Carrizal grande | 1 | 2,92 | l/s/acc.
+ | Comunidad de Aguas Iglesia Grande ; Canal Junta Montosa ; Comunidad de Aguas Quebrada Seca ; Comunidad de Aguas El Sauce ; Canal Carrizalillo ; Canal Los Hornos ; Comunidad de Aguas Peña Negra ; Comunidad de Aguas El Huerto y Molino | 1 | 2,92 | l/s/acc.
+Río Manflas | Canal Manflas | 1 | 0,66 | l/s/acc.
+I Distrito | Comunidad de Aguas Tarola | 1 | 0,57 | l/s/acc.
+ | Comunidad de Aguas Pastillo | 1 | 0,57 | l/s/acc.
+ | Comunidad de Aguas Punta Negra | 2 | 0,57 | l/s/acc.
+ | Comunidad de Aguas Amolana ; Comunidad de Aguas Amolanitas ; Comunidad de Aguas Goyo Díaz ; Comunidad de Aguas Hijuela Abello Norte ; Comunidad de Aguas Hijuela Abello Sur | 2 | 0,31 | l/s/acc.
+II Distrito | Comunidad de Aguas La Capilla | 2 | 0,31 | l/s/acc.
+ | Canal El Carmen ; Comunidad de Aguas Palo Blanco | 2 | 0,31 | l/s/acc.
+III Distrito | Canal Santa Rosa | 2 | 0,31 | l/s/acc.
+ | Comunidad de Aguas Apacheta ; Comunidad de Aguas Los Loros ; Comunidad de Aguas Bolsico ; Comunidad de Aguas El Fuerte | 2 | 0,31 | l/s/acc.
+ | Canal La Pirca Nº1 ; Canal La Pirca Nº2 ; Canal Casa Blanca Nº1 ; Canal Casa Blanca Nº2 | 2 | 0,24 | l/s/acc.
+ | Comunidad de Aguas Canal La Puerta Nº1 ; Comunidad de Aguas Canal La Puerta Nº2 | 3 | 0,24 | l/s/acc.
+IV Distrito | Comunidad de Aguas Canal El Sauce | 3 | 0,24 | l/s/acc.
+ | Comunidad de Aguas Canal El Naranjo ; Comunidad de Aguas Canal El Jardín ; Comunidad de Aguas Canal La Cantera ; Comunidad de Aguas Canal El Carrizo | 3 | 0,24 | l/s/acc.
+V Distrito | Comunidad de Aguas Canal Niágara | 3 | 0,24 | l/s/acc.
+ | Comunidad de Aguas Canal Compuertas Negras | 3 | 0,24 | l/s/acc.
+VI Distrito | Comunidad de Aguas Canal Cerrillo | 3 | 0,24 | l/s/acc.
+ | Comunidad de Aguas Canal Urbina ; Comunidad de Aguas Canal Nantoce ; Comunidad de Aguas Canal Mal Paso ; Canal Compañía ; Comunidad de Aguas Canal Los Araya ; Comunidad de Aguas Canal San Ramón | 2 | 0,24 | l/s/acc.
+VII Distrito | Comunidad de Aguas Canal Cancha de Carrera | 2 | 0,059 | l/s/acc.
+ | Comunidad de Aguas Canal Escorial ; Comunidad de Aguas Canal Palermo ; Comunidad de Aguas Canal Pedregal ; Comunidad de Aguas Canal Los Patos ; Comunidad de Aguas Canal Las Rojas ; Comunidad de Aguas Canal La Bellavista ; Comunidad de Aguas Canal Terawaki Ronseco ; Comunidad de Aguas Canal Zavala ; Canal Alcaparosa ; Comunidad de Aguas Canal Alto Meléndez ; Canal Buitrón ; Comunidad de Aguas Canal La Florida | 3 | 0,059 | l/s/acc.
+VIII Distrito | Comunidad de Aguas Canal Viñitas | 3 | 0,059 | l/s/acc.
+ | Comunidad de Aguas Canal Punta Negra ; Comunidad de Aguas Canal San Fernando | 3 | 0,059 | l/s/acc.
+IX Distrito | Comunidad de Aguas Canal Ciudad de Copiapó | 4 | 0,059 | l/s/acc.
+Todos en l/s/accion del rio
+
+=== DT-01 · HUASCO ===
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO HUASCO
+Tramo | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+1 | Alamos ; Alcota ; Algarrobo ; Algodones ; Alvarez ; Angostura ; Arenas ; Berracos ; Bolados ; Boquete ; Bravo ; Breas Paredes ; Brizuela ; Burro Muerto Norte ; Burro Muerto Sur ; Cajón ; Canales ; Carrizal ; Casablanca ; Castillo ; Cerro Blanco ; Colorado ; Convoy Norte ; Convoy Sur ; Crucecita ; Cuesta Norte ; Cuesta Sur ; Chañares ; Churcal ; Churcal ; Churque ; Churque ; Dandi ; Duraznito Norte ; Duraznito Sur ; El Carmen ; El Medio ; El Sauce ; Encontrón ; Escobas ; Fortuna Norte ; Fortuna Sur ; Gárate ; Godoy ; Guajardo ; Herrera ; Higuerita Norte ; Higuerita Sur ; Hornito ; Huracán ; Islones Norte ; La Huerta ; La Vega ; Lagunas ; Las Breas ; Las Juntas ; Lozas ; Majada ; Malpaso ; Mesilla ; Molinito Norte ; Molinito Sur ; Molino Algarrobal ; Molino Páez ; Molino Piedras Juntas ; Mollaca ; Monardes ; Nogales ; Páez ; Páez ; Palos Parados ; Pampita Norte ; Pampita Sur ; Pampita Verde ; Pedregal ; Pedregal ; Pedregal Grande ; Peñón ; Perales ; Peralito ; Piedras Juntas ; Plata Alta Norte ; Plata Baja Sur ; Portezuelo ; Potrerillos Norte ; Potrerillos Sur ; Potrero Redondo ; Retamas ; Rojas ; San Félix ; Sauce ; Timbles ; Tinajilla Norte ; Tinajilla Sur ; Tranca Quemada Norte ; Tranca Quemada Sur ; Trapiche ; Varela ; Zola ; Zumarán | 10700 | m3/acc./temp.
+2 | Alamos ; Albaricoque Norte ; Albaricoque Sur ; Algarrobito ; Algarrobo Chato ; Amarra Del Negro ; Angostura ; Animas ; Arena ; Armidita ; Aróstica ; Blanco Derecho ; Blanco Izquierdo ; Borcosky ; Bravo ; Buitre ; Buitre Norte ; Cachiyuyo ; Campillay ; Campillay ; Campillay y Molina ; Canuto ; Cañas ; Caracol Sur ; Carrizo ; Carrizo ; Cereceda Norte ; Cobre Oriente ; Cobre Poniente ; Colorado Norte ; Colorado Sur ; Colpe Norte ; Conay ; Corral Vacas ; Cortadera ; Cuesta ; Cuesta Norte ; Cuesta Sur ; Chacay ; Chanchoquín ; Chañarcillo Alto Norte ; Chañarcillo Bajo Norte ; Chañarcillo Sur ; Chañares Oriente ; Chañares Poniente ; Chape ; Chiguinto ; Chilcas ; Chivato ; Diuca ; Durazno ; Encatrado ; Entrada Carrizo ; Escobar ; Escobas Norte ; Falda Mala ; Flores ; Fragua ; Frente Capillla ; Frente Pabla Ríos ; Frente Parral ; Gajardo Norte ; Gajardo Sur ; Galleguillos ; Gregorio Campillay ; Huracán ; J. Campillay ; J. J. Díaz ; Juntas ; Juntas Pachuy ; La Pampa ; La Vega ; La Vuelta ; Las Rosas ; León Muerto ; Loros ; Lozas ; Llanos ; Maitencillo ; Malaguín ; Malaguin Chico ; Mantancilla Norte ; Marquezas ; Martínez ; Matancilla Sur ; Mediaguas ; Méndez ; Misqui ; Molino Alvarez ; Molino Delgado ; Molino Dominguez ; Molino Dominguez ; Molino Ramadilla ; Molino Viejo ; Morado ; Morado ; Mortero ; Núñez ; Ojos de Agua ; Ojos de Agua ; Olivo ; Oruro ; Pabla Ríos ; Papas ; Pedregal ; Pedregal Muñoz ; Peña Colorada ; Peñas Porotas ; Picayuyo Durazno ; Piedras Grandes ; Piedras Rajadas ; Pinte ; Pircas ; Placetas ; Pozos Altos ; Pozos Bajos ; Pozos Oriente ; Pucanas ; Punta Negra ; Puntilla ; Puntilla ; Puntilla Colorada ; Quisco ; Ramadas ; Ramadas buitre ; Rinconada ; Rodeo Norte ; Rodeo Sur ; Romazal ; Salazar ; Salto ; Salto ; Seriche y Muñoz ; Tabaco ; Tambo Alto ; Tambo Bajo ; Telar ; Terrón ; Toledo ; Torres ; Torres ; Vado Corral ; Vado Pampa ; Valdés ; Vales Altos ; Vales Bajos ; Vega Muñoz ; Ventura ; Villegas ; Vizcachas ; Zorra Muerta | 18000 | m3/acc./temp.
+3 | Aguirre ; Algodón ; Alto Blanco ; Anselmo ; Arenal ; Barajones ; Buena Esperanza ; Callejas ; Camarones Norte ; Camarones Sur ; Cañas Sur ; Caracol Sur ; Chacra Araya ; Chañar Blanco ; Chepica Maitén ; Chepica Solar ; Chepica Sur ; Chimba ; Churcal Norte ; Churcal Sur ; Durazno Sur ; El Pino ; El Retiro ; Escobar ; Frente Máquina ; Gallo y Ferrera ; La Compañía ; La Higuerita ; Laja ; Libertad ; Maitén ; Marañón y Prolongación ; Peñón ; Perales ; Población ; Quebrada Honda ; Remigia Torres ; Solar Norte ; Solar Sur ; Sombrío ; Toro Norte ; Toro Sur ; Tres Cruces Norte ; Ventanas ; Viña Sur | 12140 | m3/acc./temp.
+4 | Bellavista ; Bodegas ; Bodequillas ; Cachina ; Cachipampa ; Castañón ; Castillo ; Chacra Herreros ; El Pino ; Fabrica ; Freirina ; Garcia y Campusano ; Madariaga ; Mirador ; Nicolasa ; Olivar ; Pahona ; Peñón ; Perales Viejo ; San José ; Tablas ; Tatara ; Victoria | 29360 | m3/acc./temp.
+
+=== DT-01 · ELQUI ===
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO ELQUI
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+Ríos Turbio, Cochiguaz, Claro y Elqui | - | Todos | 9900 | m3/acc./temp.
+
+=== DT-01 · LIMARÍ ===
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO LIMARÍ
+Cauce u Organización | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+Ríos Combarbalá, Rapel, Cogotí y Mostazal | - | Todos | 0,25 | l/s/acc.
+Río Huatulame | - | Todos | 10000 | m3/acc./temp.
+Asociación de Canalistas Embalse Recoleta | - | Todos | 3500 | m3/acc./temp.
+Asociación de Canalistas Embalse Cogotí | - | Todos | 5000 | m3/acc./temp.
+Asociación de Canalistas Canal Camarico | - | Todos | 4300 | m3/acc./temp.
+Asociación de Canalistas Derivado Punitaqui | - | Todos | 3400 | m3/acc./temp.
+Río Hurtado | - | Todos | Secciones 1 a 4: 0,60 | l/s/acc.
+ |  |  | Sección 5: Certificado de entrega | -
+Junta de vigilancia del río Grande y Limarí y sus afluentes |  | Población Mialqui | 1,00151 | l/s/acc canal
+ |  | Manzanito | 0,572957 | l/s/acc canal
+ |  | Algarrobo Alto | 0,123582 | l/s/acc canal
+ |  | Manzano | 0,364539 | l/s/acc canal
+ |  | Palqui Maurat Semita | 1,71696 | l/s/acc canal
+ |  | Pepe | 0,422857 | l/s/acc canal
+ |  | Perales de Taborga | 0,952889 | l/s/acc canal
+ |  | Torre Alta | 0,796435 | l/s/acc canal
+ |  | Torre Baja | 0,666617 | l/s/acc canal
+ |  | Canales Tamelcura, Calabozo de Carachilla, Puntilla Las Tunas, Maquina, Mesa, Molino de Carachilla, Compuerta N° 6, N°7 y N° 8 | 4985 | m3/acc./temp.
+ |  | Resto de los canales | 0,66 | l/s/acc río (*)
+(*): Sobre un total de 14.091,76 acciones en las que se divide el río
+
+=== DT-01 · CHOAPA ===
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO CHOAPA
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+Río Illapel | - | Todos | 6000 | m3/acc./temp.
+Cauce | Canal | Grupo | Volumen por acc. del río (m3/acc./temp.) | Volumen por acc. del canal (m3/acc./temp.)
+Río Choapa | Batuco | 1 | 12500 | 14999
+ | Rodadero | 1 | 12500 | 18367
+ | Pangue o inquilino | 1 | 12500 | 16683
+ | Molino Tranquilla | 1 | 12500 | 16292
+ | Araya | 1 | 12500 | 14046
+ | Silvano | 1 | 12500 | 14996
+ | Barraco Grande | 1 | 12500 | 49950
+ | Los Ranchos | 1 | 12500 | 43750
+ | El Pavo | 1 | 12500 | 14317
+ | Aguas Claras | 1 | 12500 | 10000
+ | Sauco | 1 | 12500 | 16692
+ | Barraco Chico | 1 | 12500 | 6250
+ | Brea | 1 | 12500 | 12500
+ | Molino de Quelen | 1 | 12500 | 14918
+ | Panguesillo I | 1 | 12500 | 17835
+ | Higueral | 2 | 9500 | 13293
+ | Panguesillo II | 2 | 9500 | 11609
+ | Pardo | 2 | 9500 | 11743
+ | El Queñe | 2 | 9500 | 10642
+ | Población | 2 | 9500 | 10749
+ | Buzeta | 2 | 9500 | 285000
+ | A. Claras Salamanca | 2 | 9500 | 15022
+ | Caracha | 2 | 9500 | 11781
+ | El Boldo | 2 | 9500 | 10636
+ | Tahuincano | 2 | 9500 | 9473
+ | La Viudas | 2 | 9500 | 20217
+ | Los Loros | 2 | 9500 | 7600
+ | Molino de Peralillo | 2 | 9500 | 11085
+ | Pintacura Sur | 2 | 9500 | 63650
+ | Pintacura Norte ; Molino de Choapa | 2 | 9500 | 9500
+ | San Pedro | 3 | 8700 | 26873
+ | San Francisco | 3 | 8700 | 11671
+ | Mincha Sur Arriba | 3 | 8700 | 10394
+ | Matriz Mincha | 3 | 8700 | 10380
+ | Mincha Sur Abajo | 3 | 8700 | 10541
+ | San Antonio | 3 | 8700 | 8700
+ | Millahue Uno o los Lienes | 3 | 8700 | 13652
+ | Millahue dos o los Patos | 3 | 8700 | 12185
+ | Los Rulos ; Cuyuntagua Norte ; Cuyuntagua uno ; Cuyuntagua dos ; Doña Juana ; Canal Salinero | 3 | 8700 | 8700
+Metodología de determinación de disponibilidad de volumen por temporada en el Río Choapa ; En primer lugar, se debe acreditar los derechos de aprovechamiento conforme lo señala la Ley, el Reglamento y las Bases. Según como esté constituido el derecho de aprovechamiento se pueden dar dos casos: ; Caso1: ; El o los derechos de aprovechamiento están constituidos sobre el río. En este caso se debe multiplicar el numero de acciones (ó litros por segundo) por la dotación señalada en la columna “Volumen por acción del río” del Cuadro 1, para el canal por donde se conduce ese derecho. ; Ej: Si se tiene 2 acciones (ó l/s) del río que se conducen por el canal Población y la dotación por acción es de 9.500 m3/acc/año según el Cuadro 1, se tiene: ; Volumen de agua disponible en la temporada = Nº de acciones del río x 9.500 m3/acc/año ; Volumen de agua disponible en la temporada = 2 x 9.500 m3/acc/año ; Volumen de agua disponible en la temporada = 19.000 m3/año ; Caso 2: ; El o los derechos de aprovechamiento se encuentran referidos al canal. En este caso se debe multiplicar el numero de acciones del canal por la dotación señalada en la columna “Volumen por acción del canal” del Cuadro 1, para el canal por donde se conduce ese derecho. ; Ej: Si se tiene 2 acciones del canal que se conducen por el canal Población y la dotación por acción es de 10.749 m3/acc/año según el cuadro 1, se tiene: ; Volumen de agua disponible en la temporada = Nº de acciones del río x 10.749 m3/acc/año ; Volumen de agua disponible en la temporada = 2 x 10.749 m3/acc/año ; Volumen de agua disponible en la temporada = 21.498,6 m3/año
+
+=== DT-01 · RAPEL ===
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO RAPEL
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+Río Cachapoal | 1ª | Canal Rafaelino | 2,15 | l/s/acción de canal
+ |  | Canal Lucano | 14,2 | l/s/acción de canal
+ |  | Cachapoal o Nuevo Cachapoal | 13,03 | l/s/acción de canal
+ |  | Canal Compañía | 0,99 | l/s/acción de canal
+ |  | Canales Ribera Sur: Cerro y Peumal Crianza Comunidad Perales Jordán y Valdés Abra y Río Seco Apaltas Gultro Isla y Zumaeta | 218,1 | l/s/acción de canal
+ |  | Canales Unidos Ribera Norponiente: Petterson Punta de Cortés Vicuñano Las Hijuelas Nuñano | 920,4 | l/s/acción de río (*)
+ |  | El Olivar | 3,57 | l/s/acción de canal
+ | 2ª | Lo Miranda | 2,41 | l/s/acción de río (9*)
+ |  | Isla Grande ; Rinconada de Doñihue ; Doñihue y Parral ; Los de Cuevas y Parral ; Coltauco Montegrande Almendro Chepicano ; Copequén ; Zúñiga ; Taquihue ; Monte Lorenzo | 2,41 | l/s/acción de río (9*)
+ | 3ª | Canales Unidos Codao, Las Cabras y Aguas Claras | 11,64 | l/s/acción de canal
+ |  | Pueblo de Peumo | 8,15 | l/s/acción de río (**)
+ |  | Cocalán | 10,63 | l/s/acción de canal
+ |  | Almahue | 11,07 | l/s/acción de canal
+ |  | Pichidegua | 23,43 | l/s/acción de canal
+ |  | El Molino ; Villelano ; Santa Elena (ex Patagua) | 8,15 | l/s/acción de río (**)
+Estero Purén o Idahue | - | El Molino o Peumal | 0,77 | l/s/acción de canal
+ |  | Sanchino o Sánchez Rivera | 0,42 | l/s/acción de canal
+ |  | Fundo San Luis | 0,92 | l/s/acción de canal
+ |  | La Cuevana | 0,46 | l/s/acción de canal
+ |  | Santa Inés ; Santa Margarita ; La Higuera ; Purén ; Marín ; Maitenes ; Rinconada Lo Ulloa | 0,47 | l/s/acción de estero (3*)
+Río Claro de Rengo | 1ª | Bollenar | 0,96 | l/s/acción de río (4*)
+ |  | Central Las Nieves ; Molinana ; Popeta ; Talhuén ; Bisquert o Toribiano ; El Rincón ; Córdova ; Molino ; Molino Chico ; Chanqueahue Cerrillos ; Ramirano ; Mira ; Lorenzoni | 0,96 | l/s/acción de río (4*)
+ |  | El Peñón | 0,8 | l/s/acción de canal
+ |  | Pedregal ; Población y Municipalidad ; Santa Margarita ; Urbina ; Saavedra | 0,96 | l/s/acción de río (4*)
+ |  | Lo De Lobos | 0,96 | l/s/acción de canal
+ |  | Mendoza ; S. Judas ; Pretil | 0,96 | l/s/acción de río (4*)
+ | 2ª | Santa Rita | 2,45 | l/s/acción del río (5*)
+ |  | Las Rosas ; Lo Cartagena ; San Luis ; Besoain ; Manchenes o Malloa ; San Alberto o Chuchué ; Panquehue ; San Pedro ; El Cerro o Del Cerro ; Palmino ; Carrizal ; Alegría ; Farías Machuca ; Punta de Tunca ; Molino de Tunca | 2,45 | l/s/acción del río (5*)
+Estero Antivero o Zamorano | - | Alto Requehua | 0,0685 | l/s/acción del estero (6*)
+ |  | Naranjal ; Bajo Requehua ; Viña Vieja ; Elzo ; San Vicente ; Peña y González ; Toro y Zamorano | 0,0685 | l/s/acción del estero (6*)
+Río Tinguiririca | 1ª | Cardillas o Cordillerano | 2,2 | l/s/acción de canal
+ |  | Los Briones ; Comunero de Las Lumbreras ; Comunero Los Bravos o El Peñón | 2,2 | l/s/acción del río (7*)
+ |  | Comunero de La Esperanza o Ramirano | 2,2 | l/s/acción de canal
+ |  | Tricahue | 2,2 | l/s/acción del río (7*)
+ |  | La Punta o San Juan | 5,66 | l/s/acción de canal
+ |  | Quicharco-Santa Elena ; Hijuela Seca o La Punta ; Toma Común o Común ; El Perejil | 2,2 | l/s/acción del río (7*)
+ |  | Ugartino, Barriales, Barrial o Ugarte | 2,2 | l/s/acción de canal
+ |  | Lingano o Los Lingues y Carlino o Arriagadino | 1,43 | l/s/acción de canal
+ |  | Vicentino o Vicentano ; Pedrino ; Marinano ; Comunero Los Maturana | 2,2 | l/s/acción de canal
+ |  | El Gancho ; Llantén o Llantenes ; Com. de Los Almarza ; Hacienda Chimbarongo ; Santa Catalina ; Miraflores ; El Tambo | 2,2 | l/s/acción del río (7*)
+ |  | San Juan de Pedehue | 2,2 | l/s/acción de canal
+ |  | Trapiche y Cañadilla | 2,2 | l/s/acción del río (7*)
+ |  | Comunero La Cuesta | 2,2 | l/s/acción de canal
+ |  | Población Chimbarongo | 2,2 | l/s/acción del río (7*)
+ |  | Lo Gálvez El Molino ; Comunero San Fernando | 2,2 | l/s/acción de canal
+ |  | La Ramada ; La Orilla ; La Palma ; Comunero Los Palacios | 2,2 | l/s/acción del río (7*)
+ |  | Rinconada de Manantiales | 2,2 | l/s/acción de canal
+ |  | San José de Peñuelas | 2,2 | l/s/acción del río (7*)
+ |  | Tronco Unificado Canal Placilla: Placillano El Llano Est. Taulemino | 2,2 | l/s/acción de canal
+ |  | La Isla ; Calabozo ; Turbino ; Comunero José Cáceres ; Comunero Orilla Moscoso y Yaquil ; Comunero Pedro Donoso ; Pérez ; Cervantino ; Polloni | 2,2 | l/s/acción del río (7*)
+ |  | P.J. Jaramillo - Fco. Zamorano | 2,2 | l/s/acción de canal
+ |  | Molino de Yáquil ; Hacienda de Yáquil ; Bolbarán | 2,2 | l/s/acción del río (7*)
+ |  | Comunero Nancagua ; San Gregorio ; Cunaco | 2,2 | l/s/acción de canal
+ |  | Toma Apalta Nº 1 ; Toma Apalta Nº 2 ; Millahue ; Demasías o Cóndor ; Palmilla o Palmillano ; El Manzano-Higuerillas ; Los Maquis | 2,2 | l/s/acción del río (7*)
+ |  | Huicano o Huique | 13,75 | l/s/acción de canal
+Estero Chimbarongo | - | Población | 8,1 | l/s/acción de canal
+ |  | Las Trancas | 44,9 | l/s/acción de canal
+ |  | Resto de los canales | 0,72 | l/s/acción del estero (8*)
+* Sobre un total de 100 acciones en que se divide la primera sección del río ; ** Sobre un total de 3.952,72 acciones en que se divide la tercera sección del río ; 3* Sobre un total de 2.200 acciones en que se divide el estero ; 4* Sobre un total de 5.975 acciones en que se divide la primera sección del río ; 5* Sobre un total de 4.811,94 acciones en que se divide la segunda sección del río ; 6* Sobre un total de 100.000 acciones en que se divide el estero ; 7* Sobre un total de 26.681 acciones en que se divide la primera sección del río ; 8* Sobre un total de 23.958 acciones en que se divide el estero ; 9* Sobre un total de 19.246,52 acciones en que se divide la segunda sección del río
+
+=== DT-01 · MATAQUITO ===
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO MATAQUITO
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+Río Teno |  | Todos | 10,35 | l/s/acción del río o canal
+Río Lontué | 1ª | Todos | 483,88 | l/s/acción del río (*)
+Río Mataquito |  | Todos | 10 | l/s/acción del río (3*)
+* Sobre un total de 110,73 acciones en que se divide la primera sección del río ; ** Sobre un total de 4.494,17 acciones en que se divide el estero ; 3* Sobre un total de 2.521,1 acciones en que se divide el río ; 4* Sobre un total de 1.539 acciones en que se divide el estero
+
+=== DT-01 · MAULE ===
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO MAULE
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+Río Maule | 1ª | Las Garzas | 1,2 | l/s/acción del río
+ |  | Las Suizas | 1,2 | l/s/acción del río
+ |  | Maule Norte (7*) | 12,81 | l/s/acción de canal
+ |  | Esperanza ; Restitución Maitenes: Riesco Maitenes Mariposas - San Vicente Prado Interesado Silva Henríquez Oriente Lircay Mandiola Santa Elena Peña Palo Seco Riesco Chico Sandoval - San Miguel Flor del Llano Alimentador Norte: - Bella Unión - Volcán - Chequén - Montero ; San Clemente: Duao Zapata - Vista Hermosa Colin Peña Mercedes - Esmeralda Quiñantú Armonía Huilquilemu ; Hacienda Maule ; La Isla ; Santa Rosa | 1,2 | l/s/acción del río
+ |  | Melado (8*) | 13,4 | l/s/acción de canal
+ |  | Maule Sur - Chiburgo ; Sur Uno: - Asoc. Canal Maule Sur: Santa Elena Alto Nº 1 Santa Elena Alto Nº 2 Santa Elena Alto Nº 3 Santa Elena Alto Nº 4 Machicura "B" Santa Elena Bajo Nº 6 Estero La Barra Floresta Nº 6 Flor Lillo 1 y 2 Flor Lillo 3 Caracoles - Media Máquina Abranquil "B" El Carmen Benavente "B" - Canales Particulares: Melozal San Ramón Cunaco Guiones Esperanza Sur Peñuelas Sur Rosa Fabry Benavente 1 Benavente 2 Benavente 3 Bustamante ; Sur Dos: - Romero - Micheaud - Gatica - Cerda - San Pablo ; Sur Tres: - Olivar - San Ignacio - Pando - Bobadilla - San Luis - Chivato - Loncoche ; Unión - Molino | 1,2 | l/s/acción del río
+Río Claro de Talca | - | Todos | 0,055 | l/s/acción del río*
+Lircay | - | Pencahue | 0,8 | l/s/acción del canal
+Río Achibueno | - | Todos | 1,35 | l/s/acción del río (**)
+Río Ancoa | - | Todos | 0,92 | l/s/acción del río (3*)
+Río Longaví | - | Todos | 0,83 | l/s/acción del río (4*)
+Sistema Digua (6*) | - | Todos | 0,83 | l/s/acción del Sistema (5*)
+Embalse Tutuvén | - | Matriz | 0,86 | l/s/acción de canal
+* Sobre un total de 100.000 acciones en que se divide el río ; ** Sobre un total de 13.309 acciones en que se divide el río ; 3* Sobre un total de 35.782,8 acciones en que se divide el río ; 4* Sobre un total de 20.920 acciones en que se divide el río ; 5* Corresponde al área de influencia del Embalse Digua (canales Matriz Digua, Perquilauquén Fiscal y Ñiquén) ; 6* Sobre un total de 31.850 acciones en que se divide el Sistema ; 7* El Canal Maule Norte incluye los siguientes canales: Tronco, Alto, Bramadero, Vergara Guindo, Mariposas, Corel Las Lomas, Caracol, Villalobos Alto, Moyano, Panguilemo, Villalobos Bajo, La Higuera, San Francisco, Cinco Norte, Cinco Centro, Los Buitres, Cinco Sur, Santa Elena, Peralito, La Bruja, Alamo, Las Astillas, Maitenes, Los Paltos, Figalem, Bajo 2ª Sección, Providencia, Lo Patricio, Los Gomeros, Barón Tronco, Rebolledo, Santa Rosa, El Manzano, Municipal, San Fco. Pelarco, Pelarco Viejo, El Arrozal, Quesería, Cabrería, San Fco. Pelarco Tri., Huencuecho Norte, Los Quillayes, Los Llanos, Bajo 4ª Sección, Los Aromos, Pangue, La Chispa, El Alamo, Tres Montes, San Antonio, Escudo de Chile, Carretones, Esperanza Uno, E. Dos, E. Tres, E. Cuatro, E. Cinco, E. Seis, E. Siete, E. Ocho, El Colorado Uno, Los Quillayes, Colorado Dos, Los Carneros, Colorado Tres, Santa Juliana Uno, Santa Juliana Dos, La Quebrada, Norte, La Obra, El Corralón, Las Perdices, El Guindo, El Alamito, El Canelo, La Canoa, El Eucaliptus, El Picaso Dos, La Reforma, Luhueno, El Farolito, La Porfía, El Risco, La Sorpresa, Santa Cristina, El Rincón, La Granja, Huencuecho Sur Uno, Huencuecho Sur Dos, Santa Lucrecia Uno, Santa Lucrecia Dos, El Centenario, San Adolfo, San Rodrigo, Los Cerrillos Uno, Santa Irene, Los Cerrillos Dos, Los Cerrillos Tres, San José, El Sauce ; 8*: Para proyectos de OUA que cuenten con acciones del canal Melado, se aceptarán en el cálculo de superficie, las acciones de esta organización, respaldándolas con escritura de constitución de la OUA que postula o, en caso de no estar incorporadas, con certificado otorgado por la Asociación Canal Melado.
+
+=== DT-01 · ITATA ===
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO ITATA
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+Río Ñuble | 1ª | Todos | 1,82 | l/s/acción del río
+Río Chillán |  | Todos | 5,2 | l/s/acción del río
+Embalse Coihueco |  | Matriz | 10063 | m3/acción/temporada
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+Río Diguillín |  | Los Canelos | 28 | Regadores
+ |  | Sandoval y Alamos | 15,33 | Regadores
+ |  | Coltón | 47,5 | Regadores
+ |  | Goldenberg | 34 | Regadores
+ |  | Larqui | 275,06 | Regadores
+ |  | Cerro Colorado | 24 | Regadores
+ |  | Cerrillos | 5,76 | Regadores
+ |  | Quichagua | 41,67 | Regadores
+ |  | Compañía | 56,51 | Regadores
+ |  | San Antonio | 30 | Regadores
+ |  | Llano Blanco | 277,65 | Regadores
+ |  | La Violetas | 7 | Regadores
+ |  | Santa Isabel | 90 | Regadores
+ |  | Juan de D. Urrutia | 67 | Regadores
+ |  | Pal-Pal | 40 | Regadores
+ |  | Cóndor | 78,19 | Regadores
+ |  | Sotta Palacios | 158 | Regadores
+ |  | Monjas Providencia | 160 | Regadores
+ |  | Zañartu Oriente | 36,6 | Regadores
+ |  | Rinconada Oriente | 6,41 | Regadores
+ |  | Carmen Riquelme | 12 | Regadores
+ |  | La Máquina | 95,31 | Regadores
+ |  | Diguillín y Balsa | 25 | Regadores
+ |  | Salitreras | 15 | Regadores
+ |  | Zañartu Poniente | 97,7 | Regadores
+ |  | Los Tilos y El Roble | 149,95 | Regadores
+ |  | La Ermita | 22,61 | Regadores
+ |  | Agua Buena | 85 | Regadores
+ |  | Rinconada Poniente | EN 22 Y 25 | Regadores
+ |  | El carmen | 130 | Regadores
+ |  | San Rafael | 16,38 | Regadores
+ |  | Descarga Estero Coltóm | 26,46 | Regadores
+** NOTA: Por resolución Nº 520/96 del 3 de abril de 1998, se fija la equivalencia de un regador del Río Diguillín en 9,2 acciones ; ** NOTA:Tabla de equivalencia de una accio en caudal y temporada de riego (volumen) del sistema Laja Diguillín
+Mes | m3/ha | l/s/acción
+Octubre | 1500 | 0.56
+Noviembre | 1814 | 0.70
+Diciembre | 2277 | 0.85
+Enero | 2812 | 1.05
+Febrero | 1935 | 0.80
+Marzo | 1205 | 0.45
+Abril | 907 | 0.35
+Total | 12450
+
+=== DT-01 · BIO-BIO ===
+DISPONIBILIDAD HÍDRICA DE LA CUENCA DEL RÍO BIO-BIO
+Cauce | Sección | Nombre Canal | Disponibilidad con 85% de seguridad | Unidad
+Río Laja | - | Laja | 16,4 | l/s/acción de canal
+Río Duqueco | - | Duqueco Cuel | 1,1 | l/s/acción de canal
+ |  | Coreo ; Santa Margarita | 15 | l/s/acción de canal
+Río Bío Bío | - | Bío Bío Norte | 15 | l/s/acción de canal
+ |  | Bío Bío Sur | 1,07 | l/s/acción de canal
+ |  | Bío Bío-Negrete | 15,9 | l/s/acción de canal

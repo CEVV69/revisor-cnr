@@ -1,0 +1,181 @@
+ITT-01 — Disponibilidad de aguas de proyectos de tecnificación (v4). Instructivos Técnicos de Tecnificación, Res. Ex. CNR N° 4598 de 23-10-2017. Texto completo.
+
+ITT-01
+
+DISPONIBILIDAD DE AGUAS DE PROYECTOS DE TECNIFICACIÓN
+
+La determinación de la disponibilidad de aguas para proyectos de obras de tecnificación dependerá del tipo de derecho de aprovechamiento que se acredite para el proyecto. La disponibilidad de aguas del proyecto deberá calcularse o demostrase conforme a la Ley 18.450 con una probabilidad de excedencia de 85%. Toda la información que respalde los cálculos (estadisticas, planos, cálculos, etc.) para determinar el caudal con 85% de probabilidad de excedencia (Q85%), se debe ingresan en el software Ley 18.450 en el Anexo 9.4 Análisis hidrológico.
+
+1. Derechos de aprovechamiento permanentes
+
+Una vez acreditada la tenencia legal de los derechos de aprovechamiento permanentes, se deberá demostrar la disponibilidad de las aguas con un 85 % de probabilidad de excedencia (Q85%), conforme se indica a continuación para cada caso.
+
+1.1 Derechos de aprovechamiento expresado en caudal por unidad de tiempo
+
+Cuando se trate de proyectos que utilicen derechos de agua superficiales o subterráneos de carácter permanente, expresados únicamente en volumen por unidad de tiempo (l/s, m³/temporada, etc.) e inscritos en el Conservador de Bienes Raíces sin equivalencia, se asumirá que el derecho indicado en el título de dominio posee la seguridad exigida.
+
+Por lo tanto, en estos casos bastará presentar el certificado de inscripción en el registro señalado, y no será necesario presentar análisis hidrológico.
+
+Si no se cumple con la condición señalada en los párrafos anteriores se deberá acreditar la disponibilidad de las aguas con un 85 % de probabilidad de excedencia, conforme se indica a continuación en orden de prevalencia.
+
+1.2 Disponibilidad de aguas superficiales
+
+1.2.1 Para las fuentes (ríos, esteros, canales, etc.) incluidas en el documento técnico caudales con seguridad 85% (DT-01)
+
+Los proyectos que cuenten con derechos de aguas superficiales en las fuentes señaladas en el documento técnico caudales con seguridad 85% (DT-01), (disponible en la página web institucional www.cnr.gob.cl), expresados en partes alicuotas como acciones, regadores, porcentajes, etcétera, deberán ser transformados a caudal disponible a nivel predial expresado en volumen por tiempo (l/s, m³/mes, m³/temporada, etcétera), multiplicando las partes alicuotas por la dotación proporcionada por DT-01 de acuerdo a los valores tabulados en el mismo anexo. Los valores obtenidos se considerarán como disponibles a nivel predial por lo que no deberán realizarse las estimaciones de las pérdidas por conducción. Cabe destacar que los canales que se muestran en el listado son aquellos que tienen sus bocatomas en el cauce correspondiente, salvo aquellos casos en que se consideran como un sistema complejo, como es el caso del sistema Maule y Laja.
+
+En dicho anexo, se deberá ubicar la hoja correspondiente a la cuenca y buscar el canal o fuente del recurso que corresponda según título de dominio en el listado:
+
+1.
+
+Si el canal se encuentra mencionado en el listado y su equivalencia está expresada por acción de canal, se debe multiplicar directamente dicho valor por los derechos del canal acreditados por el postulante para transformarlo a caudal disponible para el proyecto.
+
+II. Si el canal se encuentra mencionado en el listado y su equivalencia está expresada por acción de rio, se debe transformar a su equivalente en acción de canal, según la distribución accionaria interna del canal, la que deberá ser respaldada en el proyecto mediante certificado de la organización de regantes competente. Si la relación acción de canal/acción de río es 1, igualmente debe ser acreditado mediante la certificación mencionada. El valor de acción de canal obtenido se debe multiplicar por los derechos del canal acreditados por el postulante para transformarlo a caudal disponible para el proyecto.
+
+III. Si el canal no estuviese mencionado expresamente en el listado, pero su bocatoma capta las aguas de alguno de los cauces principales mencionados y que cuentan con disponibilidad de agua por acción de río, podrá utilizar dicho valor para demostrar su equivalencia en acción de canal siguiendo el procedimiento indicado en el punto II. En el certificado solicitado deberá, además, acreditar que el canal tiene su bocatoma en el cauce correspondiente.
+
+IV. Si el titulo de dominio indica que los derechos son sobre un cauce natural, podrá utilizar directamente la equivalencia del listado siempre que esta se encuentre expresada en acción del rio.
+
+V.
+
+Si el canal o la fuente no estuviese mencionado expresamente en el listado y tampoco se menciona el cauce de donde capta los derechos que acredita con disponibilidad de agua por acción de río, debe seguir el procedimiento indicado en el punto 1.2.2 siguiente.
+
+1.2.2 Para las fuentes no incluidas en el documento técnico caudales con seguridad 85% (DT-01)
+
+Si la fuente de donde provienen los derechos no se encuentra en el documento técnico caudales con seguridad 85% (DT-01), la disponibilidad de agua con 85% de probabilidad de excedencia se deberá demostrar mediante los siguientes métodos en orden de prevalencia.
+
+Independiente del método utilizado, una vez obtenido el valor de caudal disponible con 85% de probabilidad de excedencia, realizar las correcciones que correspondan para determinar la disponibilidad a nivel predial según se indica en el punto 4 del presente instructivo.
+
+1.2.2.1 Estaciones fluviométricas SIIR (DT-02)
+
+Considerar la utilización de la información de caudales con 85% de probabilidad de excedencia contenida en el documento técnico estaciones fluviométricas SIIR (DT-02), disponible en la página web institucional www.cnr.gob.cl en el caso de que la estación fluviométrica sea representativa para el proyecto.
+
+Utilizar los resultados de los análisis de frecuencia (Q85%) de los tres meses de máxima evapotranspiración (ET) diaria promedio allí contenidos.
+
+El caudal disponible con 85% de probabilidad de excedencia se obtendrá del promedio de los tres meses de máxima evapotranspiración (ET) diaria promedio.
+
+1.2.2.2 Análisis de frecuencia
+
+Si ninguna de las estaciones contenida en el documento técnico estaciones fluviométricas SIIR (DT-02) es representativa para determinar el caudal disponible con 85% de probabilidad de excedencia, realizar un estudio hidrológico según la fuente de abastecimiento (laguna, embalse, ciénaga, río, estero, quebrada, etc.), indicando nombre, hoya hidrográfica y cauce principal del cual es afluente.
+
+El caudal disponible con 85% de probabilidad de excedencia se obtendrá de un análisis de frecuencia del promedio de los caudales medios mensuales, correspondientes a los tres meses de máxima evapotranspiración (ET) diaria promedio.
+
+Para respaldar el caudal disponible, también se puede utilizar los datos y/o resultados estadísticos provenientes de algún estudio, desarrollado por la DGA, DOH u otro organismo reconocido (debidamente timbrada) que permita conocer la equivalencia de los derechos de aguas con un 85 % de probabilidad de excedencia.
+
+En la determinación de los caudales medios mensuales, se podrán distinguir los siguientes
+
+casos:
+
+A. Aguas provenientes de ríos o esteros: Se deberá diferenciar según la existencia o no
+
+de estaciones de control fluviométrico:
+
+1. Fuentes que disponen de control fluviométrico:
+
+En este caso se verificará la calidad de la estadística disponible, efectuando su homogeneización, relleno y extensión cuando corresponda, utilizando para ello métodos hidrológicos convencionales. Para la determinación del caudal con 85% de probabilidad de excedencia ocupar los 15 años consecutivos de la estadística anteriores a la fecha de postulación del concurso.
+
+En aquellas estaciones fluviométrica que exista más de 15 años adjuntar y utilizar toda la estadística disponible, con el fin de obtener una mejor aproximación.
+
+Efectuar las correcciones hidrológicas que procedan, entre la estación de control considerada y el punto de captación que consulta el proyecto.
+
+Cuando la organización de usuarios disponga de una estadística adecuada, debidamente registrada y para un período similar o mayor al señalado anteriormente, se podrá utilizar esta información como antecedente válido para demostrar la disponibilidad de agua, previamente autorizada por el Departamento de Fomento de la CNR.
+
+II. Fuentes que no disponen de control fluviométrico:
+
+En este caso se generará una estadística de caudales medios mensuales en el punto de captación que consulte el proyecto, haciendo uso de un modelo matemático de simulación hidrológica, que se calibrará con alguna estación fluviométrica de una cuenca de características fisiográficas, meteorológicas e hidrológicas similares a las de la cuenca en estudio. Además, deberá incluir un plano a escala de la cuenca principal en que se encuentra el proyecto con los ríos y canales, estaciones fluviométricas, pluviométricas y punto de captación y una memoria técnica que indique el procedimiento de cálculo para la obtención de las diferentes tabulaciones.
+
+Si la aplicación del método anterior no fuera posible o si se demuestra que los resultados que se obtienen son inciertos, se podrán utilizar relaciones precipitación-escorrentia, tales como Peñuelas, Grunsky, Wundt, Turc, Coutagne, etc., justificando su aplicabilidad a la zona del proyecto. En este caso, desarrollar una metodología que permita obtener la distribución mensual de caudales sobre la base de los valores medios anuales calculados.
+
+Tratándose de aguas cuyo origen corresponda a recuperaciones de cauces naturales, sea cual sea la antigüedad de los datos estadísticos (precipitación, aforos, etc.), realizar una simulación hidrológica en cuyo balance se indique a lo menos: áreas involucradas identificadas en planos a escala adecuada, afluentes (ríos, canales, etc., con cálculo de caudal y sus respectivos números de acciones), evapotranspiración, eficiencias de riego, infiltración y escurrimientos superficiales. Respecto de las eficiencias de riego estas serán consistentes con aquellas indicadas en el último censo agropecuario para las comunas involucradas en el estudio.
+
+Para tal efecto, cuando corresponda, se sugiere la consulta de los Estudios "Diagnóstico de caudales disponibles en cuencas no controladas de recuperación. Cuencas Aconcagua y Maipo" (CNR, 2007) y "Diagnóstico de caudales disponibles en cuencas no controladas de recuperación. Cuencas Maule, Mataquito y Rapel" (CNR, 2008).
+
+Para la determinación del caudal con 85% de probabilidad de excedencia ocupar un período minimo los 15 años consecutivos de la estadística anteriores a la fecha de postulación del concurso.
+
+Al utilizar cualquiera de las metodologías mencionadas anteriormente en este punto (punto II) u otras similares disponibles en la bibliografia que tengan el mismo fin, se aplicará un factor de seguridad de 0,5 sobre el caudal disponible en la fuente sobre la cual el postulante tiene su derecho. Sólo podrán obviar la aplicación de dicho factor aquellos análisis hidrológicos que hayan sido elaborados en su totalidad por instituciones competentes como la CNR, DOH, DGA, organización de regantes u otra institución técnica mandatada por dichos organismos.
+
+B. Aquas inscritas provenientes de vertientes o lagos menores:
+
+Cuando se trate de derechos de aprovechamiento de vertientes o de lagos menores debidamente inscritos, el caudal disponible corresponderá al indicado expresamente en la inscripción de dominio.
+
+Solo se aceptarán derechos en conformidad con el artículo 20 del Código de Aguas en los casos señalados en el punto 3 del presente instructivo.
+
+1.3 Disponibilidad de Aguas Subterráneas
+
+En este caso, el caudal disponible para los efectos de cuantificar la superficie de riego seguro del predio corresponderá al caudal a habilitar con tope del indicado expresamente en la Inscripción de Dominio.
+
+En el caso que el lugar donde se encuentra la captación del proyecto esté declarado por la DGA como Área de restricción o Zona de prohibición, se aceptarán proyectos cuyas aguas provengan de pozos con derechos provisionales de aguas, con la restricción de que en el caso de caducar estos derechos y que por esta causa el equipo quede en desuso, se aplicará lo establecido en el artículo 38 del Reglamento.
+
+2. Derechos de aprovechamiento eventuales
+
+No se aceptará la postulación de proyectos con derechos de aguas eventuales. Salvo en los siguientes casos.
+
+a)
+
+La postulación de proyectos que utilicen derechos de aprovechamiento eventuales en la zona Sur y Extremo Sur (IX, X, XIV, XI y XII) bajo las siguientes condiciones.
+
+El derecho de aprovechamiento eventual debe estar expresado en caudal (volumen/tiempo).
+
+El caudal disponible para el proyecto corresponderá el caudal expresado en el derecho de aprovechamiento multiplicado por 0,5.
+
+Tratándose de organizaciones de usuarios de canales que conduzcan derechos eventuales, se aceptará su postulación siempre que se acredite la disponibilidad con un 85% de probabilidad de excedencia en el punto de captación con estadísticas de caudales efectivamente entregados, durante los últimos 15 años
+
+consecutivos.
+
+3. Derechos de aprovechamiento no inscritos (aguas lluvia, vertientes y lagunas)
+
+Se permite la postulación de proyectos de todo tipo de postulante que acrediten su disponibilidad de aguas en función de derechos de aprovechamiento no inscritos en los siguientes casos:
+
+3.1
+
+Disponibilidad de aguas provenientes de la lluvia (Art. 10 del Código de aguas)
+
+"El uso de las aguas pluviales que caen o se recogen en un predio de propiedad particular corresponde al dueño de éste, mientras corran dentro de su predio o no caigan a cauces naturales de uso público.
+
+En consecuencia, el dueño puede almacenarlas dentro del predio por medios adecuados, siempre que no se perjudique derechos de terceros".
+
+Solo se permite la postulación de obras de acumulación que utilicen aguas pluviales ubicadas en cuencas no reguladas, es decir donde no exista una obra de acumulación interanual que acumule las aguas de invierno.
+
+Lo anterior sin perjuicio de cumplir con los artículos N°41, N°171 y N°294 del Código de Aguas donde se describen las intervenciones de cauces naturales y los embalses de capacidad superior a cincuenta mil metros cúbicos o cuyo muro tenga más de 5 metros de altura deben contar con la aprobación del Director General de Aguas.
+
+La disponibilidad de aguas para el cálculo de superficies (Q85) y caudal de diseño se debe obtener a partir de un análisis de relación precipitación-escorrentía según el método racional o Verni-King utilizando la estadística de precipitaciones de, al menos, los últimos 30 años y utilizando la distribución que mejor se ajuste a los datos entre las siguientes distribuciones:
+
+• Normal
+
+• Log-normal
+
+• Gumbell o
+
+• Weibull
+
+3.2 Disponibilidad de aguas prevenientes de vertientes o lagos menores (Art. 20 del
+
+Código de Aguas).
+
+a) "Aguas que corresponden a vertientes que nacen, corren y mueren dentro de una misma heredad. Se entiende que mueren dentro de la misma heredad las vertientes o corrientes que permanentemente se extinguen dentro de aquélla sin confundirse con otras aguas, a menos que caigan al mar...".
+
+b)
+
+Para demostrar la disponibilidad de aguas para el cálculo de superficies y el diseño del proyecto se deberá realizar 3 aforos cada 15 días, durante la temporada de riego del cultivo, respaldados mediante informe suscrito por el/la profesional responsable.
+
+"Aguas de lagos menores no navegables por buques de más de cien toneladas, de lagunas y pantanos situados dentro de una sola propiedad y en las cuales no existan derechos de aprovechamiento constituidos a favor de terceros, a la fecha de vigencia de este Código.
+
+La propiedad de estos derechos de aprovechamiento pertenece, por el solo ministerio de la ley, al propietario de las riberas".
+
+El volumen utilizado para el proyecto no podrá ser superior al volumen anual de recarga que se deber demostrar mediante un informe técnico.
+
+El informe de disponibilidad de aguas deberá ser realizado por el consultor o un especialista. Este informe además de demostrar la disponibilidad de aguas para el proyecto, debe entregar los antecedentes necesarios que demuestren que la situación de las aguas corresponde a los casos descritos en los artículos 10 y 20 del Código de Aguas respectivamente.
+
+4. Disponibilidad de agua a nivel de predio y cálculo de pérdidas por conducción en canales
+
+Para determinar el caudal disponible en el predio, de acuerdo a los derechos acreditados por el solicitante, y que se encuentren señalados en partes alícuotas o proporcionales, se deberá respaldar la distribución del total de derechos de aprovechamientos constituidos en la fuente y la distribución interna del canal si fuese el caso, adjuntando certificado de la Organización de Usuarios correspondiente o de la DGA.
+
+La disponibilidad de agua a nivel de predio requiere del cálculo de las pérdidas por conducción en canales, exceptuando los siguientes casos, donde las pérdidas ya están consideradas:
+
+a) Derechos de aprovechamiento de aguas señalados en el punto 1.1.
+
+b) Derechos de aprovechamiento de aguas de cuencas y canales cuyas equivalencias se encuentren definidas en el documento técnico caudales con seguridad 85% (DT-01).
+
+Para el resto de los casos se podrán estimar las pérdidas por conducción en un valor entre el 5 y 10% del caudal disponible en la obra de captación
+
+NOTA: Toda la información hidrológica, certificaciones de organizaciones de usuarios/as, unifilares y memorias de cálculo necesarias para determinar la disponibilidad de agua en la fuente y a nivel predial, se debe ingresar al sistema de postulación y seguimiento de la Ley N° 18.450 en el anexo 9.4 Análisis Hidrológico.
