@@ -1,0 +1,166 @@
+Fuente: DT-04 (completo)
+
+Pauta para cálculo de eficiencia ponderada (AT-11)
+CÁLCULO DE EFICIENCIA DE RIEGO PONDERADA PARA LA
+DETERMINACIÓN DE LA SUPERFICIE GENERADA POR AGUAS
+EXCEDENTARIAS
+CONCURSOS LEY Nº 18.450
+
+La presente metodología se debe utilizar en el cálculo de la superficie generada por
+aguas excedentarias. Dicho cálculo debe considerar la disponibilidad de aguas y la
+demanda hídrica por hectárea, la que, a su vez, debe considerar la eficiencia del método
+o los métodos actuales antes del proyecto. En el caso de que exista más de un método
+de riego en situación actual que mejoran su eficiencia con el proyecto de riego, estas
+deben ponderarse mediante la metodología señalada en este anexo.
+
+Cabe destacar que se deben ponderar las eficiencias de aquellos métodos que generen
+el excedente de aguas y se deberán considerar sólo las superficies de dichos métodos
+que se encuentren involucrados en el mejoramiento de eficiencia.
+
+Para el cálculo de eficiencia de riego ponderada debe tomarse cómo variable conocida la
+superficie (Si) correspondiente a cada método de riego. Dichas superficies multiplicadas
+por la demanda unitaria corresponde al caudal requerido por método de riego (Qi). La
+suma de estos caudales parciales (Qtotal) no puede ser mayor al caudal disponible en el
+predio. Además, la superficie total (Stotal) no puede ser mayor que la del proyecto.
+
+MÉTODO DE
+RIEGO
+SUPERFICIE
+(ha)
+EFICIENCIA DE
+RIEGO
+DEMANDA
+UNITARIA
+(l/s/ha)
+DEMANDA
+TOTAL (l/s)
+MR1
+MR2
+.
+.
+MRn
+S1
+S2
+.
+.
+Sn
+Efr1
+Efr2
+.
+.
+Efrn
+ETP/ Efr1
+ETP/ Efr1
+.
+.
+ETP/ Efrn
+Q1
+Q2
+.
+.
+Qn
+
+Stotal
+
+Qtotal
+
+Eficiencia de riego ponderada (Efrpond)
+
+La eficiencia ponderada corresponde al promedio según la proporción de la superficie por
+método de riego con respecto a la superficie total regada, de acuerdo a la siguiente
+ecuación:
+
+Efrpond =
+i
+total
+i
+i
+i n
+total
+total
+n
+total
+n
+S
+S
+Efr
+S
+S
+Efr
+S
+S
+Efr
+S
+S
+Efr
+*
+*
+*
+......
+*
+
+
+
+
+∑
+=
++
++
++
+
+
+
+
+=
+=
+
+Pauta para cálculo de eficiencia ponderada (AT-11)
+Ejemplo
+
+Evapotranspiración potencial = 6,0 mm/día = 0,7 l/s/ha
+
+MÉTODO DE
+RIEGO
+SUPERFICIE
+(ha)
+EFICIENCIA DE
+RIEGO
+(%)
+DEMANDA
+UNITARIA
+(l/s/ha)
+DEMANDA
+TOTAL (l/s)
+Tendido
+Surcos
+5,0
+7,0
+2,33
+1,56
+11,65
+10,92
+
+12,0
+
+22,57
+
+Eficiencia de riego ponderada (Efrpond)
+
+La eficiencia ponderada corresponde al promedio según la proporción de la superficie por
+método de riego con respecto a la superficie total regada, de acuerdo al siguiente cálculo:
+
+Efrpond
+
+
+
+
+
+
++
+=
+,0
+*
+,0
+*
+
+= 0,372

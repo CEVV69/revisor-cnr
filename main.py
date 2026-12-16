@@ -2328,6 +2328,8 @@ async def _manejar_chat(request: Request, proyecto_id: str, tipo: str, key: str,
             item_key=key, documentos=documentos_con_texto,
             observaciones_item=observaciones_grupo, historial=historial,
             mensaje=mensaje, bases_texto=bases_texto, concurso_id=concurso_id,
+            programa=proyecto.get("programa", "pequena_agricultura"),
+            resumen=proyecto.get("resumen", {}),
         )
 
         respuesta = resultado.get("texto", "")

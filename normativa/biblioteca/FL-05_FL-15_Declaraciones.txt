@@ -1,0 +1,11 @@
+Fuente: FL-05 y FL-15 (formatos legales vigentes)
+
+FL-05 DECLARACIÓN NOTARIAL DE SUPERFICIE / ROL DEL PREDIO POSTULADO
+En (lugar y fecha), yo ... cédula nacional de identidad N° ... (en representación de ..., R.U.T N° ...), vengo en declarar bajo juramento lo siguiente:
+Que mi (nuestra) propiedad denominada ..., compuesta por los roles de avalúo del SII ... y ..., ambos de la comuna de ..., región de ..., inscrita a fojas ... N° ... del Registro de Propiedad del año ... del Conservador de Bienes Raíces de ..., tiene una superficie física o cabida real de ... hectáreas.
+Se emite la presente declaración para complementar los requisitos de la postulación de mi (nuestro) proyecto a la Ley 18.450.
+
+FL-15 DECLARACIÓN JURADA — DERECHO DE APROVECHAMIENTO DE AGUAS OTORGADO POR EL SOLO MINISTERIO DE LA LEY
+Don/doña ..., cédula de identidad N° ..., en representación de ..., RUT N° ..., para los efectos de participar en los concursos de la Ley N° 18.450, viene en declarar bajo juramento que es dueño del predio denominado [nombre según título de dominio], inscrito a fojas ... N° ... del Registro de Propiedad del año ... del Conservador de Bienes Raíces de ..., rol de avalúo fiscal N° ... de la comuna de ... y que, en tal calidad, cumple con todos los requisitos legales y reglamentarios para hacer uso del derecho de aprovechamiento de aguas otorgado por el solo ministerio de la ley, según el artículo ... del Código de Aguas o de la Ley N° ...
+Este derecho se ejerce respecto de las aguas provenientes de [lluvia / vertiente / lagos menores / pozo de bebida y uso doméstico / otro] y la disponibilidad del recurso acreditada en los antecedentes técnicos del proyecto denominado [nombre], corresponde a ... [l/s, m3/año].
+Notas del formato: (1) debe firmarse ante notario por los solicitantes o su representante legal, y procede solo si el solicitante es dueño del o los predios en que se origina el derecho que otorga la ley. (3) Artículo 10 aguas lluvias; artículo 20 vertientes/lagos menores; artículo 56 pozo uso doméstico. (4) Debe indicar la georreferenciación del pozo (coordenadas, Datum y Huso). (6) Indicar obra(s) y ubicación de éstas.

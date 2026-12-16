@@ -1,0 +1,112 @@
+Fuente: FT-01 (completo)
+
+## Sistema de riego
+Detalle del presupuesto y valores unitarios
+Item | Unid. | Cant. | Valor unitario | Subtotal | Total
+1.0 | COSTOS DE EJECUCIÓN DE OBRAS
+1.1 | Sistema de riego (materiales)
+1.1.1 | Red Hidráulica
+Tuberias (material, diámetro nominal, clase) | Tira 6m | 0.0
+Ej: | Tuberia Hidráulica PVC 110 mm C4 | Tira 6m | 0.0
+Ej: | Tuberia Hidráulica PVC 90 mm C4 | Tira 6m | 0.0
+Fitting tuberias | GL | 0.0
+0.0
+1.1.2 | Línea de riego, gotero integrado, cinta y emisores
+Línea (material, diámetro, espesor) | m | 0.0
+Ej: | Polietileno lineal, diámetro 16 mm, espesor 1,2 mm | m | 0.0
+Emisores (tipo, marca, modelo, normal o autocompensado, gasto, espaciamiento) | u. | 0.0
+Ej: | Gotero boton, Acme, AC, 4 l/hr, cada 1m | u. | 0.0
+Gotero integrado (tipo, marca, modelo, diámetro, espesor, normal o autocompensado, gasto, espaciamiento) | m | 0.0
+Ej: | Gotero integrado, Acme, 16 mm, 1,5mm esp, Normal, 4 l/hr, cada 1m | m | 0.0
+Cinta (tipo, marca, modelo, diámetro, espesor, normal o autocompensado, gasto, espaciamiento) | rollo | 0.0
+Fitting polietileno | GL | 0.0
+0.0
+1.1.3 | Válvulas y reguladores de presión
+Válvulas manuales (Tipo, material, diámetro) | u. | 0.0
+Reguladores de presión (marca, material, diámetro, características) | u. | 0.0
+Válvulas de aire (marca, material, diámetro, función) | u. | 0.0
+Electroválvulas (marca, material, diámetro) | u. | 0.0
+Otro tipo de válvula (marca, material, diámetro, función) | u. | 0.0
+0.0
+1.1.4 | Automatización
+Programador (Marca, modelo, nº estaciones) | u. | 0.0
+Cables eléctricos (sección o tipo) | m | 0.0
+Tuberia conduit (diámetro) | Tira 6m | 0.0
+Cajas de distribución | u. | 0.0
+Fitting y accesorios | GL | 0.0
+0.0
+1.1.5 | Centro de control
+Bomba (s) (motor eléctrico o diesel, marca, modelo, rpm, diámetro del rodete, Hp) | u. | 0.0
+Filtro (s) (diámetro, tipo, marca, modelo, caudal, operación manual o autom.) | u. | 0.0
+Tablero eléctrico (Hp, partida, características) | u. | 0.0
+Manifold de succión | u. | 0.0
+Manifold de descarga | u. | 0.0
+Válvula de retención (diámetro) | u. | 0.0
+Válvula Meplat (diámetro) | u. | 0.0
+Válvula de pie (diámetro) | u. | 0.0
+Medidor volumétrico (diámetro) | u. | 0.0
+Equipo de fertirrigación (detalle anexo) | u. | 0.0
+Accesorios (manómetros, fittings,etc) | u. | 0.0
+Varios | GL | 0.0
+0.0
+Total materiales Sistema de riego sin IVA | 0.0
+Superficie del sistema (ha)
+Costo unitario ($/há) | 7
+Este total corresponde al Item Sistema de riego del anexo AT-02. El detalle debe realizarse por cada equipo de riego independiente.
+## Obras Civiles
+PRESUPUESTO DETALLADO OBRAS CIVILES
+Código | Designación | Unidad | Cantidad | Precio Unitario | Total
+Instalación de faenas
+A.03 | bodega | m2 | 0.0
+A.05 | baños | uni | 0.0
+A.08 | Cuidador | día | 0.0
+A.07 | Letrero Obra | gl | 0.0
+C.08 | Mejoramiento camino | m3 | 0.0
+Ensayos
+Q.02 | Ensayos hormigones | uni | 0.0
+Obra 1: Revestimiento L=410 m
+D.01 | Hormigón H25 | m3 | 0.0
+F.02 | Enfierradura A63-42H | kg | 0.0
+C.04 | Cama de Ripio | m3 | 0.0
+E.01 | Moldaje 6 usos | m2 | 0.0
+E.02 | Desmolda | m2 | 0.0
+D.04 | Antisol | m2 | 0.0
+U.01 | Juntas De Dilatación | m | 0.0
+C.01 | Limpieza y despeje | m | 0.0
+C.05 | Excavación a maquina | m3 | 0.0
+C.07 | Relleno Compactado | m3 | 0.0
+D.05 | Barbacanas | uni | 0.0
+D.06 | Clapetas | uni | 0.0
+T.01 | Suministro y colocación tubo D=1.000 mm | m | 0.0
+G.07 | Filtros grava | m3 | 0.0
+G.08 | Geotextil | m2 | 0.0
+C.03 | Cama de arena | m3 | 0.0
+Obra 2: Compuertas
+D.01 | Hormigón H25 | m3 | 0.0
+F.02 | Enfierradura A63-42H | kg | 0.0
+F.04 | Acero A32ES | kg | 0.0
+E.01 | Moldaje 6 usos | m2 | 0.0
+C.04 | Cama de Ripio | m3 | 0.0
+D.04 | Antisol | m2 | 0.0
+C.05 | Excavación a maquina | m3 | 0.0
+C.07 | Relleno Compactado | m3 | 0.0
+Obra 3: Caída vertical
+D.01 | Hormigón H25 | m3 | 0.0
+E.01 | Moldaje 6 usos | m2 | 0.0
+F.02 | Enfierradura A63-42H | kg | 0.0
+C.04 | Cama de Ripio | m3 | 0.0
+D.04 | Antisol | m2 | 0.0
+U.01 | Juntas de Dilatación | m | 0.0
+C.01 | Limpieza y despeje | m | 0.0
+D.05 | Barbacanas | uni | 0.0
+T.01 | Suministro y colocación tubo PVC D =100 mm | m | 0.0
+G.07 | Filtros grava | m3 | 0.0
+G.08 | Geotextil | m2 | 0.0
+Obra 4: Alcantarilla tipo Manual de carreteras
+D.02 | Hormigón H30 | m3 | 0.0
+F.02 | Enfierradura A63-42H | kg | 0.0
+D.03 | Hormigón H5 | m3 | 0.0
+E.03 | Moldaje | m2 | 0.0
+C.05 | Excavación a maquina | m3 | 0.0
+C.07 | Relleno Compactado | m3 | 0.0
+TOTAL COSTO DIRECTO | 0.0

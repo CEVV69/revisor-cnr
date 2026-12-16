@@ -1,0 +1,871 @@
+Fuente: DT-03 (completo)
+
+AT-07 Pautas para Estudios de Suelos
+
+PAUTAS
+PARA ESTUDIOS DE SUELOS
+
+Í N D I C E
+
+INTRODUCCIÓN ............................................................................................................................... 4
+
+CLASES DE APTITUD PARA FRUTALES ....................................................................................... 5
+
+APTITUD AGRÍCOLA DE LOS SUELOS .......................................................................................... 6
+
+CAPACIDAD DE USO Y CATEGORÍAS PARA REGADÍO DE LOS SUELOS ................................ 6
+
+CAPACIDAD DE USO DE LOS SUELOS ................................................................................ 6
+
+Generalidades .................................................................................................................... 6
+
+Clases de Suelos ............................................................................................................... 7
+
+Clase I ......................................................................................................................... 7
+
+Clase II ........................................................................................................................ 7
+
+Clase III ....................................................................................................................... 7
+
+Clase IV ...................................................................................................................... 8
+
+Clase V .................................................................................................................. 8
+
+Clase VI ...................................................................................................................... 9
+
+Clase VII ................................................................................................................ 9
+
+Clase VIII .................................................................................................................... 9
+
+Subclase de Capacidad de Uso......................................................................................... 9
+
+Unidades de Capacidad de Uso ........................................................................................ 9
+
+CATEGORÍAS DE SUELOS PARA REGADÍO...................................................................... 10
+
+Generalidades .................................................................................................................. 10
+
+Categoría 1 ............................................................................................................... 10
+
+Categoría 2 ............................................................................................................... 10
+
+Categoría 3 ............................................................................................................... 10
+
+Categoría 4 ............................................................................................................... 10
+
+Categoría 5 ............................................................................................................... 10
+
+Categoría 6 ............................................................................................................... 11
+
+Subcategorías .................................................................................................................. 11
+
+RECONOCIMIENTO DE SUELOS .................................................................................................. 11
+
+UNIDADES TAXONÓMICAS Y UNIDADES CARTOGRÁFICAS.......................................... 11
+
+Unidades Taxonómicas ................................................................................................... 11
+
+Clases primarias de Unidades Cartográficas .................................................................. 11
+
+Fases de Suelos .............................................................................................................. 12
+
+ALGUNOS FACTORES DE SUELO A CONSIDERAR ................................................................... 13
+
+ANEXO 1: “Guía para clasificar suelos en clases de Capacidad de Uso” ....................................... 18
+
+ANEXO 2: “Propiedades físicas, químicas y físico-químicas del suelo” .......................................... 19
+
+INTRODUCCIÓN
+
+Desde la aparición del SSM en 1951 hasta sus modificaciones actuales de enero de 1984, se ha
+producido un cambio importante en la forma de describir y de clasificar los suelos. Las descriptivas
+de suelos eran más cualitativas que cuantitativas y un gran número de decisiones sobre los
+parámetros a considerar, eran elementos de juicio que variaban de un reconocedor a otro. La
+Taxonomía de Suelos al crear definiciones precisas para las taxa, obligó a que el trabajo de terreno
+se hiciera más y más preciso y mucho más completo y el SSM revisado cumple con este objetivo,
+proporcionándole las herramientas técnicas para hacer este trabajo adecuadamente.
+
+La necesidad de ajustar los reconocimientos de suelos chilenos a estos requerimientos, nos ha
+llevado a modificar algunas apreciaciones que estando vigentes en nuestro país, se encontraban
+obsoletas en relación al ámbito mundial. Se han efectuado los cambios a nivel taxonómico y
+cartográfico, al igual que las respectivas modificaciones para ajustar los grupos de las clasificaciones
+interpretativas de suelos que más corrientemente se emplean en Chile.
+
+CLASES DE APTITUD PARA FRUTALES (1)
+
+G R A D O D E L I M I T A C I O N E S
+
+1 Sin. (A)
+2 Ligera (B)
+3 Moderada (C)
+4 Severa (D)
+Profundidad del
+Suelo
+(efectiva (2)
+(cm)
+
+Textura: (3)
+Superficial
+
+Sub-Suelo
+
+Clase de
+Drenaje (4)
+
+Moteados (2)
+
+Permeabilidad
+(cm/hr)
+
+Pendiente/erosi
+ón (5)
+
+Salinidad
+
+Carbonatos
+(1/10:
+efervescencia)
+
+Más de 100
+
+a Ff - FA
+
+Fa - FA
+
+Bueno
+
+Sin moteados a
+escasos, finos,
+débiles a más
+de 100 cm. de
+profundidad
+
+Moderada a
+Mod. rápida (2,0
+- 12,5)
+
+0 - 1,5 %
+Sin
+
+< 0,2 s/m
+
+Muy ligera
+
+100 - 75
+
+a Ff - A
+
+Fa - FA
+
+Bueno - Mod.
+bien drenado
+
+Sin moteados a
+escasos o co-
+munes, finos o
+medios, débiles
+a más de 75
+cm. de profundi-
+dad
+
+Moderada a
+Mod. Rápida
+(2,0 - 12,5)
+
+< 3 %
+Sin - ligera
+
+< 0,4 s/m
+
+Ligera
+
+75 - 40
+
+af - A
+
+af - A
+
+Excesivo - Mod.
+bien drenado -
+Imperfecto
+
+Comunes, me-
+dios, distintos a
+más de 75 cm.
+de profundidad
+
+Mod. Lenta a
+rápida (0,5 - 25)
+
+< 6 %
+Moderada - Sin
+
+< 0,6 s/m
+
+Fuerte
+
+< 30
+
+ag - A
+
+ag - A
+
+Imperfecto
+
+Cualquiera
+
+Muy lenta a
+muy rápida
+(< 0,5 - > 25)
+
+> 6 %
+Severa
+
+> 0,8 s/m
+
+Violenta
+
+(1)
+Equivalente a Clasificación de Aptitud Frutal de CORFO.
+(2)
+Esta es una norma tentativa, debe confrontarse con las características de arraigamiento de cada especie, por
+ejemplo: para durazneros 75 cm P. Efectiva y sin otra limitante sería Clase A - (Sin limitaciones).
+(3)
+Cuando la estructura y porosidad sean favorables, se recomienda subir en una clase la Aptitud del Suelo. A la
+inversa cuando estos factores estén limitados se bajará la Aptitud a la Clase siguiente. Para suelos estratificados,
+un quiebre abrupto de textura que provoque un nivel freático suspendido se tratará en igual forma.
+(4)
+Según Soil Survey Manual, (430-v-SSM, Jan 1984) USDA-SCS.
+(5)
+No se consideran terrenos que se van a terracear o sistemas de riego especiales: goteo, aspersión, etc.
+
+Esta pauta representa una guía para poder establecer la aptitud de los suelos para la implantación
+de frutales. En su elaboración no se ha tomado en cuenta:
+
+1.
+Limitaciones climáticas;
+2.
+Condiciones económicas o de mercados;
+3.
+Disponibilidad, manejo y calidad del agua, y;
+4.
+Fertilidad.
+
+Debe sí abrirse un paréntesis para aquellas zonas de Chile en donde el clima es más importante que
+el factor suelo (Quillota, La Cruz, Valles del Norte, etc.); para estos casos esta pauta debe ser
+considerada como referencial y en base a la experiencia frutícola de la zona, establecerse una
+clasificación de suelos local.
+
+APTITUD AGRÍCOLA DE LOS SUELOS
+
+Es una agrupación de los suelos que presentan características similares en cuanto a su aptitud para
+el crecimiento de las plantas y su respuesta bajo un mismo tipo de manejo y está basada en un
+conjunto de alternativas que relacionan suelo-agua-planta. Para ello se efectúa una agrupación de
+las fases de Series de Suelos en base a los antecedentes deducidos del Estudio Agrológico del
+área. Los principales factores similares que se considerarán para esta ordenación serán: textura,
+profundidad, drenaje, naturaleza del substratum, topografía, etc. y que unido a otras características
+tuvieran condiciones favorables al desarrollo de determinados cultivos y/o rotaciones, además de
+requerir los mismos tipos de manejo, vale decir: similares tasas de riego, frecuencias de riego,
+labores culturales e intensidad de uso.
+
+Es necesario precisar que esta ordenación considera la interacción de los factores antes indicados,
+pero no la correlación de éstos con el factor de clima, ya que ello obliga a una mayor subdivisión de
+los grupos. Dentro del área el factor clima será considerado sólo cuando su efecto sea claramente
+diferenciante dentro de un área específica, caso microclima o exposición en algunos valles del norte.
+
+La agrupación de los suelos según su aptitud agrícola será indicada por un número árabe, que está
+entre paréntesis y que va del 1 al 8. Esta ordenación, en general, guarda relación de acuerdo con
+sus crecientes limitaciones en uso y manejo, de manera tal que el grupo (1) presenta aptitud para
+todos los cultivos de la zona y el grupo (8) representa un uso muy restringido, que sólo permite
+pastos y/o uso forestal, existiendo entre ambos grupos una serie de alternativas en el uso y manejo
+de los suelos. Para casos específicos, este número de grupos podrá incrementarse de acuerdo con
+las necesidades del estudio.
+
+CAPACIDAD DE USO Y CATEGORÍAS PARA REGADÍO DE LOS SUELOS
+
+CAPACIDAD DE USO DE LOS SUELOS
+
+Generalidades:
+
+La agrupación de los suelos en Clases (Clase, Subclase y Unidades) de Capacidad de Uso, es una
+ordenación de los suelos existentes, para señalar su relativa adaptabilidad a ciertos cultivos;
+además, indica las dificultades y riesgos que se pueden presentar al usarlos. Está basado en la
+capacidad de la tierra para producir, señalando las limitaciones naturales de los suelos.
+
+Las clases convencionales para definir las Clases de Capacidad de Uso, son ocho, que se designan
+con números romanos del I al VIII, ordenadas según sus crecientes limitaciones y riesgos en el uso.
+
+Clases de suelos:
+
+Tierras adaptadas para cultivo
+
+CLASE I:
+Los suelos Clase I tienen pocas limitaciones que restrinjan su uso. Son suelos casi
+planos, profundos, bien drenados, fáciles de trabajar, poseen buena capacidad de
+retención de humedad y la fertilidad natural es buena o responden en muy buena forma
+a las aplicaciones de fertilizantes. Los rendimientos que se obtienen, utilizándose
+prácticas convenientes de cultivo y manejo, son altos en relación con los de la zona.
+Los suelos se adaptan para cultivos intensivos. En su uso, se necesitan prácticas de
+manejo simples para mantener su productividad y conservar su fertilidad natural.
+
+CLASE II:
+Los suelos de Clase II presentan algunas limitaciones que reducen la elección de los
+cultivos o requieren moderadas prácticas de conservación. Corresponden a suelos
+planos con ligeras pendientes. Son suelos profundos o moderadamente profundos, de
+buena permeabilidad y drenaje, presentan texturas favorables, que pueden variar a
+extremos más arcillosos o arenosos que la Clase anterior.
+
+Las limitaciones más corrientes son:
+
+• Pendientes suaves.
+• Moderada susceptibilidad a la erosión por agua o viento, o efecto adverso moderado
+de erosión pasada.
+• Profundidad menor que la ideal.
+• Estructura y facilidad de laboreo desfavorable.
+• Ligera a moderada salinidad o sodicidad fácilmente corregible, pero con
+posibilidades de recurrencia.
+• Humedad corregible por drenaje, pero existiendo siempre como una limitación
+moderada.
+• Limitaciones climáticas ligeras.
+
+Las limitaciones pueden presentarse solas o combinadas.
+
+CLASE III:
+Los suelos de la Clase III presentan moderadas limitaciones en su uso y restringen la
+elección de cultivos, aunque pueden ser buenas para ciertos cultivos. Tienen severas
+limitaciones que reducen la elección de plantas o requieren de prácticas especiales de
+conservación o de ambos.
+
+Las limitaciones más corrientes para esta Clase, pueden resultar del efecto de una o
+más de las siguientes condiciones:
+
+• Relieve moderadamente inclinado a suavemente ondulado.
+• Alta susceptibilidad a la erosión por agua o viento o severos efectos adversos de
+erosiones pasadas.
+• Suelo delgado sobre un lecho rocoso, hardpan, fragipan, etc., que limita la zona de
+arraigamiento y almacenamiento de agua.
+• Permeabilidad muy lenta en el subsuelo.
+• Baja capacidad de retención de agua.
+• Baja fertilidad no fácil de corregir.
+• Humedad excesiva o algún anegamiento continuo después de drenar.
+• Limitaciones climáticas moderadas.
+• Inundación frecuente acompañada de algún daño a los cultivos.
+
+Los suelos de esta Clase requieren prácticas moderadas de conservación y manejo.
+
+CLASE IV: Los suelos de la Clase IV presentan severas limitaciones de uso que restringen la
+elección de cultivos. Estos suelos al ser cultivados, requieren muy cuidadosas
+prácticas de manejo y de conservación, más difíciles de aplicar y mantener que las de
+la Clase III. Los suelos en Clase IV pueden usarse para cultivos, praderas, frutales,
+praderas de secano, etc. Los suelos de esta clase pueden estar adaptados sólo para
+dos ó tres de los cultivos comunes y la cosecha producida puede ser baja en relación a
+los gastos sobre un período largo de tiempo.
+
+Las limitaciones más usuales para los cultivos de esta Clase se refieren a:
+
+• Suelos delgados.
+• Pendientes pronunciadas.
+• Relieve moderadamente ondulado y disectado.
+• Baja capacidad de retención de agua.
+• Humedad excesiva con riesgos continuos de anegamiento después del drenaje.
+• Severa susceptibilidad a la erosión por agua o viento o severa erosión efectiva.
+
+Tierras de uso limitado: generalmente no adaptadas para cultivos1.
+
+CLASE V:
+Los suelos de Clase V tienen escaso o ningún riesgo de erosión, pero presentan otras
+limitaciones que no pueden removerse en forma práctica y que limitan su uso a
+empastadas, praderas naturales de secano (range) o forestal.
+
+1Excepto grandes movimientos de tierra y/o continuos procesos de habilitación o recuperación.
+
+Los suelos de esta Clase son casi planos, demasiado húmedos o pedregosos y/o
+rocosos para ser cultivados. Están condicionados a inundaciones frecuentes y
+prolongadas o salinidad excesiva.
+
+Los suelos son planos o plano inclinados (piedmont) y que por factores climáticos no
+tienen posibilidad de cultivarse, pero poseen buena aptitud para la producción de
+praderas todo el año o parte de él; como por ejemplo, pueden citarse: turbas,
+pantanos, mallines, ñadis, etc., es decir suelos demasiado húmedos o inundados, pero
+susceptibles de ser drenados, no para cultivos, sino para producción de pasto. Otros
+suelos en posición de piedmont en valles andinos y/o costinos por razones de clima
+(pluviometría o estación de crecimiento demasiado corta, etc.) no pueden ser
+cultivados, pero donde los suelos pueden emplearse en la producción de praderas o
+forestales.
+
+CLASE VI: Los suelos Clase VI corresponden a suelos inadecuados para los cultivos y su uso está
+limitado para pastos y forestales. Los suelos tienen limitaciones continúas que no
+pueden ser corregidas, tales como: pendientes pronunciadas, susceptibles a severa
+erosión, efectos de erosión antigua, pedregosidad excesiva, zona radicular poco
+profunda, excesiva humedad o anegamientos, clima severo, baja retención de
+humedad, alto contenido de sales o sodio.
+
+CLASE VII: Son suelos con limitaciones muy severas que la hacen inadecuada para los cultivos.
+Su uso fundamental es pastoreo y forestal. Las restricciones de suelo son más
+severas que en la Clase VI por una o más de las limitaciones siguientes que no pueden
+corregirse: pendientes muy pronunciadas, erosión, suelo delgado, piedras, humedad,
+sales o sodio, clima no favorable, etc.
+
+CLASE VIII: Corresponden a suelos sin valor agrícola, ganadero o forestal. Su uso está limitado
+solamente para la vida silvestre, recreación o protección de hoyas hidrográficas.
+
+Subclase de Capacidad de uso:
+
+Está constituída por un grupo de suelos dentro de una Clase, que posee el mismo tipo de
+limitaciones que se reconocen a este nivel y son:
+
+s
+-
+Suelo
+w
+-
+Humedad, drenaje o inundación
+e
+-
+Riesgo de erosión o efectos de antiguas erosiones
+cl
+-
+Clima
+
+Unidades de Capacidad de uso:
+
+En Chile se han utilizado las siguientes unidades hasta la fecha:
+
+0. Suelos que presentan una estrata arenosa gruesa o con muchas gravas que limita la retención de
+la humedad y la penetración de las raíces.
+
+1. Erosión actual o potencial por agua o viento.
+
+2. Drenaje o riesgos de inundación.
+
+3. Subsuelos o substratum de permeabilidad lenta o muy lenta.
+
+4. Texturas gruesas o con gravas en todo el pedón.
+
+5. Texturas finas en todo el pedón.
+
+6. Salinidad o alcalinidad suficiente para constituir una limitación o riesgo permanente.
+
+7. Suficientes fragmentos de rocas superficiales para interferir en las labores actuales.
+
+8. Hardpan, fragipan o lecho rocoso en la zona de arraigamiento.
+
+9. Baja fertilidad inherente del suelo.
+
+CATEGORÍAS DE SUELOS PARA REGADÍO
+
+Generalidades
+
+Una categoría de Suelos para Regadío consiste en una agrupación de suelos para fines de regadío,
+que se asemejen con respecto al grado de sus limitaciones y riesgos en su uso.
+
+No puede establecerse una delimitación muy exacta entre las Categorías de Suelos para Regadío,
+sin embargo, hay ciertas características inherentes a cada una de ellas. A continuación se definen
+brevemente cada una de las seis Categorías:
+
+CATEGORÍA 1:
+Muy bien adaptada. Los suelos de esta Categoría son muy apropiados para el
+regadío y tiene escasas limitaciones que restringen su uso. Son suelos casi
+planos, profundos, permeables y bien drenados, con una buena capacidad de
+retención de agua.
+
+CATEGORÍA 2:
+Moderadamente bien adaptada. Los suelos de esta Categoría son
+moderadamente apropiados para el regadío y poseen algunas limitaciones que
+reducen la elección de cultivos y/o requieren prácticas especiales de
+conservación; una pequeña limitación con respecto a cualquiera de las
+características de los suelos mencionados bajo la Categoría 1, coloca
+generalmente los suelos en Categoría 2.
+
+CATEGORÍA 3:
+Pobremente adaptada. Los suelos de esta Categoría son poco apropiados para
+el regadío y poseen serias limitaciones que reducen la elección de cultivos y
+requieren de prácticas de conservación.
+
+CATEGORÍA 4:
+Muy pobremente adaptada. Los suelos de esta Categoría son muy poco
+apropiados para el regadío y tienen limitaciones muy serias que restringen la
+elección de los cultivos. Requieren de un manejo muy cuidadoso y/o prácticas
+especiales de conservación.
+
+CATEGORÍA 5:
+Esta es la Categoría de condiciones especiales. Los suelos de la Categoría 5 no
+cumplen con los requerimientos mínimos para las Categorías 1 a 4. Con
+condiciones climáticas favorables y prácticas especiales de tratamiento, manejo y
+conservación pueden ser aptos para ser usados en cultivos especiales.
+
+CATEGORÍA 6:
+No apta. Los suelos de esta Categoría no son apropiados para el regadío y
+corresponden a aquellos que no cumplen con los requerimientos mínimos para
+ser incluídos en las Categorías 1 a 5.
+
+Subcategorías:
+
+Son agrupaciones dentro de cada Categoría, en las cuales se indica la causa por la que una
+superficie determinada se considera inferior a la 1ª Categoría. Éstas deben indicarse colocando
+como subíndice las letras "s", "t" o "w" al número de la categoría, si la deficiencia es por "suelo",
+"topografía" o "drenaje". La Subcategoría refleja el factor más limitante para la condición de riego,
+sólo en forma muy ocasional y siempre que ello se justifique, se podrá usar más de un subíndice.
+
+(Ver en Anexo Nº 1: “Guía para clasificar suelos en clases de Capacidad de Uso”).
+
+RECONOCIMIENTO DE SUELOS
+
+UNIDADES TAXONÓMICAS Y UNIDADES CARTOGRÁFICAS
+
+Para reconocimientos de 1º y 2º orden, Escalas mayores a 1:31.680
+
+Unidades Taxonómicas:
+
+• Series
+• Nuevas Series
+• Variantes
+• Taxadjuntas
+
+Clases primarias de Unidades Cartográficas:
+
+• Consociaciones
+• Complejos
+• Asociaciones
+• Grupos no diferenciados
+• Grupos no asociados
+
+Serie: No hay cambio en la definición. Las series antiguas deben ajustarse en relación a las
+familias; varias series deberán dividirse en dos o tres series diferentes, tanto por este problema
+como por problemas de drenaje (rangos demasiado amplios).
+
+Nuevas Series: Su establecimiento sólo se podrá efectuar previo un trabajo de correlación
+nacional.
+
+Variantes: Son series potenciales que ocupan superficies inferiores a 800 hectáreas. Se definen
+en función de la serie con la cual estará más estrechamente relacionada, indicando la principal
+diferencia en el nombre expresado como variante.
+
+Taxadjuntas: Los límites impuestos crean un gran número de fragmentos taxonómicos, que
+difieren de las series originales sólo en un pequeño incremento del valor de una o pocas
+propiedades de diagnóstico y por esto, técnicamente se convierte en otra clase de suelo, llegando a
+ser un huérfano no clasificado a nivel de series (Cline 1979); ellos difieren de sus padres originales
+en tan poco, que las interpretaciones prácticas son las mismas.
+
+Consociaciones: El 50% o más de los pedones corresponde a los determinados para la unidad
+taxonómica. Inclusiones; no limitantes 25%, limitantes 15%, limitantes contrastantes 10%.-
+
+Complejos: 2 fases disímiles de 1 serie con pattern intrincado, no mapeable a escala de 1:24.000 o
+menos, cada una de las fases debe tener más de un 15% en cada una de las delineaciones.
+Inclusión: Id.; 2 o más componentes disímiles de taxa que ocurren en un pattern regularmente
+repetido, no pueden ser manejados separadamente a una escala de 1:24.000 o menos. Todos los
+componentes están presentes en forma normal, aunque el % varía de una delineación a otra.
+Inclusiones: Id.
+
+Asociaciones: 2 o más componentes disímiles de taxa que ocurren en un pattern regularmente
+repetido. Pueden ser mapeados separadamente a una escala de 1:24.000 o menos. Todos los
+componentes están presentes en forma normal, aunque el % varía de una demarcación a otra.
+Inclusiones: Id.
+
+Grupos no diferenciados: 2 o más taxas compuestas que no están consistentemente asociadas
+geográficamente, pero que se incluyen juntas por conveniencias de uso y manejo. Inclusiones: Id.
+
+Grupos no asociados: 2 o más clases de suelos importantes que tienen diferentes adaptaciones
+para uso y su distribución en el paisaje es desconocida. Se usan sólo en mapas de escala general y
+pueden incluir suelos muy contrastantes en la misma delineación.
+
+Fases de suelos:
+
+Son grupos funcionales creados para servir propósitos específicos en reconocimientos de suelos
+específicos. Las fases se establecen en base a diferencias de suelos y aspectos del medio
+ambiente que son significativos para el uso, manejo o comportamiento de los suelos. Cualquier
+propiedad o combinación de propiedades que no implican límite de clases para un taxón, puede
+usarse para diferenciar fases; la selección de propiedades y límites está dada por los objetivos del
+reconocimiento y por cuan consistentemente puede aplicarse el criterio de fase.
+
+Se reconocen las siguientes fases:
+
+1.-
+Fase por textura del horizonte superficial
+2.-
+Fase por horizontes superficiales orgánicos
+3.-
+Fase depositacional
+4.-
+Fase por fragmentos de roca
+5.-
+Fase por pendiente
+6.-
+Fase por profundidad (espesor a un horizonte contrastante)
+7.-
+Fase por sustratum
+
+8.-
+Fase agua-suelo
+9.-
+Fase salina
+10.-
+Fase sódica
+11.-
+Fase por fisiografía
+12.-
+Fase por erosión
+13.-
+Fase por espesor (superficie o solum)
+14.-
+Fase climática
+
+ALGUNOS FACTORES DE SUELO A CONSIDERAR
+
+a)
+Profundidad
+
+Escala de Profundidad
+
+Tipo de Profundidad
+Profundidad efectiva
+(cm)
+Muy profundo
+Profundo
+Moderadamente profundo
+Delgado
+Muy delgado
+> 150
+100 - 150
+50 - 1002
+
+25 - 50
+< 25
+
+2 La clase moderadamente profunda entre 50 y 100 cm., puede ser demasiado grande para satisfacer las necesidades de algunos reconocimientos.
+Este rango puede dividirse con una clase entre 50 y 75 cm., por ejemplo, y otra entre 75 y 100 cm., Cuando las fases definidas en forma más
+estrecha ocurren en un pattern consistente dentro del área de reconocimiento y es posible mapearlas; a la fase que cubre mayor superficie no se le
+da designación.
+
+b)
+Textura del suelo (L textural USDA, EEUU)
+
+Agrupaciones generales de las Clases Texturales
+
+Clases texturales
+Texturas
+- Suelos Arenosos
+Texturas Gruesas
+
+- Suelos francosos
+Texturas moderadamente
+gruesas
+Texturas medias
+
+Texturas moderadamente
+finas
+
+- Suelos arcillosos
+Texturas finas
+
+Arena (a)
+Areno Francosa (aF)
+
+Franco arenosa (Fa)
+Franco arenosa fina (Faf)
+Franco arenosa muy fina
+(Famf)
+Franca (F)
+Franca limosa (FL)
+Franco arcillosa (FA)
+Franco arcillo arenosa
+(FAa)
+Franco arcillo limosa
+(FAL)
+
+Arcillo arenosa (Aa)
+Arcillo limosa (AL)
+Arcillosa (A)
+
+c)
+Pedregosidad
+
+Elementos
+Diámetro/longitud
+Gravas
+Gravas finas
+Gravas medias
+Gravas gruesas
+
+Guijarros
+Piedras
+Bloques
+
+Gravas aplanadas
+Lajas
+Piedras
+Bloques
+0,2 - 7,5 cm
+0,2 - 0,5 cm
+0,5 - 2,0 cm
+2,0 - 7,5 cm
+
+7,5 - 25 cm
+25 - 60 cm
+> 60 cm.
+
+0,2 - 15 cm de largo3
+15 - 35 cm de largo
+38 - 60 cm de largo
+> 60 cm
+
+3De escaso uso en Chile.
+
+El nombre de la clase de los fragmentos de roca se emplea como un modificador del nombre de la
+clase textural.
+
+No pedregoso: menos de 15% de gravas o piedras en volumen. Pueden incluir de acuerdo al
+porcentaje; suelos de Clases I, II o III de Cap. de uso. Los suelos no pedregosos se consideran
+excepciones dentro de un taxón pedregoso.
+
+Pedregoso: Entre 15 y 35% de gravas o piedras en volumen. Puede incluir, de acuerdo al
+porcentaje, suelos de Clase III y IV Cap. de uso.
+
+Muy pedregoso: Entre 35 y 60% de gravas o piedras en volumen Clase IV y VI Cap. de uso.
+
+Extremadamente pedregoso: Más de 60% de gravas o piedras en volumen. Cuando existe
+menos de 5% de fracción fina (-0,2 cm.) en volumen se emplea sólo el término; gravoso,
+pedregoso, etc., Clase VII - VIII.
+
+d)
+Clases de Pendiente
+
+Pendiente Simple
+
+Pendiente Compleja
+
+Designación
+(%)
+
+Símbolo (%)
+Designación
+
+Plana
+
+0 - 1
+
+A AK 1 - 3
+
+Casi plana
+
+Ligeramente
+1 - 2
+
+B1 B1K 2 - 5
+Ligeramente ondulada
+inclinada
+
+Suavemente
+2 - 3
+
+B2 B2K 5 - 8
+Suavemente ondulada
+inclinada
+
+Moderadamente
+4 - 8
+
+C1 C1K 9 - 15
+Moderadamente ondulada
+inclinada
+
+Fuertemente
+9 - 15
+C2 C2K 15 - 20
+Fuertemente ondulada
+inclinada
+
+Moderadamente
+15 - 25
+DK 20 - 30
+De Lomajes
+Escarpada
+
+Escarpada
+
+25 - 45 E EK 30 - 50
+De cerros
+
+Muy Escarpada
+45 - 65 F FK +50 (60)
+De montañas
+
+e)
+Erosión
+
+Ligera - Moderada - Severa - Muy Severa
+
+f)
+Clases de Drenaje
+
+Excesivo - (algo excesivo) - Bueno - Moderadamente Bueno - Imperfecto -Pobre - Muy Pobre.
+
+g)
+Clases de profundidad y humedad del suelo
+
+Clases de profundidad al
+estado mojado (saturado) 4
+Clases de duración del
+estado mojado
+1.-
+No está mojado en una profundidad
+de 150 cm.
+
+2.-
+Mojado por encima de 150 cm. pero
+no por encima de 100 cm.
+
+a: mojado 1/12 del tiem-
+po (año)
+3.-
+Mojado por encima de 100 cm. pero
+no por encima de 50 cm.
+
+b: mojado 1/12 a 1/4 del
+tiempo
+4.-
+Mojado por encima de 50 cm. pero
+no por encima de 25 cm.
+
+c: mojado 1/4 a 1/2 del
+tiempo
+5.-
+Mojado por encima de 25 cm.
+
+d: mojado + 1/2 del
+tiempo
+
+h)
+Salinidad
+
+Conductividad
+
+Eléctrica (Siemens/m)
+
+- No salino a muy lig. salino
+-
+0,4
+- Ligeramente salino
+
+0,4
+-
+0,8
+- Moderadamente salino
+
+0,8
+-
+1,6
+- Fuertemente salino
+
+>
+
+1,6
+
+i)
+Sodicidad
+
+1.- Sódico
+
+por SAR > 12
+
+4 Para suelos no regados o congelados.

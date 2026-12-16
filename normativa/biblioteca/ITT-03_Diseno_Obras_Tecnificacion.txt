@@ -1,0 +1,217 @@
+Fuente: Instructivos de Tecnificación 2017, Res. CNR 4598/2017 — diseño de obras de tecnificación (completo)
+
+DISEÑO DE OBRAS DE TECNIFICACIÓN
+
+Permite definir la capacidad del sistema de riego para suplir las necesidades de agua en el mes de máxima demanda real del cultivo, es decir los caudales de operación y el tiempo de riego.
+
+En el caso de proyectos de riego localizado y aspersiones móviles y semimóviles, se deberá adjuntar un diseño agronómico detallado señalando como información mínima lo siguiente:
+
+a) Cultivo a regar
+
+b) Evapotranspiración de referencia (ET)(mm/dia)
+
+c) Coeficiente de cultivo (Kc) en periodo de máxima demanda
+
+d) Demandas netas y brutas (mm/día)
+
+e) Tipo de riego presurizado y detalle de los emisores proyectados por sector de riego. f) Marcos de plantación (m)
+
+g) Marcos de ubicación de emisores o su espaciamiento (m)
+
+h) Caudal el emisor (/hr)
+
+i) Precipitación del equipo (PP) (mm/h)
+
+j) N° de laterales por hilera de cultivo
+
+k) N° de sectores y/o bloques de riego
+
+1) Tiempos de riego por sector y total (horas)
+
+m) Superficies (Sup.) (ha)
+
+n) Caudales por sector o bloque de riego (Q) (I/s o m3/hr)
+
+Esta información debe ser presentada en un cuadro resumen, detallando las caracteristicas para cada sector y/o bloque de riego.
+
+Cuadro 1. Resumen Diseño Agronómico
+
+Dda Sector Cultivo (mm/dia
+
+\>
+
+Caudal Distancia
+
+del
+
+entre emisor emisores
+
+(l/hr)
+
+(m)
+
+N° de Marco de PP línea plantación(mm/hr
+
+S (mxm) )
+
+Tiempo
+
+de Sup. Riego (ha) (horas)
+
+(I/s o
+
+m3/hr)
+
+Para el diseño se deberán usar los Kc del DT-05 documento técnico Rangos de valores de Kc disponible en la página web institucional www.cnr.gob.cl
+
+Los valores de Kc o ETo distintos a los entregados por la CNR serán debidamente respaldados por estudios, de preferencia locales, de instituciones reconocidas.
+
+La superficie fisica del proyecto no podrá ser mayor a la superficie posible de ser regada con el agua disponible con 85% de seguridad según el diseño agronómico en 24 horas. Cuando se consideren tiempos de riego inferiores y por esta razón caudales de operación de los sectores resulten superiores al caudal continuo disponible con 85% de seguridad, se deberá considerar un acumulador que asegure la disponibilidad del caudal de operación. Solo en el caso de aguas superficiales, no se exigirá el acumulador siempre que la diferencia entre el caudal continuo disponible y el caudal instantáneo del sector de mayor gasto sea inferior a un 20%.
+
+Aquellos proyectos que contemplen diseños de sistemas de riego por aspersión y gravitacionales (tendido, surcos, bordes, etc.) con aducción tipo californiano, fundamentar el cálculo de la frecuencia de riego y definir los criterios de riego mediante una descripción explicita de las características físicas del suelo: porcentaje de humedad a Capacidad de Campo (CC), Punto de Marchitez Permanente (PMP), Densidad Aparente, Profundidad Efectiva y Textura.
+
+En el caso de proyectar específicamente sistemas de riego gravitacionales con aducción de tipo californiano, el terreno a regar se deberá encontrar en condiciones óptimas de nivelación y el diseño considerará, al menos, los siguientes aspectos: espaciamiento, forma y largo de surcos, paños (tendido) y bordes, caudal máximo a aplicar no erosivo, caudal reducido, tiempo de riego y plano topográfico de diseño.
+
+En proyectos cuyo centro de control sea fijo, incluyendo pozos e impulsiones deberá considerar la provisión e instalación de medidores volumétricos que permitan registrar los volúmenes de agua utilizados en riego.
+
+2. Cálculos hidráulicos
+
+Presentar un diseño hidráulico que responda a las necesidades definidas en el diseño agronómico, la memoria de cálculos hidráulicos justificará el diseño y permitirá verificar su correcto funcionamiento. Estos cálculos estarán claramente referidos a nodos señalados en el plano de diseño respectivo.
+
+La memoria de cálculo hidráulico incluirá:
+
+a) Sectorización
+
+b) Las características de la red de tuberías (nodos, longitud por tramo, diámetro, presión
+
+nominal (PN) y material)
+
+c) Cálculos de pérdidas de carga.
+
+d) Determinación de presión requerida, presión disponible y caudal.
+
+e) Cálculo de potencia del equipo de bombeo requerido.
+
+f) Cuadro detalle de carga dinámica total
+
+Esta memoria de cálculo puede corresponder a los reportes entregados por software de diseño siempre que contengan la información antes señalada.
+
+El proyecto podrá incluir equipos y elementos de capacidad mayor a las necesidades hídricas del proyecto definidas en el diseño agronómico, no obstante, deben estar incluidas en el presupuesto y siempre que se disponga del recurso hídrico con 85% seguridad y superficie suficiente para regar. La responsabilidad sobre los costos operacionales producto del sobredimensionamiento deberá aceptarse de manera explícita mediante declaración firmada del solicitante.
+
+Tratándose de equipos de riego por aspersión móvil y semimovil no automatizados, el tiempo de riego diario máximo proyectado deberá tener en consideración la capacidad operativa de la mano de obra para realizar, con el tiempo suficiente, los cambios de postura. La programación de posturas de riego propuesta podrá ser ratificada en terreno con el postulante.
+
+En aquellos sistemas que contemplen aducciones de tipo californiano, especificar si se trata de un sistema móvil o fijo y para el diseño de cada uno de ellos considerar la determinación de las características técnicas de sus componentes principales, tales como red de tuberías, válvulas, cámaras reguladoras de presión o rompecarga, campanas de distribución, etc. y adjuntar los cálculos hidráulicos que fundamenten el diseño.
+
+El diseño agronómico y los cálculos hidráulicos se deben subir al sistema de postulación y seguimiento de la Ley N° 18.450 en el anexo 9.5 Diseño y cálculos hidráulicos
+
+3. Especificaciones técnicas de los elementos y equipos de riego
+
+Presentar las especificaciones técnicas de los equipos y elementos de riego que sean consistentes con el diseño y cálculos hidráulicos y además consistentes con la descripción de las partidas del presupuesto detallado.
+
+Con respecto a los elementos, equipos mecánicos y eléctricos que se detallen en el presupuesto, presentar los catálogos correspondientes en forma legible al menos para las bombas, filtros, emisores y de máquinas de riego. Indicar claramente el modelo que se requiere.
+
+Los equipos de fertirriego deberán contemplar al menos los siguientes componentes:
+
+Caudalímetro
+
+Dispositivo para la inyección de fertilizantes
+
+Estanque
+
+Fitting de conexión (válvulas tuberías y accesorios)
+
+Para la selección del filtro considerar que la presión a la entrada del filtro debe estar en el rango de presiones recomendado por el fabricante, de modo de asegurar una correcta limpieza y funcionamiento.
+
+Los proyectos deben incluir en sus diseños y presupuestos los elementos que cumplan con la norma chilena vigente y exigible para los concursos de la Ley N° 18450 conforme el "Instructivo de Aplicación de Normas Técnicas Chilenas de Calidad para Equipos y Elementos de Riego Mecánico", las resoluciones vigentes que exigen el cumplimiento de las normas y las bases del concurso.
+
+El Manual "Inspección de obras de la Ley de fomento al riego" (2001) de la CNR será el mínimo exigido para la instalación y/o ejecución de obras.
+
+En el documento Especificaciones técnicas generales y especiales (DT-06), disponible en la página web institucional www.cnr.gob.cl, se encuentran las Especificaciones que deberán ser consideradas en los proyectos. Este documento no se debe subir al sistema.
+
+Los catálogos y otras especificaciones técnicas de los elementos y equipos de riego se deben subir al sistema de postulación y seguimiento de la Ley 18.450 en el anexo 9.8 Especificaciones técnicas de construcción e instalación.
+
+4. Planos de tecnificación.
+
+El plano de disposición general de obras, topográfico y de detalle comprenderán la totalidad del área de riego beneficiada por el proyecto, indicándose la ubicación de las obras y la red de riego actual y futura, los deslindes de los predios beneficiados y de los predios sirvientes en el caso de estar comprometidas servidumbres de cualquier tipo relacionadas con las aguas del proyecto, etc.
+
+Los planos se presentarán en la postulación en formato digital y fisicamente según se indica en las bases del concurso.
+
+Se podrá presentar por separado el plano de diseño del proyecto de riego del plano de disposición general de obras.
+
+Los planos se deben presentar cumpliendo las siguientes características:
+
+• Impresión original en color.
+
+Textos en tamaño legible, acorde a la escala del plano.
+
+Identificación en tuberías de diámetro, longitud y Presión Nominal (PN); identificando claramente los tramos y cambios de diámetros.
+
+Delimitar claramente los sectores, bloques o unidades de riego.
+
+Ubicación e identificación de los distintos tipos de válvulas considerados en el proyecto.
+
+Identificación y ubicación de nodos, acorde al diseño hidráulico.
+
+Dibujar a lo menos, un lateral por sector de riego, indicando su orientación. Señalar orientación de la plantación.
+
+• Ubicación de cabezal de control.
+
+•
+
+Señalar simbología utilizada.
+
+⚫ Presentar en un solo plano, topografía y diseño.
+
+No incluir en el plano las estaciones de la poligonal.
+
+Curvas de nivel acotadas, a equidistancia de a lo menos 1 m. Si la pendiente del terreno es muy baja se podrá presentar con equidistancias de 0,5 m o menos.
+
+• Presentar en el mismo plano el cuadro 1 resumen del diseño hidráulico y agronómico.
+
+• Señalar norte.
+
+En el caso de presentar coordenadas geográficas, indicarlas fuera del área de trabajo.
+
+• Fecha y versión
+
+Escalas de acuerdo a la siguiente tabla en el caso de los planos físicos:
+
+Superficie (hás)
+
+1 a 3
+
+3 a 20
+
+20 a 40
+
+Más de 40
+
+Escala
+
+1:500
+
+1:1000
+
+1:2000
+
+1:2500
+
+Si el potrero es demasiado irregular, alargado o ladera; presentar plano a escala legible.
+
+El plano de diseño debe contener la información suficiente que permita la cubicación, instalación o construcción de las obras.
+
+Todos los planos físicos de las obras proyectadas deberán estar firmados por el profesional responsable del proyecto y deberán incluirlos dentro de sobres plásticos.
+
+En aquellas áreas en que se determine necesidades de nivelación se exigirá un estudio topográfico de detalle con estacado en cuadrículas de 20 [m] de lado, como máximo, y una escala no inferior a 1:2.000 con curvas de nivel cada 0,5 [m] como máximo. Se aceptará volúmenes máximos de movimiento de tierra de hasta 450 [m3] en promedio, por hectárea de la superficie efectivamente nivelada.
+
+En caso de proyectos de riego localizado que comparten materiales para un sistema de control de heladas, presentar el plano de instalación del proyecto incluyendo ambos sistemas relacionados claramente identificados.
+
+Si el diseño contempla sistemas de aducción californiano, señalar en el plano la ubicación de cada uno de sus componentes (cámaras de entrada y final, red de tuberías, válvulas alfalfa y/o beta, cámaras reguladoras de presión o rompecarga, campanas de distribución, zanja de limpieza, etc.).
+
+La presentación de proyectos de tecnificación que contemplen obras civiles complementarias, deberá presentar los planos de estas obras complementarias, de acuerdo con lo indicado en el Instructivo técnico planos de obras civiles (ITC-05).
+
+Los planos del proyecto de tecnificación se deben subir al sistema de postulación y seguimiento de la Ley N° 18.450 en el anexo 9.12.1.1 Planos proyecto tecnificación.
+
+Los planos de las obras complementarias se deben subir al sistema de postulación y seguimiento de la Ley N° 18.450 en el Anexo 9.12.1.2 Planos Obras Civiles proy. de tecnificación (caseta, electrificación, embalses, estanques, etc.).
+
+ITC-04

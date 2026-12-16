@@ -1,0 +1,90 @@
+Fuente: FT-04 (completo)
+
+## Riego tecnificado
+Cálculo de superficies del proyecto: | Instructivo
+Superficie según Certificado de Avalúo o Reclasificación
+Clase | Total
+ROL | I | II | III | IV | V | VI | VII | VIII | 1 | Ingrese el rol de cada predio.
+00-00 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Ha | 2 | Ingrese la superficie de cada rol según su clase de capacidad de uso.
+00-01 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Ha | Nota: En el caso de los arriendos debe ingresar la superficie arrendada en la misma distribucion de clases de capacidad de uso que tiene el rol completo.
+00-02 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Ha
+00-03 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Ha
+00-04 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Ha
+00-05 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Ha
+00-06 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Ha | 3 | Si presenta un estudio de reclasificación de suelos, indique la superficie según la nueva clase en la fila correspondiente.
+Reclasif. | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Ha
+Total | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Ha
+Asimilación | 0 | Ha | 4 | Si se presenta un estudio de asimilación de suelos, indique la superficie asimilada.
+Superficie título de dominio | 0 | Ha | 5 | Ingrese la superficie según titulo de dominio.
+Superficie regable máxima | 0 | Ha
+Demanda por Ha | Diaria | Temporada
+ETp Isolinea | 1200 | 6 | Indique la Isolinea de ETp correspondiente a la ubicación del proyecto.
+Zona de distribución de ETp | VI | 7 | Seleccione de la lista, la zona de ETp donde se ubica el proyecto.
+Promedio 3 meses de máxima demanda | Ene/Dic/Feb | desde | Septiembre
+ETo promedio 3 meses | 177.76 | mm/mes | hasta | Abril
+ETo | 5.91 | mm/dia | 1049.88 | mm/temp | Zonas de ETP
+Demanda por Ha | 0.68 | l/s/ha | 10498.800000000001 | m3/ha/año | Zona | Julio | Agosto | Septiembre | Octubre | Noviembre | Diciembre | Enero | Febrero | Marzo | Abril | Mayo | Junio | max | Promedio 3 meses
+3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14
+Superficie proyecto | 0 | Ha | | 8 | Ingrese la superficie a tecnificar del proyecto presentado. | I | 3 | 6.41 | 7.21 | 8.17 | 9.65 | 10.28 | 10.1 | 8.99 | 8.7 | 8.16 | 8.81 | 7.48 | 6.03 | 10.28 | 14 | Noviembre | 99.99000000000001 | 10.01
+9 | Indique el caudal (l/s) o volumenes (m3/año) disponibles en situación actual según la fuente. | II | 4 | 6.79 | 7.39 | 8.17 | 9.1 | 9.71 | 10.11 | 9.47 | 9.13 | 8.79 | 7.78 | 7.09 | 6.48 | 10.11 | 13 | Diciembre | 100.01 | 9.763333333333334
+Disponibilidad Q 85% | Canal | Pozo | Embalse | III | 5 | 3.63 | 4.93 | 6.59 | 9.19 | 11.15 | 13.96 | 14.54 | 11.79 | 9.81 | 6.51 | 4.52 | 3.38 | 14.54 | 12 | Enero | 100 | 13.43
+lt/s | lt/s | m3/año | 10 | Indique los caudales (l/s) o volumenes (m3/año) correspondiente a nuevos derechos constituidos para el proyecto o habilitados mediante una impulsión.. | IV | 6 | 3.75 | 5.23 | 6.95 | 9.61 | 11.43 | 13.75 | 13.6 | 11.24 | 9.7 | 6.67 | 4.66 | 3.41 | 13.75 | 11 | Diciembre | 99.99999999999999 | 12.926666666666668
+Q disponible en situación actual | 0 | 0 | 0 | V | 7 | 6.15 | 5.93 | 6.58 | 7.34 | 8.63 | 10.07 | 11.69 | 11.29 | 10.41 | 9.04 | 6.93 | 5.95 | 11.69 | 10 | Enero | 100.01 | 11.13
+Q por nuevos derechos constituidos o habilitados | 0 | 0 | 0 | | VI | 8 | 2.69 | 3.95 | 6.03 | 9.14 | 12 | 15.35 | 16.31 | 12.78 | 9.92 | 5.96 | 3.52 | 2.37 | 16.31 | 9 | Enero | 100.02 | 14.813333333333333
+Q disponible en situación futura | 0 | 0 | 0 | VII | 9 | 2.29 | 3.76 | 6.15 | 9.58 | 12.56 | 16.1 | 17.05 | 12.82 | 9.57 | 5.32 | 2.89 | 1.93 | 17.05 | 8 | Enero | 100.02 | 15.323333333333336
+| VIII | 10 | 2.01 | 3.25 | 5.75 | 9.39 | 12.87 | 16.53 | 17.3 | 12.81 | 9.95 | 5.46 | 2.82 | 1.86 | 17.3 | 7 | Enero | 99.99999999999999 | 15.566666666666665
+Superficie de Riego Actual (SRA) | 0 | 0 | 0 | 0 | Ha | IX | 11 | 2 | 3.1 | 5.58 | 9.38 | 12.39 | 20.28 | 16.43 | 12.01 | 9.56 | 4.89 | 2.63 | 1.73 | 20.28 | 6 | Diciembre | 99.98 | 16.366666666666667
+Método | c/conducción | Eficiencia | Demanda / Ha | Ha | Ha | Ha | 11 | Seleccione de la lista el metodo de riego en situación actual y si utiliza o no, conducción tipo californiana. | X | 12 | 1.29 | 2.57 | 5.62 | 10.06 | 13.9 | 17.17 | 17.49 | 13.27 | 9.88 | 5.16 | 2.35 | 1.23 | 17.49 | 5 | Enero | 99.98999999999998 | 16.186666666666664
+0 | 0 | | | 0 | 0 | 0 | | XI | 13 | 1.79 | 2.26 | 5.35 | 10.6 | 14.47 | 17.62 | 17.42 | 12.68 | 9.76 | 4.32 | 1.99 | 1.74 | 17.62 | 4 | Diciembre | 100 | 16.503333333333334
+0 | 0 | | | 0 | 0 | 0 | 12 | Ingrese la superficie a regar en la fila de la eficiencia indicada y en la columna correspondiente a la fuente de agua que se utiliza.
+0 | 0 | | | 0 | 0 | 0 |
+0 | 0 | | | 0 | 0 | 0 | 13 | Si riega con mas de un método en situación actual seleccionelo en la fila siguiente y repita el paso 12. | Meses | Julio | Agosto | Septiembre | Octubre | Noviembre | Diciembre | Enero | Febrero | Marzo | Abril | Mayo | Junio
+Surco | 0.45 | 0 | 0 | 0 | Dias | 31 | 31 | 30 | 31 | 30 | 31 | 31 | 28 | 31 | 30 | 31 | 30
+Q SRA | 0 | 0 | 0 | | 14 | Si desea saber que superficie puede regar con el agua que le queda, seleccione el método en la fila gris e ingrese el valor en el casillero correspondiente. | zona | VI | 2.69 | 3.95 | 6.03 | 9.14 | 12 | 15.35 | 16.31 | 12.78 | 9.92 | 5.96 | 3.52 | 2.37 | 100.02
+lt/s | lt/s | m3/año | desde | Septiembre | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+| | | | 0 | 0 | 0 | hasta | Abril | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0
+| | | | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0
+| | | | 0 | 0 | 0 | Periodo | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 8
+| | | | 0 | 0 | 0 | Isolinea | 1200
+Surco | % ETo periodo | 87.49
+Superficie de Riego Futura (SRF) | 0 | 0 | 0 | 0 | Ha | ETo periodo | 1049.88
+Método | c/conducción | Eficiencia | Demanda / Ha | Ha | Ha | Ha | 15 | Seleccione de la lista el metodo de riego en situación futura y si utiliza o no conducción tipo californiana.
+0 | | | 0 | 0 | 0 |
+0 | | | 0 | 0 | 0 | 16 | Ingrese la superficie a regar en la fila de la eficiencia indicada y en la columna correspondiente a la fuente de agua que se utiliza. | Total
+0 | | | 0 | 0 | 0 | | mm/mes | 32.28 | 47.4 | 72.36 | 109.68 | 144 | 184.2 | 195.72 | 153.36 | 119.04 | 71.52 | 42.24 | 28.44 | 1200.2400000000002
+0 | | | 0 | 0 | 0 | 17 | Si riega con mas de un método en situación futura seleccionelo en la fila siguiente y repita el paso 16. | Jul | Ago | Sep | Oct | Nov | Dic | Ene | Feb | Mar | Abr | May | Jun
+Surco | 0.45 | 0 | 0 | 0 | 31 | 31 | 30 | 31 | 30 | 31 | 31 | 28 | 31 | 30 | 31 | 30
+(m3/ha mes) | 322.8 | 474 | 723.6 | 1096.8 | 1440 | 1842 | 1957.2 | 1533.6 | 1190.4 | 715.2 | 422.4 | 284.4 | 12002.4
+Q SRF | 0 | 0 | 0 | | 18 | Si desea saber que superficie puede regar con el agua que le queda, seleccione el método en la fila gris e ingrese el valor en el casillero correspondiente. | ETP (l/s/ha) | 0.121 | 0.177 | 0.279 | 0.409 | 0.556 | 0.688 | 0.731 | 0.634 | 0.444 | 0.276 | 0.158 | 0.11
+lt/s | lt/s | m3/año | ETP (mm/dia) | 1.041 | 1.529 | 2.412 | 3.538 | 4.8 | 5.942 | 6.314 | 5.477 | 3.84 | 2.384 | 1.363 | 0.948
+| | | | 0 | 0 | 0
+| | | | 0 | 0 | 0
+| | | | 0 | 0 | 0
+| | | | 0 | 0 | 0
+Surco
+Q liberado excedentario | lt/s | lt/s | m3/año
+Método | 0 | 0 | 0 | 3 meses de maxima demanda promedio
+Eficiencia sistema actual | 0 | 0 | 0 | | ETP (mm/dia) | ETP (l/s/ha) | mm/mes | Orden | Mes
+Demanda para caudal excedentario (l/s/ha) | 0 | 0 | 0 | 6.314 | 0.731 | 195.72 | 1 | Ene | 31
+Sup.de Riego por Q exced. (SRQe) | 0 | 0 | 0 | 0 | Ha | 5.942 | 0.688 | 184.2 | 2 | Dic | 31
+5.477 | 0.634 | 153.36 | 3 | Feb | 28
+Superficie de postulación (SNR + SENR) | Ha | Ha | Ha
+0 | 0 | 0 | 0 | Ha | | 5.91 | 0.68 | 177.76 | Ene/Dic/Feb
+Superficie de postulación = SRF - SRA + SRQe
+SNR | 0 | Ha | SNR = SRF - SRA
+SENR | 0 | Ha | SENR = SRQe | Metodo | Eficiencia | Californiano
+Superficie de postulación = SNR + SENR | Ponderada
+Corrección de Superficie de postulación para ERNC | Tendido | 0.3 | 0.35
+Porcentaje de utilización de ERNC (%P) | 0 | % | Surco | 0.45 | 0.5
+Superficie de postulación ERNC | 0 | Ha | Surco en contorno | 0.5 | 0.6
+Bordes en contorno | 0.5 | 0.65
+SNR ERNC | 0 | Ha | Bordes rectos | 0.6 | 0.65
+SENR ERNC | 0 | Ha | Pretiles | 0.6 | 0.65
+Tazas | 0.65 | 0.7
+Aspersión | 0.75
+Borboteo | 0.85
+Microaspersión | 0.85
+Microjet | 0.85
+Cinta | 0.9
+Goteo | 0.9
+C/ Conducción | No | Si

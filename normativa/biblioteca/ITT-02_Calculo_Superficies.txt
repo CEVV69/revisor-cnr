@@ -1,0 +1,315 @@
+Fuente: Instructivos de Tecnificación 2017, Res. CNR 4598/2017 — cálculo de superficies (completo)
+
+CÁLCULO DE SUPERFICIES TECNIFICACIÓN
+
+Las definiciones o conceptos relacionados están definidos en el Art 1° del Reglamento, excepto, Temporada de Riego: período de tiempo comprendido entre los meses de septiembre a abril (incluidos).
+
+2. Cálculo de la Evapotranspiración de Referencia (ETO)
+
+Para el cálculo de la evapotranspiración se utiliza el estudio "Sistema Nacional de Referencia Demandas de Agua en la Agricultura", Agrimed. Corfo - U. de Chile - CNR. 2016, el que está incluido en el Sistema de Postulación Electrónica y que opera en forma automática una vez georreferenciado el proyecto, Ver Manuales Usuario Sistema Ley 18.450 "Georeferencia" y \*Superficie Tecnificación".
+
+3. Cálculo de la Eficiencia de la Aplicación del Agua de Riego
+
+Esta eficiencia se obtendrá según el método de riego actual del predio que se encuentra postulando. Para la asignación de los métodos de riego, se deberá utilizar las eficiencias señaladas en la Tabla N°1 que se entrega a continuación.
+
+Tabla Nº1 Eficiencia de Aplicación del agua
+
+Eficiencia de Aplicación
+
+Método de Riego
+
+(%)
+
+Normal
+
+Conducción Californiana
+
+Tendido
+
+Surcos
+
+Surcos (en contorno)
+
+Bordes (en contorno)
+
+Bordes rectos
+
+Pretiles
+
+Tazas
+
+Borboteo
+
+Aspersión
+
+Microjet
+
+Micro aspersión Goteo
+
+Se deberá considerar método de riego por surcos para cultivos hilerados a menos que por norma técnica se indique lo contrario.
+
+Cuando el proyecto considere diferentes métodos de riego, la eficiencia de riego ponderada deberá calcularse a partir de la relación:
+
+Efe
+
+pond
+
+n
+
+Si
+
+i=1 Stotal Ef ri
+
+En donde las eficiencias se expresan como fracción (0 \< Efri \< 1), Stotal es la superficie total regada actualmente y S; es la superficie regada por el método de riego con eficiencia de aplicación Ef, La forma de cálculo se detalla en la Pauta para cálculo de eficiencia ponderada (DT-04).
+
+4. Cálculo de Superficie de Postulación o Superficie Beneficiada (balance hídrico)
+
+Para el cálculo de la superficie de postulación o superficie beneficiada realizar un balance hídrico entre la disponibilidad de agua con 85% de seguridad según lo indica el Instructivo Determinación de la disponibilidad de agua (ITT-01) y la demanda hídrica dada por el Sistema Nacional de Referencia de Demandas de Agua en la Agricultura, explicada en el punto 4 del manual y el punto 2 de este instructivo. Este balance se realiza para la situación antes del proyecto (situación actual) y la situación con proyecto (situación futura). De este balance se obtiene la superficie que puede ser regada en cada caso.
+
+La fórmula general para el cálculo de las superficies es la siguiente:
+
+Superficie
+
+Q85% Demanda (ETr/ef)
+
+Para el cálculo del balance, dependiendo del tipo de disponibilidad, se distinguen los siguientes casos:
+
+a) Caudal continuo en l/s (canales, pozos e impulsiones): La superficie se obtendrá como resultado de un balance entre el caudal continuo disponible en l/s (según lo señalado en el punto 2 del manual) y la demanda diaria en l/s/ha (según lo señalado en el punto 4 del manual y el punto 2 de este instructivo).
+
+b) Volumen por temporada (embalses de temporada ó de regulación anual e interanual): La superficie se obtendrá dividiendo el volumen de agua disponible y utilizable anualmente en m³/temporada (según lo señalado en el punto 2 del manual), por la demanda de temporada de una hectárea (m³/ha/temporada) durante el período de riego (según lo señalado en el punto 4 del manual y el punto 2 de este instructivo).
+
+Los recursos de agua disponibles discontinuos sólo se aceptarán si existe un sistema de almacenamiento de los derechos, de manera que el cálculo de superficie de postulación considerará la disponibilidad en base a un balance anual que considere los derechos mensuales y los requerimientos máximos de los cultivos que se encuentren bajo riego.
+
+Además, para definir la superficie regable máxima, considerar la información de los títulos de dominio, certificados de avalúo con clasificación de capacidad de uso de suelo, los estudios de suelos que deriven en reclasificaciones y las superficies asimiladas.
+
+En el balance considerar toda la superficie y las aguas disponibles del beneficiario en una misma explotación o el predio, el que puede tener más de un rol independiente del tipo de tenencia (propia, arriendo, leasing, usufructo, etcétera).
+
+4.1 Superficie actual y futura de riego
+
+La superficie de riego actual (SRA) se obtiene del balance hídrico entre la demanda de la superficie regada antes del proyecto considerando las eficiencias correspondientes a los métodos utilizados y la disponibilidad de recursos antes del proyecto, es decir, durante la última temporada de riego antes de la apertura del concurso o del inicio de obras si tiene inicio anticipado.
+
+La superficie de riego actual debe estar representado en el mapa de Identificación del área de riego señalado en el punto 3.2 del Manual técnico de presentación de proyectos de
+
+tecnificación.
+
+Las eficiencias utilizadas deben ser consistentes con el uso actual del suelo y se podrán utilizar antecedentes como fotos satelitales y visitas a terreno para comprobarlo.
+
+Esta información de uso actual de suelo se debe ingresar en la pestaña "uso actual" del sistema de postulación y seguimiento de la Ley 18.450 y debe contener los rubros con su rendimiento asociado y superficies cultivadas.
+
+La superficie de riego actual se considerará en función de los derechos de aprovechamiento disponibles del solicitante independiente del tipo de tenencia (propia, arriendo, usufructo o leasing).
+
+En consecuencia, la SRA es la superficie posible de regar con el agua, métodos y superficie máxima regable antes del proyecto.
+
+Superficie de riego actual (SRA)=
+
+Q 85% actual Demanda (ETo/ef actual)
+
+La superficie de riego futura (SRF) se obtiene del balance hídrico entre la demanda de la superficie regada incluyendo el proyecto, considerando las eficiencias correspondientes a los métodos utilizados y la disponibilidad de recursos en la situación con proyecto.
+
+Superficie de riego futura (SRF) =
+
+Q 85% futura Demanda (ETo/ef futura)
+
+En consecuencia, la SRF es la superficie posible de regar con el agua, métodos y superficie disponibles incluyendo el proyecto.
+
+La superficie fisica del proyecto será la sumatoria de las superficies de los sectores de riego definidos en el diseño.
+
+En el caso de máquinas de riego, la superficie física será la superficie que cubre la máquina en su recorrido siempre que corresponda a la superficie del predio acreditado para el proyecto. En el caso de que la maquina en su desplazamiento cubra superficies de predios vecinos se deberá contar con las servidumbres correspondientes, no obstante, las superficies de predios vecinos no se consideran como parte de la superficie física del proyecto.
+
+La superficie de riego futura debe estar representada en el mapa de Identificación del área de riego señalado en el punto 3.2 del Manual técnico de presentación de proyectos de
+
+tecnificación.
+
+La diferencia entre las superficies obtenidas en cada balance corresponderá al aumento de la superficie regada en el predio con 85% de seguridad al implementar el proyecto. Por lo tanto, la SRF no puede ser inferior a la SRA.
+
+Cuando el mejoramiento de eficiencia permita aumentar la superficie regada con 85% de seguridad, esta no podrá ser mayor que la superficie regable máxima del o los predios, definida en el punto 3 del manual (identificación del área de riego), no obstante, el agua excedente por este motivo podrá generar superficie de riego por caudal excedentario (SRQex). Esta superficie se obtendrá al dividir el caudal excedentario por la demanda considerando una eficiencia equivalente a la utilizada en la superficie regada antes del proyecto.
+
+Superficie de riego por caudal excedentario (SRQex) =
+
+Q 85% ex Demanda (ETo/ef método inicial)
+
+En el caso de que la superficie antes del proyecto considerara más de un método de riego, se utilizará una eficiencia ponderada la que se calculará según se detalla en la Pauta para cálculo de eficiencia ponderada (DT-04).
+
+4.2 Superficie de postulación
+
+Por lo tanto, la superficie de postulación resultará de la siguiente formula:
+
+Superficie de postulación = SRF - SRA + SRQex
+
+El resultado se debe expresar con 2 decimales.
+
+Este valor será considerado como definitivo una vez postulado el proyecto.
+
+En el caso de detectarse errores en el cálculo de la superficie de postulación durante el proceso de revisión, podrá ser corregida a la baja. No obstante, si la superficie de postulación presentada resulta ser menor a la superficie determinada en el proceso de revisión, el solicitante tendrá la opción de aceptar, mediante una declaración, seguir concursando en las condiciones originales.
+
+Consideraciones:
+
+Para efectos del balance hídrico señalado en los párrafos anteriores, de los derechos inscritos, tanto en situación actual como futura se deberá privilegiar el uso de las aguas superficiales por sobre las subterráneas, salvo si las aguas superficiales están contaminadas.
+
+Cuando se disponga de aguas superficiales o subterráneas en situación sin proyecto se deberá considerar una superficie actualmente regada en la medida que existan en el predio suelos arables de secano o riego bajo cota canal.
+
+Tener la precaución de revisar que la superficie de postulación no puede ser mayor a la superficie del proyecto.
+
+Los datos de entrada para el cálculo de la superficie de postulación se deben ingresar en los formularios respectivos del software Ley 18.450. En los casos especiales en que el software no represente la situación particular del proyecto se deberá presentar la memoria de cálculos del balance hídrico correspondiente y subirla al software Ley 18.450 como anexo 9.13.1 Memoria de cálculo de superficies.
+
+Los datos de entrada para el cálculo de superficies en el software Ley 18.450 y el formulario web o pestaña correspondiente, son los siguientes:
+
+Formulario
+
+Dato de entrada
+
+Web
+
+Predio
+
+Predio
+
+Cultivo
+
+Superficie total del predio según título de dominio Información de clases de capacidad de uso de suelo por rol según el SII
+
+La superficie del cultivo a tecnificar
+
+Superficies Reclasificación de suelos (si corresponde) Superficies Asimilación de suelos (si corresponde)
+
+Superficies
+
+Superficies
+
+Superficies
+
+Superficies
+
+Superficies
+
+Demanda según la cartografía de la ET (Isolínea y zona según coordenadas)
+
+Disponibilidad de aguas según fuente y si son recursos existentes o nuevos
+
+Superficie de riego actual (sin proyecto) por método de riego hasta usar todo el agua o la superficie disponible Superficie de riego futura (con proyecto) por método de riego hasta usar toda el agua o la superficie disponible Cuando se genere caudal excedentario se debe ingresar la eficiencia ponderada que existía antes del proyecto según pauta para el cálculo de eficiencia ponderada (DT-04)
+
+4.3 Superficie de nuevo riego (SNR) y superficie equivalente de nuevo riego (SENR)
+
+La superficie de nuevo riego es el área que, como resultado de la construcción, rehabilitación o instalación de una obra, pasa a una condición de pleno regadio con seguridad de 85%. Luego, corresponde a la diferencia entre la superficie de riego con proyecto y la superficie de riego que existía antes del proyecto. Dicha situación deberá ser respaldada por el correspondiente balance hídrico y podrá ser verificada en terreno.
+
+SNR = SRF - SRA
+
+La superficie equivalente de nuevo riego es la superficie posible de ser regada con 85% de seguridad con las aguas liberadas y no utilizadas por el proyecto postulado. Aquella superficie generada por aguas excedentarias (art. 17, letra d) del Reglamento de la Ley), se considerará como equivalente de nuevo riego.
+
+SENR = SRQex
+
+4.4 Incremento de la potencialidad de los suelos
+
+Para los proyectos de tecnificación, el incremento de la potencialidad de los suelos se obtendrá de la multiplicación de la superficie de postulación, por el factor que, se indica en el Cuadro N° 1b del Reglamento. Esta superficie ponderada se expresará con 2 (dos) decimales.
+
+4.5 Casos especiales
+
+Aquellos proyectos que contemplen obras de construcción y habilitación de pozos con riego tecnificado y que incluyan un equipo de bombeo de capacidad superior a la requerida por el sistema de riego, sólo deberán considerar la superficie fisica del equipo de riego tecnificado para efectos de cálculo de superficies de postulación
+
+En el caso de sistemas de riego por aspersión con pivotes centrales o avances frontales, para el cálculo de la superficie de nuevo riego o equivalente de nuevo riego, la superficie fisica a considerar en el balance será la cubierta sólo por la estructura hasta su voladizo, por lo que no se deberá incluir aquella incorporada por aspersores o cañones finales. No obstante, los costos asociados a este tipo de estructura (cañón final, bomba booster, potencia adicional del equipo de bombeo) podrán ser incluidos en el presupuesto del proyecto para ser subsidiado.
+
+En el caso de que el proyecto incorpore nuevos recursos hídricos a través de obras como la habilitación y/o construcción de pozos, impulsiones u otras, el cálculo de superficies no podrá generan caudales excedentarios.
+
+Para el cálculo de superficies de proyectos presentados sobre una superficie tecnificada con sistema de riego presurizado, se considerará una eficiencia actual de 60%.
+
+Podrán participar también, aquellos proyectos que se emplacen sobre superficies bonificadas hacen menos de 10 años, pero deberán primero hacer devolución proporcional conforme el artículo 12 de la Ley N° 18.450.
+
+En el caso de existir en el predio cultivos ya tecnificados y de baja demanda hídrica (kc minimo igual a 0,5 según documento técnico de rangos de Kc (DT-05)) y que por este motivo el agua disponible para el balance hídrico no sea suficiente (al usar kc igual 1), se permitirá acreditar. la disponibilidad de agua, argumentando el consumo real de estas superficies ya tecnificadas asumiendo un kc igual a 0,5. La diferencia entre el agua disponible del predio y el consumo real del cultivo existente corresponderá, en estos casos, al agua disponible para el cálculo de superficie de postulación, cálculo que no debe considerar las superficies de los cultivos existentes ya tecnificados de baja demanda hidrica señalados. El cálculo de esta disponibilidad debe ser adjuntado al cálculo de superficies en el anexo 9.13.1 Memoria de cálculo de superficies.
+
+NOTA: Para revisar ejemplos de cálculo de superficies consultar el documento técnico DT-12 Ejemplos prácticos de cálculo de superficies para tecnificación.
+
+4.5.1 Proyectos de tecnificación que incluyen fuentes de energía renovable no convencional (ERNC)
+
+Los proyectos de riego pueden incluir el abastecimiento energético del sistema mediante fuentes de ERNC bajo las siguientes condiciones.
+
+El diseño se ajustará a generar el 100% de la energía requerida anualmente o la complementaria a la existente, para el mismo fin.
+
+No se aceptan reemplazos de fuente de abastecimiento de sistemas existentes, ya que no genera una superficie de nuevo riego o su equivalente y sólo disminuiría los costos de operación que de acuerdo a la normativa son costos no bonificables.
+
+4.5.1.1. Consideraciones de diseño del proyecto de generación de ERNC
+
+Todo proyecto deberá incluir un análisis de generación de energía del equipo en relación a la energía total requerida para la operación del sistema de riego.
+
+Los sistemas de generación de ERNC podrán ser combinados con otras fuentes de energía convencionales existentes en el predio. De cualquier forma, se debe demostrar que la solución abastece completamente el consumo de la operación del sistema durante toda la temporada de riego.
+
+Para calcular la capacidad de generación de ERNC se debe utilizar el "explorador solar" del Ministerio de Energía.
+
+El proyecto de ERNC al menos incluir:
+
+a) Diseño del sistema de ERNC y su memoria de cálculo.
+
+b) Plano de la estructura de soporte.
+
+c) Plano del proyecto eléctrico.
+
+d) Elementos de protección.
+
+e) Inversor (salvo en el caso de bombas de corriente continua).
+
+Por lo tanto, adjuntar estos antecedentes al proyecto e incorporar en el presupuesto los elementos y equipos definidos en el diseño.
+
+4.5.1.2.
+
+Cálculo de Superficies
+
+Cuándo las bases de concurso lo indiquen, la superficie beneficiada -superficie de nuevo riego + equivalente de nuevo riego- será corregida por el porcentaje de utilización de ERNC (%P).
+
+\=
+
+Superficie de postulación (SNR + SENR) x (1 + %P)
+
+Dónde:
+
+%P es el porcentaje de la energía requerida que es abastecida por una fuente de ERNC durante la temporada de riego.
+
+%P =
+
+ERNC generada anualmente (kWh/año).
+
+Total Energía requerida en la temporada de riego (kWh/temporada)
+
+En ningún caso el %P podrá ser superior a 1 (100%), el sobredimensionamiento es aceptable en función de los equipos comerciales existentes.
+
+El cálculo de superficie se realizará de la forma tradicional utilizada para proyectos de tecnificación descrita en el ITT-02.
+
+La superficie obtenida del cálculo se incrementará en función del porcentaje de utilización de ERNC (%P) utilizando la siguiente formula:
+
+Superficie de postulación= (SRF(ef. futura)-SRA(ef actual)+SRQex(ef actual)) x (1+P%)
+
+El incremento de superficie producto del porcentaje de utilización de ERNC (%P) corresponde a superficie equivalente de nuevo riego (SENR).
+
+Es decir:
+
+\=
+
+SNR SRF(ef. futura)-SRA(ef actual)
+
+SENR= SRQex(of actual)
+
+Superficie de postulación (SNR+ SENR) x (1+%P)
+
+Ejemplo.
+
+Superficie total del predio= 6,00 ha
+
+Superficie fisica del proyecto 5,00 ha (goteo)
+
+SRF= 6,00 ha
+
+SRA= 4,00 ha (surcos)
+
+SRQex = 0,50 ha
+
+%P = 0.5
+
+Superficie de postulación = ((6,00 ha - 4,00 ha)+0,50 ha) x (1+0.5)
+
+Superficie de postulación = 3,75 ha
+
+SNR 6,00 ha-4,00 ha = 2,00 ha SENR = 1,75 ha
+
+La superficie de postulación beneficiada no puede ser mayor que la superficie fisica de él o los predios, considerando las superficies actualmente regadas.
+
+ITT - 03
+
+1. Diseño agronómico

@@ -1,0 +1,2455 @@
+Fuente: DT-09 Manual de diseño de proyectos eléctricos para obras de riego (OCR) — Parte I diseño, Parte II revisión y precios unitarios
+
+PREÁMBULO
+diseño, revisión, ejecución, inspección y recepción de las instalaciones eléctricas de un sistema de
+riego tecnificado, en particular para aquellos que participen en los concursos de fomento a obras de
+riego, según lo establecido en la Ley 18.450.
+El desarrollo de este Manual, está basado en las normas que regulan el diseño, el suministro de equipos y materiales, la ejecución, pruebas y puesta en servicio de obras de electricidad vigentes en Chile
+a la fecha de preparación del Manual, normas que se listan a continuación:
+. Decreto con Fuerza de Ley N* 1 de 1982. Ley General de Servicios Eléctricos.
+> Nch. Elec. 4/2003. Electricidad. Instalaciones de Consumo en Baja Tensión.
+> NSEG. 5 En. 71. Electricidad. Instalaciones de Corrientes Fuertes.
+> Nch. Elec. 2/84. Electricidad. Elaboración y Presentación de Proyectos.
+. Nch. Elec. 10/84. Electricidad. Trámite para la Puesta en Servicio de una Instalación Interior.
+El Manual ha sido estructurado en tres partes:
+riego que postulan al beneficio de la Ley N* 18.450, tanto en la etapa de diseño, como de ejecución y
+recepción de las obras, así como en la etapa de presentación del proyecto en la etapa de postulación
+del proyecto a la mencionada Ley.
+administrativos y técnicos que deben cumplir los proyectos eléctricos tanto en su etapa de proyecto
+como en la etapa de inspección y recepción de las obras. Para ello se presentan formularios o protocolos que deben ser completados por los distintos participantes en los proyectos.
+La tercera parte, denominada Bases Técnicas, contiene los fundamentos y bases de cálculo de las
+conclusiones o indicaciones descritas en la primera parte, entregando una herramienta de consulta
+más específica y detallada a quienes deseen profundizar en las bases o en los temas resumidos en la
+primera parte.
+El Manual, contiene dos anexos, el primero, contiene la simbología utilizada para el diseño de
+proyectos eléctricos, según las normas vigentes. El segundo anexo, contiene ejemplos de aplicación
+de proyectos eléctricos de obras de riego, ejemplos que están desarrollados sobre la bases de las
+indicaciones entregadas en este Manual. El objetivo de estos ejemplos, es mostrar los formatos y el
+nivel de detalle mínimo que deben cumplir los proyectos eléctricos de obras de riego que postulen
+a la Ley N* 18.450.
+INTRODUCCIÓN
+En este Manual se tratan aspectos generales y particulares que deben considerar los proyectos eléctricos de obras de riego, tanto técnico — normativos, como administrativos, entregando un resumen
+de las normas nacionales que se deben respetar, los procedimientos que se deben seguir para la presentación del proyecto que postula al beneficio de la Ley 18.450 y los procedimientos que se deben
+seguir para la inspección y recepción de las obras eléctricas.
+Tanto los criterios de diseño como los procedimientos para inspección y recepción de obras propuestos en este Manual, se basan en las normas nacionales aplicables a instalaciones eléctricas, según
+se describe en el capítulo correspondiente a “Normas Para Proyectos Eléctricos de Obras de Riego”.
+Se incluye además un apartado con la estimación de precios unitarios de las partidas más comunes
+que componen una instalación eléctrica, con el objetivo de servir de guía para determinar el orden
+de magnitud del costo asociado a la instalación eléctrica de una obra de riego.
+TERMINOLOGÍA
+A continuación se definen los términos técnicos utilizados en el presente Manual, correspondiendo
+a un extracto de la terminología señalada en la norma Nch. Elec. 4/2003, más algunos términos complementarios.
+AISLACIÓN:
+Conjunto de elementos utilizados en la ejecución de una instalación o construcción de un aparato o
+equipo y cuya finalidad es evitar el contacto con o entre partes activas.
+AISLAMIENTO:
+Magnitud numérica que caracteriza la aislación de un material, equipo o instalación.
+APARATO:
+Elemento de la instalación destinado a controlar el paso de la energía eléctrica.
+APROBADO:
+Aceptado por una entidad técnica, designada por la Superintendencia de acuerdo a sus facultades,
+mediante una certificación escrita en donde constan las características de funcionamiento y las normas de acuerdo a las cuales se efectuaron las pruebas de aprobación.
+ARTEFACTO:
+Elemento fijo o portátil, parte de una instalación, que consume energía eléctrica.
+CANALIZACIÓN:
+Conjunto formado por conductores eléctricos y los accesorios que aseguran su fijación y protección
+mecánica.
+- Ala vista: Canalizaciones que son observables a simple vista.
+- Subterránea: Canalizaciones que van enterradas en el suelo.
+CARGA:
+Es todo artefacto, equipo o instalación cuyo mecanismo u operación requiere del consumo de
+energía eléctrica para su funcionamiento.
+CARGA TOTAL CONECTADA:
+Corresponde a la suma aritmética de las potencias nominales de los artefactos o componentes de la
+instalación. Se puede también aplicar esta definición a partes de la instalación o sistema.
+CIRCUITO:
+Conjunto de artefactos alimentados por una línea común de distribución, la cual es protegida por un
+único dispositivo de protección.
+CONDUCTOR:
+Hilo metálico, de cobre dentro del alcance de esta Norma, de sección transversal frecuentemente
+cilíndrico o rectangular, destinado a conducir corriente eléctrica. De acuerdo a su forma constructiva
+podrá ser designado como alambre, si se trata de una sección circular sólida única, barra si se trata
+de una sección rectangular o conductor cableado si la sección resultante está formada por varios
+alambres iguales de sección menor.
+- Conductor activo: Conductor destinado al transporte de energía eléctrica Se aplicará esta calificación a los conductores de fase y neutro de un sistema de corriente alterna o a los conductores
+positivo, negativo y neutro de sistemas de corriente continua.
+- Conductor aislado: Conductor en el cual su superficie está protegida de los contactos directos
+mediante una cubierta compuesta de una o más capas concéntricas de material aislante.
+- Conductor desnudo: Conductor en el cual su superficie está expuesta al contacto directo sin protección de ninguna especie.
+CONECTOR:
+Dispositivo destinado a establecer una conexión eléctrica entre dos o más conductores.
+COS (0):
+Representa al coseno del ángulo de desfase entre la variable de voltaje y corriente en un sistema
+eléctrico. Este valor también se conoce como Factor de Potencia (FP).
+DEMANDA:
+La demanda de una instalación, sistema eléctrico o parte de él, es la carga de consumo en el punto
+considerado, promediada sobre un intervalo de tiempo dado. Se expresa en unidades de potencia.
+- Demanda máxima: Es la mayor demanda de la instalación, sistema eléctrico o parte de él que
+ocurre en un período de tiempo dado. Se expresa en unidades de potencia.
+- Demanda, factor de: Es la razón, definida sobre un período de tiempo dado, entre la demanda
+máxima de la instalación o sistema y la carga total conectada. Se entenderá por carga total conectada
+a la suma aritmética de las potencias nominales de los artefactos o componentes de la instalación. Se
+puede también aplicar esta definición a partes de la instalación o sistema.
+DIVERSIDAD, FACTOR DE:
+Es la razón entre la suma de las demandas máximas individuales de cada una de las subdivisiones de
+una instalación o sistema y la demanda máxima de la instalación o sistema completo.
+ENERGÍA ELÉCTRICA:
+Se denomina energía eléctrica a la forma de energía que resulta de la existencia de una diferencia de
+potencial entre dos puntos, lo que permite establecer una corriente eléctrica entre ambos, cuando se
+les coloca en contacto por medio de un conductor eléctrico, para obtener trabajo.
+EQUIPO ELÉCTRICO:
+Término aplicable a aparatos de maniobra, regulación, seguridad o control y a los artefactos y accesorios que forman parte de una instalación eléctrica.
+FALLA:
+Unión entre dos puntos a potencial diferente o ausencia temporal o permanente de la energía al interior o exterior de una instalación, que provoca una condición anormal de funcionamiento de ella, de
+alguno de sus circuitos o de parte de éstos. Estas fallas pueden ser de los tipos siguientes:
+- Cortocircuito: Falla en que su valor de impedancia es muy pequeño, lo cual causa una circulación
+de corriente particularmente alta con respecto a la capacidad normal del circuito, equipo o parte de
+la instalación que la soporta.
+- Falla a masa: Es la unión accidental que se produce entre un conductor activo y la cubierta o bastidor metálico de un aparato, artefacto o equipo eléctrico.
+- Falla a tierra: Unión de un conductor activo con tierra o con equipos conectados a tierra.
+- Falla fugaz: Es aquella en que el agente que ocasiona la falla no deja evidencia ni rastro.
+- Falla instantánea: Falla que tiene un tiempo de duración comprendido entre 0,5 y 30 ciclos. 1 ciclo
+corresponde a 1/50 segundos.
+- Falla permanente: Falla que tiene una duración suficiente como para que los parámetros del circuito o parte del sistema en falla alcancen sus valores estables.
+- Falla transitoria: Falla que tiene tiempo de duración comprendido entre 30 ciclos y 3 segundos.
+- Microcorte: Corte de energía con un tiempo de duración comprendido entre 0,1 segundos y 3
+minutos.
+- Sobrecorriente: Corriente que sobrepasa el valor permisible en un circuito eléctrico; puede ser
+provocada por cualquiera de las condiciones de falla definidas en los párrafos precedentes o por una
+sobrecarga.
+INSTALACION DE CONSUMO:
+Instalación eléctrica construida en una propiedad particular, destinada al uso exclusivo de sus usuarios o propietarios, en la cual se emplea la energía eléctrica con fines de uso doméstico, comercial
+o industrial.
+INSTALADOR ELÉCTRICO:
+Persona autorizada por la Superintendencia para proyectar, dirigir y/o ejecutar instalaciones eléctricas.
+INSTALACIONES DE BAJA TENSIÓN:
+Según la norma NSEG. 5 En. 71, Instalaciones de Corrientes Fuertes, corresponden a las instalaciones
+cuya tensión nominal no excede de 1.000 Volts.
+INSTALACIONES DE ALTA TENSIÓN:
+Según la norma NSEG. 5 En. 71, Instalaciones de Corrientes Fuertes, corresponden a las instalaciones
+cuya tensión nominal sobrepasa los 1.000 Volts.
+MASA:
+Parte conductora de un equipo eléctrico, normalmente aislada respecto de los conductores activos,
+que en ciertos circuitos puede ser utilizada como conductor de retorno y que en condiciones de falla
+puede quedar energizada y presentar un potencial respecto del suelo.
+PROTECCIONES:
+Dispositivos destinados a desenergizar un sistema, circuito o artefacto cuando en ellos se alteran las
+condiciones normales de funcionamiento. Las protecciones más comunes se describen a continuación:
+- Disyuntor: Dispositivo de protección provisto de un comando manual y cuya función es desconectar automáticamente una instalación o la parte fallada de ella, por la acción de un elemento termomagnético u otro de características de accionamiento equivalentes, cuando la corriente que circula
+por ella excede valores preestablecidos durante un tiempo dado.
+- Fusible: Dispositivo de protección cuya función es desconectar automáticamente una instalación o
+la parte fallada de ella, por la fusión de un hilo conductor, que es uno de sus componentes, cuando
+la corriente que circula por ella excede valores preestablecidos durante un tiempo dado.
+- Protector térmico: Dispositivo destinado a limitar la sobrecarga de artefactos eléctricos mediante
+la acción de un componente que actúa por variaciones de temperatura, generalmente un par bimetálico.
+- Protector diferencial: Dispositivo de protección destinado a desenergizar una instalación, circuito
+o artefacto cuando existe una falla a masa; opera cuando la suma fasorial de las corrientes a través de
+los conductores de alimentación es superior a un valor preestablecido.
+RUPTURA (CIERRE), CAPACIDAD DE:
+Valor de la componente alterna de la corriente de cortocircuito, expresada en términos del valor
+efectivo (rms), que una protección puede cerrar, mantener durante el periodo de operación y despejar, al abrir en condiciones preestablecidas, sin que se alteren sus características constructivas ni de
+funcionamiento.
+RED PÚBLICA:
+Instalaciones eléctricas, de propiedad de empresas concesionarias de servicio público, destinadas a
+la generación, transporte y distribución de la energía eléctrica, de modo de servir desde ellas a instalaciones de consumo.
+RÉGIMEN DE CARGA:
+Es el parámetro que define el comportamiento de la carga de un equipo, circuito o instalación a
+través del tiempo.
+SENSIBILIDAD:
+Valor de corriente diferencial que hace operar a un protector diferencial. Se entenderá por corriente
+diferencial a la suma fasorial de los valores instantáneos de las corrientes que circulan a través de
+todos los conductores del circuito principal del protector.
+SOBRECARGA:
+Aumento de la potencia o corriente absorbida por un artefacto más allá de su valor nominal.
+SUBCARGA:
+Se refiere a aquellos artefactos, cargas o sistemas que consumen una potencia o corriente menor a
+su valor nominal.
+TIERRAS:
+- Tierra de referencia: Electrodo de tierra usado para efectos de medición o comparación, instalado
+en una zona del suelo, en particular de su superficie, lo suficientemente alejada del electrodo de
+tierra a medir o del punto de comparación, como para que no se presenten diferencias de potencial
+entre distintos puntos de ella.
+- Tierra, electrodos de: Son conductores desnudos, enterrados, cuya finalidad es establecer contacto eléctrico con el suelo.
+- Tierra, línea de: Conductor que une el electrodo de tierra con el punto de la instalación eléctrica
+que se quiere poner a tierra.
+- Tierra, poner a: Consiste en unir un punto del circuito de servicio o la masa de algún equipo con
+el suelo.
+- Tierra, puesta a: Conjunto de electrodos y líneas de tierra cuya finalidad es establecer el contacto
+eléctrico con el suelo.
+- Tierra de protección, puesta a: Se entenderá por tierra de protección a la puesta a tierra de toda
+pieza conductora que no forma parte del circuito activo, pero que en condiciones de falla puede
+quedar energizada. Su finalidad es proteger a las personas contra tensiones de contacto peligrosas.
+- Tierra de servicio, puesta a: Se entenderá por puesta a tierra de servicio a la conexión a tierra del neutro
+de la instalación.
+- Tierra, resistencia de puesta a: Valor de resistencia eléctrica medido entre un electrodo de tierra
+y una tierra de referencia, más la resistencia eléctrica de la línea de tierra.
+- Tierra, resistividad específica de: Es la resistencia eléctrica específica del suelo en consideración;
+usualmente se representa como la resistencia de un cubo de arista unitaria, medida entre dos caras
+opuestas de él. En el sistema internacional de unidades su unidad será el Ohm*m2/m = Ohm*m.
+TRABAJO:
+Se define como el producto de la fuerza por el desplazamiento a través de la cual actúa la fuerza.
+VALORES NOMINALES:
+Son los valores de los parámetros de funcionamiento de un sistema, instalación, equipo o artefacto,
+definidos por su fabricante o instalador para identificarlos.
+1. DESCRIPCIÓN GENERAL DE UN SISTEMA DE RIEGO TECNIFICADO
+Como riego tecnificado, se entenderá a todo sistema de riego que requiera de mecanismos electromecánicos para mover el agua.
+Los equipos de riego tecnificado permiten suministrar agua y fertilizantes en forma eficiente a la
+planta. El agua es conducida a cada planta a través de una red de tuberías y entregada por distintos
+emisores (goteros, asperores, microaspersores o cintas).
+Una instalación típica de riego tecnificado está constituida por un cabezal de riego, aparatos de
+control hidráulico y una red de distribución (tuberías primarias o matrices, secundarias, terciarias y
+laterales que incluyen los emisores).
+En la Figura NO 1. 1.1, se presenta un esquema típico de un sistema de riego tecnificado, con todos
+los componentes señalados.
+Figura N% 1.1.1. Esquema de Sistema de Riego Tecnificado
+valvula
+- Cabezal
+Regulador de riego
+de presión y
+le p Secundaria paa
+d T
+1 m1
+=> 1 —+ — l =>
+Terciaria J i
+J Ñ
+H H
+l [|
+A
+£
+Ett
+Subsector de
+riego
+Sa e e e
+le les e de Ll ol ds
+EAS
+l a
+Uno de los componentes principales en un sistema de riego tecnificado es el cabezal de riego, que
+corresponde al conjunto de equipos y elementos de riego utilizados para darle energía al agua, filtrarla, fertilizar y controlar presiones y caudales.
+Subsector de
+riego
+En la Figura 1.1.2, se presenta un esquema de todos los componentes del cabezal de riego.
+Figura N* 1.1.2. Cabezal de Riego Tecnificado
+Mezclador de fertilizantes
+Filtro de silez
+Manómetro Biltro de manila
+Válrula inversora
+Válvida volumétrica
+| Manómetro
+| Válrula antúrretroceso
+Bomba de presión
+2. NORMAS PARA PROYECTOS ELÉCTRICOS DE OBRAS DE RIEGO
+A continuación se indican las normas técnicas nacionales que deben cumplir los proyectos eléctricos
+de obras de riego que postulen a la Ley N* 18.450, tanto en la etapa de desarrollo del proyecto, presentación, ejecución y recepción de las obras.
+. Decreto con Fuerza de Ley N* 1 de 1982. Ley General de Servicios Eléctricos.
+> Nch. Elec. 4/2003. Electricidad. Instalaciones de Consumo en Baja Tensión.
+> NSEG. 5 En. 71. Electricidad. Instalaciones de Corrientes Fuertes.
+> Nch. Elec. 2/84. Electricidad. Elaboración y Presentación de Proyectos.
+. Nch. Elec. 10/84. Electricidad. Trámite para la Puesta en Servicio de una Instalación Interior.
+Estas normas regulan diversos aspectos, tanto administrativos como técnicos de las instalaciones
+eléctricas tanto en baja como en alta tensión.
+A continuación se describen los aspectos particulares de las instalaciones eléctricas que son regulados por cada una de las normas indicadas anteriormente.
+DECRETO CON FUERZA DE LEY N* 1 DE 1982. LEY GENERAL DE SERVICIOS ELÉCTRICOS:
+Esta Ley, se refiere principalmente a aspectos relacionados con la generación, la transmisión, distribución y las funciones del Estado de Chile relacionadas con estas materias. Regulando principalmente los aspectos administrativos y técnicos relacionados con las concesiones de centrales de
+generación, líneas de transmisión y líneas de distribución, permisos municipales, servidumbres de
+paso y sistemas de tarifas.
+En general esta Ley, es aplicable a empresas dedicadas a la generación, transmisión y distribución de
+energía, sin afectar mayormente a los clientes o consumidores finales, con excepción de lo referente
+a las tarifas eléctricas, lo que será tratado en un apartado especialmente dedicado a este tema.
+NCH. ELEC. 4/2003. ELECTRICIDAD. INSTALACIONES DE CONSUMO EN BAJA TENSIÓN.
+Esta norma es la que regula todo lo referente a instalaciones de consumo en baja tensión, en cuanto
+a la calidad de los materiales y métodos de montaje. Luego, es la norma que debe ser aplicada a toda
+instalación eléctrica conectada a una red de alimentación en baja tensión, es decir en voltaje de 220
+Vo 380 V.
+En esta norma se regulan los aspectos que deben cumplir todas las instalaciones eléctricas en baja
+tensión, ya sean de tipo industrial, comercial, residencial o particulares tales como instalaciones hospitalarias e instalaciones en recintos peligrosos (expendios de combustibles, recintos donde se almacenan elementos explosivos, etc). Los aspectos normados comienzan en el punto de empalme con la
+compañía eléctrica distribuidora local hasta los artefactos eléctricos tales como enchufes y luminarias.
+Esta norma eléctrica es la que debe ser respetada por todas las instalaciones eléctricas, independiente
+del tipo de ésta, incluyendo las instalaciones eléctricas de sistemas de riego.
+Dado lo anterior, todas las indicaciones, normas y criterios de diseño atingentes a instalaciones de
+respetarán las indicaciones indicadas en esta Norma.
+NSEG. 5 EN. 71. ELECTRICIDAD. INSTALACIONES DE CORRIENTES FUERTES.
+Esta norma tiene por objeto fijar las disposiciones para la ejecución de instalaciones eléctricas de
+corrientes fuertes y para el mejoramiento o modificación de las existentes.
+Son consideradas como instalaciones de corrientes fuertes aquellas que presentan en ciertas circunstancias un peligro para las personas o las cosas, entendiéndose como tales las instalaciones que
+sirven para generar, transportar, convertir, distribuir y utilizar energía eléctrica.
+Estas normas son atingentes a aspectos técnicos de instalaciones de baja y alta tensión y son complementarias a las normas de baja tensión, Nch. Elec. 4/2003, por lo que deben ser cumplidas por toda
+instalación eléctrica que se construya tanto en baja como en alta tensión, incluyendo las instalaciones
+eléctricas relacionadas con proyectos de riego.
+NCH. ELEC. 2/84. ELECTRICIDAD. ELABORACIÓN Y PRESENTACIÓN DE PROYECTOS.
+Esta norma tiene por objetivo establecer las disposiciones técnicas que deben cumplirse en la elaboración y presentación de proyectos u otros documentos relacionados con instalaciones eléctricas,
+que deberán ser entregados a la Superintendencia de Electricidad y Combustibles, SEC.
+Esta norma, especifica la presentación y contenido de los documentos, así como los tipos, formatos
+y contenido de planos que deben ser entregados al SEC por cada proyecto de instalación eléctrica.
+Este procedimiento incluye a los proyectos de instalaciones eléctricas de proyectos de riego, por lo
+que estos proyectos deben respetar esta norma.
+NCH. ELEC. 10/84. ELECTRICIDAD. TRÁMITE PARA LA PUESTA EN SERVICIO DE UNA INSTALACIÓN INTERIOR.
+Esta norma establece el procedimiento general que se debe seguir para la Puesta En Servicio de una
+instalación interior de electricidad, definiendo como Puesta en Servicio la conexión de la instalación
+interior al suministro de energía eléctrica.
+Se indican los procedimientos administrativos que debe cumplir tanto el propietario de la instalación
+como el instalador, para inscribir las obras eléctricas ante la Superintendencia de Electricidad y Combustibles (SEC) y solicitar su conexión ante las compañías eléctricas suministradoras.
+Esta norma es general, para todo tipo de instalaciones eléctricas interiores, por lo que es aplicable en
+su totalidad a instalaciones eléctricas de proyectos de riego.
+Luego, cada componente de las instalaciones eléctricas de proyectos de riego, deberán ser diseñadas,
+ejecutadas y puestas en servicio cumpliendo las normas antes indicadas.
+En particular, los proyectos de obras eléctricas de riego, deben cumplir con los formatos y las tramitaciones ante la Superintendencia de Electricidad y Combustibles, SEC y las empresas eléctricas de
+distribución, según lo establece en las normas Nch. Elec. 2/84 y Nch. Elec. 10/84.
+3. INSTALACIÓN ELÉCTRICA PARA PROYECTOS DE RIEGO
+Las instalaciones eléctricas requeridas para energización de los distintos sistemas de riego mecanizado, independiente del tipo de éste, presentan características comunes, ya que todos los sistemas
+de riego requieren de energización desde líneas de distribución públicas, ya sea en Alta o Baja Tensión, hacia tableros de fuerza y control y desde estos tableros hacia los distintos componentes, tales
+como motobombas, sensores, válvulas eléctricas, etc. Estas instalaciones pueden agruparse en las
+siguientes obras:
+a) Extensión de líneas de distribución públicas (alta o baja tensión)
+b) Empalme aéreo y equipo de medida
+c) Instalación de líneas de distribución interiores (alta o baja tensión)
+d) Subestación eléctrica y transformador
+e) Tablero General Auxiliar de fuerza y alumbrado
+19) Tablero de comando y control
+2) Líneas de alimentación a motores
+h) Líneas de alimentación a dispositivos de control
+i) Instalación de iluminación y enchufes en caseta de bombas
+j) Puesta a tierra
+a) Extensión de líneas de distribución públicas:
+Estas obras corresponden a las extensiones y/o refuerzos que debe realizar la empresa eléctrica de
+distribución local en sus líneas propias, ya sean de baja o alta tensión, con el fin de aproximarse al
+sector o lugar en que se habilitará la planta de bombeo y entregar la potencia solicitada por el propietario. La extensión podrá ser en baja o alta tensión, dependiendo de la disponibilidad de tensiones
+y potencias que la empresa tenga en el sector de emplazamiento de la planta. Esta extensión, abarca
+desde la derivación de una línea existente hasta el límite de la propiedad en donde se ubicará la
+planta de bombeo.
+Estas extensiones de líneas de distribución pública, dependerán de las condiciones del sistema eléctrico de la empresa de distribución local y son proyectadas y ejecutadas por las mismas empresas
+eléctricas.
+Generalmente, los costos de estos proyectos y ejecución de obras por la extensión y/o refuerzo de
+líneas de distribución pública, son cobrados por las empresas eléctricas a los propietarios que solicitan la ejecución de las obras, por concepto de “Aportes Reembolsables”, montos que según la Ley
+vigente, son devueltos posteriormente al propietario en una modalidad pactada, como por ejemplo,
+descuentos en las facturas mensuales, entrega de acciones de la empresa eléctrica u otro.
+Ejemplo de Línea Aérea de AT Pública:
+Cables de Cu desnudo
+Posté de hormigón.
+b) Empalme Aéreo y Equipo de Medida:
+Esta obra corresponde a la conexión de la instalación eléctrica interior del predio o terreno donde se
+ubica la planta de bombeo con la línea de distribución pública. Incluye los equipos de protección y
+medida requeridos para la operación y medición de consumos de la planta de bombeo.
+Dependiendo del nivel de voltaje de las líneas de la red pública desde donde se alimente la instalación interior, los empalmes podrán ser de Baja o Alta Tensión.
+Ejemplo de Empalme y Equipo de Medida de Alta Tensión:
+Transformador de medida
+Medidor
+c) Instalación de líneas de distribución interiores:
+Estas obras corresponden a la instalación de líneas de distribución al interior de los predios particulares donde se instala el sistema de riego. Las líneas interiores pueden ser de baja o alta tensión,
+dependiendo del nivel de voltaje con el que se alimente al sistema eléctrico.
+En el caso de líneas de distribución en alta tensión, estas recorren desde el punto de empalme con
+la empresa eléctrica distribuidora hasta la subestación o el transformador, donde se baja la tensión a
+niveles de uso domiciliario, esto es, 220 V monofásicos o 380 V trifásicos.
+Las características particulares de estas líneas interiores, dependerán de cada proyecto, siendo normalmente líneas aéreas en conductor de cobre sobre postes de hormigón o de madera.
+Ejemplo de Línea de Alta Tensión al interior de un Predio:
+ya Cruceta de madera
+«<— Cables de Cu desnudo
+Aislador
+de cerámica
+d) Sub-estación Eléctrica y Transformador:
+Para alimentaciones en alta tensión, para adaptar el voltaje de la línea de distribución a niveles domiciliarios de baja tensión, establecidos en nuestro país, esto es 220 V en sistema monofásico y 380 V
+en sistema trifásico, se requiere la instalación de un transformador, de potencia adecuada para entregar la potencia que requiere el sistema de bombeo. Este transformador, debe contener aparatos de
+maniobra y de protección adecuados para la protección de las personas y de los mismos equipos. El
+conjunto compuesto por el transformador, equipos de protección y maniobra, normalmente recibe
+el nombre de subestación. Dependiendo del sistema de montaje y del tipo de transformador, las subestaciones se denominan Subestaciones Aéreas, Subestaciones de Superficie o Subestaciones Subterráneas, siendo las más comunes en sistemas de riego las de tipo aérea, en cuyo caso el transformador
+y sus protecciones se montan en uno o dos postes de hormigón armado.
+Ejemplo de Subestación Aérea y Transformador:
+Transformador
+Caseta de bombas
+e) Tablero General Auxiliar de Fuerza y Alumbrado (TGFyA):
+Este corresponde al tablero principal que se instala al interior de la caseta de bombas y que se alimenta en baja tensión, ya sea desde el transformador de la subestación, en el caso de alimentación en
+Alta Tensión o bien desde la línea de distribución interior de Baja Tensión, en el caso de alimentación
+en Baja Tensión. Este tablero contiene principalmente los aparatos de protección y señalización, tales
+como luces piloto, interruptores termomagnéticos, protectores diferenciales, etc. A partir de este
+tablero, se alimentan a los tableros propios de comando y control de bombas y equipos auxiliares de
+la caseta de bombas, tales como enchufes y alumbrado.
+f) Tablero de Comando y Control:
+El tablero de comando y control de bombas es alimentado desde el Tablero General Auxiliar de
+Fuerza y Control. Principalmente contiene los partidores de motores y la lógica de operación de las
+bombas, tales como contactores, relés, temporizadores, PLC, etc. Desde este tablero se comandan, ya
+sea en forma manual o automática las partidas y paradas de las bombas.
+Las operaciones comunes que comanda y controla este tablero son:
+. Partida/Parada de la bomba, en modo manual o automático.
+. Parada automática en caso de bajar el nivel de agua en el pozo de aspiración, por debajo de
+un nivel mínimo preestablecido.
+Las luces pilotos indican lo siguiente:
+> Bomba funcionando (luz verde)
+. Bomba detenida por sobre carga (luz roja)
+. Bomba detenida por falta de agua en el pozo de aspiración (luz amarilla)
+A modo de ejemplo, en la siguiente fotografía, se muestra el tablero general auxiliar de fuerza y alumbrado y los tableros de control de un sistema de riego real.
+Tableros General Auxiliar y de Control Interior Caseta de Bombas:
+e
+| 1%
+l o
+¡abléro LB Lvá | Tablexos de (COMtrolós
+g) Líneas de Alimentación a Motores:
+Entre el tablero de comando y control y la caja de empalme de fuerza y control del motor eléctrico,
+se instalan líneas de alimentación de fuerza y control, en canalizaciones de cañería galvanizada o de
+PVC, ya sea en forma subterránea o a la vista. Estas líneas son las que llevan la alimentación de fuerza
+al motor y las señales de control, tales como sensores de temperatura, velocidad, etc., de los que esté
+provisto el sistema de bombeo.
+Fotografía de líneas de alimentación a motores:
+Línea de alimentación motor
+Caja de conexión motor
+h) Líneas de Alimentación a Dispositivos de Control:
+Desde el tablero de comando y control, también se instalan las líneas de alimentación y control para
+los dispositivos de control y válvulas eléctricas con las que cuente el sistema de bombeo, tales como
+sensores de nivel de agua en el pozo de captación, señales de alimentación hacia válvulas solenoides,
+etc.
+Fotografía de líneas de alimentación a dispositivos de control:
+Alimentación Sistema de Filtros
+i) Instalación de iluminación y enchufes en caseta de bombas:
+Esta obra corresponde a la instalación de iluminación y enchufes al interior de la caseta de bombas,
+la que debe ser adecuadamente iluminada, para permitir la operación y mantenimiento del sistema
+de bombeo.
+Además, es conveniente instalar enchufes de fuerza y alumbrado, con el fin de permitir la conexión
+de máquinas o herramientas para las operaciones de mantenimiento que sean requeridas al interior
+de la caseta de bombas.
+A modo de ejemplo, a continuación se muestra una fotografía de la instalación de alumbrado y enchufes en una caseta de bombas.
+Enchufes caseta de bombas
+j) Puesta a tierra:
+La puesta a tierra de la instalación eléctrica, corresponde a las obras necesarias para dotar de una
+toma de puesta a tierra de servicio y puesta a tierra de protección, necesarias para un correcto funcionamiento de la instalación. La puesta a tierra puede implementarse mediante electrodos verticales
+(barras de fierro recubiertas en cobre) o mediante una malla de tierra reticulada en cobre, enterrada
+bajo el terreno, en el caso de sistemas que cuenten con un transformador propio para su alimentación. De esta puesta a tierra, se derivan conexiones a tierra hacia el neutro del transformador o hacia
+la barra de neutro del tablero general (tierra de servicio) y hacia la carcasa del transformador y hacia
+la barra de tierra de protección del tablero general.
+A modo de ejemplo, a continuación se muestran dos fotografías de construcción de una malla de tierra.
+Vista general de una malla de tierra:
+Ejemplo de soldadura cadweld tipo T:
+> Unión de cables mediante
+soldadura por termofusión
+Las figuras siguientes, representan los componentes principales de la instalación eléctrica de un sistema de riego, ya sea que se alimenta desde redes de Alta o de Baja Tensión.
+Figura N* 1.2.1: Esquema de Alimentación Eléctrica en Alta Tensión
+Figura N* 1.2.2: Esquema de Alimentación Eléctrica en Baja Tensión
+POSTE HORMIGON U MADERA.
+/(GEGUN NORMA EMPRESA ELECTRICA)
+LINEA PUBLICA DE BAuA TENSION
+EXISTENTE)
+LINEA INTERIOR DE
+TABLERO DE CONTROL TENSIÓN
+O9NENd DNI
+POSTE HORMIGON / 1] MEDIDOR DE ENERGIA
+U MADERA (PROYECTADO) 1
+LINEA DE CIERRO PROPIEDAD
+CAMINO PUBLICO corn coren ) DE BAJA TENSION
+O MADERA (PROYECTADO) — (PROYECTADA)
+4. CRITERIOS DE DISEÑOS PARA PROYECTOS ELÉCTRICOS DE OBRAS DE RIEGO
+A continuación se describen los criterios de diseño para los proyectos eléctricos de obras de riego,
+comenzando desde el punto de conexión con la empresa eléctrica suministradora de energía, hasta
+llegar a las instalaciones de energización de los motores de las bombas.
+4.1. EXTENSIÓN DE LA RED PÚBLICA EN ALTA O BAJA TENSIÓN
+Las extensiones de las redes de alimentación de empresas de distribución eléctricas, son realizadas
+por estas mismas empresas, ya sea en forma directa o a través de empresas Contratistas. Estas obras
+son ejecutadas según las normas o estándares propios de cada empresa de distribución.
+Es así como por ejemplo en la región Metropolitana, las redes públicas son ejecutadas por la empresa
+Chilectra, utilizando sus normas, denominadas “Normas de Distribución Aérea”.
+Todas las obras y costos asociados a la extensión de redes de distribución pública, así como la modalidad de pago y/o reembolso, son informados por las compañías eléctricas en los respectivos presupuestos de obras que les entregan a los propietarios, como resultado del trámite denominado
+“solicitud de servicio” y que consiste en la solicitud que debe hacer el propietario de las instalaciones
+ante las compañías eléctricas para lograr el presupuesto de las obras de energización, presupuesto
+que además de incluir los costos por la extensión de las líneas públicas, incluye los costos asociados
+a la construcción del empalme entre estas líneas y la instalación interior.
+Por otra parte, tal como lo establece la norma Nch. Elec. 10/84, previo al trámite de solicitud de
+servicio y previo al inicio de las obras de instalación eléctrica, el proyectista de la instalación deberá
+solicitar a la compañía de distribución la “Información Técnica de Factibilidad de Suministro” para
+el nuevo servicio y como resultado, la empresa de distribución debe entregar el documento denominado “Certificado de Factibilidad de Suministro”. Este certificado indicará la factibilidad de entregar
+energía eléctrica en el punto solicitado por el proyectista y será un respaldo para continuar con el
+desarrollo del proyecto y posterior ejecución de las obras.
+En resumen, considerando lo antes expuesto, los clientes a través de sus proyectistas, deberán realizar los siguientes trámites con las empresas de distribución en la zona de ubicación del proyecto:
+«Solicitud de Factibilidad de Suministro.
+«Solicitud de Presupuesto de Obras por la conexión y empalme eléctrico, con la definición
+del punto de empalme y la potencia requerida. Como resultado la empresa de distribución entregará
+un presupuesto de obras, indicando las obras de extensión de líneas y la instalación del empalme.
+«Solicitud de conexión y energización de la instalación. Este trámite debe realizarlo el proyectista o instalador eléctrico, presentando el certificado de inscripción de la instalación en SEC, TE-1.
+4.2. EMPALME CON LA EMPRESA DISTRIBUIDORA
+Como empalme se denomina al conjunto de elementos y medidores que permite la conexión entre
+una instalación interior y las redes de distribución pública de las compañías o empresas de distribución eléctrica.
+En general, un empalme está formado por los siguientes componentes:
+-Acometida: Corresponde a los conductores y sus accesorios de canalización que van entre
+la red de distribución y el punto de soporte de la caja de empalme, el cual puede ser un poste adosado al muro de la edificación de la propiedad considerada. Esta acometida podrá ser del tipo aérea
+o subterránea, dependiendo de las condiciones de la zona en donde se instale el empalme.
+-Bajada: Son los conductores y sus accesorios de canalización que van entre el punto de anclaje de la acometida y la caja de empalme; sirven para unir a aquella con los equipos de protección
+y medida. Se entiende aplicado este concepto solo a los empalmes con acometida aérea, por cuanto
+en tales casos hay un cambio de tipo de conductores y canalización entre la acometida y la bajada; no
+sucede lo mismo en los empalmes de acometida subterránea en los cuales la canalización entre la red
+pública y la caja de empalme es única y continua.
+-Caja de Empalme: Es una caja o gabinete metálico que contiene él o los equipos de medida, la protección del empalme y eventualmente una regleta especial de conexiones que permite,
+entre otras cosas, intercalar medidores patrones, con el fin de contrastar el equipo de medida y eventualmente calibrarlo.
+La siguiente figura representa los conceptos antes descritos:
+IMENTADOR
+HACIA TGF yA
+Los empalmes se agrupan según los siguientes criterios de clasificación:
+Según Fases Empleadas:
+-Monofásicos: Con voltajes de 220 V, 50 Hz.
+-Trifásicos: Con voltajes de 380 V, 50 Hz.
+Según su forma constructiva:
+-Aéreos : En donde las acometidas entre la red pública y la instalación interior se realiza
+mediante instalación aérea, postes y cables instalados sobre éstos.
+-Subterráneos: En donde las acometidas entre la red pública y la instalación interior se realiza en forma subterránea, con cables en ductos enterrados.
+Según la tensión de conexión:
+-En Alta Tensión: Donde la instalación interior se conecta a las líneas de alta tensión de la
+empresa eléctrica, en voltajes de 12, 13,2 o 23 kV.
+-En Baja Tensión: Donde la instalación interior se conecta a las líneas de baja tensión de la
+empresa eléctrica, en voltajes de 220 V (caso monofásico) o 380 V (caso trifásico).
+Según forma de medición:
+-Con medición directa: En este caso los medidores no requieren transformadores de medida
+(de corriente y/o voltaje)
+-Con medición indirecta: A través de transformadores de medida (de corriente y/o voltaje)
+Según variables medidas (tarifa aplicada):
+-Sólo con medición de energía activa
+-Con medición de energía y demanda contratada
+-Con medición de energía y medición única de demanda
+-Con medición de energía y medición diferenciada para la demanda en horas de punta y la
+demanda fuera de horas de punta
+En los tres últimos casos, se realiza además, la medición de energía reactiva, para efectos de determinar posibles multas por “mal factor de potencia”, según se aclara en el capítulo referente a las tarifas
+eléctricas.
+4.2.1. Criterios para selección de empalmes
+Para determinar las características del empalme a solicitar a las empresas eléctricas; en la etapa de
+proyecto, deben analizarse todos los factores que influyen o determinan al tipo de empalme que
+finalmente se deberá contratar, según se indica a continuación:
+Cantidad de Fases del Empalme:
+En los casos en que existan consumos trifásicos, tales como motores de bombas del tipo trifásico,
+necesariamente se requiere la contratación de un empalme trifásico. Por otro lado, cuando en una
+instalación eléctrica los consumos sean todos del tipo monofásicos, podrá solicitarse un empalme
+monofásico, siempre y cuando la potencia nominal de la instalación esté por debajo de las capacidades máximas de empalmes monofásicos que como norma conectan las distintas empresas de distribución, es decir, siempre y cuando los consumos sean inferiores a 10 kW. En los casos en que las
+potencias sean superiores a 10 kW, la instalación deberá alimentarse mediante un empalme trifásico.
+Empalmes aéreo o subterráneo:
+En zonas agrícolas, donde se ubican los proyectos de riego, las líneas de distribución de las empresas
+eléctricas son de tipo aéreas, por lo que los empalmes serán siempre de este tipo.
+Empalme en Alta o Baja Tensión:
+La elección del nivel de tensión del empalme, dependerá de la potencia instalada de la instalación de riego y
+de la disponibilidad de líneas de alta y/o baja tensión en la zona de ubicación del proyecto de riego.
+En sectores donde exista la alternativa de alimentación en alta o en baja tensión, en el caso de estar
+disponibles ambas alternativas, la elección deberá ser tomada en base a la evaluación de costos de
+inversión entre un empalme de baja tensión versus uno de alta tensión.
+No obstante, lo más común es que en las zonas agrícolas donde se ubican los proyectos de riego, las
+líneas existentes sean de alta tensión, por lo que el empalme a solicitar será en alta tensión.
+Selección de Tipo de Medidor (variables a medir):
+La selección del tipo de medidor dependerá de las variables eléctricas que se desea medir, las que
+están directamente relacionadas con el tipo de tarifa seleccionada. Tal como se describe en el capítulo
+referente a análisis de tarifas, la tarifa a elegir, por ende el tipo de medidor, dependerá de los resultados del estudio tarifario que se debe realizar para cada proyecto de riego particular.
+4.3. TARIFAS ELÉCTRICAS
+La Ley General de Servicios Eléctricos regula las tarifas y los precios que las compañías eléctricas
+pueden aplicar a sus clientes con potencia conectada inferior o igual a 2.000 kilowatts.
+Dado que los proyectos de riego tecnificado son de potencias inferiores a los 2.000 kwatts, sus consumos eléctricos están afectos a la regulación de precios. Por esta razón, al momento de suscribir
+el contrato de suministro de energía con la compañía eléctrica, el propietario deberá especificar la
+opción tarifaria (tarifa) en la que desea se le facture el suministro de energía mensual.
+Las opciones tarifarias se han estructurado de acuerdo con diversas formas para el consumo (sólo
+energía; potencia máxima leída o contratada; y potencia leída o contratada horariamente), todo ello
+bajo dos categorías de clientes: en alta tensión (AT) y en baja tensión (BT).
+De esta forma, dependiendo del voltaje de las redes al que está conectado el cliente, se han definido
+tarifas en Baja Tensión o en Alta Tensión.
+A su vez, las tarifas en Baja Tensión y en Alta Tensión, se subdividen en distintos grupos, según sea
+los cargos que éstas toman en cuenta en la facturación mensual. Las de baja tensión se subdividen
+en: BT1; BT2; BT3; BT4.1; BT4.2 y BT4.3, mientras que las de Alta Tensión en AT2; AT3; AT4.1; AT4.2
+y AT4.3. A continuación se entrega un resumen de los cargos que cada una de estas tarifas considera.
+En la Parte III (Bases Técnicas) del presente Manual, se da una descripción detallada y las fórmulas
+de cálculo de éstos cargas para cada una de las tarifas; además de desarrollar varios ejemplos de
+estudios tarifarios.
+4.3.1. Resumen de los cargos tarifarios
+A continuación se muestra un resumen de los cargos tarifarios que aparecen vinculados a las distintas
+opciones tarifarias:
+TARIFAS REGULADAS DE SUMINISTRO ELÉCTRICO
+CARGOS MENSUALES EN FACTURACIÓN BT1a]BT1b|BT2/AT2| BT3/AT3|BT4.1/AT4.1| BT4.2/AT4.2| BT4.3/AT4.3
+Cargo fijo mensual Xx Xx *x *x Xx Xx Xx
+Cargo único por uso del sistema troncal X X Xx Xx Xx X X
+Cargo por energía base *x Xx Xx Xx Xx Xx X
+Cargo por energía adicional de invierno Xx
+Cargo por potencia base Xx
+Cargo por potencia de invierno Xx
+Cargo por potencia contratada Xx
+Cargo por demanda máxima Xx
+Cargo por demanda máxima contratada en h.p. Xx
+Cargo por demanda máxima contratada Xx Xx
+Cargo por demanda máxima leída en h.p. Xx Xx
+Cargo por demanda máxima suministrada Xx
+NOTA: h.p. indica Horas de Punta.
+Los cargos mensuales indicados se definen y/o calculan de acuerdo a lo siguiente:
+a) Cargo fijo mensual.
+El cargo fijo mensual es independiente del consumo y se aplicará incluso si no hubiere consumo
+durante el mes.
+b) Cargo único por uso del sistema troncal.
+El cargo único, por concepto de uso del sistema troncal de transmisión eléctrica, se determina en
+proporción al consumo de energía del período y se obtiene multiplicando los kWh registrados por
+el precio unitario del cargo. Este cargo se aplica solamente a los suministros correspondientes a los
+sistemas eléctricos SIC y SING; quedando excluidos de ellos, por ejemplo, las zonas de distribución
+de Aysén y Magallanes.
+Cc) Cargo por energía.
+El cargo por energía se obtiene multiplicando los kWh registrados en el período por su precio unitario indicado en el pliego tarifario de la distribuidora respectiva.
+d) Cargo por potencia contratada.
+Los clientes podrán contratar libremente una potencia máxima con la respectiva distribuidora, la que
+regirá por un plazo de 12 meses. Durante dicho período los consumidores no podrán disminuir ni
+aumentar su potencia contratada sin el acuerdo de la distribuidora. Al término de la vigencia anual de
+la potencia contratada los clientes podrán contratar una nueva potencia. Los consumidores podrán
+utilizar la potencia contratada sin restricción en cualquier momento durante su período de vigencia.
+El cargo por potencia contratada se obtendrá multiplicando los kW contratados por su precio unitario. En esta opción se utilizan limitadores de potencia para impedir que la potencia demandada por
+la instalación supere la potencia convenida entre el cliente y la distribuidora.
+e) Cargo por demanda máxima.
+Se entiende por demanda máxima de potencia leída del mes al más alto valor de las demandas de
+potencia integradas en períodos sucesivos de 15 minutos. La potencia máxima es leída durante las 24
+horas, todo el año. La facturación mensual del cargo por demanda máxima del mes corresponderá
+al mayor valor que resulte de comparar la demanda máxima leída del mes, con el promedio de las
+dos más altas demandas máximas registradas en los meses de invierno inmediatamente anteriores; O
+el 40 % del mayor de los cargos por demanda máxima facturados en los últimos 12 meses. El cargo
+mensual por demanda máxima se obtiene multiplicando dicho mayor valor por el precio unitario
+indicado en el pliego tarifario respectivo.
+f) Cargo mensual por demanda máxima contratada en horas de punta.
+Este cargo se facturará incluso si el consumo de energía es nulo y se obtendrá multiplicando los kW
+de potencia por el precio unitario correspondiente. La demanda máxima de potencia que se contrate
+deberá ceñirse a las capacidades de los limitadores existentes en el mercado.
+8) Cargo mensual por demanda máxima contratada.
+Este cargo también se facturará incluso si el consumo de energía es nulo y se obtendrá multiplicando
+los kW de potencia por el precio unitario correspondiente. La demanda máxima de potencia que se
+contrate deberá ceñirse a las capacidades de los limitadores existentes en el mercado.
+h) Cargo mensual por demanda máxima leída de potencia en horas de punta.
+Los cargos mensuales por demanda máxima leída de potencia en horas de punta se facturarán de la
+siguiente manera:
+* Durante los meses que contengan horas de punta, se aplicará a la demanda máxima en
+horas de punta efectivamente leída en cada mes el precio unitario correspondiente.
+* Durante los meses que no contengan horas de punta se aplicará al promedio de las dos
+mayores demandas máximas en horas de punta registradas durante los meses del período de punta
+inmediatamente anteriores, al precio unitario correspondiente.
+i) Cargo mensual por demanda máxima de potencia suministrada.
+El cargo mensual por demanda máxima de potencia suministrada se facturará aplicando al promedio
+de las dos más altas demandas máximas registradas en los últimos 12 meses, incluido el mes que se
+facture, al precio unitario correspondiente.
+j) Cargos por energía adicional de invierno, potencia base y potencia de invierno.
+Estos cargos prácticamente no se aplican a sistemas de riego. Su descripción se encuentra en 8.3.1,
+caso tarifas BTla y BTIb.
+4.3.2. Conclusiones y recomendaciones respecto a las tarifas eléctricas
+De este análisis de tarifas y de los ejemplos desarrollados en la parte III Bases Técnicas, puede concluirse y/o recomendarse lo siguiente:
+* Las instalaciones eléctricas de proyectos de riego corresponden a instalaciones de potencia
+menores a 2.000 kW, e incluso en la gran mayoría de los casos instalaciones inferiores a los 500 kW,
+esta última que es el límite al cual los clientes pueden negociar libremente su tarifa con la empresa
+distribuidora.
+*En razón a lo anterior y según la legislación vigente, la mayoría de las instalaciones para
+riego quedan enmarcadas en la categoría definida como “clientes regulados”; por lo cual, y de requerirlo, son clientes que deben contratar el suministro de energía eléctrica con alguna de las empresas
+distribuidoras existentes en su zona, debiendo optar por alguna de las tarifas reguladas, entre la BT1
+a la BT4.3, para instalaciones alimentadas en Baja Tensión o desde la AT2 a AT4.3, para instalaciones
+alimentadas en Alta Tensión.
+* Existen algunas empresas de distribución de energía eléctrica, que cuentan con tarifas especiales para instalaciones de riego, la que puede ser conveniente dependiendo de las condiciones
+del riego. En todo caso su conveniencia con respecto a las tarifas reguladas, deberá ser analizada
+dependiendo del proyecto particular de riego, por ejemplo tomando en cuenta las estaciones del año
+en que se riega y el horario de uso diario.
+*De acuerdo a los análisis realizados y a los resultados de los ejemplos de aplicación, se
+observa que los montos de facturación mensual para una instalación eléctrica de riego, depende de
+una serie de factores y características particulares de ésta, tanto externas como internas, como son:
+-Nivel de voltaje de alimentación de la instalación, baja tensión o alta tensión (BT o AT).
+-De la opción tarifaria que se contrate con la empresa eléctrica distribuidora.
+-De los precios de cada empresa eléctrica distribuidora. Dado que para distintas empresas
+distribuidoras los precios de los suministros son distintos, inclusive para una misma opción tarifaria
+y en una misma zona geográfica.
+«Sistema troncal interconectado al cual pertenece la empresa distribuidora, sea este el Sistema Interconectado Central (SIC) o el Sistema Interconectado del Norte Grande (SING).
+-Características de los motores de las bombas de impulsión, tales como potencia nominal
+(HP) y tipo de conexión, monofásica o trifásica.
+-Cantidad de motores de la instalación.
+“Factor de Potencia. Mientras peor sea el Factor de Potencia, más alta será la factura mensual
+para el cliente.
+-Correcta elección de los limitadores de potencia, los cuales en definitiva determinan el
+cargo por potencia contratada.
+“Utilización horaria de las bombas, esto es, la cantidad de horas y el período horario del día
+en que se riega. Dependiendo del horario, la instalación se clasificará como parcialmente presente en
+punta o bien presente en punta.
+* Dado que las características anteriores son distintas para cada proyecto de riego, se concluye que para poder determinar la tarifa eléctrica más conveniente para un proyecto de riego, se
+debe realizar un estudio particular, similar a los ejemplos desarrollados. Se recomienda que estos estudios sean realizados por profesionales capacitados para efectuarlos, por cuanto una mala decisión
+en este aspecto crucial puede implicar, como ya vimos, un costo en energía eléctrica varias veces
+mayor al realmente necesario.
+*Se recomienda que en los estudios tarifarios, siempre se tomen en cuenta las tarifas que
+consideran el horario de uso de los equipos eléctricos; esto es, las tarifas BT4.1, BT4.2 o BT4.3 para
+consumos alimentados en Baja Tensión o AT4.1, AT4.2 y AT4.3, para consumos proyectados con alimentación en Alta Tensión, y sobre todo las tarifas especiales que pudieran definir las empresas de
+distribución para proyectos de riego en las zonas del proyecto particular que se analiza. Esto debido
+a que en los ejemplos de aplicación desarrollados, se observa que pueden lograrse ahorros consid-
+erables en comparación con las otras opciones tarifarias.
+* Adicionalmente y para determinar la tarifa eléctrica a contratar en una instalación, y como
+es obvio, no resulta razonable buscar la asesoría de la empresa eléctrica concesionaria, sus afiliadas o
+coligadas.
+4.4. SISTEMAS DE PARTIDA DE MOTORES DE BOMBAS
+La partida de motores se refiere a los mecanismos necesarios para llevar el motor desde el estado
+detenido a la velocidad de régimen permanente, lo que se logra conectando la alimentación eléctrica
+a sus terminales eléctricos, ya sea mediante un dispositivo que simplemente conecta directamente la
+tensión de la red eléctrica al motor (partida directa) o a través de dispositivos que reducen la tensión
+para disminuir la corriente en la partida y las perturbaciones a la red cuando la partida directa no es
+permitida o cuando la partida directa afecta demasiado a otros consumos conectados a la misma red
+de alimentación del motor.
+La norma Nch. Elec. 4/2003, indica que los motores eléctricos podrán tener sistemas de partida directa o con tensión reducida, entendiendo por partida directa, a aquella en que a los bobinados del
+motor al instante de partir se le aplica la tensión directa de la red y por tensión reducida a aquella en
+que mediante algún dispositivo adicional se aplica a los bobinados una tensión inferior a la de la red
+o se altera transitoriamente su conexión normal de funcionamiento.
+La normativa establece que las empresas eléctricas de distribución fijen en sus respectivas zonas la
+potencia máxima de los motores alimentados desde empalmes en baja tensión, que podrán tener
+partida directa, de modo de lograr que la corriente de partida no produzca perturbaciones en el funcionamiento de instalaciones vecinas. Por otra parte, fija en 3 kW la potencia máxima permitida para
+partida directa de motores en instalaciones con empalmes en B. T.
+Además de lo anterior, la norma indica que para instalaciones conectadas a empalmes en alta tensión,
+el instalador a cargo del proyecto deberá determinar la máxima potencia del motor que pueda partir
+en forma directa.
+Luego, con el fin de poder determinar desde el punto de vista técnico - económico el sistema de
+partida de motores de bombas más conveniente, a continuación se describe los sistemas de partida
+existentes en el mercado, destacando las ventajas y desventajas de unos con respecto a otros y haciendo las recomendaciones referentes a que sistema se pueden adoptar.
+En la parte II del presente Manual, correspondiente a las Bases Técnicas, se entregan mayores detalles de los aspectos técnicos de estos sistemas de partida.
+Actualmente los sistemas de partida o arranque de motores, existentes en el mercado, son:
+-Partida directa.
+-Partidor estrella triángulo.
+-Arrancadores a Voltaje Reducido (autotransformador).
+-Partidor suave.
+-Variador de frecuencia.
+Partida Directa:
+Este sistema consiste en aplicar en forma directa la tensión nominal de la red de alimentación al motor, mediante el uso de contactores. En nuestro país, normalmente se utiliza en aquellos motores de
+una potencia nominal menor a 3 kW (5Hp aproximadamente).
+Este método presenta los siguientes inconvenientes:
+* Corriente al momento del arranque muy elevada, entre 3 y 6 veces la corriente nominal del
+motor.
+*El sistema de protección debe ser sobredimensionado, para poder soportar las altas corrientes durante las partidas del motor.
+Ejemplo de Partidores Directos:
+Partidor Directo.
+Contactor
+Partidor Estrella Triángulo:
+Este método de partida consiste en aplicar una tensión menor al motor al momento de la partida,
+mediante una conexión (en estrella) que reduce el voltaje aplicado de 380 a 220V; luego de alcanzar
+una velocidad determinada en el motor la conexión cambia de estrella a triangulo, donde el bobinado queda sometido a su tensión nominal.
+Físicamente es implementado mediante tres contactores, uno denominado contactor de fase, otro
+contactor triángulo y otro contactor estrella.
+Este método presenta los siguientes inconvenientes:
+* Disminuye el par de arranque al disminuir la tensión de alimentación en un factor de 1/3.
+*El motor se deja de alimentar durante el cambio de la conexión de estrella a triángulo.
+* Aumenta el tiempo de arranque.
+Ejemplo de Partidor Estrella Triángulo:
+Contactor Contactor
+Triángulo Estrella
+Arrancador a Voltaje Reducido (autotransformador):
+Este sistema de arranque, utiliza un autotransformador destinado a limitar la corriente de partida de
+los motores mediante la reducción de la tensión durante el arranque, generalmente se construyen
+para 2 0 3 pasos, en los cuales la tensión aplicada al motor varia entre 50, 65 y 80% de la tensión
+nominal.
+Este método de arranque presenta los siguientes inconvenientes:
+* Disminuye el par de arranque al disminuir la tensión de alimentación.
+*El motor se deja de alimentar durante el cambio de una tensión a otra.
+* Aumenta el tiempo de arranque.
+Ejemplo de Partidor a voltaje reducido:
+Contactores
+P Autotransformador
+Partidor Suave:
+El sistema conocido como partidor suave, consiste básicamente en un conjunto de pares de dispositivos semiconductores (tiristores) conectados a las líneas de alimentación del motor, estos tiristores
+regulan la tensión aplicada al motor durante la partida, mediante un circuito electrónico de control.
+Con esto se consigue mantener la corriente de partida cercana al valor nominal y con suaves variaciones.
+Las ventajas de este sistema, en comparación a los antes descritos, se pueden resumir en lo siguiente:
+*No tienen elementos móviles, como contactores, lo cual aumenta su vida útil.
+* Permite arranques suaves sin transiciones o saltos, limitando la corriente en la partida, y
+además permite detenciones suaves.
+*Posibilidad de ajustar en tiempo la rampa de aceleración y desaceleración del motor.
+* Ahorro de energía.
+* Mejor rendimiento del motor.
+*En la operación con bombas los partidores suaves eliminan los golpes de presión en tuberías y válvulas, cuando se produce la partida y la detención de la bomba (elimina el fenómeno
+denominado “golpe de ariete”).
+La principal desventaja de este tipo de partidores, es el mayor costo de la inversión inicial con respecto a los métodos antes descritos.
+Ejemplos de Partidores suaves:
+Entrada de cables Y»
+Display de control
+— nn
+Salida de cables
+Variador de Frecuencia:
+Estos dispositivos a diferencia de los partidores suaves u otro sistema de partida a tensión reducida,
+entregan voltaje y frecuencia variable conforme a la necesidad del motor y la carga a él conectada.
+La principal ventaja de este sistema es que se consigue que el motor tenga una aceleración constante
+y que la corriente de partida se mantiene cercana al valor nominal y con suaves variaciones.
+Las ventajas de este sistema se describen a continuación:
+*No tienen elementos móviles, como contactores, lo cual aumenta su vida útil.
+*Permite arranques suaves sin transiciones o saltos, limitando la corriente en la partida, y
+además permite detenciones suaves.
+*Posibilidad de ajustar en tiempo la rampa de aceleración y desaceleración del motor.
+* Ahorro de energía.
+* Mejor rendimiento del motor.
+*En la operación con bombas se eliminan los golpes de presión en tuberías y válvulas, cuando se produce la partida y la detención de la bomba.
+La principal desventaja de este sistema de partida es su mayor costo inicial, incluso mayor que el de
+un partidor suave.
+En la tabla 1.4.1, se muestra un resumen comparativo de las características técnicas de los distintos
+sistemas de partida de motores, tomando como referencia la partida directa.
+Ejemplos de Variadores de Frecuencia:
+*€<=— Entrada de cables
+Display de control
+<— Salida de cables
+Tabla 1.4.1 — Comparación Técnica de Sistemas de Partida de Motores
+INTENSIDAD
+DE
+ARRANQUE % DE PAR CORTES DE
+TIPOS DE (veces la RESP. AL Are OSAL CORRIENTE
+ARRANQUE | corriente ARRANQUE ARRANQUE MOTOR EN EL
+nominal del DIRECTO ARRANQUE
+motor In)
+Directo 3a6In 100% 1 3 No
+Estrella- :
+Triangulo 3,6 In 33% 2 6 Si
+Auto- 15-216 ; Ñ ]
+transformador 3,2 In 30- 42 6 64% 362 3 si
+Part. Suave alo 64% Progresivo 3 No
+Variador de variable s
+Frecuencia aprox. 3 In 64% Progresivo 3 No
+De la tabla 1.4.1 se desprende que los sistemas de partida en donde se produce el mayor consumo
+de corriente, corresponden al sistema de partida directa, con un consumo en la partida de 6 veces la
+corriente nominal del motor y partida estrella triángulo, con un consumo en la partida de 3,6 veces la
+corriente nominal del motor. También se observa que el resto de los sistemas presentan los menores
+consumos de corriente en la partida.
+En la tabla 1.4.2, se presenta una comparación del costo inicial de cada uno de los sistemas de partida,
+para distintos niveles de potencia (HP), expresado en porcentaje con respecto a un valor definido
+como precio base (P. Base). El término no aplica (N. A.), es utilizado, en los casos en que la alternativa
+es económicamente inviable en comparación al más económico, o bien, porque la norma establece la
+utilización de un sistema de tensión reducida para potencias sobre 3 kW (5HP aprox.).
+Cabe señalar que la comparación se realizó en base a precios referenciales, y que se refieren específicamente al costo del equipo principal, sin considerar costos de protecciones, conductores, gabinete
+u otro equipo o material.
+Tabla 1.4.2 — Comparación Económica de Sistemas de Partida de Motores
+COMPARACION ECONOMICA
+TIPOS DE ARRANQUE DE MOTORES (%)
+dr PORECTO. (Precio Base) AUTOTRANSF. AVE FRECUENCIA
+5 P. Base 200% N. A. N. A. N.A.
+10 N. A. P. Base N. A. N. A. N. A.
+15 NA. P. Base NA. N. A. N.A.
+20 N. A. P. Base 463,6% 80,9% 464,5%
+60 N. A. P. Base 304,0% 58,5% 498,6%
+70 N. A. P. Base 240,0% 37,7% 388,3%
+90 N.A. P. Base 189,5% 30,6% 255,6%
+100 N. A. P. Base 182,5% 18,0% 250,6%
+150 NA. P. Base 159,8% 0,3% 235,8%
+Para motores de hasta 5Hp, el precio base tomado para el análisis, es el valor del sistema
+de partida directa.
+La tabla muestra que implementar un sistema de arranque en estrella-triangulo es 200% más caro que
+implementar una partida directa, el implementar algún otro sistema para estas potencias es económicamente inviable, dado que su costo supera el 200% del valor de una partida directa.
+Para motores sobre los 5HP, la partida directa se descarta por norma, por lo tanto, el precio base para
+el análisis es el costo de una partida estrella-triangulo. Como se observa en la tabla, los sistemas que
+utilizan un autotransformador y el sistema con variador de frecuencia, económicamente son mucho
+más caros que una partida estrella-triangulo, a pesar de ser buenas alternativas técnicas.
+Á
+Por otra parte se observa que a medida que la potencia en los motores aumenta, la diferencia en
+vvcosto entre partida estrella-triángulo y otros sistemas de partida disminuye, haciendo más atractiva
+la utilización de un partidor suave en lugar de otros, especialmente para el caso de potencias cercanas a los 100HP, ya que la diferencia es mínima.
+A continuación se presenta un resumen, de las ventajas y desventajas de los diferentes sistemas de
+partida de motores analizados en este apartado.
+Tabla 1.4.3 — Resumen Comparativo de Sistemas de Partida de Motores
+Tipo de
+Partidor
+Ventajas
+Desventajas
+Partida
+Directa
+- Simple de implementar
+- Baja inversión inicial
+- Álto consumo de energía en las
+partidas
+- Mantención periódica.
+Estrella
+Triángulo
+- Simple de implementar
+- Baja inversión inicial
+- Álto consumo de energía en las
+partidas, pero menor que en la
+partida directa.
+- Mantención periódica.
+- Corfte de energía durante el
+cambio de estrella a inangulo.
+Autotransformador
+- Menor consumo de energía en
+las partidas.
+-Se reduce el
+mantenciones.
+número de
+- Mayor inversión inicial.
+- Mantención periódica.
+- Corte de energía durante el
+cambio de pasos.
+Partidor
+Suave
+- Menor consumo de energía en
+las partidas.
+-5e reduce el
+mantenciones.
+-Aumento del rendimiento del
+motor.
+- Aumenta vida útil del motor.
+número de
+- Mayor inversión inicial, pero solo
+en potencias bajo los 100HP
+aproximadamente.
+Variador de
+Frecuencia
+- Menor consumo de energía en
+las partidas.
+- Permite regulación de
+velocidad de giro de las
+bombas.
+-Se reduce el número de
+mantenciones.
+-Aumento del rendimiento del
+motor.
+- Aumenta vida útil del motor.
+- Mayor inversión inicial.
+Como conclusión a este análisis para los distintos tipos de partida de motores, es recomendable
+que para potencias bajo los 70 HP se utilicen partidas estrella-triangulo y para potencias superiores
+partidores suaves. No obstante lo anterior, la recomendación sería utilizar partidores suaves en todos
+los casos de motores sobre 20 HP, dada las ventajas técnicas que esto significa, tales como menores
+costos de mantención, mayor rendimiento y una mayor vida útil de las bombas.
+4.5. SISTEMAS DE PROTECCIÓN DE MOTORES DE BOMBAS
+La protección de motores, se refiere al conjunto de elementos que protegen al motor contra fenómenos que pueden darse en la red de alimentación, tales como bajos o sobrevoltajes y en el mismo
+motor tales como sobrecalentamientos debido a sobrecargas o cortocircuitos.
+La norma Nch. Elec. 4/2003, indica que todo motor cuya potencia sea superior a 1 HP debe protegerse contra sobrecargas y contra cortocircuito, indicando que la protección contra sobrecarga deberá ser igual o inferior a la corriente nominal del motor y la de cortocircuito dimensionada de modo
+tal que sea capaz de soportar la corriente de partida del motor, sin operar.
+Para implementar estas protecciones, el mercado ofrece una serie de alternativas, según se describe
+a continuación:
+Fusibles:
+Los fusibles son dispositivos de protección que actúan por corte de filamentos calibrados para determinadas temperaturas, temperaturas relacionadas con la corriente consumida por el motor.
+En general los fusibles protegen contra los cortocircuitos más bien que contra las sobrecargas, aunque
+en el último tiempo se han mejorado las características de los fusibles utilizados en motores de forma
+que, con valores nominales inferiores, permitan protecciones contra sobrecargas y de cortocircuitos.
+Dado lo anterior, es que en complemento con los fusibles, se instala un dispositivo que protege contra sobrecargas, conocido como relé térmico de sobrecarga.
+Fotografía de Fusible en Portafusibles:
+*€—-— Potafusible
+Relé Térmico de Sobrecarga
+Generalmente la protección más utilizada en las aplicaciones de motores trifásicos es el relé térmico
+de sobrecarga. A través de él fluyen las corrientes que consume el motor, calentándose y enfriándose
+de igual manera que este. Para ello, hacen uso de resistencias por las que fluyen las corrientes del
+motor. Si el calor acumulado en las resistencias es mayor o igual al máximo permitido, un contacto
+asociado a estas, se dilatará por efecto del calor y desenergizará al motor. En ese momento, el relé
+térmico comenzará a enfriarse y cuando el calor remanente llegue a un nivel seguro, energizará nuevamente al motor. Por lo general los relés térmicos de sobrecarga poseen un selector, que permite
+programar su rearme de manera manual o automática.
+Ejemplo de Relé Térmico:
+Relés Integrales de Protección de Motores Eléctricos:
+Estos avanzados dispositivos integran la protección contra sobrecarga y fallas de voltaje en un solo
+elemento. Están construidos sobre la base de microcontroladores y supervisan constantemente los
+valores de las corrientes del motor y de los voltajes de red. Al ocurrir una sobrecarga desenergizan al
+motor y lo reconectan una vez que se ha enfriado. Su alta capacidad de procesamiento, les permite
+distinguir si un contacto del contactor o alguna parte del conexionado que energiza al motor, presenta alguna alteración que deje al motor operando con dos fases y de ser así lo desconecta inmediatamente, evitando el sobrecalentamiento innecesario del mismo. Ante fallas de voltaje, desconectan al
+motor y no permiten su arranque hasta que las condiciones en la red sean las adecuadas.
+Ejemplo de Relé de Protección Integral de Motores:
+Relés de Protección Total de Motores Eléctricos:
+Al igual que los relés integrales de protección, están construidos sobre la base de microcontroladores
+y supervisan constantemente los valores de las corrientes del motor y de los voltajes de red. Realizan
+de igual manera las mismas protecciones y otras funciones especiales de protección, tales como detección de subcarga, arranque con alta carga y detección rápida de rotor bloqueado. Adicionalmente
+permiten, a través de una sonda de medición, obtener la temperatura real interna del motor, con lo
+cual corrigen las desviaciones que puedan existir, debido a la temperatura ambiental, en el cálculo del
+calor en función de las corrientes de trabajo del motor y del desbalance de voltaje. La gran capacidad
+de procesamiento de estos dispositivos, permite obtener información de operación, tal como el consumo de energía (kWh), potencia activa (kW), potencia reactiva (kVA), factor de potencia (FP), horas
+de operación del motor, etc. La mayoría de los productos de este tipo que se ofrecen en el mercado,
+permiten el ajuste de todos los parámetros de protección y tiempos de actuación, lo que los hace los
+dispositivos de protección más completos y confiables que existen en el mercado.
+Ejemplo de Relé de ProtecciónTotal de Motores:
+Guardamotores:
+Este dispositivo protege al motor contra los cortocircuitos y las sobrecargas. La ventaja es que cuando
+se utiliza este dispositivo, no se requiere de un relé térmico de protección, aunque para su uso es
+necesario conocer la curva de partida del motor, información que no siempre está disponible.
+Dado lo anterior, usualmente se prefiere utilizar el esquema de interruptor automático con relé térmico para protección de motores.
+Ejemplo de Guardamotor:
+pa
+GUN Tamel
+' o. $
+Interruptor Automático para Protección de Motores:
+Protege al motor y los conductores en la partida contra fuertes sobre intensidades, mayor a 10 veces
+la corriente nominal; además protege contra los cortocircuitos, para intensidades de corriente sobre
+50 veces la corriente nominal. Este interruptor debe ser complementado con un relé térmico, para
+procurar la protección de sobrecarga que requieren los motores.
+Actualmente debido a su simplicidad de instalación y ajuste y bajo costo en comparación con otros
+sistemas de protección, el sistema de protección más común es el conjunto interruptor automático
++ contactor + relé térmico; en este esquema el relé térmico actúa sobre el contactor (partidor)
+ordenando la detención del motor en caso de presentarse alguna sobretemperatura (sobrecarga);
+luego, es recomendable que los motores de bombas de sistemas de riego, cuenten con este sistema
+de protección.
+La siguiente fotografía muestra el esquema de protección implementado mediante protección magnética, contactor y relé térmico.
+Ejemplo de Protección Mediante Interruptor Automático y relé térmico:
+Contactor
+Relé térmico
+Interruptor Automático
+Las capacidades de los elementos de este tipo de protección de motores, interruptor automático,
+contactor y relé térmico, dependen de las características del motor, tales como potencia nominal (en
+kW o HP), voltaje nominal y corriente nominal. Como una guía de selección rápida, los fabricantes
+de protecciones editan tablas en donde se tabulan los modelos y características de los elementos de
+la protección de los motores, dependiendo de las características de éstos. A modo de ejemplo, en la
+tabla 1.4.4, se presenta una tabla de selección de protecciones para motores hasta 250kW, publicada
+por el fabricante Merlin Gerin.
+Tabla 1.4.4 — Tabla de Selección de Protecciones de Motores. Tipo Interruptor+Contactor+Relé
+Térmico.
+(extracto catalogo Merlin Gerin)
+Motores Interruptor automático Contactor | Relé térmico
+P(KW) 1(A)380V 1(A)415V lemáx(A) | Modelo Calibre(A) Irm(A)| Modelo |Modelo Irth (A)
+0,37 12 1,1 1,6 NS100-MA 2,5 225 |LC1-DO9 [LR2-D1306 1/16
+0,55 16 1,5 25 NS100-MA 2,5 32,5 |Lc1-DO9 [LR2-D1307 1,6/2,5
+0,75 2 1,8 25 NS100-MA 2,5 32.5 |LC1-DO9 |LR2-D1307 16/25
+1,1 28 26 4 NS100-MA 6,3 57 |Lc1-D40 [LR2-D1308 2,5/4
+1,5 3,7 3,4 4 NS100-MA 6,3 57 |[LC1-D40 [LR2-D1308 2,5/4
+2,2 5,3 4.8 6 NS100-MA 6,3 82 |Lc1-D40 |LR2-D1310 4/6
+3 7 6.5 8 NS100-MA 12,5 113 [Lc1-D40 |LR2-D13 12 5,5/8
+4 9 8,2 10 NS100-MA 12,5 138 |LC1-D40 |LR2-D13 14 7/10
+5,5 12 11 12,5 NS100-MA 12,5 163 [|LC1-D40 |LR2-D1316 9/13
+7.5 16 14 18 NS100MA 25 250 |Lc1-D40 |LR2-D1321 12/18
+10 21 19 25 NS100-MA 25 325 |LC1-D40 |LR2-D3322 17/25
+11 23 21 25 NS100-MA 25 325 |LC1-D40 |LR2-D3322 17/25
+15 30 28 32 NS100-MA 50 450 [|Lc1-D80 [LR2-D3353 23/32
+50 650 LR9-D53 57 30/50
+185 37 34 40 NS100-MA 50 550 |LC1-D80 [|LR2-D3355 30/40
+50 650 LR9-D53 57 30/50
+22 43 40 50 NS100-MA 50 650 |Lci-D80 |LR2-D3357 37/50
+LR9-D53 57 30/50
+30 59 55 63 NS100-MA 100 900 |LC1-D80 |LR2-D3359 48/65
+80 1100 LR9-D53 63 48/80
+37 72 66 80 NS100-MA 100 1100 |LC1-D80 [|LR2-D3363 63/80
+LR9-D53 63 48/80
+45 85 80 100 NS100-MA 100 1300 [|LC1-D115 [LR9-D53 67 60/100
+LC1-F115 |LR9-F53 67
+55 105 100 115 NS160-MA 150 1500 [|LC1-D115 [LR9-D53 69 90/150
+LC1-F115 |LR9-F53 69
+75 140 135 150 NS160-MA 150 1950 |LC1-D150 [LR9-D53 69 90/150
+LC1-F150 |LR9-F53 69
+90 170 160 185 NS250-MA 220 2420 |LG1-F185 |LR9-F53 71 132/220
+110 210 200 220 NS250-MA 220 2860 |LC1-F225 |LR9-F5371 132/220
+220 NS400-MA 320 2880 |LC1-F265
+132 250 230 265 NS400-MA 320 3500 |LC1-F265 |LR9-F7375 200/330
+160 300 270 320 NS400-MA 320 4160 |LC1-F330 |LR9-F7375 200/330
+200 380 361 400 NS630-MA 500 5700 |LC1-F400 [LR9-F7379 300/500
+220 420 380 500 NS630-MA 500 6500 |LC1-F500 |LR9-F7379 300/500
+250 460 430 500 NS630-MA 500 6500 |LC1-F500 [LR9-F7379 300/500
+Con esta tabla se pueden determinar las características de los elementos de protección de un motor
+eléctrico, según la potencia de éste. Para ello, hay que seleccionar la potencia del motor en la columna “P(KW y, luego en la misma fila, pero en la columna “interruptor automático”, se obtiene la capacidad de corriente del interruptor automático que lo protegerá contra cortocircuitos, ver columna
+“calibre (A)”. Luego, para la misma fila, se debe seleccionar el modelo del contactor, en la columna
+“contactor” y finalmente en la columna “relé térmico”, se determina la característica (capacidad) del
+relé térmico que lo protegerá contra sobrecargas; ver columna “Irth(A)”, que indica el valor mínimo y
+máximo del relé térmico apropiado para la protección del motor. Para el caso del contactor, la última
+sigla del modelo, indica la capacidad de corriente de éste, por ejemplo, el modelo del contactor LC1DO9, indica que es de 9 A (categoría AC 3).
+4.6. INSTALACIÓN INTERIOR
+4.6.1. Generalidades
+La norma nacional NCh. Elec. 4/2003, fija los requerimientos mínimos que deben ser aplicados a toda
+instalación eléctrica conectada a una red de alimentación en baja tensión, es decir en voltaje de 220
+Vo 380 V.
+La normativa nacional, indica que toda instalación de consumo deberá ser proyectada y ejecutada
+dando estricto cumplimiento a las disposiciones descritas en la norma NCh. Elec. 4/2003, además
+agrega que toda instalación de consumo deberá ejecutarse de acuerdo a un proyecto técnicamente
+concebido, el cual deberá asegurar que la instalación no presenta riesgos para operadores o usuarios,
+sea eficiente, proporcione un buen servicio, permita un fácil y adecuado mantenimiento y tenga la
+flexibilidad necesaria como para permitir modificaciones o ampliaciones con facilidad.
+Por otra parte la normativa nacional indica que toda instalación debe ser proyectada y ejecutada bajo
+la supervisión directa de un Instalador Electricista autorizado por la superintendencia de electricidad
+y combustible (SEC).
+Dado que las instalaciones eléctricas en salas de bombas de sistemas de riego, normalmente son
+instalaciones de tipo industrial, se analizaran los métodos de montaje aplicados para este tipo de
+instalaciones.
+Cabe señalar en este punto, que lo señalado en este capítulo, si bien es cierto fue tomado de la norma
+nacional NCh. Elec. 4/2003 no la reemplaza, por lo cual el proyectista o especialista eléctrico deberá
+realizar el proyecto y posterior montaje, conforme a lo indicado en la normativa nacional.
+4.6.2. Alimentadores
+Según la norma nacional los alimentadores se clasifican en:
+Alimentadores: son aquellos que van entre el equipo de medida y el primer tablero de la instalación,
+o los controlados desde el tablero general y que alimentan tableros generales auxiliares o tableros
+de distribución.
+Subalimentadores: son aquellos que se derivan desde un alimentador directamente o a través de un
+tablero de paso, o bien, los controlados desde un tablero general auxiliar.
+La norma nacional en su punto 7 da a conocer las características técnicas y constructivas que deben
+cumplir alimentadores y subalimentadores, a continuación se indica un resumen de estas especificaciones:
+*La sección de los conductores de los alimentadores o subalimentadores deberá ser tal que
+la caída de tensión provocada por la corriente máxima que circula por ellos, no exceda del 3% de la
+tensión nominal de la alimentación, siempre que la caída de tensión total en el punto más desfavorable de la instalación no exceda del 5% de dicha tensión.
+*La canalización de estos alimentadores será preferentemente a través de ductos cerrados
+individuales, pero en caso de usar escalerillas portaconductores se deberá cumplir las siguientes
+condiciones:
+-Sólo podrán utilizarse cables multiconductores y estos deberán tener chaquetas y aislaciones del tipo de emisión no tóxica.
+-Los cables serán en un solo tramo; no se permitirán uniones en estos alimentadores.
+-Se tenderán estos cables ordenadamente manteniendo su posición relativa dentro de las
+escalerillas a lo largo de todo su recorrido. Para mantener este ordenamiento los cables serán peinados y amarrados a los travesaños de la escalerilla en tramos no superiores a 2,0 m.
+-Sólo se podrán disponer los alimentadores en una capa y existirá una separación de a lo
+menos 1 cm entre cable y cable.
+-Los alimentadores se marcarán piso a piso mediante identificadores tipo collarín plástico de
+modo de permitir su fácil identificación para facilitar trabajos de mantenimiento o reemplazo.
+*Los alimentadores se deberán proteger tanto a la sobrecarga como al cortocircuito, se protegerán a la sobrecarga de acuerdo a la potencia utilizada, estando limitada la protección máxima por
+la capacidad de transporte de corriente de los conductores.
+4.6.3. Tableros Eléctricos
+Los tableros eléctricos, son equipos de una instalación que concentran dispositivos de protección y
+de maniobra o comando, desde los cuales se distribuye la energía eléctrica, se protege y opera toda
+la instalación o parte de ella.
+Según la normativa nacional, la cantidad de tableros que sea necesario para el comando y protección
+de una instalación se determinará buscando salvaguardar la seguridad y tratando de obtener la mejor
+funcionalidad y flexibilidad en la operación de dicha instalación, tomando en cuenta la distribución
+y finalidad de cada uno de los recintos en que estén subdivididos el o los edificios componentes de
+la propiedad.
+La norma nacional en su punto 6.2 da a conocer las características constructivas que deben cumplir
+los tableros eléctricos, a continuación se indica un resumen de estas especificaciones:
+*Los materiales empleados en la construcción de tableros deberán ser resistentes al fuego,
+autoextinguentes, no higroscópicos, resistentes a la corrosión o estar adecuadamente protegido contra ella.
+«Todos los tableros deberán contar con una cubierta cubre equipos y con una puerta exterior.
+*El conjunto de elementos que constituyen la parte eléctrica de un tablero deberá ser montado sobre un bastidor o placa de montaje mecánicamente independiente de la caja, gabinete o
+armario los que se fijarán a éstos mediante pernos, de modo de ser fácilmente removidos en caso de
+ser necesario.
+*El tamaño del gabinete o armario se seleccionará considerando: el cableado de interconexión entre sus dispositivos que deberá hacerse a través de bandejas no conductoras; un espacio suficiente entre las paredes de los gabinetes o armarios y las protecciones o dispositivos de comando y/o
+maniobra de modo tal de permitir un fácil mantenimiento del tablero; también se deberá considerar
+un volumen libre de 25% de espacio para proveer ampliaciones de capacidad del tablero.
+*Los tableros deberán construirse con un índice de protección (grado IP) adecuado al me-
+dio ambiente y condiciones de instalación. En general no se aceptará la construcción de tableros de
+tipo abierto. De acuerdo a esta disposición no será aceptable la construcción de tableros grados IPOO
+y como referencia se sugiere considerar un grado IP 41 como mínimo para tableros en interior e IP44
+como mínimo para tableros instalados en exterior.
+*No se aceptará el cableado de un tablero con conexiones hechas de dispositivo a dispositivo.
+* Tanto las barras como los conductores del cableado interno de los tableros deberán cumplir el código de colores indicado.
+* Todo el cableado interno de los tableros que corresponda a la alimentación de los consumos externos, se deberá hacer llegar a regletas de conexiones de modo tal que los conductores externos provenientes de estos consumos se conecten a estas regletas y no directamente a los terminales
+de los dispositivos de protección o comando.
+*Los dispositivos de control, luces piloto, instrumentos de medida u otros similares montados en un tablero y que necesiten de energía eléctrica para su funcionamiento, deberán ser alimentados desde circuitos independientes cuya protección podrá ser como máximo de 10A y de la
+capacidad de ruptura adecuada.
+* Todo tablero deberá contar con una barra o puente de conexión a tierra.
+*Si la caja, gabinete o armario que contiene a un tablero es metálico, deberá protegerse
+contra tensiones peligrosas.
+4.6.4. Materiales y Sistemas de Canalización
+La norma nacional en su punto 8 da a conocer las características técnicas y constructivas que deben
+cumplir los materiales y sistemas de canalización, a continuación se indica un resumen de estas especificaciones:
+*En alimentadores trifásicos que sirvan cargas no lineales tales como alumbrado mediante
+lámparas de descarga, circuitos de sistemas informáticos de procesamiento de datos, controladores
+de velocidad de motores alternos mediante variadores de frecuencia, partidores suaves o equipos
+similares en los cuales se generan armónicas que estarán presentes en el conductor neutro, la sección
+de este conductor deberá ser a lo menos igual a la sección de los conductores de las fases.
+*La selección de un conductor se hará considerando que debe asegurarse una suficiente capacidad de transporte de corriente, una adecuada capacidad de soportar corrientes de cortocircuito,
+una adecuada resistencia mecánica y un buen comportamiento ante las condiciones ambientales.
+«Sobre la aislación o la cubierta exterior de los conductores, según corresponda, deberán ir
+impresas a lo menos las siguientes indicaciones:
+-Nombre del fabricante o su marca registrada.
+-Tipo de conductor, indicado por las letras de código, por ejemplo THW, NYA, etc.
+-Sección en mm2 para las secciones métricas y sección en mm2 y en paréntesis el número
+AWG para secciones AWG.
+“Tensión de servicio. Corresponde a la tensión entre fases
+-Número de certificación, si procede.
+4.6.5 Canalizaciones subterráneas
+La canalización subterránea, se refiere a la instalación de cables enterrados en el suelo. En el caso de
+sistemas de riego, se aplica para canalizar la alimentación eléctrica de elementos de control como
+válvulas solenoides u otros elementos del sistema de riego.
+Las obras de canalizaciones subterráneas, deberán respetar las indicaciones dadas en el capítulo NO
+8.2.15 de la norma Nch. Elec. 4/2003, referente a materiales y métodos constructivos. En particular,
+deberán respetar los siguientes requerimientos:
+*Las canalizaciones subterráneas al interior de predios, siempre se hará mediante tubos de
+PVC, no se permitirán cables directamente enterrados.
+*Los ductos de PVC para el tendido de cables subterráneos serán de color naranja y de resistencia apropiada, de tipo rígida pesada (Schedule 40), según artículo N* 8.2.9.5 de la norma Nch.
+Elec. 4/2003.
+*Los conductores a utilizar deberán ser apropiados para canalizaciones subterráneas, no
+pudiendo ser en ningún caso del tipo TW, THW, THHN, THWN y NSYA. Sí podrán ser tipo NYY, TTU,
+XTU, PT, USE-RHH, ET o EN, según lo indicado en la tabla N* 8.64 de la norma Nch. Elec. 4/2003.
+4.7. CORRECCIÓN DEL FACTOR DE POTENCIA
+El Factor de Potencia (FP) es un término técnico utilizado para describir la cantidad de energía eléctrica que se ha convertido en trabajo.
+En términos simples, la potencia consumida por una instalación eléctrica se desglosa en potencia
+efectiva (o real) y en potencia reactiva. Sólo la potencia efectiva es la que en el proceso de transformación de la energía eléctrica se aprovecha como trabajo. El valor ideal del factor de potencia es 1,
+esto indica que toda la energía consumida por los aparatos ha sido transformada en trabajo útil. Por
+el contrario, un factor de potencia menor a la unidad significa que un mayor consumo de energía
+eléctrica ha sido necesario para producir el mismo trabajo útil.
+Cuando la instalación tiene solamente aparatos caracterizados por una resistencia eléctrica (ampolletas de filamento, calefactores, calentadores de agua, etc.) el factor de potencia es 1. A medida que
+se agrega aparatos inductivos (motores, transformadores, lámparas de descarga y otros) el factor de
+potencia empeora, bajando de la unidad.
+Mientras más bajo sea el factor de potencia con respecto a la unidad, mayores son las exigencias a los
+sistemas eléctricos, por lo que se deben sobredimensionar alimentadores y equipos en comparación
+con un factor de potencia cercano a 1.
+Los problemas que pueden presentarse en una instalación eléctrica con bajo factor de potencia, son
+todos o algunos de los que se describen a continuación:
+* Aumento innecesario de la intensidad de corriente, obligando a utilizar conductores eléctricos de mayor sección y encareciendo con esto el costo de las instalaciones.
+*Pérdidas de energía en los conductores y fuertes caídas de tensión que afectan el comportamiento de los equipos eléctricos, pudiendo llegar a dañarlos.
+* Incrementos innecesarios de la potencia instalada en transformadores y equipos, reducción de su vida útil y reducción de la capacidad de conducción de los conductores.
+* La temperatura de los conductores aumenta y esto disminuye la vida útil de su aislamiento
+obligando a su reemplazo.
+* Aumentos en los montos de facturas de electricidad por concepto de multas por “Recargo
+por Mal Factor de Potencia”.
+Dado lo expuesto anteriormente, resulta conveniente obtener factores de potencia cercanos a la
+unidad y si por alguna causa en una instalación dada se producen valores bajos, se deben adoptar las
+medidas necesarias para corregir esta situación.
+Para mejorar el factor de potencia, existen equipos dedicados a este propósito, siendo los más comunes los bancos de condensadores, ya sean estáticos o controlados mediante un controlador automático de factor de potencia. La decisión respecto a cual sistema es más conveniente implementar,
+dependerá de las condiciones particulares del proyecto de riego y de la inversión que una u otra
+alternativa represente para el proyecto.
+Estudios comparativos establecen que en el peor de los casos, la inversión realizada en las instalaciones para mejorar el factor de potencia, se recupera en un plazo de entre 3 y 5 años, de modo que
+los beneficios obtenidos con la corrección del factor de potencia, con posterioridad a este lapso de
+tiempo, pueden considerase como ganancia neta.
+Para mejorar el Factor de Potencia, normalmente se conectan reactancias capacitivas, es decir, bancos
+de condensadores estáticos o controlados mediante un regulador automático de factor de potencia.
+Existen otros métodos de mejorar el factor de potencia, pero que son de un elevado costo, en comparación al uso de bancos de condensadores, como son el uso de motores sincrónicos y el uso de
+convertidores estáticos de potencia.
+4.7.1. Corrección del Factor de Potencia Mediante Conexión de Bancos de Condensadores
+Estáticos
+Los condensadores estáticos son el mecanismo de corrección del factor de potencia más común en
+instalaciones de baja potencia. Consiste en la conexión al sistema eléctrico de uno o varios condensadores que están permanentemente conectados a los consumos.
+El cálculo de la capacidad de los condensadores, depende siguientes factores:
+“Factor de Potencia real o estimado de la instalación.
+-Factor de Potencia Deseado.
+“Potencia de la instalación.
+Con esta información, el cálculo de la potencia del condensador requerido, se realiza mediante la
+siguiente expresión:
+Qe = P*(tg 01 - tg02) kVAR
+Donde:
+Qc : Potencia del Condensador requerido, en kVA, para mejorar el factor de potencia (cos 0),
+desde un valor inicial al valor deseado.
+P : Potencia activa de la instalación, medida en kW.
+tg 1 : Corresponde a la tangente del ángulo equivalente al factor de potencia inicial (existente).
+tg02 : Corresponde a la tangente del ángulo correspondiente al factor de potencia final (deseado).
+La siguiente figura muestra un ejemplo de banco de condensadores estático.
+Banco de Condensadores Estáticos:
+Protección Eléctrica.
+Interruptor termomagnético
+Condensadores
+4.7.2. Corrección del Factor de Potencia Mediante Controladores Automáticos
+Este sistema consiste en la conexión y desconexión de condensadores en función de las órdenes que
+les da un equipo de medición y control del factor de potencia, que está permanentemente midiendo
+el factor de potencia de la instalación. Es un sistema de mayor tecnología y costo que la simple conexión permanente de bancos de condensadores, pero que para sistemas eléctricos complejos, con gran
+cantidad de consumos inductivos y variabilidad de carga, permite un adecuado control del factor de
+factor de potencia, mediante la conexión o desconexión de los condensadores en función de la carga,
+del factor de potencia deseado (programado) y del factor de potencia leído.
+Los componentes principales de este sistema de mejoramiento son:
+-Controlador automático de factor de potencia: Equipo electrónico que mide el factor de
+potencia de la instalación, dando la orden de conexión de bancos de condensadores en caso de que
+el valor leído sea inferior al deseado. Para la conexión de los condensadores, ordena el cierre de los
+contactores que se utilizan como interruptores.
+Existen controladores para cuatro, seis, ocho y doce condensadores.
+La siguiente fotografía muestra un controlador típico.
+Controlador Automático de Factor de Potencia:
+-Contactores: Dispositivos eléctricos utilizados como interruptores, en este caso, para conectar y desconectar los bancos de condensadores, según lo indicado por el controlador automático de
+factor de potencia.
+La siguiente fotografía muestra un controlador típico.
+Ejemplo de Contactor:
+-Banco de Condensadores: Corresponden a los condensadores encargados de mejorar el FP
+y que se conectan o desconectan según las órdenes del controlador automático de FP.
+La siguiente fotografía muestra un banco de condensadores automático controlador automático
+Ejemplo de Banco de Condensadores Automático::
+Contactores
+Banco de condensadores
+Controlador automático de FP
+Considerando que en general, los sistemas de riego, son sistemas más bien simples, con pocos motores y con baja variabilidad de carga, se considera adecuado el uso de condensadores estáticos en
+lugar de estos sistemas de control automático.
+4.7.3. Conclusiones y Recomendaciones respecto al Factor de Potencia
+En lo que respecta al Factor de Potencia (FP), cabe tener presente que este valor empeora cuando
+existen alguna o todas las condiciones siguientes:
++ Varios motores eléctricos. A más motores, peor FP.
+* Motores sobredimensionados (que trabajan a potencias inferiores a las nominales)
+*Presencia de equipos de refrigeración y/o aire acondicionado.
+Las consecuencias que un mal FP tiene para el propietario de una instalación eléctrica para riego son
+todas o algunas de las siguientes:
+* Aumento innecesario de la intensidad de corriente, obligando a utilizar conductores eléctricos de mayor sección y encareciendo con esto el costo de las instalaciones.
+*Pérdidas de energía en los conductores y fuertes caídas de tensión que afectan el comportamiento de los equipos eléctricos, pudiendo llegar a dañarlos.
+* Incrementos innecesarios de la potencia instalada en transformadores y equipos, reducción de su vida útil y reducción de la capacidad de conducción de los conductores.
+* La temperatura de los conductores aumenta y esto disminuye la vida útil de su aislamiento
+obligando a su reemplazo.
+* Aumentos en sus facturas por concepto de multas por “Recargo por Mal Factor de Potencia”.
+Para eliminar los inconvenientes técnicos en una instalación eléctrica con mal factor de potencia y
+evitar multas en la facturación mensual de energía, se recomienda, en la etapa de diseño del proyecto
+eléctrico, considerar la instalación de bancos de condensadores estáticos, utilizando la metodología
+de cálculo descrita anteriormente.
+4.8. PUESTA A TIERRA
+La norma Nch. Elec. 4/2003, exige que las instalaciones eléctricas cuenten con sistemas de protección
+contra contactos indirectos, mencionando los sistemas de protección clase A, para situaciones muy
+restringidas y los sistemas de protección clase B, para la mayoría de las instalaciones eléctricas. En el
+caso de las instalaciones eléctricas de sistemas de riego, aplica en sistema clase B.
+Los sistemas de protección clase B, se basan en la instalación de sistemas de puestas a tierra, los que
+combinados con dispositivos de corte automático, protegen en forma adecuada contra contactos
+indirectos.
+Estos sistemas de protección clase B, corresponden a los siguientes:
+“Dispositivos automáticos de corte por corriente de falla, asociados con una puesta a tierra
+de protección.
+-Empleo de protectores diferenciales.
+-Neutralización.
+De los sistemas mencionados, el normalmente utilizado corresponde al sistema de neutralización, el
+que consiste en unir las masas de la instalación al conductor neutro, de tal forma que las fallas francas
+de aislación se transformen en un cortocircuito fase-neutro, provocando la operación de los aparatos
+de protección del circuito.
+En la implementación de este sistema se pueden adoptar dos modalidades:
+La conexión directa de las carcazas al neutro de la instalación, o la conexión de las carcazas a un conductor de protección asociado al neutro de la instalación. Sin embargo, para los fines de aplicación
+de la Norma sólo se considera aceptable la Neutralización con un conductor de protección asociado
+al neutro.
+Para la adecuada operación de los sistemas de protección clase B, la norma exige la instalación de
+mallas de tierra adecuadas, tanto para la puesta a tierra de servicio como de protección.
+Los diseños y ejecución de estos dos sistemas de puesta a tierra, deben respetar las indicaciones dadas en el artículo N 10 de la norma Nch. Elec. 4/2003.
+INTRODUCCIÓN
+En este Manual, se describen los aspectos que deben ser considerados en la revisión de Proyectos
+Eléctricos de Obras de Riego, tanto en la etapa de diseño y postulación al beneficio de la Ley 18.450,
+como en la etapa de ejecución, inspección, pruebas y recepción de las obras.
+Para ello, se definen los principales aspectos a revisar y se entregan formularios o protocolos que
+servirán de guía en los procesos de revisión, pruebas y recepción de las obras.
+TERMINOLOGÍA
+A continuación se definen los términos técnicos utilizados en el presente Manual, correspondiendo
+a un extracto de la terminología señalada en la norma Nch. Elec. 4/2003, más algunos términos complementarios.
+AISLACIÓN:
+Conjunto de elementos utilizados en la ejecución de una instalación o construcción de un aparato o
+equipo y cuya finalidad es evitar el contacto con o entre partes activas.
+AISLAMIENTO:
+Magnitud numérica que caracteriza la aislación de un material, equipo o instalación.
+APARATO:
+Elemento de la instalación destinado a controlar el paso de la energía eléctrica.
+APROBADO:
+Aceptado por una entidad técnica, designada por la Superintendencia de acuerdo a sus facultades,
+mediante una certificación escrita en donde constan las características de funcionamiento y las normas de acuerdo a las cuales se efectuaron las pruebas de aprobación.
+ARTEFACTO:
+Elemento fijo o portátil, parte de una instalación, que consume energía eléctrica.
+CANALIZACIÓN:
+Conjunto formado por conductores eléctricos y los accesorios que aseguran su fijación y protección
+mecánica.
+- Ala vista: Canalizaciones que son observables a simple vista.
+- Embutida: Canalizaciones colocadas en perforaciones o calados hechos en muros, losas o
+tabiques de una construcción y que son recubiertas por las terminaciones o enlucidos de éstos.
+- Oculta: Canalizaciones colocadas en lugares que no permiten su visualización directa, pero
+que son accesibles en toda su extensión. Este término es aplicable también a equipos.
+- Preembutida: Canalización que se incorpora a la estructura de una edificación junto con
+sus envigados.
+- Subterránea: Canalizaciones que van enterradas en el suelo.
+CARGA:
+Es todo artefacto, equipo o instalación cuyo mecanismo u operación requiere del consumo de energía eléctrica para su funcionamiento. Dependiendo de su comportamiento las cargas pueden ser:
+- Carga lineal: Es una carga cuyas características no afectan las formas de onda de tensión y
+corriente durante su período de funcionamiento.
+- Carga no lineal: Es una carga cuyas características afectan los parámetros de la alimentación modificando la forma de onda de la tensión y/o corriente durante su período de funcionamiento.
+CARGA TOTAL CONECTADA:
+Corresponde a la suma aritmética de las potencias nominales de los artefactos o componentes de la
+instalación. Se puede también aplicar esta definición a partes de la instalación o sistema.
+CIRCUITO:
+Conjunto de artefactos alimentados por una línea común de distribución, la cual es protegida por un
+único dispositivo de protección.
+CONDUCTOR:
+Hilo metálico, de cobre dentro del alcance de esta Norma, de sección transversal frecuentemente
+cilíndrico o rectangular, destinado a conducir corriente eléctrica. De acuerdo a su forma constructiva
+podrá ser designado como alambre, si se trata de una sección circular sólida única, barra si se trata
+de una sección rectangular o conductor cableado si la sección resultante está formada por varios
+alambres iguales de sección menor.
+- Conductor activo: Conductor destinado al transporte de energía eléctrica Se aplicará esta
+calificación a los conductores de fase y neutro de un sistema de corriente alterna o a los conductores
+positivo, negativo y neutro de sistemas de corriente continua.
+- Conductor aislado: Conductor en el cual su superficie está protegida de los contactos
+directos mediante una cubierta compuesta de una o más capas concéntricas de material aislante.
+- Conductor desnudo: Conductor en el cual su superficie está expuesta al contacto directo
+sin protección de ninguna especie.
+CONECTOR:
+Dispositivo destinado a establecer una conexión eléctrica entre dos o más conductores.
+COS (0):
+Representa al coseno del ángulo de desfase entre la variable de voltaje y corriente en un sistema
+eléctrico. Este valor también se conoce como Factor de Potencia (FP).
+DEMANDA:
+La demanda de una instalación, sistema eléctrico o parte de él, es la carga de consumo en el punto
+considerado, promediada sobre un intervalo de tiempo dado. Se expresa en unidades de potencia.
+- Demanda máxima: Es la mayor demanda de la instalación, sistema eléctrico o parte de él
+que ocurre en un período de tiempo dado. Se expresa en unidades de potencia.
+- Demanda, factor de: Es la razón, definida sobre un período de tiempo dado, entre la
+demanda máxima de la instalación o sistema y la carga total conectada. Se entenderá por carga total
+conectada a la suma aritmética de las potencias nominales de los artefactos o componentes de la
+instalación. Se puede también aplicar esta definición a partes de la instalación o sistema.
+DIVERSIDAD, FACTOR DE:
+Es la razón entre la suma de las demandas máximas individuales de cada una de las subdivisiones de
+una instalación o sistema y la demanda máxima de la instalación o sistema completo.
+ENERGÍA ELÉCTRICA:
+Se denomina energía eléctrica a la forma de energía que resulta de la existencia de una diferencia de
+potencial entre dos puntos, lo que permite establecer una corriente eléctrica entre ambos, cuando se
+les coloca en contacto por medio de un conductor eléctrico, para obtener trabajo.
+EQUIPO ELÉCTRICO:
+Término aplicable a aparatos de maniobra, regulación, seguridad o control y a los artefactos y accesorios que forman parte de una instalación eléctrica. Dependiendo de su forma constructiva y
+características de resistencia a la acción del medio ambiente se calificarán según los tipos detallados
+a continuación y de acuerdo al cumplimiento de la norma específica sobre la materia.
+- Equipo abierto: Equipo que no cuenta con ningún tipo de protección contra el acceso de
+materiales extraños, contra la entrada de agua o humedad ni barreras que impidan alcanzar partes
+energizadas. Su forma constructiva únicamente los hace aptos para ser instalados en recintos techados y en ambientes secos y limpios, accesibles sólo a personal calificado.
+- Equipo a prueba de goteo: Equipo construido de modo que al quedar sometido a la caída
+de gotas de agua, con una inclinación no superior a 15%, éstas no penetran en su interior.
+- Equipo a prueba de lluvia: Equipo construido de modo que al quedar sometido a la acción de una lluvia, con una inclinación de hasta 60%, ésta no penetra en su interior.
+- Equipo a prueba de salpicaduras: Equipo construido de modo que al quedar sometido a
+la acción de salpicaduras de agua en cualquier dirección, ésta no penetra en su interior.
+- Equipo impermeable: Equipo construido de modo que pueda trabajar sumergido en agua
+sin que ésta penetre en su interior.
+- Equipo a prueba de polvo: Equipo construido de modo que al ser instalado en ambientes
+con polvos en suspensión, éstos no penetren en su interior.
+FALLA:
+Unión entre dos puntos a potencial diferente o ausencia temporal o permanente de la energía al interior o exterior de una instalación, que provoca una condición anormal de funcionamiento de ella, de
+alguno de sus circuitos o de parte de éstos. Estas fallas pueden ser de los tipos siguientes:
+- Cortocircuito: Falla en que su valor de impedancia es muy pequeño, lo cual causa una
+circulación de corriente particularmente alta con respecto a la capacidad normal del circuito, equipo
+o parte de la instalación que la soporta.
+- Falla a masa: Es la unión accidental que se produce entre un conductor activo y la cubierta
+o bastidor metálico de un aparato, artefacto o equipo eléctrico.
+- Falla a tierra: Unión de un conductor activo con tierra o con equipos conectados a tierra.
+- Falla fugaz: Es aquella en que el agente que ocasiona la falla no deja evidencia ni rastro.
+- Falla instantánea: Falla que tiene un tiempo de duración comprendido entre 0,5 y 30
+ciclos. 1 ciclo corresponde a 1/50 segundos.
+- Falla permanente: Falla que tiene una duración suficiente como para que los parámetros
+del circuito o parte del sistema en falla alcancen sus valores estables.
+- Falla transitoria: Falla que tiene tiempo de duración comprendido entre 30 ciclos y 3
+segundos.
+- Microcorte: Corte de energía con un tiempo de duración comprendido entre 0,1 segundos
+y 3 minutos.
+- Sobrecorriente: Corriente que sobrepasa el valor permisible en un circuito eléctrico; puede
+ser provocada por cualquiera de las condiciones de falla definidas en los párrafos precedentes o por
+una sobrecarga.
+INSTALACION DE CONSUMO:
+Instalación eléctrica construida en una propiedad particular, destinada al uso exclusivo de sus usuarios
+o propietarios, en la cual se emplea la energía eléctrica con fines de uso doméstico, comercial o
+industrial.
+INSTALADOR ELÉCTRICO:
+Persona autorizada por la Superintendencia para proyectar, dirigir y/o ejecutar instalaciones eléctricas.
+INSTALACIONES DE BAJA TENSIÓN:
+Según la norma NSEG. 5 En. 71, Instalaciones de Corrientes Fuertes, corresponden a las instalaciones
+cuya tensión nominal no excede de 1.000 Volts.
+INSTALACIONES DE ALTA TENSIÓN:
+Según la norma NSEG. 5 En. 71, Instalaciones de Corrientes Fuertes, corresponden a las instalaciones
+cuya tensión nominal sobrepasa los 1.000 Volts.
+MASA:
+Parte conductora de un equipo eléctrico, normalmente aislada respecto de los conductores activos,
+que en ciertos circuitos puede ser utilizada como conductor de retorno y que en condiciones de falla
+puede quedar energizada y presentar un potencial respecto del suelo.
+PROTECCIONES:
+Dispositivos destinados a desenergizar un sistema, circuito o artefacto cuando en ellos se alteran las
+condiciones normales de funcionamiento. Las protecciones más comunes se describen a continuación:
+- Disyuntor: Dispositivo de protección provisto de un comando manual y cuya función es
+desconectar automáticamente una instalación o la parte fallada de ella, por la acción de un elemento
+termomagnético u otro de características de accionamiento equivalentes, cuando la corriente que
+circula por ella excede valores preestablecidos durante un tiempo dado.
+- Fusible: Dispositivo de protección cuya función es desconectar automáticamente una instalación o la parte fallada de ella, por la fusión de un hilo conductor, que es uno de sus componentes, cuando la corriente que circula por ella excede valores preestablecidos durante un tiempo
+dado.
+- Protector térmico: Dispositivo destinado a limitar la sobrecarga de artefactos
+eléctricos mediante la acción de un componente que actúa por variaciones de temperatura, generalmente un par bimetálico.
+- Protector diferencial: Dispositivo de protección destinado a desenergizar una instalación,
+circuito o artefacto cuando existe una falla a masa; opera cuando la suma fasorial de las corrientes a
+través de los conductores de alimentación es superior a un valor preestablecido.
+RUPTURA (CIERRE), CAPACIDAD DE:
+Valor de la componente alterna de la corriente de cortocircuito, expresada en términos del valor
+efectivo (rms), que una protección puede cerrar, mantener durante el periodo de operación y despejar, al abrir en condiciones preestablecidas, sin que se alteren sus características constructivas ni de
+funcionamiento.
+RED PÚBLICA:
+Instalaciones eléctricas, de propiedad de empresas concesionarias de servicio público, destinadas a
+la generación, transporte y distribución de la energía eléctrica, de modo de servir desde ellas a instalaciones de consumo.
+RÉGIMEN DE CARGA:
+Es el parámetro que define el comportamiento de la carga de un equipo, circuito o instalación a
+través del tiempo. Para los efectos de aplicación de esta Norma se definen los siguientes regímenes
+de carga:
+- Régimen permanente: Es aquel cuya duración es tal que todos los elementos de la instalación alcanzan su temperatura nominal estable, al circular en ésta su corriente nominal.
+- Régimen intermitente: Es aquel en que los tiempos de conexión se alternan con pausas
+cuya duración no es suficiente como para que los elementos de la instalación alcancen la temperatura
+nominal. La suma del tiempo de conexión y de la pausa se conocen como ciclo de trabajo; y la razón
+entre el tiempo de conexión y el ciclo de trabajo se denomina factor de funcionamiento.
+- Régimen periódico: Es un régimen intermitente en el cual el ciclo de trabajo es constante
+y se repite en forma regular.
+- Régimen de breve duración: Es aquel en que el tiempo de conexión es tan corto que no
+se alcanza la temperatura de régimen estable y la pausa es lo suficientemente larga como para que los
+elementos de la instalación recuperen la temperatura del medio ambiente.
+SENSIBILIDAD:
+Valor de corriente diferencial que hace operar a un protector diferencial. Se entenderá por corriente
+diferencial a la suma fasorial de los valores instantáneos de las corrientes que circulan a través de
+todos los conductores del circuito principal del protector.
+SOBRECARGA:
+Aumento de la potencia o corriente absorbida por un artefacto más allá de su valor nominal.
+SUBCARGA:
+Se refiere a aquellos artefactos, cargas o sistemas que consumen una potencia o corriente menor a
+su valor nominal.
+TIERRAS:
+- Tierra de referencia: Electrodo de tierra usado para efectos de medición o comparación,
+instalado en una zona del suelo, en particular de su superficie, lo suficientemente alejada del electrodo de tierra a medir o del punto de comparación, como para que no se presenten diferencias de
+potencial entre distintos puntos de ella.
+- Tierra, electrodos de: Son conductores desnudos, enterrados, cuya finalidad es establecer
+contacto eléctrico con el suelo.
+- Tierra, línea de: Conductor que une el electrodo de tierra con el punto de la instalación
+eléctrica que se quiere poner a tierra.
+- Tierra, poner a: Consiste en unir un punto del circuito de servicio o la masa de algún
+equipo con el suelo.
+- Tierra, puesta a: Conjunto de electrodos y líneas de tierra cuya finalidad es establecer el
+contacto eléctrico con el suelo.
+- Tierra de protección, puesta a: Se entenderá por tierra de protección a la puesta a tierra
+de toda pieza conductora que no forma parte del circuito activo, pero que en condiciones de falla puede
+quedar energizada. Su finalidad es proteger a las personas contra tensiones de contacto peligrosas.
+- Tierra de servicio, puesta a: Se entenderá por puesta a tierra de servicio a la conexión a
+tierra del neutro de la instalación.
+- Tierra, resistencia de puesta a: Valor de resistencia eléctrica medido entre un electrodo
+de tierra y una tierra de referencia, más la resistencia eléctrica de la línea de tierra.
+- Tierra, resistividad específica de: Es la resistencia eléctrica específica del suelo en consideración; usualmente se representa como la resistencia de un cubo de arista unitaria, medida entre
+dos caras opuestas de él. En el sistema internacional de unidades su unidad será el Ohm*m2/m =
+Ohm*m.
+TRABAJO:
+Se define como el producto de la fuerza por el desplazamiento a través de la cual actúa la fuerza.
+VALORES NOMINALES:
+Son los valores de los parámetros de funcionamiento de un sistema, instalación, equipo o artefacto,
+definidos por su fabricante o instalador para identificarlos.
+1. PROCEDIMIENTOS PARA PRESENTACIÓN Y REVISIÓN DE PROYECTOS
+Los proyectos que se postulen al beneficio de la Ley 18.450, deberán contener todos los antecedentes
+establecidos en este Manual, los que serán revisados tanto en su etapa de diseño como de ejecución
+de obras, siguiendo los procedimientos o pautas que se describen en los siguientes apartados.
+1.1. FORMATOS Y ANTECEDENTES CONTENIDOS EN EL PROYECTO
+Los proyectos eléctricos de obras de riego que postulen a la Ley 18.450 deben cumplir las exigencias
+de las normas Nch. Elec. 2/84 que norma la Elaboración y Presentación de Proyectos ante la Superintendencia de Electricidad y Combustibles, SEC. Esta norma indica los formatos y antecedentes
+mínimos que debe contener un proyecto eléctrico para poder ser inscrito y posteriormente puesto
+en servicio.
+Además de los documentos solicitados en la norma antes indicada, los proyectos eléctricos deberán
+para poder evaluar en forma apropiada los proyectos de riego.
+A continuación se describen los documentos que deben contener los proyectos eléctricos y que serán
+revisados por la CNR.
+Documentos exigidos en la norma Nch. Elec. 2/84:
+Según esta norma, el estudio técnico de un proyecto de instalación eléctrica deberá contener a lo
+menos las siguientes partes:
+a)Memoria Explicativa, la cual contendrá lo siguiente:
+Descripción de la obra: Corresponde a una descripción breve y concisa de la finalidad de
+la instalación y su ubicación geográfica. Se hará una descripción de su funcionamiento destacando las
+partes más importantes del proceso, indicando además, el criterio con que fue elaborado el proyecto.
+Cálculos justificativos: Corresponde a la presentación de la justificación matemática de las
+soluciones, indicándose todos los factores considerados en ellas.
+Los cálculos presentados en la Memoria se basarán en datos fidedignos, aceptados por el
+Ministerio o avalados por entidades responsables; en ellos se incluirá en general, características eléctricas del sistema desde el cual la instalación será alimentada, valores de mediciones que se hayan
+realizado en terreno y todo dato que sea necesario para la correcta interpretación del proyecto y
+posterior ejecución de la obra.
+Especificaciones Técnicas: Estas especificaciones técnicas corresponden a las especificaciones de los componentes de la instalación y deben contener las características de funcionamiento,
+designación de tipo, características de instalación, dimensionales, constructivas y de materiales y en
+general, toda otra indicación que haga claramente identificable a los distintos componentes de la
+instalación.
+Cubicación de materiales: Corresponde al listado detallado de equipos, materiales y accesorios que serán componentes de la instalación terminada o que se utilizarán en su montaje, indicando las cantidades totales empleadas.
+b) Planos, los que mostrarán gráficamente la forma constructiva de la instalación, indicando
+ubicación de componentes, dimensiones de las canalizaciones, su recorrido y tipo, características de
+las protecciones, etc.
+Documentos complementarios para postulación a la Ley 18.450:
+presentar como antecedentes complementarios a los indicados anteriormente, los siguientes documentos:
+-Estudio del sistema tarifario, con la recomendación de la tarifa a contratar con la empresa
+de distribución local.
+-Estudio del mejoramiento del factor de potencia de la instalación.
+-Presupuesto de las obras eléctricas a ejecutar directamente por la empresa de distribución
+de energía. Para ello, se debe presentar un presupuesto que será identificado claramente como: “Presupuesto de Obras Eléctricas Públicas Ejecutadas por Empresa Eléctrica”.
+-Presupuesto de las obras eléctricas a ejecutar por instaladores eléctricos autorizados. Para
+ello, se debe presentar un presupuesto que será identificado claramente como: “Presupuesto de
+Obras Eléctricas Particulares”.
+Para verificar que el proyecto contiene todos los documentos listados anteriormente, se propone
+utilice un formulario de chequeo de documentación, que puede ser similar al formulario N* 1 que se
+adjunta a continuación. En este formulario, el revisor de CNR podrá anotar la información general del
+proyecto y chequear en forma rápida si el proyecto contiene o no los documentos exigidos en este
+Manual; para ello debe marcar la opción adecuada en el casillero correspondiente: sí, en el caso de
+que el documento se adjunte; no en el caso de que el documento no esté contenido en el proyecto
+O N/A en el caso de que el documento solicitado no aplique al tipo de proyecto presentado. Además
+podrá hacer las observaciones puntuales que resulten del proceso de revisión de documentación
+adjunta, tales como falta de páginas, documento ilegible, etc.
+Una vez realizado este chequeo general, el revisor firmará el formulario en señal de verificación de
+documentación. En ningún caso, esta revisión de documentos significará aprobación del proyecto, ya
+que la revisión detallada se hará mediante formularios complementarios propuestos en los siguientes
+apartados de este Manual.
+Formulario N' 1:Verificación de contenido del proyecto
+NOMBRE PROYECTO
+UBICACION
+NOMBRE BENEFICIARIO
+NOMBRE PROYECTISTA
+ANTECEDENTES DEL PROYECTO. BENEFICIARIO Y PROYECTISTA
+CODIGO PROYECTO :
+FONO:
+FONO:
+ANTECEDENTES QUE SE ADJUNTAN CON LA PRESENTACIÓN DEL PROYECTO
+INCLUIDO
+REVISIÓN —
+sí No | N/
+>
+INDICACIONES
+Antecedentes Presentados:
+Memoria Explicativa
+Planos
+Estudio Tarifario
+Estudio Factor de Potencia
+Presupuesto Obras Cía. Electrica
+Presupuesto Obras Instalador
+DOponoono
+popoo oo
+dqoadoana do
+Formulario TE 1. Inscripción en SEC
+Otros antecedentes adjuntos. Especificar
+OBSERVACIONES
+Nombre y Firma Revisor Técnico CNR
+Fecha :
+1.2. REVISIÓN DE LOS ASPECTOS TÉCNICOS
+Los documentos del proyecto, serán revisados por personal de la CNR, tanto en sus aspectos técnicos
+como económicos con el fin de identificar posibles inconsistencias o desviaciones con respecto a
+proyectos del mismo tipo o de similares características.
+Para lo anterior, se propone realizar las revisiones de los aspectos más importantes de las distintas
+partidas que componen el proyecto eléctrico y que más influyen en el costo y que son:
+-Extensión Línea Pública. En general, los proyectos de extensión de líneas eléctricas públicas, tanto en baja como en alta tensión (BT y AT), son proyectados y ejecutados por la empresa
+eléctrica de distribución en la zona de ubicación del proyecto de riego. Para ello utilizan sus propios
+estándares o reglamentos, sin que el propietario del proyecto de riego o el cliente que solicita la extensión de la línea tenga mayor ingerencia. Generalmente parte de los costos de extensión de líneas
+de distribución son traspasadas al solicitante del empalme que lo motiva, en la modalidad conocida
+como “aportes reembolsables”, lo que significa que el “cliente” debe cancelar la suma definida como
+aporte reembolsable con el compromiso que la empresa eléctrica le devuelva este aporte en un plazo
+determinado, en determinada modalidad, que puede ser mediante descuentos en las cuentas mensuales, acciones de la empresa u otra.
+En la etapa de revisión de este alcance, se recomienda revisar el presupuesto por las obras
+que debe ejecutar la empresa eléctrica con el fin de determinar si existen aportes reembolsables y la
+modalidad de devolución ofrecida.
+-Línea Eléctrica Interior. Se entenderá como línea eléctrica interior al conjunto de cables,
+postes, crucetas, aisladores y accesorios, instalados al interior del predio, entre el punto de empalme
+con la empresa eléctrica y el transformador, en el caso de alimentación en Alta Tensión o el tablero
+general TGFyA (el primer tablero eléctrico de la instalación después del empalme) en el caso de alimentación en Baja Tensión.
+El diseño de estas líneas puede ser realizado por el proyectista eléctrico de la instalación
+interior o por la empresa eléctrica de distribución local. No obstante lo anterior, el proyecto seguirá
+siendo parte de un proyecto de instalación particular, el que debe regirse por las normas nacionales
+aplicables a estas instalaciones, descritas en la parte I del presente Manual.
+El componente principal a revisar del proyecto de la línea interior corresponde a los conductores (cables) y se debe verificar que las características de éstos sean las adecuadas para el tipo de
+instalación (intemperie expuestos a rayos UV), voltaje de servicio (alta o baja tensión) y corriente que
+consume la carga conectada.
+-Cables para línea interior aérea en AT: Los cables de la línea interior en AT
+pueden ser de cobre o aluminio, ambos sin aislación (conductores desnudos), los que son
+instalados sobre aisladores de vidrio, porcelana o plástico, adecuados para los voltajes de la
+línea eléctrica.
+-Cables para línea interior aérea en BT: En el caso de las líneas aéreas interiores
+de BT, los cables pueden ser de cobre desnudo o con aislación. En este último caso, debe
+verificarse que la aislación de los cables sea apta para uso en intemperie. A continuación, se
+muestra un extracto de la tabla N* 8.64 de la norma eléctrica nacional Nch. Elec. 4/2003, que
+describe los tipos de cables de baja tensión aislados posibles de usar en tendidos aéreos:
+Tabla N* 11 1.1: Características de Conductores Aislados Para Uso en Líneas Aéreas de Baja Tensión.
+Características Letras de Condiciones de Tensión de | Sección
+Constructivas Identificación | Uso servicio (V) | Nominal
+(mm2)
+Conductor unipolar, NSYA Ambientes secos o 600 15a
+(alambre o cableado) húmedos, 400
+aislación de PVC canalizados en
+tuberías, bandejas,
+escalerillas,
+molduras,
+en tendidos aéreos a
+la intemperie en
+líneas de acometida,
+fuera del alcance de
+la mano
+Conductor cableado o PwW Líneas aéreas a la 600 8,37 a
+alambre, aislación de intemperie 107
+Polietileno
+Conductor unipolar, TTU Instalaciones aéreas 600 8,37 a
+cableado, aislación o subterráneas, en 506,7
+Polietileno reticulado ducto o directamente
+chaqueta PVC en tierra o bajo agua,
+interiores canalizados
+en ductos, bandejas,
+o escalerillas.
+Ambientes
+secos, húmedos o
+mojados.
+Conductor multipolar, TITMU Instalaciones aéreas 600 2,08 a
+(2,3 0 4 conductores o subterráneas, en 253,4
+por cable) aislación ducto o directamente
+PVC, chaqueta PVC en tierra o bajo agua,
+interiores canalizados
+en ductos, bandejas,
+o escalerillas.
+Ambiente secos,
+húmedos o mojados.
+Conductor unipolar, XTU Instalaciones aéreas 600 2,08 a
+cableado, aislación o subterráneas, en 506,7
+Polietileno reticulado ducto o directamente
+chaqueta PVC en tierra O bajo agua,
+interiores canalizados
+en ductos, bandejas,
+o escalerillas.
+Ambientes
+secos, húmedos o
+mojados.
+Tabla N* II 1.1: (Continuación). Características de Conductores Aislados Para Uso en Líneas Aéreas
+de Baja Tensión.
+Características Letras de Condiciones de Uso | Tensiónde | Sección
+Constructivas Identificaci servicio (V) | Nominal
+ón (mm2)
+Conductor multipolar, XTMU Instalaciones aéreas o 600 2,08a
+(2,30 4 conductores por subterráneas, en ducto 253,4
+cable) aislación o directamente en tierra
+Polietileno o bajo agua,
+reticulado, chaqueta VC interiores analizados
+en ductos, bandejas, o
+escalerillas. Ambiente
+secos, húmedos o
+mojados.
+Conductor 1 PT Instalaciones aéreas o 600 8,37a
+alambre o c E subterráneas, en ducto 506,7
+Aislación polietileno o directamente en
+chaqueta PVC tierra o bajo agua,
+interiores canalizados
+en ductos, bandejas, o
+escalerillas. Ambiente
+secos, húmedos o
+mojados.
+Conductor monopolar; USE-RHH Instalaciones aéreas o 600 3,31a
+alambre o cableado. subterráneas, en ducto 506,7
+Aislación etileno o directamente en tierra
+propileno chaqueta o bajo agua,
+neopreno interiores canalizados
+en ductos, bandejas, o
+escalerillas. Ambientes
+secos, húmedos o
+mojados.
+Conductor tripolar; USE-RHHM Instalaciones aéreas o 600 3,31a
+alambre o cableado. subterráneas, en ducto 506,7
+Aislación etileno o directamente en
+propileno chaqueta tierra o bajo agua,
+neopreno interiores canalizados
+en ductos, bandejas, o
+escalerillas. Ambientes
+secos, húmedos o
+mojados.
+Conductor r ET Instalaciones aéreas o 600 3,31a
+alambre o c: subterráneas, en ducto 506,7
+Aislación etileno o directamente en tierra
+propileno chaqueta PVC o bajo agua,
+interiores canalizados
+en ductos, bandejas, o
+escalerillas. Ambientes
+secos, húmedos o
+mojados.
+Conductor monopolar; EN Instalaciones aéreas o 600 3,31a
+alambre o cableado. subterráneas, en ducto 506,7
+Aislación etileno
+propileno chaqueta
+neopreno
+o directamente en
+tierra o bajo agua,
+interiores canalizados
+en ductos, bandejas, o
+escalerillas. Ambiente
+secos, húmedos o
+mojados.
+Luego, deberá verificarse que los cables proyectados para la línea de baja tensión corresponden a
+alguno de los tipos indicados en la tabla anterior.
+-Capacidad de transporte de corriente: Además del tipo de conductor, deberá verificarse
+que la sección del conductor es el adecuado para transportar la corriente que será consumida por la
+carga, para ello debe verificarse que:
+In cable > Icarga
+Donde:
+In cable: Corresponde a la capacidad nominal del cable según la sección en mm2 de éste y
+según el tipo de aislación. La capacidad de transporte se obtiene de la tabla N? 8.7 de la norma Nch.
+Elec. 4/2003. Un extracto de esta tabla se muestra en la tabla N% 11 1.1.2.
+Icarga: Corresponde a la corriente que consumirá la instalación de riego. Esta capacidad se
+obtiene del plano de cuadro de carga o de los cálculos justificativos del proyecto.
+Para conductores desnudos en el caso de líneas de AT, deberá verificarse la misma condición, solamente que la corriente de carga Icarga, corresponderá a la corriente nominal del transformador, en
+el lado de AT. La tabla N II 1.1.3 muestra las capacidades de transporte de corriente para alambres
+desnudos de cobre.
+Tabla N* 11 1.2: Intensidad de Corriente Admisible para Conductores Aislados. Secciones Milimétricas.
+Temperatura de Servicio: 70% C; Temperatura Ambiente: 30% C. (Extracto tabla N* 8.7 Norma Nch.
+Elec. 4/2003)
+Sección Nominal (mm2) Corriente Admisible Para Tendidos
+al Aire
+2,5 32
+4,0 42
+6,0 54
+10 73
+16 98
+25 129
+35 158
+50 197
+70 244
+95 291
+120 343
+150 382
+185 436
+240 516
+300 595
+Tabla N9 II 1.3: Intensidad de Corriente Admisible para cable de cobre desnudo. Temperatura de
+Servicio: 809 C; Temperatura Ambiente: 40 C. (Extracto catálogo COCESA)
+Sección Nominal AWG Sección Nominal (mm2) Corriente Admisible al Aire
+8 8,37 98
+6 13,30 124
+4 21,15 155
+2 33,63 209
+1 42,41 243
+1/0 53,49 282
+2/0 67,43 329
+3/0 85,06 386
+4/0 107,2 444
+-Empalme: Debe verificarse que la potencia nominal del empalme proyectado no exceda
+la potencia de las cargas asociadas al proyecto de riego. La potencia del transformador debe estar
+indicada en el plano de diagrama unilineal del proyecto o en los cálculos justificativos de la Memoria
+Explicativa del proyecto.
+Algebraicamente debe cumplirse lo siguiente:
+Pe < Pcarga
+Donde:
+Pe: Corresponde a la potencia nominal del empalme a contratar con la empresa distribuidora de electricidad, expresada en kVA o kW. Este valor se obtiene del plano de diagrama unilineal,
+de la Memoria Explicativa del proyecto o del informe de estudio de tarifa eléctrica que debe formar
+parte de los documentos del proyecto.
+Pcarga: Corresponde a la potencia total de la carga del proyecto de riego, expresada en kVA
+o kW. Se obtiene sumando las potencias de las cargas de fuerza (potencias de motores de bombas)
+con las potencias de las cargas de alumbrado y enchufes pertenecientes a la instalación de riego. Este
+valor, se obtiene de los planos de cuadros de carga del proyecto.
+-Transformador: Debe verificarse que la potencia especificada para el transformador sea
+concordante con las potencias consumidas por las cargas de la instalación. Para ello, el proyectista
+debe seleccionar un transformador de potencia normalizada igual a la potencia de la carga o la potencia normalizada inmediatamente superior en el caso de que la potencia de la carga no coincida
+con alguna potencia normalizada. Para ello se debe utilizar el cuadro de potencias normalizadas que
+se muestra en la tabla N* 11.1.4. La potencia del transformador debe estar indicada en el plano de
+diagrama unilineal del proyecto o en los cálculos justificativos de la Memoria Explicativa del proyecto.
+Tabla N0 II 1.4: Potencias Normalizadas para transformadores de distribución
+Potencias Normalizadas para
+Transformadores de Distribución.
+Entre 5 y 150 kKVA
+5kVA
+10 kVA
+15kVA
+30kVA
+45 kVA
+T5kKVA
+150 kVA
+-Banco de Condensadores. Los bancos de condensadores deben instalarse en proyectos
+trifásicos con cargas inductivas (como son las bombas eléctricas) de potencias superiores a 10 kW.
+Durante la revisión del proyecto eléctrico debe revisarse a lo menos que esté considerada su instalación y que la potencia de éste esté dentro de los rangos normales o aceptables a la instalación.
+La inclusión en el proyecto eléctrico del Banco de Condensadores, se verifica del plano de
+diagrama unilineal, al igual que su potencia y características técnicas. También la potencia de este
+equipo debe estar indicada en los cálculos justificativos del proyecto, que forma parte de la Memoria
+Explicativa.
+Lo más común es que la potencia de un Banco de Condensadores sea del orden de un 30%
+de la potencia de la carga total conectada, regla que puede ser considerada para la revisión de este
+equipo en un proyecto determinado.
+A continuación se presenta un formulario que puede ser utilizado para resumir los resultados de la
+revisión del proyecto eléctrico.
+Este formulario, N 2, sirve para resumir las características principales del proyecto y para verificar el
+cumplimiento de los aspectos más relevantes descritos anteriormente.
+Formulario N% 2:Pauta para revisión de proyectos eléctricos
+ANTECEDENTES DEL PROYECTO. BENEFICIARIO Y PROYECTISTA
+NOMBRE PROYECTO a CODIGO PROYECTO :
+UBICACION
+NOMBRE BENEFICIARIO — : RUT : FONO:
+NOMBRE PROYECTISTA — : RUT : FONO:
+RESUMEN DE CARACTERÍSTICAS TÉCNICAS
+Tipo de Riego: OA] (Goteo, Microaspersión, Aspersión, otro)
+Tipo de Alimentación (AT o BT): | AT: Alta TenBT : Baja Tensión
+Alimentación monofásica o trifásica: Ebo] 1F : Monofá:3F: Trifásica
+Tipo de Tarifa Propuesta: CO] BT1BT28T3; 8141; BT4.2; 8743
+AT2; AT3; AT4.1; AT4.2; AT4.3
+Potencia Total Cargas de Fuerza en kW (Bombas): Ebo]
+Potencia Total Cargas de Alumbrado en kW: OA]
+Potencia Total de la Instaladón en kW (Pcarga): | Corresponde a la suma de las dos potencias anteriores
+Corriente Total Nominal de la carga en A (Icarga) Oo 7] Obtenida de los cálculos justificativos
+CARACTERISTICAS PRINCIPALES DE LA INSTALACION
+» Tipo de Cable Cap. de
+REVISIÓN YE otencia kw o (aislado, desnudo, | corriente | — Grterioa cumplir cables
+sí | No | n/a Sl cu o al y sección) (a Si No N/A
+Extensión Línea Eléctrica O|dO Ll] Icable > Icarga bl Ol L]
+Línea Eléctrica Interior Icable > Icarga
+Empalme Pe < Pcarga
+Pp fi
+Transformador olransiprmedos
+pe 0 cercano Pcaraa E
+Banco de Condensadores A Phciarcano al. 0% []
+LJ LJ Pcarga A
+NOTAS OBSERVACIONES FECHA OBSERVACIONES
+Norrbre y firma Revisor CNR
+Fecha
+1.3. REVISIÓN DE COSTOS DE LOS PROYECTOS
+Para determinar si los presupuestos de las instalaciones eléctricas de obras de riego están dentro
+de los rangos normales para este tipo de instalaciones, se han preparado precios referenciales por
+unidad de partida (precios unitarios), con los que se puede estimar el costo total de la instalación,
+multiplicando el costo unitario por las cantidades de obras indicadas en el presupuesto del proyecto
+o en la memoria explicativa éste.
+Se debe considerar que estos precios unitarios en ningún caso pueden ser interpretados como precios a firme o absolutos, ya que están desarrollados en base a precios de lista de equipos particulares
+y con proveedores puntuales, estimación de costo de montaje en función del tiempo que demora
+la instalación, gastos generales y utilidades según una estimación propia del consultor, entre otras.
+A continuación, se entregan los resúmenes de la estimación de precios unitarios para las partidas
+principales, el detalle de las partidas y consideraciones tomadas en cuenta para su estimación, se
+muestra en la parte III de este Manual correspondiente a las Bases Técnicas.
+Tabla N* 11 1.5: Precio Unitario Línea de AT en conductor de cobre desnudo (UF/Km.).
+Descripción Unidad |Cant. P. Unitario
+UF
+Línea aérea de AT en conductor de cobre
+desnudo de 13,3 mm2 en poste de hormigón Km. 1 928,48
+armado de 10 m de alto.
+Línea aérea de AT en conductor de cobre
+desnudo de 21,1 mm2 en poste de hormigón Km. 1 1101,33
+armado de 10 m de alto.
+Línea aérea de AT en conductor de cobre
+desnudo de 33,6 mm2 en poste de hormigón Km. 1 1363,90
+armado de 10 m de alto.
+Tabla N* II 1.6: Precio Unitario Línea de AT en conductor de aluminio desnudo (UF/Km.).
+Descripción Unidad | Cant. | P. Unitario
+UF
+Línea aérea de AT en conductor de cobre
+desnudo N* 4 (21,15 mm2) en poste de Km. 1 751,24
+hormigón armado de 10 m de alto.
+Línea aérea de AT en conductor de cobre
+desnudo N* 2 (33,6 mm2) en poste de hormigón | Km. 1 795,00
+armado de 10 m de alto.
+Línea aérea de AT en conductor de cobre
+desnudo N? 1/0 (53,49 mm2) en poste de Km. 1 860,64
+hormigón armado de 10 m de alto.
+Línea aérea de AT en conductor de cobre
+desnudo N* 2/0 (67,43 mm2) en poste de Km. 1 970,05
+hormigón armado de 10 m de alto.
+Tabla N* 11 1.7: Precio Unitario Línea de BT trifásica en conductor de cobre aislado (UF/Km.).
+Descripción
+Unidad
+P. Unitario
+UF
+Cant.
+Línea aérea de BT, trifásica en conductor de cobre
+desnudo de 4 mm2 - Pl, en poste de hormigón
+armado de 10 m de alto.
+Km.
+1 788
+Línea aérea de BT, trifásica en conductor de cobre
+desnudo de 10 mm2 - Pl, en poste de hormigón
+armado de 10 m de alto.
+Km.
+1 1007
+Línea aérea de BT, trifásica en conductor de cobre
+desnudo N* 4 AWG en poste de hormigón armado
+de 10 m de alto.
+Km.
+1 1430
+Línea aérea de BT, trifásica en conductor de cobre
+desnudo N* 1/0 en poste de hormigón armado de
+10 m de alto.
+Km.
+1 3136
+Línea aérea de BT, trifásica en conductor de cobre
+desnudo N* 4/0 en poste de hormigón armado de
+10 m de alto.
+Km.
+1 5733
+Tabla No II 1.8: Precio Unitario Por Suministro e Instalación de Transformadores aislados
+en aceite, montaje en poste. Entre 5 y 150 kVA.
+Descripción Unidad | Cant P. Unitario
+UF
+Suministro y Montaje Transformador trifásico, clu 4 123
+montado en postes. 5 kVA
+Suministro y Montaje Transformador trifásico, clu 4 159
+montado en postes. 10 kVA
+Suministro y Montaje Transformador trifásico, clu 4 203
+montado en postes. 45 kVA
+Suministro y Montaje Transformador trifásico, clu 4 319
+montado en postes. 90 kVA
+Suministro y Montaje Transformador trifásico, clu 4 418
+montado en postes. 150 kVA
+2. PROCEDIMIENTOS PARA INSPECCIÓN Y RECEPCIÓN DE LAS OBRAS
+2.1. PRUEBAS DE RECEPCIÓN
+Para la recepción de las instalaciones a conformidad de la Inspección Técnica de Obras (ITO), el
+instalador deberá demostrar que las obras se ejecutaron de acuerdo al respectivo proyecto y que
+cumplen con las calidades y estándares exigidos en normas. Para ello, el instalador, deberá realizar
+pruebas antes de la puesta en servicio de la instalación y posterior a esto, de tal manera de demostrar
+que éstas quedaron operativas y funcionando en forma correcta.
+Todas las pruebas y verificaciones necesarias para demostrar la correcta ejecución de las obras, deben
+ser ejecutadas por el instalador eléctrico autorizado por SEC y deben quedar registradas en protocolos o formularios de pruebas adecuados. Estos formularios deben ser firmados por el instalador autorizado y deben ser presentados como antecedentes para la recepción de las obras. El Inspector de
+las Obras por parte de la CNR deberá verificar la entrega de estos formularios de parte del Instalador.
+Las pruebas mínimas que deberán ser ejecutadas y respaldadas en protocolos de pruebas, serán a lo
+menos las siguientes:
+-Revisión y Pruebas de Tableros Eléctricos.
+-Revisión y Pruebas de Conductores.
+-Revisión de Conexionado de Potencia y Control.
+-Revisión de Sistemas de Puesta a Tierra.
+-Pruebas de Operación del Sistema.
+A continuación se presentan los procedimientos de pruebas y formularios tipo, que pueden ser
+utilizados para documentar las pruebas. En el caso de empresas o instaladores que cuenten con sus
+propios formularios o protocolos de prueba, se aceptará la presentación de éstos, siempre y cuando
+contengan a lo menos la información indicada en estos formularios tipo.
+2.1.1. Revisión y Pruebas de Tableros Eléctricos
+El instalador debe verificar que los tableros y sus protecciones cumplen con las Normas y las especificaciones de proyecto, para lo cual realizará una revisión física y operativa del tablero, verificando a
+lo menos lo siguiente:
+-Correcto anclaje y nivelación del tablero. No debe estar suelto ni desnivelado.
+“Verificar que el tablero cuenta con su puerta y contratapa. Verificar la correcta apertura y
+cierre de estos elementos.
+-Revisión de estructura del tablero y pintura. No debe tener abolladuras ni daños en la pintura.
+“Verificar la capacidad de ampliación del tablero, para lo cual debe existir a lo menos un 25%
+de espacio libre.
+“Verificar la resistencia de aislación del tablero.
+“Verificar el cumplimiento del proyecto, en cuanto a cantidad y características de elementos
+de potencia y control, indicados en los diagramas eléctricos del proyecto.
+“Verificar la adecuada identificación de elementos del tablero, tales como protecciones,
+contactores, cables, etc. Las identificaciones deben corresponder con lo indicado en los planos del
+proyecto.
+“Verificar el cumplimiento del código de colores para el cableado interior del tablero, fase R
+azul, fase S negro, fase T rojo, neutro blanco, tierra de protección verde.
+“Verificar la puesta a tierra del gabinete y la barra de tierra de protección.
+“Verificar la adecuada secuencia de fases del tablero, mediante secuencímetro.
+“Verificar la existencia de luces pilotos para presencia de tensión y control, verificando su
+correcta operación.
+“Verificar la existencia del portaplanos interior del tableros.
+“Verificar la existencia del diagrama unilineal y listado de circuitos del tablero.
+Los resultados de las pruebas deben quedar respaldados en un protocolo de revisión similar al que
+se muestra a continuación:
+Formulario N* 3:Protocolo de Inspección y Recepción de Tableros
+NOMBRE PROYECTO
+UBICACIÓN
+NOMBRE BENEFICIARIO
+CÓDIGO PROYECTO :
+RUT :
+FONO:
+PROTOCOLO DE INSPECCIÓN TABLEROS ELECTRICOS
+Código:
+Nombre/ Ubicación:
+AUTOSOPORTANTE[_] sosrepuesto[_] EmBuTIDO Oo
+Dimensiones: Alto = m Ancho= m Profundidad = m proteccion 1P []
+Planos Espedficaciones Téanicas :
+NÚMERO Y FECHA NS Fecha: No Fecha:
+DE INSPECCIÓN N2 Fecha: No Fecha:
+No Fecha: No Fecha:
+NOTAS DE
+OBSERVACIONES
+REVISIÓN COME OBSERVACIONES Nota N* | Fecha
+No | N/A
+Anclaje y nivelación
+Puertas con bisagras y chapa
+Apertura y cierre de puertas
+Tratamiento de pintura
+Bases internas color naranjo
+Capacidad de ampliación 25%
+Resistencia de aislación
+Niveles de tensión (............. )
+Cant elem según diag unilineal
+Cap de rupt según diag unilineal
+Corta chispas entre polos prot.
+Secuencia de fases
+Conexionado en borneras
+Conexión de puesta a tierra
+Ajuste de protecciones
+Cableado interior según Normas
+Identificación de elementos
+Código de colores según normas
+Luces piloto
+Portaplano interior
+Diagrama unilineal
+Listado de circuitos
+(080080 (0 0808 0 0 08 0 0 1 0)
+pobodododbdbdudddedogdo
+ooboodoodoo0podoodbado
+NOTAS
+OBSERVACIONES
+FECHA OBSERVACIONES
+Nombre y firma del Instalador Eléctrico Fecha :
+2.1.2. Pruebas de Conductores
+El instalador deberá realizar las pruebas necesarias para demostrar que todos los conductores de los
+circuitos de la instalación cumplen con los siguientes requisitos:
+-Que todos los circuitos ya sean éstos fuerza, control u otros, son continuos y están libres de
+cortocircuitos.
+-Que todos los circuitos están libres de conexiones a tierra no especificadas.
+-Que la resistencia de aislación con respecto a tierra de todos los circuitos no conectados a
+tierra, no sea inferior a 1.000 Ohm por Volt de régimen de servicio del cable o conductores.
+-Que la resistencia a tierra del aislamiento de todos los conduc=tores no conectados a tierra
+de los circuitos múltiples, no sea inferior a 109 MOhm.
+-Que la sección y el color de los conductores instalados correspondan a lo especificado.
+Las mediciones de aislación, se realizarán utilizando los instrumentos de medida y los procedimientos indicados en la norma Nch. Elec. 4/2003, capítulos 9.2.2.1 a 9.2.2.3, ambos inclusive.
+Estas pruebas y verificaciones serán documentadas en un protocolo de pruebas, similar al siguiente:
+Formulario N' 4: Protocolo de Recepción y Pruebas Conductores Eléctricos
+NOMBRE PROYECTO : CODIGO PROYECTO :
+UBICACION:
+NOMBRE BENEFICIARIO : RUT : FONO:
+z Código:
+PROTOCOLO PRUEBA CONDUCTORES DE BAJA TENSIÓN
+Canalización: — []suererránea [Dowauera Desaernia Dpucro Domo
+Tipo Conductor: [Jamentaoor DsueanimentaDor Earcuro
+Ni? IDENTIFICACIÓN: SECCIÓN: CANTIDAD DE FASES: TIPO AISLACIÓN: LONGITUD:
+Planos ; Especificaciones Técnicas:
+PROTOCOLOS AUTOCONTROL No Fecha: No Fecha:
+DE No Fecha: No Fecha:
+CONTRATISTA No Fecha: No Fecha:
+NOTAS DE
+OBSERVACIONES
+y CUMPLE
+REVISIÓN - REQUISITOS Nota N” | Fecha
+sí | No[N/A E a
+Estado cubierta y aislación a] A] O Sin daño visible
+Resistencia de aislación F-F y FT |L]|O1 | Ol Debe cumplir Art. 9.2.2.1 a 9.2.2.3 de Nch. Bec. 4/2003
+Continuidad de circuitos HO mu] O Debe verificarse drauitos continuos, sin interrupdones
+Conexiones a tierra OOO Sin conexiones a tierra no indicadas en planos
+Código de colores O LJ Ol R: azul; S: negro; T: rojo; N: blanco
+Uniones de conductores L] Ll] L] En buen estado, soldadas o con conectores adecuados
+Seccion Conductor, s/proyecto | Verificar egtiqueta de cada cable
+Tipo de aislación, s/proyecto OOO Verificar la etiqueta del cable v/s proyecto
+NOTAS OBSERVACIONES FECHA OBSERVACIONES
+Nombre y firma del Instalador Eléctrico Fecha :
+2.1.3. Pruebas de Conexionado
+Se exige que todos los circuitos, ya sean de fuerza o control, estén correctamente conectados en
+conformidad con todos los diagramas indicados en planos del proyecto.
+Para ello se propone que el instalador eléctrico, para cada uno de los circuitos que forman parte de
+la instalación, complete protocolos de verificación de conexionado, similares al que se muestra a
+continuación:
+Formulario N* 5: Protocolo de verificación de conexionado de circuitos
+NOMBRE PROYECTO CODIGO PROYECTO :
+UBICACION:
+NOMBRE BENEFICIARIO RUT : FONO:
+PROTOCOLO VERIFICACIÓN CONEXIONADO CABLES DE BAJA Código:
+TENSIÓN
+Canalización: [susterrÁNEA [canaLera Hescacermia [pucro [omo
+Tipo Conductor: [acmentanor sus ALIMENTADOR Harcurro
+N? IDENTIFICACIÓN: SECCIÓN: CANTIDAD DE CONDUCTORES: 1 de n TIPO AISLACIÓN: LONGITUD:
+Planos Especificaciones Técnicas:
+NOTAS DE
+OBSERVACIONES
+NÚMERO DE RUTA DEL CONDUCTOR
+RUTA DE CONDUCTORES IDENTIFICACIÓN OS Término Nota N* | Fecha
+Equipo/Borne |Equipo/Borne
+Conductor NO 1 1den
+Conductor NO 2 2 den
+Conductor NO 3 3 den
+Conductor NO 4 4 den
+Conductor NO 5 nden
+NOTAS OBSERVACIONES FECHA OBSERVACIONES
+Nombre y Firma del Instalador Eléctrico Fecha :
+2.1.4. Verificación del Sistema de Puesta a Tierra
+Se debe realizar la revisión física del sistema de puesta a tierra implementado, verificando que se
+cumplan las especificaciones del proyecto y verificando que el resultado de medición de la resistencia
+de puesta a tierra sea igual o inferior al valor de diseño o bien que cumpla con lo exigido en la norma
+Nch. Elec. 4/2003.
+La medición de resistencia de puesta a tierra deberá realizarse con equipo apropiado.
+La verificación de la puesta a tierra, se respaldará en un protocolo similar al indicado a continuación:
+Formulario N* 6: Formulario de verificación de Malla de Puesta a Tierra
+NOMBRE PROYECTO
+UBICACION:
+NOMBRE BENEFICIARIO
+CÓDIGO PROYECTO :
+RUT :
+FONO:
+PROTOCOLO VERIFICACIÓN MALLA DE PUESTA A TIERRA
+Tipo de Servicio: [_]uaaoe ar
+[manaoeeT
+[JruatLa común AT Y 87
+Geometría: HrecrancuLar
+Dercuar
+O ELECTRODO
+O omo
+Planos
+Especificaciones Técnicas:
+NOTAS DE
+OBSERVACIONES
+CARACTERÍSTICAS
+Proyectado
+Construido
+CUMPLE
+NO
+Nota N*?
+N/A
+Fecha
+Sección del conductor (mm2)
+Ancho Malla (m)
+Largo Malla (m)
+Conductores // a lo ancho (c/u)
+Conductores // a lo largo (c/u)
+Tipo de uniones (soldadura o prensa)
+Electrodos verticales (c/u)
+(01000808 (0008/01/08 (5
+OnHddO
+HOdnddo!
+Medida de resistencia (ohm)
+NOTAS
+OBSERVACIONES
+FECHA OBSERVACIONES
+Nombre y Firma del Instalador Eléctrico
+Fecha :
+2.1.5. Pruebas de Operación y Registro de Consumos
+Previo a la recepción de las obras, el instalador deberá demostrar a la Inspección Técnica de Obras
+que toda la instalación está operativa y en correcto funcionamiento.
+Para ello deberá realizar una demostración de operación de todos los circuitos, haciéndolos operar
+mediante una demostración que incluirá el funcionamiento de cada control no menos de 5 veces y
+mediante la operación continuada de todos los circuitos de alumbrado y de fuerza durante no menos
+de media hora.
+Además, durante las pruebas de operación, el Instalador deberá medir los consumos eléctricos parciales y totales, registrando los valores por cada fase, quedando registrado en protocolos similares al
+siguiente.
+Formulario N* 7:Protocolo de verificación de operación
+NOMBRE PROYECTO ; CODIGO PROYECTO :
+UBICACIÓN
+NOMBRE BENEFICIARIO
+PROTOCOLO VERIFICACIÓN OPERACIÓN CIRCUITOS DE BAJA TENSIÓN POR
+CADA TABLERO
+TABLERO:
+Planos : Especificaciones Técnicas:
+NOTAS DE
+OBSERVACIONES
+5 aloe pd eN ral CONSUMO (A) OBSERVACIONES
+NO CTO [Tipo (1) | N9 Fases | £NCENdido | Continuada Nota N* | Fecha
+- - PROV.] Med.
+si no si no ABCÍABC
+NO 1
+NO 2
+NO 3
+NO 4
+Non
+ALIMENTADOR TABLERO N/A
+NOTAS OBSERVACIONES FECHA OBSERVACIONES
+(1) A: Alumbrado; E: Enchufes; F: Fuerza
+Nombre y Firma del Instalador Eléctrico Fecha :
+2.1.6. Protocolos de Pruebas y Certificados de Fabricantes
+Además de las pruebas y verificaciones antes indicadas, para la recepción de las obras, será necesario contar con los protocolos de pruebas y certificaciones particulares que los distintos fabricantes
+entreguen junto con los equipos instalados. En particular, deberán ser entregados los siguientes
+certificados:
+-Certificados de pruebas de transformadores, en el caso que la instalación incluya transformadores.
+-Certificado de fabricación y pruebas de bancos de condensadores.
+-Certificados de pruebas o de fabricación de motores.
+2.2. RECEPCIÓN DE LAS OBRAS
+Para que la obra sea recibida sin observaciones, el Instalador deberá entregar la siguiente información:
+-Memoria Explicativa del Proyecto. Según lo indicado en el capítulo 2.1.
+-Planos del Proyecto. Se deben entregar los planos de las instalaciones tal cual como fueron ejecutadas (planos As Built).
+-Estudio del sistema tarifario, con la recomendación de la tarifa a contratar con la empresa de distribución local.
+-Estudio del mejoramiento del factor de potencia de la instalación.
+Presupuesto de las obras eléctricas ejecutadas directamente por la empresa de distribución de energía.
+-Presupuesto de las obras eléctricas ejecutadas por instaladores eléctricos autorizados.
+“Protocolos de pruebas de la instalación debidamente firmados. A lo menos los indicados en el capítulo 2.1.
+-Certificados de pruebas y fabricación de equipos, emitidos por el fabricante. A lo menos los indicados en el capítulo 2.1.
+-Catálogos, planos y manuales de operación y mantenimiento de los equipos.
+-Certificado de Inscripción de las instalaciones ante SEC, TE1.
+Para registro de recepción y contenido general de los documentos antes descritos, se propone que el
+Inspector complete la siguiente lista de recepción de información:
+Formulario N* 8:Protocolo de verificación de información
+NOMBRE PROYECTO
+CÓDIGO PROYECTO :
+UBICACION
+NOMBRE BENEFICIARIO RUT : FONO:
+PROTOCOLO DE RECEPCIÓN DE DOCUMENTACIÓN
+NOTAS DE
+OBSERVACIONES
+REVISIÓN Si | ok TA REQUERIMIENTO Nota N* | Fecha
+DOCUMENTOS DE PROYECTO
+PROTOCOLOS DE PRUEBAS Y CERTIFICADOS
+Otros OOO
+NOTAS OBSERVACIONES FECHA OBSERVACIONES
+Nombre y firma Inspector DOH Fecha:
+Una vez realizada la inspección final de las obras y recibida la información antes descrita, se procederá a realizar la recepción de la obra completa, incluyendo la instalación eléctrica.
+2. PRECIOS UNITARIOS
+A continuación se muestran cuadros de detalles con el desglose de los materiales y los precios de
+éstos, considerados para determinar las precios unitarios de las partidas descritas en la parte II del
+Manual.
+Tabla N 111.2.1: Estimación Precio Unitario. Instalación Línea de AT de un (1) kilómetro de longitud,
+en conductor de cobre desnudo N* 6 AWG (13,3 mm2) y postes de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Tote
+UF UF UF UF
+o
+4 eno) de Cu. Desnudo N* 6 AWG (13,3 m 3000 0,06 0,01 0.07| 220.
+2|Poste de Hormigón 10 m de altura c/u 16 16,36 3,27 19,64| 314;
+Conjunto cruceta, diagonales y aisladores clu 20 4,68 0,94 5.611 112;
+de paso
+Conjunto cruceta, diagonales y aisladores clu 2 9,35 1,87 11,22 2.
+de remate
+5|Tirantes y muertos c/u 2 7,01 1,40 8,42 16,1
+6|Ferretería gl 1 23,38 4,68 28,05 28,1
+Subtotal Costo Directo 714:
+Gastos Generales (10%) 71,
+Utilidades (20%) 142,
+Total Neto Costo Directo+GG+U!til. 928,.
+Tabla NO 111.2.2: Estimación Precio Unitario. Instalación Línea de AT de un (1) kilómetro de longitud,
+en conductor de cobre desnudo N* 4 AWG (21,15 mm2) y postes de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+o
+1 pa det Desnudo Notas m | 3000 0,10 0,02 0,12| 353,46
+2|Poste de Hormigón 10 m de altura c/u 16 16,36 3,27 19,64| 314,19
+Conjunto cruceta, diagonales y aisladores di 20 4.68 0.94 561 112.21
+de paso
+Conjunto cruceta, diagonales y aisladores di > 9,35 1,87 11,22 22,44
+de remate
+5| Tirantes y muertos c/u 2 7,01 1,40 8,42 16,83
+6|Ferretería gl 1 23, 38| 4,68 28,05 28,05
+Subtotal Costo Directo 847,18
+Gastos Generales (10%) 84,72
+Utilidades (20%) 169,44]
+Total Neto Costo Directo+GG+Util. 1.101,33
+Tabla No 111.2.3: Estimación Precio Unitario. Instalación Línea de AT de un (1) kilómetro
+de longitud, en conductor de cobre desnudo N* 2 AWG (33,6 mm2) y postes de hormigón
+armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+o
+4 a) de Cu. Desnudo N* 2 AWG (33,6 m 3000 0,15 0,03 0/19) 555,44
+2|Poste de Hormigón 10 m de altura c/u 16 16,36| 3,27 19,64| 314,19
+Conjunto cruceta, diagonales y aisladores du 20 4,68 0.94 5.61 112,21
+de paso
+Conjunto cruceta, diagonales y aisladores clu 2 9,35 1,87 41,22 22,44
+de remate
+5|Tirantes y muertos c/u 2 7,01 1,40| 8,42 16,83
+6|Ferretería gl 1 23,38 4,68 28,05] 28,05
+Subtotal Costo Directo 1.049,16
+Gastos Generales (10%) 104,92
+Utilidades (20%) 209,83
+Total Neto Costo Directo+GG+Util. 1.363,90
+Tabla No 111.2.4: Estimación Precio Unitario. Instalación Línea de AT de un (1) kilómetro
+de longitud, en conductor de aluminio desnudo N* 4 AWG (21,15 mm2) y postes de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+(o
+1 ono) del Desnudo nel We oro m | 3000 0,02 0,00 0,03| 84,16
+2|Poste de Hormigón 10 m de altura c/u 16 16,36 3,27 19,64| 314,19
+Conjunto cruceta, diagonales y aisladores día 20 4,68 0,94 5.51 112,21
+de paso
+Conjunto cruceta, diagonales y aisladores dí 2 9,35 1,87 11.22 22,44
+de remate
+5|Tirantes y muertos c/u 2 7,01 1,40 8,42 16,83|
+6|Ferretería gl 1 23,38 4,68 28,05 28,05|
+Subtotal Costo Directo 577,88
+Gastos Generales (10%) 57,79)
+Utilidades (20%) 115,58
+Total Neto Costo Directo+GG+Util. 751,24]
+Tabla N? 111.2.5: Estimación Precio Unitario. Instalación Línea de AT de un (1) kilómetro de longitud,
+en conductor de aluminio desnudo N* 2 AWG (33,6 mm2) y postes de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+(o)
+1 nos de Al. Desnudo N* 2 AWG (33,6 m | 3000 0,03 0,01 0,04| 117,82
+2|Poste de Hormigón 10 m de altura c/u 16 16,36] 3,27 19,64| 314,19
+3 Conjunto cruceta, diagonales y aisladores elú 20 4,68 0,94 5.611 112,21
+de paso
+Conjunto cruceta, diagonales y aisladores du 2 9,35 1,87 11,22 22,44
+de remate
+5|Tirantes y muertos c/u 2 7,01 1,40| 8,42 16,83
+6|Ferretería gl 1 23,38 4,68 28,05 28,05
+Subtotal Costo Directo 611,54
+Gastos Generales (10%) 61,15]
+Utilidades (20%) 122,31
+Total Neto Costo Directo+GG+Util. 795,00
+Tabla N* 111.2.6: Estimación Precio Unitario. Instalación Línea de AT de un (1) kilómetro de longitud,
+en conductor de aluminio desnudo N? 1/0 AWG (53,49 mm2) y postes de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+(e)
+4 Pe de Al. Desnudo N* 1/0 AWG (53,49 m 3000 0,05 0.01 0.06] 168,31
+2|Poste de Hormigón 10 m de altura c/u 16 16,36 3,27 19,64| 314,19
+Conjunto cruceta, diagonales y aisladores úl 20 4,68 0,94 5.611 112,21
+de paso
+Conjunto cruceta, diagonales y aisladores ei 2 9,35 1,87 41.22 22,44
+de remate
+5| Tirantes y muertos c/u Z 7,01 1,40 8,42 16,83|
+6|Ferretería gl 1 23,38 4,68 28,05] 28,05
+Subtotal Costo Directo 662,03
+Gastos Generales (10%) 66,20
+Utilidades (20%) 132,41
+Total Neto Costo Directo+GG+Util. 860,64]
+Tabla NO 111.2.7: Estimación Precio Unitario. Instalación Línea de AT de un (1) kilómetro de longitud,
+en conductor de aluminio desnudo N' 2/0 AWG (67,43 mm2) y postes de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+¡o
+4 e de Al. Desnudo N* 2/0 AWG (67,43 m 3000 0,07 0,01 0.08| 252,47
+2|Poste de Hormigón 10 m de altura c/u 16 16,36 3,27 19,64 314,19
+Conjunto cruceta, diagonales y aisladores ciu 20 4,68 0,94 5.61 112.21
+de paso
+Conjunto cruceta, diagonales y aisladores c/u 2 9,35 1.87 11,22 22,44
+de remate
+5|Tirantes y muertos c/u 2 7,01 1,40 8,42 16,83|
+G|Ferretería gl 1 23,38 4,68 28,05| 28,05|
+Subtotal Costo Directo 746,19
+Gastos Generales (10%) 74,62
+Utilidades (20%) 149,24
+Total Neto Costo Directo+GG+Util. 970,05
+Tabla N* 111.2.8: Estimación Precio Unitario. Instalación Línea trifásica de BT de un (1) kilómetro de
+longitud, en conductor de cobre aislado de 4 mm2 tipo PI, en postes de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+1|Cable de Cu. 4 mm2 Pl m 4000 0,02 0,00 0,03| 112,66]
+2|Poste de Hormigón 10 m de altura c/u 16 16,36 3,27 19,64| 314,19
+Conjunto cruceta, diagonales y aisladores clu 20 4,68 0,94 5.611 112,21
+de paso
+Conjunto cruceta, diagonales y aisladores clu 2 9,35 1,87 41.22 22,44
+de remate
+5| Tirantes y muertos c/u 2 7,01 1,40 8,42 16,83
+6|Ferretería gl 1 23,38 4,68 28,05] 28,05
+Subtotal Costo Directo 606,38
+Gastos Generales (10%) 60,64
+Utilidades (20%) 121,28
+Total Neto Costo Directo+GG+Util. 788,29
+Tabla N* 111.2.9: Estimación Precio Unitario. Instalación Línea trifásica de BT de un (1) kilómetro de
+longitud, en conductor de cobre aislado de 10 mm2 tipo PI, en postes de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+1|Cable de Cu. 10 mm2 Pl m 4000 0,06 0,01 0,07| 280,52]
+2|Poste de Hormigón 10 m de altura c/u 16 16,36| 3,27 19,64| 314,19
+Conjunto cruceta, diagonales y aisladores dlú 20 4,68 0.94 5.61 112.21
+de paso
+Conjunto cruceta, diagonales y aisladores li 2 9,35 1,87 11,22 22.44
+de remate
+5|Tirantes y muertos c/u 2 7,01 1,40| 8,42 16,83
+6|Ferretería gl 1 23,38 4,68] 28,05 28,05
+Subtotal Costo Directo 774,24
+Gastos Generales (10%) 77,42]
+Utilidades (20%) 154,85
+Total Neto Costo Directo+GG+Util. 1.006,52
+Tabla N* 111.2.10: Estimación Precio Unitario. Instalación Línea trifásica de BT de un (1) kilómetro de
+longitud, en conductor de cobre aislado N* 4 AWG (21,15 mm2) tipo XTU, en postes de hormigón
+armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+1|Cable de Cu. N* 4 AWG XTU (21,15 mm2) m 4000 0,13 0,03 0,15] 605,93
+2|Poste de Hormigón 10 m de altura c/u 16 16,36 3,27 19,64| 314,19
+3 Conjunto cruceta, diagonales y aisladores li 20 4,68 0,94 5,611 112,21
+de paso
+Conjunto cruceta, diagonales y aisladores el 2 9,35 1,87 11.22 22.441
+de remate
+5| Tirantes y muertos c/u 2 7,01 1,40 8,42 16,83
+6|Ferretería gl 1 23,38 4,68 28,05 28,05
+Subtotal Costo Directo 1.099,65|
+Gastos Generales (10%) 109,97
+Utilidades (20%) 219,93
+Total Neto Costo Directo+GG+Util. 1.429,55
+Tabla N 111.2.11: Estimación Precio Unitario. Instalación Línea trifásica de BT de un (1) kilómetro de
+longitud, en conductor de cobre aislado N* 1/0 AWG (53,49 mm2) tipo XTU, en postes de hormigón
+armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+o
+4 Po. de Cu. N? 1/0 AWG XTU (53,49 m | 4000 0,40 0,08 0,48| 1.918,78
+2|Poste de Hormigón 10 m de altura c/u 16 16,36 3,27 19,64| 314,19
+Conjunto cruceta, diagonales y aisladores cil 20 4.68 0,94 5,611 112,21
+de paso
+Conjunto cruceta, diagonales y aisladores du 2 9,35 1,87 41.22 22,44
+de remate
+5|Tirantes y muertos c/u 2 7,01 1,40 8,42 16,83|
+6|Ferretería gl 1 23,38 4,68 28,05] 28,05|
+Subtotal Costo Directo 2.412,50
+Gastos Generales (10%) 241,25
+Utilidades (20%) 482,50
+Total Neto Costo Directo+GG+Util. 3.136,25
+Tabla N* 111.2.12: Estimación Precio Unitario. Instalación Línea trifásica de BT de un (1)
+kilómetro de longitud, en conductor de cobre aislado N* 4/0 AWG (107,2 mm2) tipo XTU,
+en postes de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+o
+es id m | 4000 0,82 0,16 0,98| 3.916,10
+2|Poste de Hormigón 10 m de altura c/u 16 16,36 3,27 19,64| 314,19]
+Conjunto cruceta, diagonales y aisladores clu 20 4,68 0,94 5,611 112,21
+de paso
+Conjunto cruceta, diagonales y aisladores clu 2 9,35 1,87 41.22 22.44!
+de remate
+5| Tirantes y muertos c/u 2 7,01 1,40 8,42 16,83
+6|Ferretería gl 1 23, 38| 4,68 28,05] 28,05
+Subtotal Costo Directo 4.409,82,
+Gastos Generales (10%) 440,98
+Utilidades (20%) 881,9
+Total Neto Costo Directo+GG+Util. 5.732,77
+Tabla Ne 111.2.13: Estimación Precio Unitario. Instalación Subestación Eléctrica de 5kVA
+en postes de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+1|Transformador de 5 kVA m 1 37,40 7,48 44,88 44,88
+2[Protección Seccionador Fusible Trifásico c/u 1 9,35 1,87 11,22 11,22
+3 Poste de 11,5 m de altura en hormigón clu 1 16,36 3,27 19.64 19,64
+armado
+4|Crucetas y aisladores gl 1 4,68 0,94 5,61 5,61
+5|Alambre de cobre m 10 0,14 0,03 0,17 1,71
+6|Ferretería gl 1 9,35 1,87 11,22 11,22
+Subtotal Costo Directo 94,28
+Gastos Generales (10%) 9,43
+Utilidades (20%) 18,86
+Total Neto Costo Directo+GG+Util. 122,57
+Tabla N* 111.2.14: Estimación Precio Unitario. Instalación Subestación Eléctrica de 10 kVA en postes
+de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+1|[Transformador de 5 kVA m 1 60,78 12,16 72,94 72,94]
+2|Protección Seccionador Fusible Trifásico c/u 1 9,35 1,87 11,22 11,22
+3 Poste de 11,5 m de altura en hormigón clu 4 16.36 3.27 19.64 19.64
+armado
+4|Crucetas y aisladores gl 1 4,68 0,94 5,61 5,61
+5|Alambre de cobre m 10 0,14 0,03 0,17 1,71
+6|Ferretería gl 1 9,35 1,87 11,22 11,22
+Subtotal Costo Directo 122,34
+Gastos Generales (10%) 12,23
+Utilidades (20%) 24,47
+Total Neto Costo Directo+G G+Util. 159,04
+Tabla N* 111.2.15: Estimación Precio Unitario. Instalación Subestación Eléctrica de 45 kVA en postes
+de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+1|Transformador de 5 kVA m 1 88,83 17,77 106,60 106,60
+2|Protección Seccionador Fusible Trifásico c/u 1 9,35 1,87 11,22 11,22
+3¡Poste de 11,5 m de altura en hormigón mi 4 16.36 3.27 19.64 19.64
+armado
+4|Crucetas y aisladores gl 1 4,68 0,94 5,61 5,61
+5|Alambre de cobre m 10 0,14 0,03 0,17 1,71
+6|Ferretería gl 1 9,35 1,87 11,22 11,22
+Subtotal Costo Directo 156,00
+Gastos Generales (10%) 15,60]
+Utilidades (20%) 31,20]
+Total Neto Costo Directo+G G+Util. 202,80
+'ONAL DE RIEGO
+Tabla N* 111.2.16: Estimación Precio Unitario. Instalación Subestación Eléctrica de 90 KVA en postes
+de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+1|Transformador de 90 kVA m 1 163,64 32,73 196,37 196,37
+2|Protección Seccionador Fusible Trifásico c/u 1 9,35 1,87 11,22 11,22
+3 Poste de 11,5 m de altura en hormigón en 1 16,36 3.27 19.64 19,64
+armado
+4|Crucetas y aisladores gl 1 4,68 0,94 5,61 5,61
+5|Alambre de cobre m 10 0,14 0,03 0,17 1,71
+6|Ferretería gl 1 9,35 1,87 11,22 11,22
+Subtotal Costo Directo 245,77
+Gastos Generales (10%) 24,58
+Utilidades (20%) 49,15
+Total Neto Costo Directo+GG+Util. 319,50|
+Tabla N9 111.2.17: Estimación Precio Unitario. Instalación Subestación Eléctrica de 150 kVA en postes
+de hormigón armado
+Ítem Descripción Unidad | Cant. | PU Material | PU Montaje | PU Total | P Total
+UF UF UF UF
+1|Transformador de 150 kVA m 1 210,39 42,08 252,47 252,47
+2|Protección Seccionador Fusible Trifásico c/u 1 9,35 1,87 11,22 11,22
+3 Poste de 11,5 m de altura en hormigón clu 2 16.36 3.27 19.64 39,27
+armado
+4|Crucetas y aisladores gl 1 4,68 0,94 5,61 5,61
+5|Alambre de cobre m 10 0,14 0,03 0,17 4574
+6|Ferretería gl 1 9,35 1,87 11,22 11,22
+Subtotal Costo Directo 321,51
+Gastos Generales (10%) 32,15]
+Utilidades (20%) 64,30
+Total Neto Costo Directo+GG+Util. 417,96

@@ -1,0 +1,106 @@
+Fuente: DT-12 (completo)
+
+DT-12 Ejemplos prácticos de cálculo de superficies para tecnificación
+
+Ejemplo 1. El proyecto consiste en regar con riego por goteo una superficie que actualmente se riega por surcos, es decir, pretende sólo mejorar la eficiencia del método de riego actual. El proyecto de riego abarca la totalidad del predio beneficiado.
+
+Caudal disponible: 20 l/s de aguas de canal
+Sup. Predio: 10 ha
+Sup. máxima regable actual: 10 ha
+Sup. Proyecto: 10 ha de goteo
+Sup. Asimilada: 0 ha
+Sup. máxima regable futura: 10 ha
+SRA: 10 ha regadas por surcos
+SRF: 10 ha regadas por goteo
+SExc.: 4,97 ha
+SNR: 0 ha
+SENR: 4,97 ha
+
+Ejemplo 2. El proyecto consiste en regar por goteo una superficie mayor que la que actualmente se riega por surcos, pero el proyecto de riego abarca la totalidad del predio beneficiado.
+
+Caudal disponible: 30 l/s de aguas de canal
+Sup. Predio: 30 ha
+Sup. máxima regable actual: 30 ha
+Sup. Proyecto: 30 ha de goteo
+Sup. Asimilada: 0 ha
+Sup. máxima regable futura: 30 ha
+SRA: 19,87 ha regadas por surcos
+SRF: 30 ha regadas por goteo
+SExc.: 7,77 ha
+SNR: 10,13 ha
+SENR: 4,77 ha
+
+Ejemplo 3. El proyecto consiste en regar con riego por goteo una superficie mayor que la que actualmente se riega por surcos, pero el predio beneficiado cuenta con superficie regable disponible mayor que la del proyecto de tecnificación.
+
+Caudal disponible: 30 l/s de aguas de canal
+Sup. Predio: 40 ha
+Sup. máxima regable actual: 40 ha
+Sup. Proyecto: 30 ha de goteo
+Sup. Asimilada: 0 ha
+Sup. máxima regable futura: 40 ha
+SRA: 19,87 ha regadas por surcos
+SRF: 30 ha regadas por goteo + 4,77 ha regadas por surcos
+SExc.: 0 ha
+SNR: 14,90 ha
+SENR: 0,00 ha
+
+Ejemplo 4. Idem al Ejemplo 2, pero la superficie de riego futuro supera la máxima regable predial, por lo que se debe asimilar parte de la superficie clasificada en clases VI o VII.
+
+Caudal disponible: 30 l/s de aguas de canal
+Sup. Predio: 30 ha
+Sup. máxima regable actual: 20 ha
+Sup. Proyecto: 30 ha de goteo
+Sup. Asimilada: 10 ha
+Sup. máxima regable futura: 30 ha
+SRA: 19,87 ha de surco
+SRF: 30 ha goteo
+SExc.: 4,77 ha
+SNR: 10,13 ha
+SENR: 4,77 ha
+
+Ejemplo 5. El proyecto consiste en un sistema de riego por goteo en un predio que no se riega en situación actual por no contar con recursos de agua.
+
+Caudal disponible: 10 l/s de aguas de pozo en situación futura o con proyecto
+Sup. Predio: 70 ha
+Sup. máxima regable actual: 30 ha
+Sup. Proyecto: 12.35 ha de goteo
+Sup. Asimilada: 0 ha
+Sup. máxima regable futura: 30 ha
+SRA: 0 ha Goteo
+SRF: 13,16 ha Goteo
+SExc.: 0 ha
+SNR: 13,16 ha
+SENR: 0 ha
+
+Ejemplo 6. El proyecto consiste en regar por goteo una superficie menor que la que actualmente se riega por surcos.
+
+Caudal disponible: 12 l/s de aguas de canal
+Sup. Predio: 20 ha
+Sup. máxima regable actual: 20 ha
+Sup. Proyecto: 6 ha de goteo
+Sup. Asimilada: 0 ha
+Sup. máxima regable futura: 10,93 ha
+SRA: 7,95 ha regadas por surcos
+SRF: 6 ha regadas por goteo + 4,93 ha regadas por surcos= 10,93 ha
+SExc.: 0 ha
+SNR: 3,56ha
+SENR: 0,00 ha
+
+SNR | 0,00 | Ha
+SENR | 4,97 | Ha
+Total | 4,97 | Ha
+SNR | 10,13 | Ha
+SENR | 4.77 | Ha
+Total | 14,90 | Ha
+SNR | 14,90 | Ha
+SENR | 0,00 | Ha
+Total | 14,90 | Ha
+SNR | 10,13 | Ha
+SENR | 4,77 | Ha
+Total | 14,90 | Ha
+SNR | 13,16 | Ha
+SENR | 0,00 | Ha
+Total | 13,16 | Ha
+SNR | 2,98 | Ha
+SENR | 0,00 | Ha
+Total | 2,98 | Ha

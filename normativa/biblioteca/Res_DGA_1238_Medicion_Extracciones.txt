@@ -1,0 +1,249 @@
+Fuente: Res. DGA 1.238/2019 (rectificada por Res. DGA 564/2020) — Artículo 1: sistemas de medición de extracciones de aguas subterráneas
+
+ARTÍCULO 1. INSTALACIÓN DE SISTEMA DE MEDICIÓN DE EXTRACCIONES.
+
+Se deberá instalar uno de los 3 siguientes Sistemas de Medición de Extracciones:
+
+a) General
+b) Básico
+c) Para caudales muy pequeños
+
+El Sistema de Medición que le corresponda instalar a cada titular de derechos de
+aprovechamientos de aguas subterráneas será indicado por Resolución D.G.A. Regional, la
+cual se publicará en el Diario Oficial.
+
+El Sistema de Medición será necesario tanto para las obras de captación, como para obras
+de restitución, en este último caso ya sea para derechos de aprovechamiento de aguas no
+consuntivos o aquellos que tengan una obligatoriedad de restituir caudales establecida en
+alguna resolución D.G.A., por ejemplo, en virtud de lo establecido en el artículo 149
+número 7 del Código de Aguas.
+
+1.1 Sistema de Medición General.
+
+Este Sistema de Medición se compone de un sensor para medir caudal y volumen extraído
+(Flujómetro o Caudalímetro), un sensor para medir nivel freático (de presión, piezoresistivo
+etc.), y un Data Logger para almacenar y respaldar los datos medidos en la obra de
+captación.
+
+Flujómetro
+
+Bomba eS
+- : ]
+
+Data Logger
+
+Sensor de
+nivel
+
+Figura 1. Esquema del Sistema de Medición General.
+
+La obra de captación se refiere a la obra donde se capta el agua subterránea, pudiendo ser
+ésta un pozo, noria, pozo zanja, puntera, dren, entre otras.
+
+Flujómetro o Caudalímetro. Este instrumento de medición debe tener las características
+mínimas indicadas en Cuadro 1.
+
+Variables medidas Volumen extraído (mv).
+directamente caudal (l/s).
+El caudal puede obtenerse a partir del volumen extraído por
+
+Idealmente que también mida
+
+hora.
+Principio de Electromagnético, de ultrasonido, mecánico u otro.
+medición
+Señal de salida Cualquiera que sea compatible con el puerto de entrada del
+
+Data Logger que el titular seleccione (el Data Logger debe ser
+capaz de leer la señal de salida del sensor).
+
+Máximo error de 5%. Para acreditar el máximo error de medición, el titular del
+medición derecho de aprovechamiento debe tener un documento del
+flujómetro (marca y modelo) donde se indique su porcentaje de
+error o, en su defecto, un certificado emitido por algún
+laboratorio del rubro que indique el porcentaje de error del
+flujómetro (marca, modelo y número de serie).
+
+Rango de medición | Debe abarcar a lo menos entre el 20% hasta el 120% del
+caudal total autorizado en la obra de captación (Figuras 1 y 4).
+
+En el caso ilustrado en la Figura 3, esto es, un pozo con 2 o
+más extracciones separadas (con tuberías y bombas hidráulicas
+individuales), el flujómetro de cada tubería deberá abarcar a lo
+menos entre el 20% hasta el 120% de los respectivos
+caudales,
+
+Cuadro 1. Características mínimas del Flujómetro.
+
+La instalación del flujómetro en primera instancia debe seguir las especificaciones técnicas
+señaladas por el fabricante y en la medida que los titulares de derechos de
+aprovechamiento de aguas no dispongan de tales especificaciones deberá ceñirse por las
+indicaciones del Cuadro 2 siguiente.
+
+Distancia mínima entre el flujómetro | Deberán proyectarse a una distancia igual o
+y la singularidad aguas arriba superior a los 10 diámetros (se refiere al
+diámetro externo de la tubería donde se
+instala el medidor).
+
+Distancia mínima entre el flujómetro | Deberán proyectarse a una distancia igual o
+y la singularidad aguas abajo superior a los 5 diámetros (se refiere al
+diámetro externo de la tubería donde se
+instala el medidor).
+
+Disposición de la tubería donde se | La tubería debe siempre estar llena de líquido,
+instala el flujómetro por lo que idealmente debe estar instalada en
+posición horizontal o vertical con flujo
+ascendente. No debe instalarse el flujómetro
+en tubería vertical con salida libre. ]
+Ubicación respecto a la bomba Nunca instalar el flujómetro en la sección de
+succión de la bomba.
+Cuadro 2. Indicaciones para la instalación del flujómetro.
+
+En el trayecto que abarca desde la obra de captación hasta el flujómetro no deberán existir
+bypass ni ramificaciones en otra/s tubería/s.
+
+El flujómetro deberá estar instalado a una distancia no mayor a 200 metros de la obra de
+captación. Sin embargo, en caso que el titular del derecho de aprovechamiento acredite
+que entre la captación y el medidor de flujo no existe bypass, situaciones de infiltración o
+singularidades que produzcan pérdidas, el Servicio podrá aceptar una distancia mayor a la
+exigida.
+
+El titular del derecho de aprovechamiento de aguas deberá hacer las adecuaciones que
+correspondan a su sistema de tuberías de tal forma de dar cumplimiento a lo indicado en el
+Cuadro 2.
+
+Sensor de nivel freático. El sensor de nivel a instalar puede ser de cualquier tipo que
+cumpla las características indicadas en el Cuadro 3, por ejemplo, puede ser hidrostático o
+de ultrasonido etc., y debe instalarse siguiendo las indicaciones del fabricante, de tal forma
+de poder medir tanto en condiciones de nivel dinámico o estático según se encuentre o no,
+funcionando la bomba en el momento de la medición.
+
+Variable medida Nivel freático en metros.
+
+Señal de salida Cualquiera que sea compatible con el puerto de entrada del Data
+Logger que el titular seleccione (el Data Logger debe ser capaz
+de leer la señal de salida del sensor).
+
+Cuadro 3. Características mínimas que debe tener el sensor de niveles freáticos.
+
+El nivel freático se considerará como la distancia desde el nivel del suelo a la superficie del
+agua.
+
+Data Logger. El almacenamiento de la información registrada por los sensores se hará
+mediante un Data Logger que corresponde a un dispositivo electrónico equipado con
+memoria interna, que sirve para el registro y respaldo de datos.
+
+Dicho equipo debe ser instalado por el titular de derecho de aprovechamiento de aguas, y
+podrá ser de cualquier tipo que tenga los puertos de conexión adecuados al sensor de nivel
+y a la antena o cable transmisor de salida (cuando corresponda). El sensor de nivel deberá
+estar permanentemente conectado al Data Logger.
+
+Este Data Logger debe respaldar los datos de nivel freático y totalizador medidos (y de
+caudal en caso que el flujómetro lo mida directamente) de al menos los últimos 3 años,
+indicando fecha y hora de medición. La D.G.A., cuando lo estime pertinente, podrá requerir
+y solicitar la información que se obtenga.
+
+La instalación de un Data Logger permitirá tener un respaldo de las mediciones, sobre todo
+en casos de una eventual falla del Sistema de Transmisión.
+
+El datalogger deberá contar con un mecanismo que permita acceder desde un computador
+portátil a la lectura y descarga de la información almacenada. El Data Logger que se instale
+deberá encontrarse configurado a la hora UTC-4?,
+
+Se podrá prescindir de la instalación de un Data Logger si el flujómetro y sensor de nivel
+tiene incorporado internamente un sistema de registro con capacidad suficiente para
+respaldar al menos los últimos 3 años de datos, y cuente con los puertos adecuados para
+conectar la antena o cable transmisor (cuando corresponda) y computador.
+
+La Dirección General de Aguas podrá en cualquier momento concurrir a la obra de
+captación y rescatar directamente la información respaldada en el Data Logger o
+directamente desde el sensor.
+
+Fuente de energía eléctrica. El flujómetro, sensor de nivel y el Data Logger, deberán
+tener una dotación de energía eléctrica continua e ininterrumpida.
+
+1.2 Sistema de Medición Básico
+Este Sistema de Medición se compone de un equipo que permita medir niveles freáticos
+(Ej. Pozómetro o similar) y un flujómetro que permita medir el totalizador e idealmente
+
+también caudales.
+
+Flujómetro. Deberá cumplir las mismas exigencias del Sistema de Medición General (Art
+1. Número 1.1., de la presente resolución).
+
+Sensor de niveles freáticos. Este equipo debe medir el nivel freático en metros. Puede
+ser un equipo portátil, como los pozómetros que consisten en un cable milimetrado tipo
+cinta, con un electrodo en su extremo, montado en carrete.
+
+Data Logger. El Data Logger para este Sistema de Medición no es obligatorio.
+
+1 UTC es el tiempo universal coordinado y es el principal estándar de tiempo por el cual el mundo
+regula los relojes y el tiempo. La hora UTC-4 puede obtenerse en https://time.is/es/UTC-4
+
+m2. mm ua me. cm, ==
+
+Obra de Flujómetro
+
+captación +
+A : . ]
+
+Sensor de
+niveles
+
+Figura 2. Esquema general del Sistema de Medición Básico.
+
+Fuente de energía eléctrica. El Flujómetro debe contar con abastecimiento de energía
+eléctrica continua e ininterrumpida.
+
+Para fines de esta Resolución:
+
+En el caso que exista más de una bomba hidráulica en una obra de captación que
+extraiga aguas subterráneas en paralelo, él o los titulares de derechos de
+aprovechamientos deberán instalar un Sistema de Medición en cada tubería. En este
+caso, cada una de las tuberías deberá contar con una bomba hidráulica individual, que
+será considerada como una obra de captación distinta (ver Figura 3).
+
+Obra de Flujómetro 1 Flujómetro 2 Obra de
+captación 1 Bomba 1 Bomba 2 captación 2
+[ í y á ]
+Data Logger 1 | Bata Logger 2 )
+Sensor de
+nivel
+
+Figura 3. Pozo con 2 extracciones separadas (2 tuberías con 2 bombas hidráulicas).
+
+En caso que en alguna obra de captación de aguas subterráneas exista más de un
+derecho de aprovechamiento de aguas, ya sea de uno o varios titulares, que se ejercen
+todos en forma conjunta con una sola bomba hidráulica, será necesario instalar un solo
+Sistema de Medición (ver Figura 4).
+
+Flujómetro
+Más de 1 derecho de Bomba
+aprovechamiento de aguas en el y Dm = )
+
+mismo punto de captación
+1 ;
+| ejercidos en forma conjunta con 1
+$ sola bomba (1 sola tubería de____.
+] salida) Data Logger
+i
+Í
+i
+|
+l Sensor de
+1 nivel
+
+Figura 4. Obra de captación con más de un derecho de aprovechamiento de aguas
+ejercidas con una sola bomba hidráulica.
+
+1.3 Sistema de Medición para Caudales Muy Pequeños.
+
+Para las obras de captación que extraigan caudales muy pequeños, es decir, menores a un
+caudal que será definido en Resolución D.G.A. Regional, será necesario instalar un
+flujómetro que debe cumplir las mismas exigencias que para el Sistema de Medición
+General (Art 1. Número 1.1., de la presente resolución). Los titulares de derechos de
+aprovechamientos deberán informar el dato de caudales y volúmenes obtenido
+(totalizador), a través del Software de Monitoreo de Extracciones Efectivas (M.E.E.)
+señalado en el artículo 2 siguiente.
+
+Para estas obras no será obligatorio instalar sensor de niveles freáticos ni Datalogger.

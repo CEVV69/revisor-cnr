@@ -469,24 +469,153 @@ Si el documento está correcto o cumple con lo esencial, devuelve lista vacía e
 # Instructivos de Tecnificación 2017 (Res. 4598/2017); DT-01 xlsx 08-09-2022 (todas las hojas,
 # filas repetidas agrupadas); DT-02 pdf (solo la fila Q85% de las 125 estaciones). Ítem no listado
 # → se comporta exactamente como antes. Para volver atrás: vaciar el dict.
+#
+# Ampliación 17-dic (inventario validado por el usuario, ver docs/inventario_normativa.md):
+# - Alcance: tecnificación + obras anexas (acumuladores/tranques, compuertas, desarenadores,
+#   invernaderos, SCALL). Sin documentos de obras civiles propiamente tales (canales, drenaje).
+# - BIBLIOTECA_COMUN(_PA): va DENTRO del bloque cacheado de las bases (mismo texto para los 19
+#   ítems del proyecto → se escribe 1 vez y se lee en caché). `_PA` solo si programa = PA.
+# - Cada entrada de ítem es "Archivo" (siempre) o ("Archivo", condición): la condición es una
+#   clave (o tupla de claves, basta una) de CONDICIONES_BIBLIOTECA, regex que se busca en el texto
+#   y el nombre de TODOS los documentos del expediente. Así el instructivo de invernaderos, ITC-07/08,
+#   DT-20, etc. solo se pagan cuando el proyecto trae esa obra.
+# - "BH_ETO" es especial: hoja ETo del Balance Hídrico MDS filtrada a la región del proyecto.
 BIBLIOTECA_DIR = NORMATIVA_DIR / "biblioteca"
+BIBLIOTECA_COMUN = ["Manual_Tecnico_Tecnificacion_2017", "Manual_Legal_967_Tenencia_Predios_Aguas",
+                    "FL-05_FL-15_Declaraciones"]
+BIBLIOTECA_COMUN_PA = ["Instructivo_Tecnico_Pequena_Agricultura_2024",
+                       "Instructivo_Legal_Pequena_Agricultura_2024"]
+CONDICIONES_BIBLIOTECA = {
+    "obras_arte":  r"compuerta|desarenador|obras? de arte|c[aá]mara de carga|marco partidor|sif[oó]n",
+    "acumulacion": r"tranque|acumulador|estanque|embalse|geomembrana|scall",
+    "invernadero": r"invernadero|sombreadero|antigranizo|anti-?[aá]fido",
+    "laderas":     r"ladera|clases? (de capacidad de uso )?vii?\b|asimilaci[oó]n",
+}
+_OBRA_CIVIL_ANEXA = ("obras_arte", "acumulacion")
+_BIB_DISENO = ["ITT-03_Diseno_Obras_Tecnificacion", "DT-04_Eficiencia_Ponderada", "DT-05_Kc",
+               ("ITC-07_Obras_de_Arte", "obras_arte"), ("ITC-08_Obras_de_Acumulacion", "acumulacion"),
+               ("Instructivo_Invernaderos_3377_2025", "invernadero")]
+_BIB_PRESUPUESTO = ["ITT-04_Presupuesto_Tecnificacion", "FT-01_Presupuesto", "DT-18_APU",
+                    ("ITC-06_Presupuesto_Obras_Civiles", _OBRA_CIVIL_ANEXA)]
+_BIB_ESPECIFICACIONES = ["DT-06_Especificaciones_Generales_y_Tecnificacion",
+                         ("ITC-04_Especificaciones_Tecnicas", _OBRA_CIVIL_ANEXA),
+                         ("DT-06_Obras_de_Arte", "obras_arte"),
+                         ("DT-06_Obras_de_Acumulacion", "acumulacion")]
+_BIB_MODIFICACION = ["Instructivo_Modificaciones_3661_2021", "Reglamento_Ley_18450"]
 BIBLIOTECA_POR_ITEM = {
-    "hidrologico": ["ITT-01_Disponibilidad_Aguas", "DT-01_Caudales_85", "DT-02_Estaciones_Q85"],
+    "hidrologico": ["ITT-01_Disponibilidad_Aguas", "DT-01_Caudales_85", "DT-02_Estaciones_Q85",
+                    "Balance_Hidrico_MDS_2021", "BH_ETO"],
+    "identificacion_riego": [("DT-19_Informe_Asimilacion", "laderas")],
+    "pruebas_bombeo": ["Res_DGA_1238_Medicion_Extracciones"],
+    "diseno_hidraulico": _BIB_DISENO,
+    "estudios_complementarios": [("ITC-07_Obras_de_Arte", "obras_arte"),
+                                 ("ITC-08_Obras_de_Acumulacion", "acumulacion")],
+    "especificaciones_tecnicas": _BIB_ESPECIFICACIONES,
+    "presupuesto": _BIB_PRESUPUESTO,
+    "presupuesto_electrico": ["DT-09_Proyectos_Electricos"],
+    "cotizaciones_facturas": ["ITT-04_Presupuesto_Tecnificacion"],
+    "planos_tecnificacion": ["ITT-03_Diseno_Obras_Tecnificacion"],
+    "planos_obras_civiles": ["ITC-05_Planos"],
+    "memoria_superficies": ["ITT-02_Calculo_Superficies", "DT-04_Eficiencia_Ponderada",
+                            "DT-12_Ejemplos_Superficies_Tecnificacion", "FT-04_Superficie_Tecnificacion"],
+    "estudio_suelos": ["DT-03_Estudios_de_Suelo", "DT-17_Pauta_Estudio_Suelos_SAG",
+                       "DT-19_Informe_Asimilacion", ("DT-20_Manejo_Suelos_Laderas", "laderas")],
+    "coherencia": ["Reglamento_Ley_18450"],
+    # Modificaciones
+    "mod_solicitud": _BIB_MODIFICACION,
+    "mod_coherencia": _BIB_MODIFICACION,
+    "mod_diseno": _BIB_DISENO,
+    "mod_presupuesto": _BIB_PRESUPUESTO,
+    "mod_especificaciones": _BIB_ESPECIFICACIONES,
+    "mod_planos": ["ITT-03_Diseno_Obras_Tecnificacion", ("ITC-05_Planos", _OBRA_CIVIL_ANEXA)],
+}
+# Región (como aparece en la hoja ETo) ← regex sobre texto sin tildes, en minúsculas.
+_REGIONES_ETO = {
+    "Arica y Parinacota": r"arica", "Tarapacá": r"tarapaca", "Antofagasta": r"antofagasta",
+    "Atacama": r"atacama", "Coquimbo": r"coquimbo", "Valparaíso": r"valparaiso",
+    "Metropolitana": r"metropolitana", "O'Higgins": r"o.?higgins|libertador",
+    "Maule": r"maule", "Biobío": r"bio ?bio|nuble", "Araucanía": r"araucania",
+    "Los Ríos": r"los rios", "Los Lagos": r"los lagos", "Aysén": r"ays[e]n|aisen",
+    "Magallanes": r"magallanes",
 }
 
 
-def normativa_de_item(item_key: str) -> str:
-    """Texto completo de los documentos de la biblioteca asignados al ítem ("" si no tiene)."""
-    partes = []
-    for nombre in BIBLIOTECA_POR_ITEM.get(item_key, []):
-        partes.append(f"\n{'='*60}\n{nombre}\n{'='*60}\n"
-                      + (BIBLIOTECA_DIR / f"{nombre}.txt").read_text(encoding="utf-8"))
-    if not partes:
+def _sin_tildes(t: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def _texto_expediente(documentos) -> str:
+    return "\n".join(f"{d.get('nombre_original', '')}\n{d.get('texto_extraido', '')}" for d in (documentos or [])).lower()
+
+
+def _eto_region(texto: str, resumen: dict = None) -> str:
+    """Filas de la hoja ETo del Balance Hídrico MDS para la región del proyecto: la de la comuna
+    del resumen si coincide con una fila; si no, la región más nombrada ("región de X") en el
+    expediente. Sin región reconocible → "" (no se agrega la tabla de las 16 regiones)."""
+    lineas = (BIBLIOTECA_DIR / "Balance_Hidrico_MDS_2021_ETo.txt").read_text(encoding="utf-8").split("\n")
+    cabecera, filas, region = lineas[:6], [], ""
+    for l in lineas[6:]:
+        if l.startswith("Región"):
+            region = l.split("|")[0].strip()
+        if l.strip():
+            filas.append((region, _sin_tildes(l.split("|")[1 if l.startswith("Región") else 0].strip()), l))
+    elegidas = set()
+    comuna = _sin_tildes((resumen or {}).get("comuna", "") or "").strip()
+    if comuna:
+        elegidas = {r for r, c, _ in filas if c == comuna or c.startswith(comuna + " (")}
+    if not elegidas:
+        t = _sin_tildes(texto)
+        cuenta = {k: len(re.findall(r"regi[o]n (?:de |del )?(?:la |los )?(?:" + p + ")", t))
+                  for k, p in _REGIONES_ETO.items()}
+        mejor = max(cuenta.values())
+        if mejor:
+            claves = [k for k, n in cuenta.items() if n == mejor]
+            elegidas = {r for r, _, _ in filas if any(_sin_tildes(k) in _sin_tildes(r) for k in claves)}
+    if not elegidas:
+        return ""
+    return ("Balance Hídrico MDS 2021 — ETo (Agrimed) de: " + ", ".join(sorted(elegidas)) + "\n"
+            + "\n".join(cabecera + [l for r, _, l in filas if r in elegidas]))
+
+
+def _cumple(cond, texto: str) -> bool:
+    if cond is None:
+        return True
+    conds = cond if isinstance(cond, tuple) else (cond,)
+    return any(re.search(CONDICIONES_BIBLIOTECA[c], texto) for c in conds)
+
+
+def _bloque_biblioteca(nombres) -> str:
+    return "".join(f"\n{'='*60}\n{n}\n{'='*60}\n" + (BIBLIOTECA_DIR / f"{n}.txt").read_text(encoding="utf-8")
+                   for n in nombres)
+
+
+def normativa_comun(programa: str = "pequena_agricultura") -> str:
+    """Normativa compartida por todos los ítems; va antes de las bases en el bloque cacheado."""
+    nombres = BIBLIOTECA_COMUN + (BIBLIOTECA_COMUN_PA if programa == "pequena_agricultura" else [])
+    return ("NORMATIVA CNR COMÚN — texto completo de los documentos oficiales que rigen todo el "
+            "proyecto. Cita documento y punto en referencia_normativa.\n" + _bloque_biblioteca(nombres)
+            + f"\n{'='*60}\n")
+
+
+def normativa_de_item(item_key: str, documentos: list = None, resumen: dict = None) -> str:
+    """Texto completo de los documentos de la biblioteca asignados al ítem ("" si no tiene).
+    Las entradas condicionadas solo entran si el expediente trae esa obra (ver arriba)."""
+    texto = _texto_expediente(documentos)
+    nombres, extra = [], ""
+    for entrada in BIBLIOTECA_POR_ITEM.get(item_key, []):
+        nombre, cond = entrada if isinstance(entrada, tuple) else (entrada, None)
+        if nombre == "BH_ETO":
+            eto = _eto_region(texto, resumen)
+            extra = f"\n{'='*60}\nBalance_Hidrico_MDS_2021_ETo\n{'='*60}\n{eto}\n" if eto else ""
+        elif _cumple(cond, texto):
+            nombres.append(nombre)
+    if not nombres and not extra:
         return ""
     return ("NORMATIVA CNR DE ESTE ÍTEM — texto completo de los documentos oficiales. Verifica los "
             "valores declarados por el consultor contra estas tablas y cita el documento y su "
             "punto (ej. \"ITT-01 §1.2.1\", \"DT-01 hoja MAULE\") en referencia_normativa.\n"
-            + "".join(partes))
+            + _bloque_biblioteca(nombres) + extra)
 
 
 
@@ -3841,7 +3970,7 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
                           max_chars_total: int = MAX_CHARS_EJE_TOTAL,
                           max_tokens_total: int = MAX_TOKENS_SONNET,
                           tipo_revision: str = "tecnica", ruta_uploads: str = None,
-                          normativa_item: str = "") -> dict:
+                          normativa_item: str = "", normativa_comun: str = "") -> dict:
     """
     Núcleo de análisis de un grupo de documentos (eje temático o ítem del SEP).
     Cruza los documentos del grupo en UNA llamada; usa texto extraído + VISIÓN para
@@ -4051,6 +4180,8 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
                           f"ESTE GRUPO — verifícalos SIEMPRE, tienen prioridad sobre el resto de "
                           f"la guía:\n{'═'*60}\n{criterios_enfasis.strip()}\n")
 
+    # Normativa común de la biblioteca: dentro del bloque de las bases (mismo para todo el proyecto).
+    bloque_bases = normativa_comun + bloque_bases
     system_con_cache = [{"type": "text", "text": SYSTEM_PROMPT,
                          "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
     if bloque_bases.strip():
@@ -4612,7 +4743,8 @@ async def analizar_item(item_key: str, documentos: list, bases_texto: str = "",
         max_chars_total=MAX_CHARS_POR_ITEM.get(item_key, MAX_CHARS_EJE_TOTAL),
         max_tokens_total=MAX_TOKENS_POR_ITEM.get(item_key, MAX_TOKENS_SONNET),
         tipo_revision=tipo_revision, ruta_uploads=ruta_uploads,
-        normativa_item=normativa_de_item(item_key))
+        normativa_item=normativa_de_item(item_key, documentos, resumen),
+        normativa_comun=normativa_comun(programa or "pequena_agricultura"))
 
     # Invalidación cruzada: la tarea ya viene corriendo desde el inicio de la función (ver
     # arriba), acá solo se recoge su resultado junto con el del análisis principal — sigue sin
@@ -4689,7 +4821,7 @@ def _extraer_accion(texto: str) -> tuple:
 async def _chatear_grupo(nombre: str, checklist: str, docs_grupo: list, observaciones_grupo: list,
                          historial: list, mensaje: str, bases_texto: str = "",
                          concurso_id: str = "", max_chars_total: int = 25000,
-                         normativa_item: str = "") -> dict:
+                         normativa_item: str = "", normativa_comun: str = "") -> dict:
     """
     Chat de refinamiento sobre un eje/ítem ya revisado. El revisor debate una observación y la
     IA responde con el contexto completo del grupo (documentos + observaciones + bases).
@@ -4766,6 +4898,8 @@ Reglas del marcador:
   solo pregunta, pide una aclaración, o mantienes tu criterio sin ceder, NO incluyas el marcador.
 - Actúa sobre UNA sola observación por respuesta."""
 
+    # Normativa común de la biblioteca: dentro del bloque de las bases (mismo para todo el proyecto).
+    bloque_bases = normativa_comun + bloque_bases
     system_con_cache = [{"type": "text", "text": SYSTEM_PROMPT,
                          "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
     if bloque_bases.strip():
@@ -4808,7 +4942,8 @@ Reglas del marcador:
 
 async def chatear_item(item_key: str, documentos: list, observaciones_item: list,
                        historial: list, mensaje: str, bases_texto: str = "",
-                       concurso_id: str = "") -> dict:
+                       concurso_id: str = "", programa: str = "pequena_agricultura",
+                       resumen: dict = None) -> dict:
     """Chat de refinamiento sobre un ÍTEM del SEP. Envoltorio de _chatear_grupo."""
     item = ITEMS_SEP.get(item_key)
     if not item:
@@ -4819,7 +4954,8 @@ async def chatear_item(item_key: str, documentos: list, observaciones_item: list
     return await _chatear_grupo(item["nombre"], item["checklist"], docs_grupo, observaciones_item,
                                 historial, mensaje, bases_texto=bases_texto, concurso_id=concurso_id,
                                 max_chars_total=max_chars_total,
-                                normativa_item=normativa_de_item(item_key))
+                                normativa_item=normativa_de_item(item_key, documentos, resumen),
+                                normativa_comun=normativa_comun(programa))
 
 
 async def resumir_proyecto(documentos: list, bases_texto: str = "", concurso_id: str = "") -> dict:

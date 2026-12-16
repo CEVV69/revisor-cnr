@@ -1,0 +1,887 @@
+Fuente: Instructivos de Obras Civiles 2019 — presupuesto de obras civiles (completo)
+
+INSTRUCTIVO DE PRESUPUESTO DE OBRAS CIVILES
+
+El presente documento es una guía para confeccionar el presupuesto del proyecto y poder definir el costo total del proyecto como variable concursal.
+
+1. Definiciones generales.
+
+a) Costo total del proyecto, costo total de ejecución del proyecto o costo de ejecución del proyecto: es la suma de costos de estudio, costos de inspección técnica y costo de ejecución de las obras y, cuando proceda, el costo de los proyectos anexos y costo de organización de comunidades de aguas o de drenaje.
+
+b) Costos de estudio: son los gastos por concepto de estudios técnicos, jurídicos, asesorías, análisis de laboratorio y demás necesarios para la preparación y postulación del proyecto y la asesoría al beneficiario hasta el pago del bono si fuese el caso. c) Costos de inspección técnica: corresponde a los gastos que irrogue la inspección de la obra, por el profesional responsable del proyecto aprobado u otro profesional calificado para la inspección, con el objeto de que ésta se ajuste a sus especificaciones técnicas.
+
+Costo de ejecución de las obras: son aquellos items que corresponden a la suma de los productos de los precios unitarios utilizados en la construcción y/o rehabilitación de las obras, de proyectos anexos o de generación, de instalación de equipos y elementos de riego mecánico y gastos generales cuando corresponda.
+
+e) Costo directo: son los costos de ejecución del proyecto menos los gastos generales.
+
+Para comenzar el estudio de un presupuesto se tiene que dividir la obra en partidas, que deben ser medibles, presupuestables y controlables de modo de cuantificar avance y verificar gastos.
+
+Por ejemplo, en el revestimiento de canales, las partidas más comunes son: excavaciones, rellenos, moldajes, enfierraduras, hormigones, emplantillados, compuertas, etc. Es conveniente que cada partida tenga un código y una descripción o nombre. La norma Chilena, NCh 1156 of 99 de las "Especificaciones Técnicas para la Construcción. Ordenación y Designación de Partidas" puede ser de gran ayuda para ello. Cada partida debe tener una unidad de medida, por ejemplo, excavación [m³], enfierradura [kg], moldaje [m2]. Estas unidades pueden ser dadas por quien ejecuta el proyecto o puede tomarse como base las indicadas en la Norma Chilena NCh 353 of 2000.
+
+2. Composición del presupuesto.
+
+A continuación, se verán las partes que conforman un presupuesto tipico para los proyectos que se presenta a la Ley N° 18.450.
+
+2.1 Precios Unitarios.
+
+Para cada partida, debe determinarse su costo base o precio unitario. El precio unitario, representa el costo que tiene el ejecutar una cierta partida para una unidad determinada (1 m³, 1m², 1 kg). El precio unitario debe incluir todos los costos en que se incurre al ejecutar una partida dada y debe ser compatible con la unidad de medida seleccionada. El precio unitario está formado por los siguientes componentes principales: mano de obra, materiales, equipos o herramientas y otros.
+
+Mano de obra: Se considera toda la mano de obra necesaria para ejecutar una partida dada, separada por especialidad (jornal, maestros, capataz, etc.). Los rendimientos de la mano de obra deben estar previamente cuantificados, así como el costo de la mano de obra. Los rendimientos de la mano de obra deben reflejar las dificultades propias de ejecutar la obra, ya sea en una ladera de cerro o en un llano, o considerar efectos por la altura.
+
+Materiales: Son los considerados en la ejecución de la partida si los tuviera. Por ejemplo, en una excavación no existe material. Los costos de los materiales considerados en el precio unitario deben ser sin IVA, En el caso del hormigón, el material requerido para la confección corresponde a sacos de cemento, m³ de arena, m³ de grava o gravilla, aditivos, etc.
+
+Equipos o herramientas: Incluye costo de herramientas y equipos necesarios para efectuar la partida analizada. Se debe contar con los costos de arriendo de equipos y maquinarias, así como los rendimientos asociados. Su costo no debe considerar IVA.
+
+Otros: Leyes sociales, pérdidas de materiales, etc.
+
+En la Tabla Nº1 se muestra un ejemplo de precio unitario.
+
+Tabla Nº1 precio unitario de excavación a mano Designación
+
+Precio
+
+Precio
+
+Código
+
+Unidad Cantidad
+
+unitario total
+
+Excavación
+
+m³
+
+3.640
+
+Jornaleros
+
+ho-dia
+
+0,4
+
+6.500
+
+2.600
+
+EM
+
+Desgaste herramienta
+
+%
+
+Leyes Sociales
+
+%
+
+Para la composición del precio unitario de la excavación a mano se consideró un rendimiento de 2,5 m³/dia (1/2,5=0,4 ho-dia) y las leyes sociales y desgaste de herramienta se consideró el porcentaje indicado sobre el valor del jornal. Estos porcentajes están dados por la experiencia del contratista; en el caso del desgaste y de las leyes sociales, está dado por la experiencia del contratista o se puede obtener de revistas especializadas como el ONDAC.
+
+El costo total de un precio unitario varía dependiendo de la ubicación geográfica de la obra (llano, ladera de cerro, trabajos en altura, cercana a centros poblados, etc) ya que afectan los rendimientos, disponibilidad de la mano de obra, materiales y flete. Estos factores deben ser considerados al momento de la confección de los precios unitarios de un proyecto en particular.
+
+Para la confección del Análisis de Precios Unitarios se puede utilizar como base la composición de los precios unitarios de las diferentes partidas, contenidas en el documento Estudio de Precios Unitarios de Referencia para Obras Construidas al Amparo de la Ley N° 18.450 disponible en la página web institucional www.cnr.gob.cl. Los valores alli indicados, se deberán actualizar a los de mercado.
+
+Si se presenta un item que no se encuentran en el listado oficial, se desarrollará el precio unitario basándose en rendimientos reales y precios de mercado.
+
+Se deberán tener en consideración los siguientes aspectos y restricciones para la confección de los precios unitarios de los proyectos presentados a la Ley N° 18.450:
+
+a) Los precios unitarios no deberán contener gastos generales, IVA, imprevistos ni utilidades, los que sólo se incluirán en el presupuesto global como items separados. En el componente maquinarias de movimiento de tierra o de construcción, es indispensable indicar las características y rendimiento de los equipos.
+
+b) El costo unitario de cada partida deberá encontrase entre los valores detallados en el anexo de Precios Unitarios entregados por la CNR en el documento técnico Precios Unitarios Mínimos y Máximos para todo el país (DT-18). De encontrarse fuera del rango especificado, se deberá respaldar la información con cotizaciones. c) No presentar precios unitarios compuestos (ejemplo hormigón con moldajes, o hormigón con acero) o partidas que contengan como unidad de medida gl o global (ya que todas las partidas deben ser medibles), por ejemplo, mejoramiento de caminos no se puede colocar con unidad gl, ya que en ese item está involucrada la excavación y por ende una unidad de medida real es el m³.
+
+El análisis de precios unitario asociado a cada proyecto, se debe ingresar en el Anexo 9.10.1 Presupuesto Detallado de Obras del sistema de postulación electrónico.
+
+Para los items que no se encuentren en el documento técnico Precios Unitarios Minimos y Máximos para todo el país (DT-18), se deberá adjuntar una cotización formal actualizada, identificando nombre, firma y timbre, teléfono de contacto y/o correo del distribuidor, proveedor o vendedor (de los últimos 2 meses a la fecha de presentación del proyecto), la cual deberá contener al menos el 65% de la cantidad total del item considerado en el presupuesto del proyecto.
+
+Las cotizaciones o facturas deben ser subidas al sistema de postulación y seguimiento de la Ley N° 18.450 en el anexo 9.10.4 Cotizaciones o Facturas, de forma que permitan acreditar los montos señalados en el presupuesto.
+
+Las facturas deben ser emitidas a nombre del postulante.
+
+2.2 Cubicaciones.
+
+Se llama cubicación al cálculo de las cantidades de unidades de cada partida que se requiere en el proyecto y se deben incluir en el presupuesto detallado.
+
+Para determinar las cubicaciones de un proyecto se requiere de todos los planos definitivos de las obras a construir con sus respectivas dimensiones. Al momento de realizar las cubicaciones, se debe tener a mano todas las fórmulas de cálculos de áreas de figuras geométricas (circulos, rombo, trapecio, triángulos, etc.) y fórmulas de cuerpos volumétricos (tronco de pirámide, conos, esferas, paralelepipedos, etc.) ya que suelen ser de utilidad al momento de realizar las cubicaciones de secciones conocidas. Las unidades utilizadas en las cubicaciones deberán ser las unidades patrones del SI de medidas.
+
+Se deberá presentar una memoria de cubicaciones de las obras de riego involucradas en el proyecto. En ésta se incluirán los cálculos con los esquemas, croquis y/o copias de los planos que sean necesarios para estimar las cantidades de obras parciales y totales de cada una de las partidas del presupuesto, el cual deberá validarse por sí mismo. La memoria de cubicaciones deberá contener todas las fórmulas y supuestos utilizados para la determinación de la cantidad de obra a ejecutar en cada partida del presupuesto. En la Tabla N°2, se muestra un ejemplo de tabla Excel tipo utilizada para el cálculo de las cubicaciones. de un canal de hormigón armado en conjunto con las fórmulas utilizadas para determinar las cubicaciones que se obtienen de la Figura N°1. Esta información es básica en toda memoria de cubicación (Tabla, esquema y fórmulas).
+
+Hormigón H-25
+
+T erader
+
+emuro
+
+b
+
+emuro
+
+Figura N°1 Sección transversal canal HA
+
+Malla ACMA C-139 4.2@10
+
+Hormigón H5
+
+Camplantitado
+
+L
+
+Sección Canal
+
+Rectangular
+
+Tabla N°2 Cubicación tipo canal rectangular
+
+Hormigón Hormigón Hormigón.
+
+Radier Muros
+
+Moldaje
+
+Malla ACMA
+
+H20
+
+tramo
+
+eradi
+
+b
+
+h @muro
+
+Ω
+
+Volu
+
+men
+
+Ω
+
+Volu
+
+men
+
+Ω
+
+Volu Qinterio Dexter
+
+men
+
+Qradi
+
+Qotel
+
+Amuros
+
+Qotal
+
+er
+
+or
+
+(m)
+
+(m) (m)
+
+(m)
+
+(m) (m) (m³)
+
+(m²) (m³) (m²) (m³) (m²) (m²) (m²)
+
+(m²) (m²) (m²)
+
+50,0 0,50 0,60 100,0 0,60 0,50 40,0 0,50 0,60
+
+0,10 0,10 0,07 3,5 0,12 6,0 0,10 0,10 0,08 8,0 0,10 10,0 0,10 0,10 0,07 2,8 0,12 4.8
+
+TOTAL
+
+14,3
+
+20,8
+
+0,19 9,5 0.18 18.0
+
+0.19 7,6
+
+60,0
+
+100.0
+
+48,0
+
+70,0 130,0 65,0 30,0 95,0 120,0 220,0 110,0 70,0 180,0
+
+56.0 104,0
+
+52,0 24,0 76,0
+
+35,1
+
+454,0
+
+351,0
+
+Donde:
+
+L: longitud del tramo (m)
+
+b: ancho canal (m)
+
+h: alto canal (m)
+
+emuro: espesor muro (m)
+
+eradier: espesor radier (m)
+
+rec: recubrimiento armadura (0,05m)
+
+Fórmulas utilizadas:
+
+hormigón: V=L(b+ 2emuro) erodier +2Lhemuro
+
+moldaje: V = 2L(h+ero)+2Lh
+
+Malla Acma: v=2L(h+euro-rec)+L(b+2er -2rec)
+
+La memoria de cubicación de movimiento de tierra se basará en las áreas de excavación y de relleno contenidas en los perfiles longitudinales y transversales del proyecto. Las excavaciones deberán estar acorde con las dimensiones de las obras y la topografia existente. Además, deberá indicar claramente la fórmula utilizada para determinar las áreas y los volúmenes obtenidos. En la Tabla N°3 se muestra una tabla tipo que suele utilizarse en las cubicaciones del movimiento de tierra de un proyecto. Las áreas utilizadas en dicha tabla se obtuvieron de las áreas de los perfiles transversales, con el fin de tener una mejor aproximación en la cubicación del movimiento de tierra.
+
+Tabla N°3 Cubicación movimiento de tierra
+
+Área
+
+PT
+
+Distancia Parcial
+
+excavación Relación Inicio Termino Áreas
+
+Volumen Área relleno
+
+Excavación
+
+Relación Relleno
+
+Inicio Termino Áreas
+
+Inicio Fin
+
+(m)
+
+(m²) (m²)
+
+(m³)
+
+(m²) (m²)
+
+(m³)
+
+1 2
+
+24,0
+
+0,0 0,90
+
+0,0
+
+7,17
+
+0,0
+
+1,55
+
+0,0
+
+12,39
+
+3 20,0
+
+0,90 0,85
+
+1,05
+
+17,48
+
+1,55 1,51
+
+1,03
+
+30,57
+
+20,0
+
+0,85 1,54
+
+0,55
+
+23,94
+
+1,51
+
+1,35
+
+1,11
+
+28,61
+
+25.0
+
+1,54 2,07
+
+0,75
+
+45,09
+
+1,35 1,35
+
+1,00
+
+33,79
+
+19,0
+
+2,07 1,66
+
+1,25
+
+35,34
+
+1,35 1,35
+
+1,00
+
+25.65
+
+17,0 1,66 1,30
+
+1,27
+
+25.13
+
+1,35
+
+1,39
+
+0,97 23,25
+
+8 20,0
+
+1,30 1,87
+
+0,70
+
+31,69
+
+1,39 1,35
+
+1,03
+
+27,35
+
+16,0
+
+1,87 0,22
+
+8,49
+
+14,55
+
+1,35 3,84
+
+0,35
+
+41,52
+
+9 10
+
+18,0
+
+0,22 0,27
+
+0.83
+
+4,37
+
+3,84 3,68
+
+1,04
+
+67,72
+
+10 11 20,0
+
+0,27 0,37
+
+0,73
+
+6,30
+
+3,68
+
+3,99
+
+0,92
+
+76,75
+
+11 12
+
+21,0 0,37 0,60
+
+0,61
+
+10,15
+
+3,99 4,28
+
+0,93
+
+86,89
+
+12 13
+
+28,0
+
+0,60 0.65
+
+0,93
+
+17,50
+
+4,28
+
+4,43
+
+0,97
+
+121,94
+
+13 14
+
+20,0 0,65 0.62
+
+1,05
+
+12,65
+
+4,43 4,23
+
+1,05
+
+86,56
+
+14 15
+
+10,0
+
+0,62 0,62
+
+1,00
+
+6,18
+
+4,23 3,95
+
+1,07
+
+40,90
+
+15 16
+
+12,0
+
+0,62 0,71
+
+0,87
+
+7,97
+
+3,95
+
+3,64
+
+1,09 45,53
+
+Total
+
+265,51
+
+Total 749,42
+
+Las fórmulas utilizadas para determinar los volúmenes parciales de excavación y de relleno se obtuvieron con la siguiente fórmula:
+
+V-
+
+\+.
+
+L
+
+si
+
+о
+
+\>3
+
+_(S₁ + S₂) 1
+
+L
+
+si
+
+S₂
+
+Se agrega que, los sobreanchos de excavación, para permitir el correcto manejo de moldajes, se considerarán (a falta de documentos oficiales para construcción de Canales) de acuerdo a las indicaciones de la NCH 353 of. 2000 cubicación de Obras de Edificación, punto 5 Excavaciones, movimientos de tierras y escombros, Tabla 1
+
+Aumento del ancho de la excavación
+
+Altura de excavación
+
+hasta 0,5 m
+
+0,20 m a cada lado
+
+hasta 1,0 m
+
+0,40 m a cada lado
+
+hasta 1,5 m
+
+0,50 m a cada lado
+
+hasta 2,0 m
+
+0,70 m a cada lado
+
+superior 2,5 m
+
+0,80 m a cada lado
+
+En el caso de la cubicación de la armadura (enfierradura) de las obras de un proyecto se debe tener presente el peso de cada una de las barras y, además, que estas pueden ser proporcionadas en rollos (diámetros de 6, 8 y 10 mm) y en barras de largo de 6 a 12 m (diámetros de 6 a 36 mm). En la Tabla N°4 se muestran todos los diámetros existentes en el mercado y que deberán ser utilizados al realizar la cubicación de la enfierradura.
+
+Tabla N°4 Diámetros y pesos de barras de acero
+
+Peso
+
+(mm) (kg/m)
+
+0,222
+
+0,395
+
+0,617
+
+0,888
+
+1,578
+
+1,998
+
+2,984
+
+3,853
+
+4,834
+
+6,313
+
+7,990
+
+En la Tabla Nº 5 se muestra una tabla tipo utilizada para la cubicación de las armaduras, estas permiten saber el doblado de los fierros que se utilizarán en cada obra. Este tipo de cubicaciones lleva de forma implícita que en planos de detalle se debe señalar las dimensiones de cada una de piezas a utilizar¹.
+
+Tabla Nº 5 Cubicación armadura
+
+Largo Unitario
+
+Largos parciales (cm)
+
+Largo Total
+
+Peso
+
+Ubicación
+
+(mm)
+
+(m)
+
+a
+
+3,93
+
+3,44
+
+16 12
+
+10,0
+
+b
+
+с d e 12 112 145 112
+
+12 95 130 95 1.000 10,0 1.000
+
+(m) 200,43 79,17 175,44 69,30 120,00 189,36 240,00 94,80
+
+(kg)
+
+muro trans
+
+muro trans
+
+Bordes
+
+muro long
+
+10 12
+
+10,0 3,93 12 112 40,0 4.000
+
+1.000
+
+145 112
+
+140,00 986,43 608,63 480,00 296,16
+
+55,30
+
+losa long
+
+muro trans
+
+muro long
+
+Total (kg)
+
+1.392,72
+
+Si durante el proceso de revisión se detectara una diferencia en las cubicaciones que supere el 5%, deberá ser corregida.
+
+Las cubicaciones obtenidas deberán aproximarse a 2 decimales y ser utilizadas así en el presupuesto definitivo de las obras de riego.
+
+Todas las memorias de cubicaciones asociadas al proyecto deben ser ingresadas al software Ley N° 18.450 en el Anexo 9.9 Cubicaciones.
+
+2.3 Gastos Generales.
+
+Son todos aquellos costos que no pueden ser incorporados en una partida determinada del presupuesto. Como gastos generales, podemos considerar gastos de teléfono (fijo y móvil), movilización (arriendo de vehículos, transporte de personal a obra), personal administrativo (secretaria, encargado de adquisiciones, bodeguero, sereno, junior, etc), gasto de oficina (fotocopias, papelería, correspondencia), comunicación, profesional a cargo de las obras y hospedaje, entre otros.
+
+Cuando los gastos generales superen el 5% del costo total del proyecto o sean mayores de UF 150, presentar un detalle de los mismos, los cuales deberán tener una relación directa con las obras y el proyecto que se propone ejecutar
+
+En los proyectos que incluyan subcontrataciones (telemetria, ERNC, etc), no podrán incluir gastos generales por este concepto puesto que se entiende que este costo ya está incluido en el presupuesto de la empresa subcontratada.
+
+También se puede considerar en este item los imprevistos, es decir, gastos inherentes a riesgos que se producen en la ejecución de las obras y que, por lo tanto, no estaban considerados inicialmente en el presupuesto. Por ejemplo, en la construcción de un canal, no se consideró el item de excavación en roca porque no era visible cuándo se realizó el recorrido del terreno y, al momento de realizarse las excavaciones, aparecen rocas.
+
+Los costos por concepto de imprevistos deberán quedar justificados y explicitados en el Libro de Obras del proyecto. Esta partida deberá ser autorizada por la DOH y en caso de no ser utilizada o aprobada por la DOH será descontada al momento de acreditar inversiones.
+
+2.4 Utilidad.
+
+Monto que se estima que el ejecutor de la obra debería ganar por desarrollar la construcción de la misma.
+
+En los proyectos que incluyan subcontrataciones (telemetria, automatización de compuertas, ERNC, subcontrato de geomembrana que considere instalación, etc), no corresponde incluir costos de utilidades por este concepto puesto que se entiende que este costo ya está incluido en el presupuesto de la empresa subcontratada.
+
+La utilidad en obras menores considerada podrá variar entre el 10% a 15% del costo de ejecución de las obras, si el proyecto presenta condiciones especiales de ubicación, el monto a considerar podrá superar el monto establecido.
+
+2.5 Inspección técnica.
+
+Este item e involucra la contratación de un profesional que estará a cargo de la inspección de las obras por parte del beneficiario y será la contraparte del contratista.
+
+El inspector técnico de obras será el encargado de verificar que el proyecto se construya de acuerdo a los planos, especificaciones técnicas y recomendaciones dadas por el consultor que ejecutó el proyecto.
+
+Quien desempeñe esta labor, deberá ser un profesional externo a la empresa que construya las obras, y sus conocimientos y experiencia deberá estar acorde con la envergadura de la obra que se construya.
+
+El monto considerado en este item variará dependiendo del tipo de obra y de la cantidad de visitas que deberán realizarse en el periodo de construcción. Al respecto, se deberá especificar, claramente, cuántas visitas deberán realizar el inspector técnico, indicándose tal cantidad en el presupuesto. Asimismo, considerar la recomendación de tomar fotografías que muestren, en detalle, el avance efectivo de las obras, debidamente fechadas, las que serán incorporadas al Libro de Obras de la faena.
+
+El beneficiario será el responsable de la elección del inspector técnico de obras, lo que será debidamente informado a la CNR al inicio de las obras. Al término de ellas, la CNR resolverá acerca de la procedencia de dar curso al pago de los honorarios del inspector, en función del cumplimiento de sus obligaciones y del estado final de las obras, principalmente.
+
+Las Inspecciones Técnicas de Obras ofrecidas por la empresa que construye o instala la obra no podrán incluirse en el presupuesto como inspección técnica. Las inspecciones técnicas bonificables solo pueden ser realizadas por personas distintas a las que construyen.
+
+Para proyectos de conducción, obras de acumulación y bocatomas considerar una visita semanal con un valor máximo por visita de $ 200.000.
+
+2.6 Administración.
+
+Este item sólo puede ser considerado si la ejecución de la obra será ejecutada por el beneficiario. Corresponde a los gastos que se incurren en las labores propias de la ejecución de un contrato de construcción tales como, profesional a cargo del seguimiento del contrato; por lo tanto, en el item de gastos generales, no se puede incorporar un monto para profesional de terreno o administrativos.
+
+2.7 Costo del Estudio.
+
+El costo del estudio corresponde a los costos asociados a los gastos por concepto de estudios técnicos, jurídicos, asesorías, análisis de laboratorio y demás necesarios para la preparación y postulación del proyecto y la asesoría al beneficiario hasta el pago del bono si fuese el caso.
+
+Existen organismos del Estado que financian los costos de estudio que se presentan a la Ley N° 18.450; por ejemplo, CORFO por medio de sus agentes operadores, INDAP en aquellos casos que se acrediten como pequeños beneficiarios, CONADI para comunidades indígenas, entre otros.
+
+Se puede incluir los costos de estudios de proyectos que requieran aprobaciones medioambientales.
+
+En caso de que el proyecto presentado corresponda a una etapa posterior complementaria a una obra ya bonificada, su costo de estudio no podrá considerar items ya incluidos en el presupuesto de la obra bonificada.
+
+2.8 Impuesto al valor agregado (IVA).
+
+El presupuesto por el cual se solicita bonificación no considera el IVA salvo en el caso que el solicitante, sea un pequeño productor INDAP o una Organización de Usuarios y no tenga inicio de actividades ante el SII. Para acreditar esta condición debe presentar un reporte obtenido desde el sitio web del SII, www.sii.cl o directamente en el link Consulta tributaria SII.
+
+Podrán también incluir el impuesto al valor agregado (IVA) en el presupuesto por el cual solicita bonificación, los pequeños productores INDAP y OUAS que, aun teniendo iniciación de actividades ante el SII, demuestren que no pueden ejercer el derecho al crédito fiscal sobre el pago de dicho tributo.
+
+3. Presupuesto.
+
+Para los proyectos de la Ley N° 18450, se debe presentar 2 presupuestos, uno detallado en el cual aparece el costo de todas las partidas de las obras involucradas (costos directos) y otro que resume el costo total del proyecto.
+
+El presupuesto debe considerar como mínimo el costo de las partidas que permitan la ejecución y operación de la obra de acuerdo al diseño.
+
+3.1 Presupuesto detallado.
+
+El presupuesto detallado contiene todas las partidas, sus cubicaciones y precios unitarios que permiten obtener el costo directo de las obras incluidas en el proyecto. Las partidas del presupuesto deben incluirse completas, es decir no se aceptarán cubicaciones parciales o partes del costo en una partida.
+
+El presupuesto detallado debe estar respaldado por cubicaciones y análisis de precios unitarios, facturas pro formas o cotizaciones.
+
+Para su confección se puede utilizar el formato técnico FT-01 Presupuesto Detallado de Obras.
+
+Tanto en el caso de proyectos que consulten inversiones en puesta en riego como en aquellos que se ejecuten a través de contratos o subcontratos, se deberá acompañar las cotizaciones o facturas proformas correspondientes debidamente desglosadas, con indicación expresa de si incluyen o no incluyen el IVA.
+
+El presupuesto detallado se debe ingresar en el Anexo 9.10.1 Presupuesto Detallado de Obras del sistema de postulación electrónico.
+
+Consideraciones para obras civiles.
+
+a) En revestimiento de canales con losetas prefabricadas, debidamente certificadas por la empresa proveedora, en el item presupuesto se deberá indicar las características de las losetas y se deberá acompañar una cotización de una empresa que cumpla con las normas técnicas propuestas en el diseño.
+
+b) Tratándose de proyectos que contemplen remoción, extracción y transporte de sedimentos, se deberá incluir en el presupuesto los costos según el cálculo del volumen del retiro de excedentes y el costo del transporte al lugar de acopio conforme se señala en el ITC-04 Especificaciones Técnica Civil.
+
+c) En caso de construcción de embalses, se detallará el costo de los análisis de laboratorio, especificándose claramente el número de muestras por realizar. Asimismo, en obras que tengan un volumen apreciable de hormigón in situ, como revestimientos, se podrán incluir los costos de ensayos de resistencia a la compresión, flexo-tracción y granulometría, especificándose el número de muestras por realizar.
+
+d) En obras ejecutadas anticipadamente, tales como construcción de pozos o aquellas acogidas a lo señalado en el artículo 4° inc. 2º de la Ley, se debe adjuntar copia de las facturas de aquellos materiales adquiridos a la fecha. Los precios facturados deberán ser incluidos en el presupuesto sin alteración, es decir, no se aceptarán reajustes.
+
+e) Los gastos correspondientes a la confección del letrero deberán estar acordes con las características señaladas en el Instructivo de Especificaciones Técnicas para Elaboración de Letrero (IL-08), a disposición de los interesados en la página web institucional www.cnr.cl y se respaldarán mediante cotización o análisis de precios
+
+unitarios.
+
+3.2 Presupuesto general.
+
+El presupuesto general del proyecto de obras civiles corresponde al resumen de los costos de cada item o partidas por el cual se solicita bonificación.
+
+Informe Costos Proyecto OBRAS CIVILES
+
+Presupuesto general proyecto código
+
+Detalle
+
+COSTO DE EJECUCION DE LAS OBRAS
+
+Obras Civiles
+
+Obras de conducción
+
+Otros costos
+
+Letrero
+
+Gastos Generales
+
+Monto
+
+Monto S
+
+U.F.
+
+30.314.582 1.176,14
+
+150.000
+
+3.200.000
+
+Utilidades
+
+3.031.458
+
+5,82 124,15
+
+117,61
+
+Instalación de faenas
+
+2.966.022 115,08
+
+Subtotal COSTO DE EJECUCIÓN DE LAS OBRAS
+
+39.662.062
+
+1.538,80
+
+IVA
+
+7.535.792
+
+292.37
+
+COSTOS DE INSPECCIÓN TÉCNICA, ESTUDIOS Y PREPARACIÓN
+
+Inspección Técnica
+
+Monto Inspección Técnica
+
+750.000
+
+29,10
+
+Estudios
+
+Monto estudios
+
+Preparación del proyecto
+
+2.500.000
+
+96,99
+
+Monto preparación del proyecto
+
+Subtotal COSTOS DE INSPECCIÓN TÉCNICA, ESTUDIOS Y PREPARACIÓN
+
+1.000.000 4.250.000
+
+38,80
+
+164,89
+
+Total
+
+51.447.854 1.996,06
+
+El presupuesto general considera las partidas de, costos directos, gastos generales e imprevistos, utilidad, IVA, costo de estudio, inspección técnica y proyectos anexos.
+
+Estas partidas deben ingresarse al presupuesto general a través de los formularios presentados en el software Ley N° 18.450, indicando claramente si el proyecto considera IVA.
+
+En el caso del costo del estudio, se deberá indicar si el proyecto cuenta con prefinanciamiento ya sea de CORFO, INDAP u otro organismo.
+
+Si el costo del estudio ha sido financiado por CORFO (Programa de preinversión en riego, PIR), aquel no deberá incluirse sumado al costo total por cuanto no será nuevamente bonificado conforme a la Ley. Además, quienes se acojan a este beneficio deberán ingresar al software Ley N° 18.450 en el Anexo 9.11 Certificado Corfo (PIR), el certificado que acredite tal situación, emitido por el agente operador CORFO Regional, según formulario técnico Certificado financiamiento PIR (FT-02),-disponible en la página Web institucional www.cnr.cl e ingresar el monto de dicho financiamiento en el campo correspondiente del formulario "costos" del sistema de postulación.
+
+Los proyectos cuyos estudios fueron bonificados por el PIR de CORFO y que postulen a los beneficios de la Ley, deberán ser presentados a concurso bajo la responsabilidad del mismo consultor que elaboró el estudio. Es de responsabilidad del profesional que ingresa al software Ley N° 18.450 señalar donde corresponda si se cuenta con pre financiamiento CORFO, ya que si no lo señala el software sumará dicho item en el presupuesto.
+
+La suma del costo del estudio, costo de inspección técnica y los gastos generales incluidos en el valor de ejecución de las obras e inversiones no podrá exceder el 15% del costo total del proyecto, excluidos para estos efectos los costos de las organizaciones de comunidades, proyectos anexos y costos de análisis de laboratorio requeridos.
+
+Es decir, se deberá aplicar la siguiente relación:
+
+(GG+1+E+ITO) 100/CT 15,00%
+
+En que: GG
+
+\= Gastos Generales
+
+\= Imprevistos
+
+E
+
+\= Costo del Estudio
+
+\= Inspección técnica
+
+\= Costo Total del proyecto
+
+ITO
+
+ст
+
+El límite del 15% señalado en el art. 1 del Reglamento de la Ley N° 18.450, debe mantenerse al momento de la acreditación. En el caso de no acreditarse el total del presupuesto, y que por esta razón se supera el límite, se rebajará el bono hasta ajustarse a dicho límite.
+
+Para efectos del cálculo del límite del 15% señalado en el artículo 1º del Reglamento, los imprevistos se considerarán parte del item gastos generales, pero se deben indicar en forma separada en el presupuesto general, del mismo modo se incluirán los costos de estudios financiados por otras instituciones del Estado o privadas.
+
+En el caso de aquellas comunidades en formación y que solicitaron acogerse al financiamiento de los gastos de constitución, mediante la emisión del Certificado de Bonificación Anexo, y que incluyeron los gastos correspondientes a la constitución de Comunidades de Aguas en un item aparte de su presupuesto, deberá acompañarse la documentación justificativa de ellos. Dichos gastos sólo podrán comprender honorarios de abogados/as calculados sobre el minimo del arancel; gastos de escritura pública de constitución; notificaciones por avisos, por cédula o por el articulo 44° del Código de Procedimiento Civil cuando procedan; honorarios de peritos, asesoría especializada en capacitación a los/as comuneros/as para gestionar su organización y otros que sean absolutamente esenciales para la constitución de la comunidad, calificados por la Secretaria Ejecutiva de la CNR.
+
+Los valores de cada item y el costo total de las obras se expresarán en pesos y sin decimales. La sumatoria de todos los items ingresados al Sistema corresponde al costo total del proyecto.
+
+Finalmente dicho costo se expresará en Unidades de Fomento, con dos decimales. La fecha para la conversión de pesos a Unidades de Fomento se definirá en las bases de cada concurso.
+
+En el caso de los "proyectos repostulados", su costo total expresado tanto en pesos como en Unidades de Fomento será el mismo que fue aprobado por la CNR en el concurso en el que el proyecto resultó por primera vez en calidad de No Seleccionado.

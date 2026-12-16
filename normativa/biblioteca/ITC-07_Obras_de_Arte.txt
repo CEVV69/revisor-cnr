@@ -1,0 +1,713 @@
+Fuente: Instructivos de Obras Civiles 2019 — diseño de obras civiles de arte (completo)
+
+INSTRUCTIVO DE DISEÑO DE OBRAS CIVILES DE ARTE
+
+1. Introducción.
+
+Su objetivo es permitir salvar accidentes topográficos, como el cruce de una quebradas, esteros o ríos en forma aérea (canoas) o siguiendo el contorno de la quebrada (sifones) o cruzar cerros (túneles), también permiten el cruce de caminos, el cruce de otros canales, el cruce de cauces de quebradas o tuberías sobre él.
+
+Entre las obras de arte que comúnmente encontramos en canales se consideran las alcantarillas, transiciones, caídas, marcos partidores, vertederos, y compuertas que permiten evacuar parte de su caudal (entre ellas las compuertas de descarga o las compuertas de entrega).
+
+2. Diseño Hidráulico de Obras de Arte.
+
+Se entenderá por obras de arte a aquellas obras que permite captar, distribuir, regular el agua de forma artificial y las obras de captación de aguas subsuperficiales, tales como las que se detallan a continuación:
+
+a) Obras de Arte de Conducción:
+
+-
+
+-
+
+-
+
+Caídas
+
+Alcantarillas,
+
+Desarenadores,
+
+Cruces de caminos (puentes y sifones invertidos).
+
+Canoas y sifones
+
+Transiciones (cuando se cambia de una sección de un ancho b₁ a otra de ancho b₂. si b₁ \<b₂ expansión o si b₁\> b₂ contracción)
+
+b) Obras de Arte de distribución y regulación:
+
+Compuertas
+
+Marcos partidores
+
+Válvulas
+
+Aforadores de lectura directa o mediante elementos electrónicos y digitales de captura de datos y su transmisión en tiempo real (telemetría) y todos los equipos para su lectura, como computadores y software, siempre que estos aforadores se proyecten en cauces artificiales o en captaciones de aguas subterráneas.
+
+c) Obras de Captación.
+
+-
+
+Bocatomas permanentes
+
+Bocatomas con barreras fijas y/o móvil Canal desripiador
+
+Compuertas y obras asociadas (no se consideran las bocatomas provisionales). Canal de aducción
+
+d) Pozos profundos o someros (norias o socavones).
+
+-
+
+Obras construcción de pozos
+
+-
+
+Entubación y desarrollo de pozos
+
+Profundización o ampliación de pozos
+
+Habilitación de pozos
+
+En proyectos cuyo centro de control sea fijo, incluyendo pozos e impulsiones deberá considerar la provisión e instalación de medidores volumétricos que permitan registrar los volúmenes de agua utilizados en riego.
+
+Obras de Prevención y Mitigación de la Contaminación.
+
+Abovedamiento o entubamiento de canales,
+
+Trampas de basuras,
+
+Filtros,
+
+Desvios de cauces, y
+
+Obras o equipos que, mediante procesos físicos, químicos y/o biológicos permitan mejorar la calidad del agua.
+
+Nota: No están sujetas a bonificación las obras de sondaje o exploraciones anteriores a la construcción del pozo.
+
+Debido a la gran cantidad de obras de arte que pueden existir en un diseño hidráulico de un sistema de conducción se requiere que cada obra debe considerar un diseño hidráulico respaldado por:
+
+Ecuaciones y relaciones obtenidas de Bibliografia, indicando claramente el Título del libro y Autor
+
+Tablas y Gráficos (como ejemplo se menciona Hidráulica de F.J. Domínguez) indicando claramente el Título del libro y Autor, e incluir copias de dichas tablas y gráficos
+
+Uso de la Ecuación de la conservación de energia que considere las condiciones de aguas arriba o agua abajo dependiendo del tipo de escurrimiento
+
+Manual de Carreteras (diseño de alcantarillas)
+
+El análisis hidráulico de las obras proyectadas debe considerar las condiciones del flujo existente en el canal. En el caso de existir un régimen de escurrimiento de rio se deberá realizar el análisis considerando las condiciones de aguas abajo para la determinación de las dimensiones geométricas de la obra (ya que si este no es considerado la obra puede operar de mala forma).
+
+A continuación, se señalan algunos criterios de diseño que se recomiendan para la mayoría de los casos sin perjuicio de que en casos particulares deba utilizarse otro criterio debidamente argumentado.
+
+3. Diseño de Transiciones.
+
+Las transiciones, son estructuras que se utilizan en revestimientos de canales para modificar de forma gradual la sección transversal de un canal (cuando se tiene que unir dos tramos con diferentes secciones o bien para conectar el revestimiento con alguna obra particular).
+
+Por ejemplo, unir en un revestimiento proyectado una sección trapecial y una sección rectangular o dos secciones rectangulares con distinto ancho basal. En general las transiciones se utilizan en escurrimientos subcriticos (en el caso de los escurrimientos supercríticos, las transiciones deben estudiarse con modelos a escala para verificar su comportamiento hidráulico, ya que se presenta un fenómeno en el cual se producen ondas en el escurrimiento superficial produciendo una inestabilidad en el flujo).
+
+En la práctica se pueden dar dos tipos de transiciones graduales, estas son la contracción gradual y expansión gradual (ensanche). La función de la contracción gradual es evitar que el paso de una sección a la siguiente de dimensiones y características diferentes se realice de un modo brusco, reduciendo las pérdidas de energía en el canal. En la Figura N° 1 se muestra una contracción gradual en la cual se conecta un canal de ancho b₁ y un canal de ancho b₂ (b₁\> b₂).
+
+\<
+
+Sección tipo 1
+
+VI
+
+V2
+
+L
+
+Sección tipo 2
+
+Figura N° 1 Contracción gradual
+
+Para el diseño de una contracción gradual se debe definir la longitud de la transición (L) de modo que las pérdidas sean minimas. Una vez que la transición fue diseñada y se obtuvo la longitud de la misma, se requiere mostrar en planos su ubicación, indicando el comienzo y el término en el perfil longitudinal. También suele darse para su ubicación espacial las coordenadas de los vértices de inicio y termino de la contracción (ver Figura Nº 1, V1 vértice inicio y V2 vértice de termino).
+
+La longitud de la contracción gradual se puede determinar con la siguiente expresión:
+
+Donde:
+
+by-b2
+
+igα =
+
+2L
+
+(1)
+
+L = longitud de la transición
+
+a= ángulo que forman la proyección de las paredes (ver Figura N°3)
+
+bancho al comienzo de la transición (m)
+
+b₂ = ancho al término de la transición (m)
+
+Al momento de diseñar una contracción gradual, se conoce del diseño del revestimiento los anchos básales by b₂ de las secciones, por lo cual falta determinar L y α.
+
+La longitud determinada debe aproximarse a múltiplos de 10 para facilitar la construcción. En la literatura especializada se indica que para un ángulo a igual a 12,5° se obtiene pérdidas de cargas mínimas en la transición.
+
+En la Figura Na 2 se muestra una expansión gradual la cual se conecta un canal de ancho b. con un canal de ancho b₂ (b, \< b₂). En el caso de las expansiones graduales se generan torbellinos al término de la longitud L de la expansión gradual debido a que parte del flujo se despega de las paredes, se generan turbulencias, para solucionar esto se debe aumentar la longitud L de modo tal que el flujo no se vuelva a despegar de las paredes.
+
+J
+
+Sección tipe 1
+
+--
+
+VI
+
+V2
+
+Sección tipo 2
+
+\+-
+
+Figura N° 2 Expansión gradual
+
+Para definir la longitud de la expansión gradual o ensanche paulatino, se puede utilizar el gráfico que se muestra en la Figura N° 3. Para el uso del gráfico de la Figura N° 3 se debe ingresar con la relación de anchos b₂/b₁ y utilizar la linea segmentada que representa el caso L=d, ya que, si d resulta mayor que L, los remolinos laterales quedan fuera de ensanche paulatino.
+
+d
+
+b2
+
+60°
+
+60°
+
+100 1200
+
+CL
+
+6,5
+
+1,5
+
+1,2
+
+Figura N° 3 Gráfico para diseñar una expansión gradual (F. J. Dominguez, Pág. 416)
+
+4. Diseño de Caídas.
+
+Las caídas se suelen utilizar cuando se conectan dos tramos del canal que se ubican a un cierto desnivel (diferencia de cota) en una longitud relativamente corta, produciendo con ello una disipación o pérdida de energía. Existen 2 tipos de caídas. Las caídas verticales y las caídas inclinadas (suelen denominarse, rápidos de descarga). En la Foto N° 1 se muestra 2 caídas verticales, la de la derecha es una caída vertical en un canal de sección trapezoidal y la de la derecha es un canal rectangular. La pérdida de energía en las caídas verticales se produce por la formación de un resalto hidráulico después de la caída vertical. En la foto N° 1 se puede ver la formación del resalto (zona de turbulencias con espuma).
+
+Las caídas inclinadas también generan un resalto si las condiciones de aguas abajo son de régimen subcrítico (río). En la Foto N° 2 se puede ver la vista de una caída inclinada en la cual el flujo supercrítico o torrente presenta una alta velocidad con una altura de escurrimiento muy baja (característica de este flujo).
+
+CAIDA VERTICAL VISTA DESDE AGUAS ABAJO
+
+CAIDA VERTICAL
+
+VISTA DESDE AGUAS ABAJO
+
+Foto N° 1 Caídas verticales
+
+VISTA DE AGUA ABAJO
+
+VISTA DESDE AQUASARA
+
+ESCUREMENT TORRENTE
+
+Foto N° 2 Caida inclinada
+
+La función de este tipo de estructura es disipar la energía que se produce por la diferencia de alturas que se tiene, producto de la grada o caída. Suele utilizarse una caída, cuando la rasante del canal posee una gran pendiente (para disipar parte de la energía que posee el flujo). En algunas situaciones, producto de que existe una gran pendiente se puede colocar una serie de gradas o caidas continuas para disipar esta energía. En la Figura N° 4 se muestra las principales dimensiones y alturas de escurrimiento que se producen en una caída vertical y que son las utilizadas al momento de diseñar la obra.
+
+Este tipo de obra está conformado por una grada o caida vertical de altura a, una cubeta disipadora de longitud L = I + IR y una grada de subida al término de la cubeta disipadora.
+
+3 a 4h.
+
+IR
+
+Figura N° 4 Caida vertical
+
+ha
+
+La función de la grada de subida es mantener el resalto que se genera en la cubeta disipadora dentro de ella y no sea rechazado hacia aguas abajo. El diseño de este tipo de caidas requiere determinar la longitud de la cubeta disipadora L, la altura de la caída a, la altura de la grada de subida g y la altura que debe tener la cubeta disipadora.
+
+Una de las relaciones más utilizadas para dimensionar una caída vertical, es la propuesta por Rand (1954), quien desarrollo una serie de experimentos a partir de datos. Las relaciones propuestas por Rand, están referidas a las dimensiones indicadas en la Figura N° 4 y corresponden a:
+
+\= 0,54
+
+1,275 h
+
+Ser
+
+a
+
+a
+
+(2)
+
+\= 1,66
+
+a
+
+h
+
+\= = 1,00
+
+a
+
+a
+
+0,810
+
+(3)
+
+0,650
+
+(4)
+
+0,810
+
+h
+
+4,30
+
+-(5)
+
+a
+
+a
+
+1=6,90 (h₂-h)
+
+(6)
+
+he
+
+(7)
+
+Donde:
+
+a altura de la caída (m)
+
+he altura critica para un canal de sección rectangular (m)
+
+hp altura al pie de la grada (m)
+
+h₁ altura de torrente del resalto (m)
+
+h₂ altura de rio del resalto (m)
+
+le distancia a la cual cae el chorro
+
+IR longitud del resalto que se produce en la cubeta disipadora (m)
+
+q caudal por unidad de ancho q=Q/b (m³/s/m)
+
+b ancho del canal en la caída (m)
+
+Para utilizar estas relaciones, los datos que requiere son el caudal que escurre, el ancho de la caída que normalmente se da por tanteo o simplemente manteniendo el ancho basal del canal y el desnivel o altura de la grada de caida, que suele estar dado por la diferencia de cotas que se debe salvar.
+
+Una vez que se determinaron las dimensiones de la cubeta disipadora y la grada de subida, se deben dimensionar las alturas de muros. La altura de los muros aguas arriba y aguas abajo de la caída, se dimensionan igual que un revestimiento considerando la respectiva revancha, que en este caso puede ser un poco mayor que la considerada en el diseño de un revestimiento. Es de suma importancia, dejar una cierta longitud revestida aguas arriba de la grada, para que se genere la crisis en las cercanías de la caida. En el caso de los muros de la cubeta disipadora, se puede utilizar la relación experimental propuesta por el U.S.B.R. para determinar la revancha o resguardo, entre el nivel máximo en la cubeta disipadora y el coronamiento de los muros laterales. Esta relación está dada por:
+
+r = 0,1(v, +h₂) (m)
+
+Donde:
+
+v1 velocidad del torrente (m/s)
+
+h2 altura de rio del resalto (m)
+
+Para calcular la altura en la sección 3, al término de la sección hormigón, se puede utilizar la relación obtenida para un revestimiento por balance de energía entre un canal en tierra y un canal en hormigón.
+
+La ecuación obtenida referida a la Figura N°7 queda de la siguiente forma:
+
+Donde:
+
+h₁
+
+\=
+
+m±,m²-440
+
+gb
+
+m=z₁-Z3+h₂+ + Ar
+
+R3
+
+h3 altura de escurrimiento en sección 3, canal en hormigón (m)
+
+z3 cota de fondo del término del revestimiento del canal de ancho b, sección 3 (m)
+
+z4 cota de fondo del canal en tierra, sección 4 (m)
+
+nt coeficiente de Manning del tramo de canal en tierra entre las secciones 3 y 4
+
+Ax distancia entre las secciones 3 y 4 (m)
+
+g aceleración de gravedad igual a 9,8 m/s2
+
+h4 altura de escurrimiento en sección 4, canal en tierra (m)
+
+v4 velocidad de escurrimiento en la sección 4, canal en tierra (m/s)
+
+R4 radio hidráulico en la sección 4, canal en tierra (m)
+
+SECCION 4
+
+SECCION 3
+
+Figura N°7 Secciones aguas debajo de la caída
+
+Para determinar si se requiere grada y la altura que debe tener esta, se debe utilizar la conservación de la momenta entre las secciones 1 y 2 de la Figura N°8, con la precaución que justo donde termina el resalto se encuentra presente una grada de subida, por lo que debe considerarse la fuerza de dicha grada en la conservación de la momenta.
+
+amin
+
+Figura N°8 Grada de subida aguas abajo de la caida
+
+Por conservación de la momenta entre las secciones 1 y 2 de la Figura N°8 se tiene:
+
+F M₁ = M₂+-
+
+\+
+
+Donde la fuerza sobre la grada está dada por (se supone que existe distribución hidrostática de presiones):
+
+\= g
+
+Amin Kh₂+h₂)
+
+Reemplazando los valores de M1, M2 y Fg en la ecuación de la momenta y reordenando términos se llega a:
+
+hg
+
+amin
+
+\+
+
+h₂+h, 2 gh
+
+hq² 2 gh,
+
+Donde:
+
+amin altura mínima de la grada de subida (m)
+
+h1 altura de torrente del resalto (m)
+
+h2 altura de rio del resalto (m)
+
+h3 altura aguas abajo de la grada (m)
+
+q caudal por unidad de ancho q=Q/b (m3/s/m)
+
+bancho del canal en la calda (m)
+
+Con esta relación se determina la altura minima que debe tener la grada. Normalmente se adopta para diseño, un valor mayor para asegurar que el resalto se mantenga dentro de la cubeta disipadora. Dada ciertas condiciones aguas abajo de la grada, que generan una altura h3 mayor que h2 tal que M2 \< M3, el resalto no es rechazado hacia aguas abajo por lo tanto no se requiere grada según cálculos, pero es recomendable incluir una pequeña grada por seguridad.
+
+4.1 Serie de caídas verticales.
+
+Este tipo de obra corresponde a una serie de caídas verticales continuas. Se utilizan cuando el desnivel a salvar es importante, así como la longitud. Es recomendable la utilización de una serie de gradas cuando el movimiento de tierra a generar con una caída vertical es importante. En la Figura Nº9 se muestra una serie de caidas.
+
+Ah
+
+Figura N° 9 Serie de caídas o grada de bajada
+
+Este tipo de obras se pueden utilizar para salvar un desnivel (Ah) importante. Para el diseño de este tipo de obras se puede utilizar el procedimiento indicado en el libro de "Hidráulica de F. J. Dominguez. Para ello se debe cumplir que aguas arriba de la primera grada debe existir un río que se acelera por efecto de las caídas hasta producir sobre esta primera grada un escurrimiento crítico. El procedimiento descrito en el libro requiere la utilización de dos gráficos que se muestran en las Figuras N° 10 y N° 11.
+
+Para el uso de los gráficos de las Figuras N° 8 y N° 9, se debe tener especial cuidado de utilizar las variables correctas ya que utilizan variables adimensionales. La Figura N°8 permite calcular la altura aguas abajo de la grada y la Figura N° 9 permite determinar la longitud a la cual se produce dicha altura.
+
+El procedimiento se puede resumir en los siguientes pasos:
+
+a. En la primera grada se supone altura critica, por lo cual h0=hc
+
+b. Se calcula h1/h0 del grafico de la Figura N° 10, para ello se entra con Ky XO y se obtiene h1/h0
+
+c. Se calcula dt/hc del grafico de la Figura Nº 11, para ello se entra con K y XO y se obtiene dt/hc
+
+d. Para la segunda grada se considera ho igual a h1 obtenido en la primera grada y se vuelve al paso del numeral a
+
+e. Los valores intermedios de K y XO se interpolan entre los dos valores más cercanos
+
+0,2
+
+1,0
+
+Figura N° 10 Altura escurrimiento aguas abajo de la caida (F.J. Dominguez, Pág. 387)
+
+Torrente
+
+2. Tonente
+
+D
+
+Figura N° 11 Longitud del torrente aguas abajo de la caida (F.J. Dominguez, Pág. 390)
+
+5. Marcos partidores.
+
+Son estructuras utilizadas para "repartir" en forma proporcional el caudal que escurre por sobre el marco partidor. La proporción en que divide el caudal que escurre por el marco partidor de cada uno de los ramales (canales derivados que salen del canal principal) que salen del marco, está en relación directa con los derechos que poseen cada canal derivado. El diseño se basa en el libro F.J. Dominguez página 560.
+
+Qo
+
+السلسلة
+
+bp
+
+Qp
+
+b2
+
+سلسللله
+
+Figura N° 12 Marco partidor simple
+
+El marco partidor simple, está conformado de una barrera de longitud L y una altura tal que genera un escurrimiento crítico sobre ella. Inserta en esta barrera se encuentra una hoja de acero que es la encargada de separar o repartir el caudal en la proporción para la cual fue diseñado. Se denomina canal entrante al canal antes del marco y por el cual escurre un caudal Qe y al canal que "saca" el caudal Q, o que sale del marco se denomina canal saliente. El canal que continua por el cauce normal del canal se denomina canal pasante y por el escurre un caudal Qp.
+
+En la Figura N° 12 se muestra un esquema de un marco partidor simple de barrera. Este tipo marcos partidores se basa en dejar aislado la zona de la partición de los efectos que se pueden producir aguas abajo y que puedan afectar la zona de repartición. En la zona de repartición se genera un escurrimiento crítico.
+
+Para el diseño de la barrera se debe considerar que la longitud tiene un largo minimo dado por Lmin=3,5 h. La proporción en que reparte el caudal que entra al marco partidor se estima en forma proporcional al caudal que debe repartir. Para el marco partidor simple de la Figura N°10 tenemos que los anchos en que reparte el caudal que ingresa al marco Qe, están dados por las siguientes relaciones:
+
+-
+
+Para el canal saliente, el ancho está dado por: bb,
+
+21 (1)
+
+Para el canal pasante, el ancho está dado por: b = b(m)
+
+Donde:
+
+Qp caudal pasante (m³/s)
+
+Qe caudal entrante (m³/s)
+
+Qs caudal saliente (m³/s)
+
+be ancho del marco partidor antes de la repartición (m)
+
+Al ramal saliente se le debe dar una corrección, producto que la selección de la altura de la barrera, tiende a que se seleccionen alturas menores a la ideal, por lo cual el nuevo ancho se debe determinar considerando 2 casos, con los cual para el canal saliente la corrección produce un ancho dado por:
+
+b=0,986 +0,016 (m) si b₁\>0,11
+
+b=√0,166 +0,986 b, -0.4b (m) si b \<0,1Z
+
+-
+
+Finalmente, b1b1\*\* dependiendo del caso que se cumpla y b2 = be-b1
+
+-
+
+Para el diseño de los marcos partidores triples se hace la repartición para los canales de las orillas y finalmente el tercer ancho se calcula por diferencia.
+
+6.
+
+Diseño Compuertas.
+
+Las compuertas, son obras destinadas a dejar pasar un cierto caudal al mantener una cierta abertura en la misma.
+
+av2gh,
+
+ast
+
+0,3
+
+0,2
+
+Figura N° 13 Aberturas en compuertas (F.J. Dominguez, Pág. 232)
+
+0,3
+
+En general, el problema al momento del diseño hidráulico de una compuerta, consiste en determinar la abertura de la compuerta para que pase un caudal Q, dados ho (altura antes de la compuerta) y h₁ (altura aguas abajo de la compuerta). Este problema se puede abordar utilizando el gráfico mostrado en la Figura N° 13. El cálculo de a (abertura de compuerta) puede resultar tedioso, porque este parámetro está involucrado en las tres variables del gráfico de la Figura Nº 13.
+
+Para la determinación de la abertura de la compuerta se debe operar en forma iterativa, dándose un valor de a y verificando que se cumpla la relación gráfica.
+
+Los valores de h1 y ho deben determinarse por medio de un eje hidráulico en el canal donde se ubica la compuerta y en el canal en el cual se esté entregando el caudal Q.
+
+7.
+
+Memoria de Cálculo Hidráulico.
+
+El proyecto de una obra de arte debe contar con una memoria de cálculo que contenga los antecedentes que se presentan a continuación.
+
+7.1. Antecedentes previos:
+
+Para ubicar y dimensionar la obra debe contar con la siguiente información:
+
+- Levantamiento Topográfico, perfiles transversales del sector.
+
+- Recorrido de terreno
+
+-
+
+Caudales de acuerdo a derecho
+
+- Monografía de la obra
+
+- Caudales involucrados
+
+7.1.1. Antecedentes para el diseño:
+
+⚫ Descripción de la obra
+
+•
+
+Presentación de un esquema de la obra de arte, acotado con letras, en donde se indique todas las medidas necesarias para el diseño
+
+Indicar claramente valorados, con su correspondiente unidad los datos de entrada que permitirán el dimensionamiento de las obras
+
+Indicar claramente el caudal de diseño de la obra, con su correspondiente respaldo Presentar las fórmulas, ecuaciones, relaciones y tablas que se utilizarán en el diseño, (indicando la bibliografia de donde se obtuvieron)
+
+Desarrollo valorado con los datos de entrada
+
+Verificaciones
+
+Tabla resumen de resultados
+
+Detalle de la obra proyectada, con las dimensiones antes calculadas y las cotas proyectadas
+
+Informe de mecánica de suelos, que deberá tener como minimo la clasificación del tipo de suelo y los límites de Atterberg, (limite líquido, limite plástico e indice de plasticidad), datos que serán claves para indicar el uso de los parámetros del suelo que utilizará en el cálculo estructural, estos datos pueden obtenerse de
+
+literatura especializada.
+
+Se debe tener presente que cuando se utilice las fórmulas o gráficos en el diseño de ciertas obras, se debe tener una idea de las condiciones bajo las cuales fue obtenida, para tomar ciertos resguardos al momento del diseño y analizar si es posible, su aplicación al diseño de la obra que se encuentra en estudio. Estos resguardos, tienen relación con tomar dimensiones mayores a las calculadas con las fórmulas (factor de seguridad). Los factores de seguridad deben tomarse de acuerdo a las características de la obra que se está diseñando y en especial de acuerdo al caudal de diseño de la obra.
+
+7.2.
+
+Antecedentes para obras de Mayor complejidad.
+
+Para obras con mayor complejidad se requerirán antecedentes mínimos para su diseño que a continuación se detallarán.
+
+7.2.1 Proyectos de bocatomas.
+
+Ya sea construcción de nuevas, colapsadas o reemplazo de provisorias por definitivas, se adjuntará como minimo los siguientes estudios y obras:
+
+a) Estudios de caudales mínimos, caudales medios y de crecida (Periodo de retorno
+
+100 años)
+
+b) Eje hidráulico del cauce que debe considerar como mínimo 500 m aguas arriba y
+
+500 m aguas abajo
+
+c) Estudio de socavación, de fundaciones de la bocatoma y barrera (si corresponde) d) Estudio de mecánica de suelos, adjuntando perfiles de las calicatas realizadas e) Cálculos de estabilidad al deslizamiento, volcamiento, flotación y pipping
+
+f) Obras de protecciones consideradas (defensas fluviales)
+
+g) Cálculos hidráulicos y estructurales de las obras de la bocatoma: vertedero,
+
+compuertas, aforador, etc.
+
+h) Las obras comprendidas deberán incluir además de las compuertas de cierre, un vertedero lateral de devolución de excesos y un aforador (cuando corresponda)
+
+Para el caso de bocatomas con barreras, además de lo indicado anteriormente, se deberá considerar y acompañar:
+
+a) La barrera debe ser diseñada para soportar una crecida de un período de retorno
+
+de a los menos 250 años
+
+b) Presentar un cálculo del eje hidráulico del cauce con la barrera de a lo menos 700
+
+m aguas arriba y 700 m aguas abajo, para el caudal de crecida
+
+c) Calicatas en las márgenes del estero o río
+
+d) Acompañar los cálculos hidráulicos y estructurales de las obras de arte de la
+
+barrera: Barrera fija, vertedero, compuertas y obra de toma
+
+e) Estudio de socavaciones aguas abajo de la barrera
+
+f) Diseños de filtros, mantas y enrocados
+
+7.2.2. Proyectos de Canoas.
+
+Realizar un estudio de crecidas que permita verificar las socavaciones producidas, para lo cual se acompañará una calicata que permita verificar la granulometría del lecho que cruza la canoa.
+
+Para determinar el eje hidráulico (crecida) en el cauce que cruza la canoa proyectada, se recomienda considerar como mínimo 200 m aguas arriba y 200 m aguas abajo de la ubicación de la canoa. En todo caso el/la consultor/a podrá considerar una distancia mayor que permita caracterizar el cauce natural.
+
+7.2.3. Proyectos de Sifones.
+
+Acompañar los cálculos hidráulicos que permitan verificar el dimensionamiento de la obra. En el diseño se deberá considerar todas las pérdidas de carga involucradas (pérdidas friccionales, entrada, salida, cambios de dirección, etc.).
+
+Incluir un estudio de crecidas que permita verificar las socavaciones producidas, para lo cual se deberá acompañar una calicata que permita verificar la granulometría del lecho.
+
+Para determinar el eje hidráulico (crecida) en el cauce se recomienda considerar como mínimo 200 m aguas arriba y 200 m aguas abajo de la ubicación del sifón. En todo caso el/la consultor/a podrá considerar una distancia mayor que permita caracterizar el cauce natural.
+
+7.2.4. Proyectos de Plantas de Elevación Mecánica.
+
+El dimensionamiento de una planta de elevación mecánica para captar derechos superficiales no podrá exceder del caudal solicitado u otorgado por la constitución de derechos (caudal constante y continuo) y deberá considerar todas las pérdidas de carga involucradas (pérdidas friccionales, cambios de dirección, etc.). Acompañar los cálculos hidráulicos que permitan verificar la bomba seleccionada (curvas características) y los fenómenos transitorios como por ejemplo el golpe de ariete.
+
+Presentar además el trazado en planta con su correspondiente perfil longitudinal y transversales asociados, con el fin de verificar las pérdidas y cambios de dirección señalados.
+
+Indicar en planta los roles involucrados.
+
+7.2.5. Proyectos de habilitación de pozos.
+
+Para proyectos que contemplen obras de habilitación de pozos, el consultor deberá presentar aquella información técnica de la captación que permita dimensionar las necesidades de potencia del equipo de bombeo proyectado. Los antecedentes requeridos para proyectos de habilitación de pozos son:
+
+Control de nivel estático
+
+Caudal constante
+
+• Caudal variable
+
+• Prueba de recuperación
+
+Estratigrafia
+
+Indicar además la ubicación del pozo dentro del predio, con sus coordenadas UTM correspondientes.
+
+Cualquier obra de arte que no se encuentre expresamente señalada, deberá contar para la presentación el Diseño hidráulico y Cálculos estructurales que respalden su dimensionamiento.
+
+Los cálculos hidráulicos que respaldan el diseño de las obras que postulan deben ingresarse al software Ley N° 18.450 en el Anexo 9.5 Diseño y cálculos hidráulicos. Los estudios de caudales mínimos, caudales medios y de crecida, socavación, estudios de mecánica de suelos u otros que se utilizan como respaldo se ingresan al software Ley N° 18.450 en el Anexo 9.6 Estudios y diseños complementarios¹.
+
+8.
+
+Criterios de diseños estructurales para obras de arte.
+
+Para el diseño estructural de las obras se debe considerar todos esfuerzos que actúan sobre la obra, para ello considerar las combinaciones de cargas señaladas en el código ACI 318- 95 o posterior. En el caso de las cargas sismicas utilizar la NCh 433-96 para tomar las consideraciones respectivas.
+
+En relación al tipo de esfuerzo al cual se encuentra sometida la estructura, quien calcule deberá indicar claramente las fórmulas utilizadas indicando cada uno de los términos que la componen, con su correspondiente valor y unidad.
+
+El informe debe contener a lo menos los siguientes puntos:
+
+-
+
+Parámetros de suelo considerados en el diseño
+
+Materiales
+
+Cargas de diseño
+
+Combinaciones de carga
+
+Finalmente deberá indicar claramente los resultados obtenidos, con una descripción completa de los espesores y dimensiones del hormigón e indicando la configuración de acero y su diámetro y recubrimientos, señalando los traslapos que se deben considerar al momento de la construcción, los que deberán quedar expresamente señalados en las cubicaciones, especificaciones técnicas y planos.
+
+8.1. Diseño de Estructuras de Acero.
+
+La memoria de cálculo de las estructuras de acero resulta análogo a lo explicado para estructuras de hormigón (punto 4 anterior), sin embargo, deberá basarse en las normas Chilenas oficiales, en las combinaciones de carga ahi descritos, además deberá llevarse a cabo un análisis según el método LRFD para elementos de acero u otro alternativo.
+
+8.2. Diseño de Estructuras en otros materiales.
+
+Deberá hacer uso de las normas nacionales, y en el caso de que estas no sean suficientes, se deberá utilizar normas extranjeras, con un desarrollo tal que permita una verificación completa del análisis llevado a cabo por el calculista.
+
+8.3. Uso de software de cálculo estructural.
+
+La entrega de datos y resultados entregados por software debe contener claramente detallado los datos de entrada, las combinaciones utilizadas, (los supuestos considerados). Deberá además adjuntar el modelo indicando las cargas a las cuales se encuentra sometida.
+
+Señalar las normas utilizadas para el diseño, en la obtención de las cargas solicitantes.
+
+El calculista adjuntar los diagramas de momento y corte que solicitan a la estructura.
+
+Los resultados expresarse de manera clara, como asimismo debe quedar absolutamente claro la elección de espesores, diámetros etc.
+
+La planilla que respalde el cálculo estructural debe especificar cada uno de los antecedentes antes descritos.
+
+El informe de diseño estructural se ingresa en el Anexo 9.6 Estudios y Diseños Complementarios del sistema de postulación electrónico.
+
+9.
+
+Estudios y Diseños Complementarios.
+
+Los proyectos presentaran los siguientes estudios, cuando corresponda:
+
+d) Estudios de ingeniería, topografía, hidrologia, suelos, etc.
+
+e) Diseños y memorias de cálculo en las diferentes áreas del proyecto y no incluidas en la descripción anterior (instalaciones, obras hidráulicas, de captación, eléctricas, movimiento de tierras, etc.).
+
+f) Permisos según corresponda (vialidad, ferrocarril, DGA, Municipales, Juntas de
+
+Vecinos, Particulares, etc: Servidumbres)
+
+Los estudios de ingeniería con sus memorias de cálculo y diseños correspondientes deben ser suscritos por los/as profesionales competentes de acuerdo a la categoría y especialidad de las distintas obras presentadas.
+
+Los estudios complementarios como la socavación, estudio de crecidas, caudales máximos y mínimos que se puedan requerir para el diseño de alguna parte de las obras de revestimiento (canoa o sifón) deberán ser ingresados en el Anexo 9.6 Estudios y Diseños Complementarios del sistema de postulación electrónico.

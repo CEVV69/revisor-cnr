@@ -1,0 +1,27 @@
+Fuente: Instructivos de Obras Civiles 2019 — especificaciones técnicas (completo)
+
+INSTRUCTIVO DE ESPECIFICACIONES TÉCNICAS
+
+El Manual "Inspección de Obras de la Ley de Fomento al Riego" (2001) de la CNR será el minimo exigido en cada una de las partidas del presupuesto de los proyectos presentados a concurso, por lo que las Especificaciones Técnicas de Construcción entregadas por los/as consultores/as se considerarán complementarias, pero nunca de menor calidad que las señaladas en este Manual.
+
+Todos los materiales, equipos, que conforman cada uno de los precios unitarios, estarán descritos en las especificaciones técnicas generales y especificaciones técnicas especiales. Las especificaciones técnicas generales y las especificaciones técnicas especiales se deben ingresar al software Ley N° 18450 en el Anexo 9.8 Especificaciones técnicas de
+
+construcción e instalación.
+
+Los planos del proyecto contendrán las especificaciones técnicas de los materiales a utilizar o instalar, así como algún requerimiento técnico específico para la correcta operación o instalación de los equipos u obras.
+
+En aquellos casos que exista discrepancia entre el presupuesto, planos y especificaciones técnicas, se considerará como válida la información contenida en los planos en primera instancia, después presupuestos y finalmente las especificaciones técnicas, quedando en exclusiva responsabilidad del que suscribe el proyecto, solucionar la discrepancia en el terreno.
+
+1. Especificaciones técnicas Especiales de Construcción.
+
+Las especificaciones técnicas especiales indicarán claramente el método de colocación de cada material, la maquinaria utilizada y la mano de obra asociada. Además, hacer una descripción de la colocación, instalación o montaje de los materiales y el control a realizar en obra para verificar la correcta instalación, en concordancia con cada una de las partidas que conforman el costo directo del presupuesto del proyecto, además indicar las cantidades asociadas, de acuerdo a las cubicaciones, la cual será obligatoria su correlación con los planos de proyecto y presupuesto.
+
+A fin de que los materiales indicados correspondan a los realmente utilizados en obra, el/la consultor/a preparará para cada una de las especialidades del proyecto (obras civiles, mecánicas, eléctricas, etc.) una descripción completa de la calidad requerida de los materiales y equipos que deben ser suministrados por los/as proveedores/as.
+
+En el caso de revestimiento de canales con losetas prefabricadas debidamente certificadas por la empresa proveedora, considerar las especificaciones técnicas especiales para su correcta instalación considerando para ello material de respaldo, unión entre losetas, barda, etc., e indicar claramente la empresa proveedora, en concordancia con la cotización adjunta; el certificado de calidad de las losetas será solicitado al momento del inicio de obras.
+
+Respecto a los equipos mecánicos y eléctricos que se detallen en el presupuesto, presentar catálogos completos en original o fotocopias claras y legibles haciendo mención al modelo que se adquirirá.
+
+Indicar además los ensayos y controles a realizar a los hormigones y los controles de compactación (además estos se indicarán en los planos); asimismo, la empresa constructora, adjuntará, al momento de la construcción, los certificados de los materiales utilizados, que sean de igual o mayor calidad que los indicados por el consultor.
+
+Tratándose de proyectos que contemplen remoción, extracción y transporte de sedimentos, indicará claramente el cálculo del volumen del retiro de excedentes y señalar el lugar de acopio de ellos (botadero) y las distancias asociadas, adjuntando los permisos correspondientes.

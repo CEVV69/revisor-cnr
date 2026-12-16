@@ -1,0 +1,599 @@
+Fuente: Instructivos de Obras Civiles 2019 — planos (completo)
+
+INSTRUCTIVO DE PLANOS
+
+Los planos de disposición general de obras, topográfico (perfil longitudinal, perfiles transversales y planos planta) y de detalle, corresponden a lo exigido en la letra e) del artículo 4° del Reglamento. Los antecedentes contenidos en los planos deben permitir la construcción y supervisión de las obras que postulan a la Ley Ley N° 18.450 18.450.
+
+En aquellos casos que existan planos de servidumbres se debe señalar en los planos que corresponda, los deslindes de los predios dominantes y de los predios sirvientes.
+
+1. Formatos de planos
+
+Se llama formato a la hoja de papel en que se realiza un dibujo, cuya forma y dimensiones en mm se encuentra normalizada.
+
+2. Dimensiones de planos
+
+En la Tabla N° 1 se muestra las dimensiones de los formatos utilizados en la presentación de planos, y en las figuras una recomendación para el doblado de planos para archivar, considerar que la para incluir en sobres es distinta.
+
+Tabla Nº1 Dimensiones de los formatos
+
+Dimensiones (mm)
+
+Formato
+
+AO
+
+841 x 1189
+
+A1
+
+594 x 841
+
+A2
+
+420 x 594
+
+A3
+
+297 x 420
+
+Formato A2 = 420 x 594
+
+Formato A3 = 297 x 420
+
+2 Dable
+
+4 Doblez
+
+Terminado
+
+Termirado
+
+Doblez final
+
+Formato A0 = 841 x 1189
+
+- 10 &
+
+210 Dobler find
+
+9 Doblez
+
+28700 +
+
+8 Doblez
+
+3 Doblez
+
+Terminado
+
+Formato A1 594 x 841
+
+Figura Nº1. Doblado de planos
+
+6 Doblez
+
+Terminado
+
+Doblez final
+
+3. Requisitos de planos Ley N° 18.450.
+
+En la presentación de los planos a la Ley N° 18.450 se podrán utilizar los formatos A0, A1, A2 y A3 indistintamente, según la conveniencia de la presentación de los antecedentes en el plano, siempre respetando las dimensiones señaladas en la Tabla N° 1.
+
+Todos los planos de las obras proyectadas deberán estar firmados por el/la o los/as profesionales responsables del proyecto, art. 1° número 28 del Reglamento.
+
+Se deberá adjuntar los planos de detalles de todas las obras que permitan la cubicación de todos los materiales que la componen para su construcción (planos planta, perfiles, cortes y detalles) en escalas adecuadas. Estos se numerarán según la especialidad en generales, civiles, mecánicos, eléctricos, etc.
+
+Los planos eléctricos deberán ser suscritos por un profesional acreditado por el SEC. Cada plano de construcción contiene todo el detalle de las obras, incluidas medidas geométricas o cotas topográficas. En el caso de que un plano contenga varios tramos o sectores contiguos, los dibujos y cubicaciones deberán estar separados y titulados.
+
+Para los P.R. considerados en el proyecto acompañar una monografía indicativa o registro fotográfico que permita ubicarlos para ser utilizado en el replanteo posterior de las obras. Además, estarán georeferenciados (coordenadas UTM WGS 84, datum y huso). En la Figura N° 3 se muestra una monografía tipo de un PR, en ella se indica la información del monolito, las coordenadas y cota del PR, su ubicación y características del monolito. Esta información permitirá al que realice el replanteo encontrar dicho monolito. Las monografías de los PRs deben ser ingresadas en el software Ley N° 18.450 en el Anexo 9.6 Estudios y Diseños Complementarios del sistema de postulación electrónico.
+
+UBICACIÓN PR
+
+PRM 22
+
+REFERENCIA FISICA
+
+DESCRIPCION UBICACION PR
+
+21.000
+
+OSCAR
+
+COORDENADAS PR
+
+CLLDTO DE PIN
+
+ESTE
+
+COTA
+
+17120060
+
+MONOLIT CONCRETO DE 2008, CON PERO EMPOTRADO DE 1/2 DLA
+
+ORG
+
+NORTO
+
+C
+
+6013 M
+
+PUNTOS DE REFERENCIA, UBICACION MONOLITOS DE HORMOON-CANAL
+
+CURSO ZONA NORTE
+
+Figura Nº 3. Monografia tipo de un PR de un levantamiento topográfico.
+
+En los planos de detalle y/o perfil longitudinal y/o plano planta se incluirán los esquemas y especificaciones técnicas (tipo de hormigón, tipo de acero, recubrimientos, grados de compactación, etc.) correspondientes a la colocación de los materiales suministrados.
+
+En general los dibujos en los planos topográficos, geológicos, de ubicación y disposición general se orientarán de modo que el norte quede hacia la parte superior de la lámina. Las obras hidráulicas deberán orientarse de manera que el agua se mueva de izquierda a derecha o de arriba hacia abajo.
+
+Los planos (topográfico, diseño y detalles) deberán ser ingresados en el software Ley N°18.450 en el Anexo 9.12.2 Plano Proyectos Civiles. No se requiere presentación de planos físicos, a menos que sean solicitados en periodo de observaciones.
+
+Cuando los planos tengan observaciones y se deban ingresar corregidos, indicar su correspondiente versión de revisión.
+
+En caso de inconsistencias y para efectos de recepción de las obras, los planos prevalecen por sobre el presupuesto y estos sobre las especificaciones. Siendo de responsabilidad del consultor resolver los problemas que pudieran surgir de dichas discrepancias.
+
+3.1 Cuadro de viñeta de planos Ley N° 18.450.
+
+Toda representación gráfica de dibujo técnico contendrá un casillero de rotulación (NCh 14 OF 93), o cuadro de rótulo.
+
+El cuadro de rótulo es un casillero que contiene la información respecto a la identificación de las personas que están involucradas en el desarrollo del dibujo, quien revisa, nombre de la obra representada, a la empresa a la cual pertenece el plano además del material componente de la obra. Existen casilleros de identificación para una sola parte como también cuando se trata de representaciones de conjuntos en un plano que están compuestos por más de una obra.
+
+A continuación, se presenta un modelo de rótulo o viñeta tipo utilizado para un plano en formato A0 (si se desea otro tipo, se debe mantener la escala):
+
+A
+
+1189-
+
+Viñetas Plano AO
+
+劃
+
+Para la viñeta A (para formato AO), tenemos:
+
+JEFE DE PROYECTO
+
+JEF PROY
+
+PROYECTISTA
+
+PROYECTISTA
+
+NOMBRE
+
+FECHA
+
+FIRMA
+
+PLANO N'
+
+COD PROY
+
+REVISO
+
+DIBUJO
+
+FECH REMSON
+
+FECH DIBUJO
+
+REVISION
+
+FECHA
+
+Para la viñeta B (para formato AO), tenemos:
+
+ག
+
+MODIFICACION
+
+FECHA
+
+PLAND N
+
+INGRESO ARCHIVO K
+
+PERFILES TRANVERSALES
+
+APROBACION PROVECSTA
+
+REVISORES
+
+JEFE PROTECTO
+
+РИСУЕСТО
+
+CLASIF
+
+PLAND
+
+REPARACION CANAL
+
+EJEMPLO
+
+PROVETISTA
+
+EVIDOR
+
+DEPTO. CONSTRUCCION
+
+PROY
+
+DEPTO. PROYECTOS
+
+DUODECIMA REGION
+
+ESCALA
+
+CODIGO
+
+COMUNIDAD DE AGUAS
+
+FECHA DE APROBACION
+
+JELE DEFT PRO
+
+CATEGORIA
+
+4. Estandarizacion presentacion de planos Ley N° 18.450.
+
+Para la revisión y presentación de planos se debe estandarizar la presentación de los mismos con el fin de tener una presentación única de perfiles transversales, perfiles longitudinales y la información contenida en los mismos.
+
+4.1 Plano Planta.
+
+El plano planta tiene como objetivo mostrar en detalle la disposición espacial de las obras proyectadas, existentes, trazado del canal, emplazamientos de quebradas, emplazamiento de caminos, calicatas y PRS considerados en la topografía. Las coordenadas de PRS deben estar referidas a coordenadas UTM WGS 84.
+
+Para la presentación de obras de revestimiento de canal o una elevación mecánica, se deberá presentar la planta del levantamiento con las obras de arte existente y/o proyectada y el perfil longitudinal en un mismo plano. En el plano planta se debe señalar el PR o Prs considerados. El objetivo de presentar esta información en un solo plano permite verificar de mejor forma las obras existentes, en el caso de los entubamientos permite verificar la ubicación ellos. En la Figura N° 4 se muestra un esquema de un plano con la información señalada anteriormente.
+
+PLANO PLANTA
+
+PLANTA CENTRAL REPARACOCK VICIO
+
+PERFIL LONGITUDINAL CANAL MANZANO
+
+TRAND RM 100 AM 2200
+
+PERFIL LONGITUDINAL
+
+PERFIL TIPO
+
+SECCION TPO 2
+
+CUADRO PRs
+
+INETA
+
+Figura N° 4.Plano planta y perfil longitudinal en un revestimiento
+
+4.2 Perfil transversal.
+
+El objetivo del perfil transversal es la representación gráfica de una sección transversal de un canal u otra obra que se esté proyectando. Estos perfiles suelen mostrarse en escalas 1:100. El perfil transversal tiene la información de las cotas tomadas en terreno y las distancias.
+
+El ancho del perfil longitudinal debe ser tal, que permita el replanteo de las excavaciones y/o rellenos. Normalmente se suele tomar perfiles transversales de un ancho equivalente a 2 veces el ancho superficial del canal como mínimo.
+
+El perfil transversal debe contener la siguiente información: identificación del perfil transversal que coincidirá con la señalada en el perfil longitudinal, cota de referencia del perfil, distancias topográficas (distancia parcial y acumulada) y las cotas de terreno obtenidas de la topografía. En la Figura Nº 5 se muestra el perfil transversal tipo solicitado.
+
+IDENTIFICACIÓN PERFIL TRANSVERSAL
+
+PT 514 Km 21,961
+
+COTA REFERENCIA PERFIL TRANSVERSAL
+
+REF 153.0 m
+
+DISTANCIAS
+
+PARC
+
+TOPOGRAFÍA
+
+DIST.)
+
+ACUM.
+
+COTAS TOPOGRAFÍA
+
+COTA
+
+TERRENO
+
+Figura N° 5. Perfil transversal tipo
+
+4.3 Perfil longitudinal.
+
+El perfil longitudinal tiene por objetivo mostrar la representación gráfica de un trazado definido en el plano planta. En este perfil permite apreciar depresiones en el terreno, obras existentes, tramos revestidos, etc.
+
+El Perfil longitudinal del proyecto muestra como minimo las secciones tipo de cada tramo, distancias parciales, distancias acumuladas referidas a bocatoma, cota de terreno, cotas de proyecto, pendientes y escalas. Además, indicar las caracteristicas más importantes que el diseño proyecta, repara o reemplaza tales como compuertas, cruces peatonales, cruce de caminos, caídas, túneles, canoas y sifones.
+
+Para los perfiles longitudinales presentados a la ley, se recomienda estandarizar la viñeta de los mismos, con el fin de tener una única viñeta y no una con información que muchas veces es irrelevante. En la Figura N° 6 se muestra una viñeta de un perfil longitudinal tipo a presentar en los proyectos de la Ley N° 18.450.
+
+IDENTIFICACIÓN PERFIL TRANSVERSAL
+
+REF. 145.0
+
+PARCIAL
+
+DISTANCIAS TOPOGRAFÍA
+
+DIGT.0
+
+ACUMULADA
+
+FONDO ACTUAL
+
+COTAS TOPOGRAFÍA
+
+CJE HIDRAULICO PROYECTO
+
+СОТА (
+
+Y PROYECTO
+
+PASANTE
+
+PROYECTADA
+
+CORONAMIENTO
+
+REVESTIMIENTO
+
+LARGO (m
+
+DATOS PROYECTO
+
+PENDENTE (6)
+
+SECCION TIPO N
+
+SECCION TIPO
+
+ALTURA (BASE()
+
+Figura N° 6. Viñeta Perfil longitudinal tipo¹
+
+La viñeta de los proyectos presentados a la Ley N° 18.450 debe contar como mínimo: identificación de cada perfil transversal que conforma el perfil longitudinal (con indicación de la numeración y kilometraje), distancias topográficas (parcial y acumulada), cotas topográficas (de terreno) y de proyecto (cota de rasante y/o coronamiento) y los datos del proyecto como longitud del tramo, pendiente y sección tipo con indicación de base, altura y talud de la sección.
+
+4.4 Detalles de obras con tipo de enfierradura.
+
+Los planos de detalle de obras tienen por objeto identificar aquellas obras que poseen dimensiones especiales para su construcción. Deberá entregar planos con detalles de las obras con las escalas adecuadas para su comprensión y posterior cubicación, indicando especificaciones técnicas (tipo de acero, recubrimientos, radio curvatura, traslape, etc.) correspondientes a la colocación de los materiales suministrados.
+
+Cada obra proyectada debe adjuntar la disposición de la enfierradura con el doblado de la misma. En la Figura N° 7 se muestra una sección tipo con la indicación de: dimensiones de la sección, numeración de la armadura, disposición de la armadura y dimensiones del doblado y la indicación de diámetro y espaciamiento o cantidad de acero a utilizar.
+
+Para la cubicación de las armaduras de las obras presentadas a la Ley N° 18.450, la presentación en los planos de detalle de cada obra deberá agregar un cuadro como el que se muestra en la Tabla N° 2, en el que se detalle cada fierro utilizado en la obra.
+
+El cuadro y la disposición de la enfierradura, admite una mejor revisión de la cubicación y una correcta supervisión de la obra ya que permite verificar las dimensiones y doblado de los fierros a utilizar en cada obra.
+
+DIMENSIONES SECCIÓN
+
+NUMERACIÓN ARMADURA
+
+DISPOSICIÓN ARMADURA Y DIMENSIONES
+
+DOBLADO
+
+ang
+
+0120
+
+0122
+
+INDICACION DIAMETRO Y
+
+ESPACIAMIENTO O CANTIDAD
+
+012815 LINES (PASARELA
+
+Figura N°7. Disposición y doblado de armadura en una sección tipo
+
+Largo unitario
+
+Largo
+
+Largos parciales (cm)
+
+Peso
+
+Total
+
+Ubicación
+
+(mm)
+
+(m)
+
+10 1.001
+
+3,72
+
+6.0
+
+C b с d
+
+1171 208 71 11 40 549
+
+e
+
+(m)
+
+(kg)
+
+6.0
+
+11 40
+
+11 3.723.72 2.297.54 transversal
+
+84.0 36.50
+
+126.0 111.89
+
+TOTAL (kg) 2.445.93
+
+muros
+
+radler
+
+Traslapo (5%)
+
+122.30
+
+TOTAL (kg) 2.568.23
+
+Tabla N°2 Tabla cubicación enfierradura
+
+4.5 Traslapos
+
+Para las barras de acero, deberá considerarse como longitud de traslapo el resultado de 40 veces el diámetro de la barra con un mínimo de 30 (cm) para la barra de 8 mm de diámetro.
+
+El traslapo de las mallas electrosoldadas se desarrollará de acuerdo a las indicaciones de la NCH 219, Mallas de acero de alta resistencia, Condiciones de uso en hormigón armado, donde se indica, en el punto 6.1.7:
+
+a) En armaduras portantes, principales o secundarias, el traslapo abarcará como minimo 4 alambres transversales de cada malla, pero no menos de 30 cm medidos entre los últimos alambres de las mallas traslapadas.
+
+b) En armaduras de repartición, el traslapo abarcará 2 alambres portantes de cada malla, como mínimo, y no menos de 10 cm medidos entre los últimos portantes de las mallas traslapadas.
+
+Dada las características de las obras, el traslapo a considerar debe ser siempre el minimo
+
+resultante.
+
+A modo de aclaración se indica que la enfierradura longitudinal (de base y muros) y de la base corresponde a armadura de repartición, mientras que la enfierradura de muro que está sometida a flexión corresponde a enfierradura portante.
+
+Armadura Portante,
+
+4 alambres transversales
+
+Armadura de Repartición, 2 alambres transversales
+
+5. Presentación de planos Ley N° 18.450.
+
+Los planos presentados a la Ley N° 18.450 deben contener como mínimo los antecedentes señalados en el punto 4 del documento ITC-05 Planos. A continuación, se entrega una pauta de antecedentes que se debe adjuntar en la presentación de los planos que se presentan a la Ley N° 18.450.
+
+5.1 Presentación de planos de detalle de obras.
+
+Los proyectos deberán entregar planos con detalles de las obras con las escalas adecuadas para su comprensión y posterior cubicación. Los planos deben contener un cuadro con indicación de especificaciones técnicas (tipo de hormigón, recubrimientos, grados de compactación, espaciamiento juntas de dilatación y barbacanas, zonas de transición, etc.) correspondientes a la colocación de los materiales suministrados.
+
+En el caso de que el revestimiento sea con losetas, se deberá indicar claramente en un texto dentro de las especificaciones técnicas contenidas en el plano que no se aceptará la instalación de losetas prefabricadas que no se encuentren debidamente certificadas.
+
+Para la presentación de planos de detalle de las obras, se debe presentar como mínimo una planta de la obra con indicación de las curvas de nivel, una planta de la obra proyectada, una elevación y varios cortes de la obra, un cuadro con las coordenadas y cotas de los PRS, un cuadro con la cubicación de la armadura y las especificaciones técnicas mínimas (tipo de hormigón, calidad del acero, recubrimientos, traslapos mínimos, tipo de emplantillado). En la Figura N°8 se muestra un plano con la información mínima que debería presentarse para una correcta revisión en la etapa de supervisión y construcción.
+
+PLANTA-
+
+ELEVACION
+
+CORTES
+
+SAREL LEMKE
+
+-PLANTA
+
+COORDENADAS
+
+PRs
+
+CUBICACION ARMADURA
+
+"ESPECIFICACIONES
+
+TECNICAS
+
+RARR
+
+Figura N° 8 Plano de detalle de obra
+
+5.2 Presentación planos para obras de conducción
+
+Para el caso de canales u obras de conducción, se deberán presentar los siguientes planos:
+
+a)
+
+b)
+
+c)
+
+Plano planta con curvas de nivel cada 1 m a una escala tal que aparezcan todas las obras proyectadas y las existentes. Este plano deberá contener el eje del perfil longitudinal, radios de curvatura obtenidos de diseño y transversales asociados al diseño del proyecto. Además, incluir como minimo el emplazamiento de quebradas, esteros, edificaciones cercanas, caminos, calicatas, P.R. y demás características en concordancia con lo mostrado en los perfiles longitudinales y transversales. En caso que la pendiente del terreno sea muy baja, las curvas de nivel serán cada 0,5 m. Perfil longitudinal con escala vertical y horizontal adecuada que deberá abarcar al menos 100 m aguas arriba y 100 m aguas abajo de la zona de las obras. El perfil longitudinal del proyecto debe mostrar como mínimo las secciones tipo de cada tramo, distancias parciales, distancias acumuladas referidas a bocatoma, cota de terreno, cotas de proyecto, pendientes y escalas. Además, indicar las caracteristicas más importantes que el diseño proyecta, repara o reemplaza tales como compuertas, cruces peatonales, cruce de caminos, caídas, túneles, canoas y sifones. Perfiles transversales cada 20 mo a menor distancia si el terreno presenta singularidades mostrando la sección actual, dibujando las líneas de excavaciones y rellenos y su correspondiente superficie (para la solución proyectada) con sus cotas en escala 1:100 o mayor. Para mejor comprensión las áreas de excavación y corte se mostrarán achuradas en cada perfil.
+
+d) Planos con detalles de las obras con las escalas adecuadas para su comprensión.
+
+n el caso de entubamiento como mínimo adjuntar un detalle de la zanja de excavación con las dimensiones de la zanja, diámetro de la tubería, material de relleno.
+
+5.3 Presentación planos para embalses.
+
+Para el caso de construcción y/o rehabilitación de embalses, según corresponda presentar los siguientes planos:
+
+a) Planta general con curvas de nivel cada 1 m con indicación de la linea de borde de los taludes, obras asociadas y ubicación de las calicatas o a 0,5 m si la pendiente del terreno es muy baja.
+
+b)
+
+c)
+
+d)
+
+g)
+
+h)
+
+i)
+
+Perfil longitudinal por el eje central del muro con ubicación de calicatas y sus resultados. Características del suelo de fundación.
+
+Perfiles transversales del muro cada 20 m o fracción mayor a 10 m, con indicación del material del muro, filtros y protecciones de los taludes.
+
+Para el caso de embalses presentar perfiles transversales que corten completamente los muros y la poza de inundación; estos transversales serán cada 20 m o a menor distancia si el terreno presenta singularidades mostrando la sección actual, dibujando las áreas de excavación y relleno achuradas en cada perfil. y sus correspondientes magnitudes (para la solución proyectada) con sus cotas en escala 1:100 o mayor. Plano de planta, perfiles transversales, corte y detalles de la obra de toma. Planta del vertedero con curvas de nivel cada 1 m, a una escala tal que aparezcan todas las obras asociadas al vertedero: canal de aproximación, umbral del vertedero, rápido de descarga, canal de entrega, etc.
+
+Perfil longitudinal del vertedero hasta la entrega en el estero o río.
+
+Perfiles transversales por el eje de la cresta del vertedero y cada 20 m en las obras asociadas al vertedero ya nombradas.
+
+Corte transversal con las cotas de fondo, coronamiento, nivel de aguas máximas, taludes interiores y exteriores, ancho del coronamiento, altura máxima del muro, tipo del material de relleno del muro, grado de compactación y espesor de dichas capas.
+
+5.4 Presentación planos para obras de arte.
+
+Deberá presentar los planos de acuerdo a punto 5.1 Presentación de planos de detalles de obras.
+
+5.5 Presentación planos de obras con mayores exigencias.
+
+Cada proyecto presentará su correspondiente plano de planta, perfil longitudinal y transversales asociados y planos de detalles. En el caso de obras específicas:
+
+Para el caso de bocatomas
+
+a)
+
+En esta planta aparecerán todas las obras asociadas. La planta abarcará un minimo de 200 m aguas arriba y 400 m aguas abajo del cauce donde se proyecta la bocatoma b) Los perfiles longitudinales y perfiles transversales considerarán al menos la zona de
+
+inundación
+
+Para el caso de bocatomas con barreras, como mínimo se deberán presentar los siguientes planos:
+
+a) El plano planta abarcará un mínimo de 400 m aguas arriba y 700 m aguas abajo del
+
+cauce donde se proyecta la bocatoma
+
+Para el caso de sifones, como minimo presentar los siguientes planos:
+
+Los perfiles transversales en el cauce que se desea atravesar abarcará un ancho que permita verificar la cota de crecida máxima considerada en el diseño y como mínimo 400 m de perfiles transversales aguas arriba y aguas abajo del cruce
+
+a)
+
+b)
+
+Perfil longitudinal del trazado
+
+Para el caso de plantas de elevación mecánica, como mínimo se deberán presentar los siguientes planos:
+
+a)
+
+En el caso de plantas de elevación mecánica se deberá presentar un plano planta con curvas de nivel en el cual se indique el trazado propuesto
+
+b)
+
+Perfil longitudinal del trazado proyectado
+
+Si el proyecto está aprobado por la DGA, simplemente adjuntar copia de tales planos.
+
+6.
+
+Consideraciones:
+
+Cualquier otro criterio distinto o no indicado en los presentes Instructivos o Manual de Obras Civiles, serán indicados en las Bases de Concurso.
