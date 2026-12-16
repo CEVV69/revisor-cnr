@@ -47,7 +47,9 @@ primero. Detalle en `docs/historial_sesiones.md` ("Estado detallado al 1-dic-202
 Lo principal: **cambio de modelos (9-dic): Sonnet 5.5 "medium" / Haiku 5.5 "low"**, el usuario evalúa en
 3-4 proyectos (volver atrás = constantes en analyzer.py) · **biblioteca normativa (16-dic), todos los ítems**:
 `BIBLIOTECA_COMUN`/`BIBLIOTECA_POR_ITEM`/`CONDICIONES_BIBLIOTECA` en analyzer.py + `normativa/biblioteca/` (36 textos
-de Drive, carga condicional); costo estimado +USD 0,45-0,55/proyecto, el usuario mide costo y calidad.
+de Drive, carga condicional); costo estimado +USD 0,5-0,6/proyecto. **Prueba en curso:** proyecto A (método
+anterior, salvo Hidrológico) vs proyecto B (desde cero, mismo consultor/sistema); el usuario avisa al terminar B →
+comparar costo por ítem en logs Railway "Uso [" y si Diseño cita DT-03/ETo/DT-06.
 
 **Bloqueado:** chequeos FV en Memoria Completa (falta perfil solar horario, solo en el Dimensionamiento
 FV v26). **Fuera de alcance:** cultivos vía Kc mensual (son del Dimensionamiento Fotovoltaico).
