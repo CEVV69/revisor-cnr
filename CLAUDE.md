@@ -38,7 +38,7 @@ Claude ejecuta git — el usuario NO corre comandos git nunca.
 **El usuario prueba en la app y comenta la próxima sesión.** Nada de acá se toca sin que él reporte
 primero. Detalle en `docs/historial_sesiones.md` ("Estado detallado al 1-dic-2026").
 
-**Cerrado/confirmado (no tocar sin que lo pida):** lista en `docs/historial_sesiones.md` ("Cerrado al 9-dic-2026").
+**Cerrado/confirmado (no tocar sin que lo pida):** lista en `docs/historial_sesiones.md` ("Cerrado al 9-dic-2026") + Chequeo Carrete 17-dic.
 **Caídas** = DNS de la oficina (no el servidor); paliativos `/ping` 25 s + `static/sw.js`. Si vuelve a caer: pedir
 captura + texto de `/admin/diagnostico` (despliegues salen "NO LIMPIO", no son caídas).
 

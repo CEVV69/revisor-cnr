@@ -8502,3 +8502,12 @@ Commit 15f4252. Extiende el piloto (b0d04b3/bee0816) a todos los ítems. Inventa
 - Sin documento: declaracion_iva (Manual Legal no trata IVA), pruebas de bombeo solo Res. DGA 1238.
 - Pendiente: medir costo real (logs "Uso [" en Railway) y calibrar ~3,1 chars/token; posible ahorro quitando
   resúmenes NORMATIVA_CNR redundantes (~USD 0,05) tras medir.
+
+## Chequeo agronómico Carrete (17-dic-2026)
+
+- Fix: "Superficie máxima cubrible" mostraba "Falta Fr" (bloque JS leía `frAdj` antes de calcularlo). Confirmado por usuario.
+- Selector de redondeo de Fr (`fr_redondeo`: app / abajo / arriba) en Chequeo; el resto de la cadena (Dn, Db, etc.) sigue al valor elegido. Llega a ambas Memorias (`fr_criterio`). Confirmado.
+- Velocidad de avance carrete: fórmula oficial Manual CNR/CORFO/INIA "Carretes de Riego" (2001) V = Q(l/h)/(Db mm × E m), rango 5–50 m/h, alerta si |dif| > 10 %. V declarada en columna central. `calculos_riego.velocidad_avance_carrete`.
+- Campo "Ancho del potrero a regar" (`ancho_potrero_m`): N° franjas = ceil(ancho / E recomendado), E ajustado = ancho / N (como Paso 4 del manual). Validado con ejemplo del manual (495 m → 6 franjas, E 82,5, V 20,4).
+- No se exportan al Diseñador (`fr_redondeo`, `ancho_potrero_m`): sin campo equivalente (nota en docstring de exportar_disenador.py).
+- Caso real (213 m, R 39, viento 2 m/s): app 4 franjas E 53,25 → V 14,4 m/h. Consultor redondeó 3,12 → 3 franjas (E real 71 m), usó un "E con traslape 25 %" inexistente en el manual y declaró V 24 m/h (error aritmético: su fórmula da 13,1). Conclusión: la app está bien, no requiere cambio.
