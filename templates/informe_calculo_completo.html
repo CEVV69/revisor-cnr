@@ -391,6 +391,13 @@
   {% endif %}
 </div>
 {% endif %}
+{% if calc.carrete_check.velocidad_avance_calc_mh is not none %}
+<div class="paso">
+  <div class="formula">Velocidad de avance V = Q catálogo (l/h) / (Db × E) = ({{ val(agro.caudal_canon_m3h) }} × 1.000) / ({{ val(calc.db_mm) }} × {{ val(calc.carrete_check.espaciamiento_franjas_m) }}) = <strong>{{ val(calc.carrete_check.velocidad_avance_calc_mh, ' m/h') }}</strong></div>
+  <div class="explica">Manual CNR/INIA-Carillanca "Carretes de Riego" (2001): velocidad con que el cañón aplica la lámina bruta del ciclo sobre franjas de ancho E. Rango de la máquina: 5 a 50 m/h.</div>
+  <div class="compara">{% if agro.velocidad_avance_mh %}Declarada = {{ val(agro.velocidad_avance_mh, ' m/h') }} — {% if calc.carrete_check.velocidad_dif_pct | abs > 10 %}<span class="alerta">difiere {{ calc.carrete_check.velocidad_dif_pct }} % del recálculo.</span>{% else %}<span class="ok">coincide.</span>{% endif %} {% endif %}{% if calc.carrete_check.velocidad_fuera_rango %}<span class="alerta">Fuera del rango de la máquina (5-50 m/h).</span>{% endif %}</div>
+</div>
+{% endif %}
 {% endif %}
 {% endif %}
 

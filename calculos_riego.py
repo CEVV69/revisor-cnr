@@ -1344,6 +1344,31 @@ def verificar_superficie_cubrible_carrete(n_posturas: int, superficie_postura_ha
     return r
 
 
+def velocidad_avance_carrete(caudal_catalogo_m3h: float, db_mm: float, espaciamiento_franjas_m: float,
+                             velocidad_declarada_mh: float = None) -> dict:
+    """Velocidad de avance del cañón (dic-2026) — manual CNR/CORFO/INIA-Carillanca "Carretes de
+    Riego" (2001), paso 5 del ejemplo de diseño:
+
+        V [m/h] = Q [l/h] / (Db [mm] × E [m])     (1 mm sobre 1 m² = 1 litro)
+
+    Q = caudal de catálogo del cañón (el manual usa el del cañón elegido, sin sobredimensionar);
+    Db = lámina bruta del ciclo (con la Fr ajustada, incluido el redondeo elegido por el revisor);
+    E = espaciamiento entre franjas. Rango de la máquina según el manual: 5 a 50 m/h.
+    Caso del manual: 84.700 / (50,4 × 82,5) = 20,4 m/h. La fórmula usada por consultores
+    V = (Q[m³/h] × 1.000) / (Db × E) es la misma con Q en m³/h."""
+    r = {}
+    if caudal_catalogo_m3h and db_mm and espaciamiento_franjas_m:
+        v = caudal_catalogo_m3h * 1000 / (db_mm * espaciamiento_franjas_m)
+        r["velocidad_avance_calc_mh"] = round(v, 1)
+        r["velocidad_fuera_rango"] = not (VEL_AVANCE_CARRETE_MIN_MH <= v <= VEL_AVANCE_CARRETE_MAX_MH)
+        if velocidad_declarada_mh:
+            r["velocidad_dif_pct"] = round((velocidad_declarada_mh - v) / v * 100, 1)
+    return r
+
+
+VEL_AVANCE_CARRETE_MIN_MH, VEL_AVANCE_CARRETE_MAX_MH = 5, 50
+
+
 # ── Fotovoltaico: misma metodología del Dimensionamiento Fotovoltaico (app hermana) ─────
 # nov-2026: se reemplazó la cadena del Diseñador de Riego (día de diseño con hbom + HSP, N° de
 # paneles, serie/paralelo, cable DC) por la del Dimensionamiento Fotovoltaico, construido sobre el Excel de

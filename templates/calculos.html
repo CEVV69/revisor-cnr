@@ -358,6 +358,13 @@ document.addEventListener("change", function(e) {
               <span id="{{ p }}agro-car-supmax-nota" class="calc-nota calc-alerta" style="display:none;"></span>
             </td>
           </tr>
+          <tr class="campo-carrete">
+            <td class="col-concepto" colspan="2" title="V = Q catálogo (l/h) / (Db × E). Manual CNR/INIA-Carillanca &quot;Carretes de Riego&quot; (2001). Rango de la máquina: 5 a 50 m/h.">Velocidad de avance (Carrete)</td>
+            <td class="col-calc">
+              <span id="{{ p }}agro-car-vel-calc">—</span>
+              <span id="{{ p }}agro-car-vel-nota" class="calc-nota calc-alerta" style="display:none;"></span>
+            </td>
+          </tr>
           <tr>
             <td class="col-concepto" colspan="2">ETc (mm/día)</td>
             <td class="col-calc" id="{{ p }}agro-etc">—</td>
@@ -1485,7 +1492,7 @@ document.addEventListener("change", function(e) {
       ["agro-etc", "agro-ad", "agro-dn-calc", "agro-dnadj-calc", "agro-fr-calc", "agro-db-calc",
        "agro-dbdiario-calc", "agro-sup-calc", "agro-triego-calc", "agro-nsec-calc", "agro-qdiseno-calc",
        "agro-balance-calc", "agro-acumreq-calc", "agro-vmin-calc", "agro-deltaq-calc",
-       "agro-autonomia-calc", "agro-tllenado-calc", "agro-car-supmax-calc"].forEach(function(id) { setText(p + id, "—"); });
+       "agro-autonomia-calc", "agro-tllenado-calc", "agro-car-supmax-calc", "agro-car-vel-calc"].forEach(function(id) { setText(p + id, "—"); });
       ["agro-ad-nota", "agro-dn-nota", "agro-fr-nota", "agro-db-nota", "agro-dbdiario-nota", "agro-sup-nota", "agro-sup-info", "agro-triego-nota",
        "agro-nsec-nota", "agro-qdiseno-nota", "agro-balance-nota", "agro-acumreq-nota",
        "agro-vmin-nota"].forEach(function(id) { nota(p + id, ""); });
@@ -1591,6 +1598,29 @@ document.addEventListener("change", function(e) {
           ].filter(Boolean).join(", ") + ".");
           nota(p + "agro-car-supmax-nota", "");
         }
+      // Velocidad de avance V = Q catálogo (l/h) / (Db × E) — manual CNR/INIA-Carillanca 2001
+      // (dic-2026). Mismo velocidad_avance_carrete() de calculos_riego.py (E redondeado a 0,1 m).
+      var eVel = espFranja !== null ? Math.round(espFranja * 10) / 10 : null;
+      if (caudalCanon && db && eVel) {
+        var vCalc = caudalCanon * 1000 / (db * eVel);
+        var txtVel = "V = (" + fmt(caudalCanon, 1) + " × 1.000) / (" + fmt(db, 2) + " mm × " + fmt(eVel, 1) + " m) = " + fmt(vCalc, 1) + " m/h";
+        var avisosVel = [];
+        if (velocidadAvance) {
+          var difVel = (velocidadAvance - vCalc) / vCalc * 100;
+          txtVel += " · declarada " + fmt(velocidadAvance, 1) + " m/h";
+          if (Math.abs(difVel) > 10) avisosVel.push("La velocidad declarada difiere " + fmt(difVel, 1) + " % del recálculo.");
+        }
+        if (vCalc < 5 || vCalc > 50) avisosVel.push("Fuera del rango de la máquina (5-50 m/h).");
+        setText(p + "agro-car-vel-calc", txtVel);
+        nota(p + "agro-car-vel-nota", avisosVel.join(" "));
+      } else {
+        setText(p + "agro-car-vel-calc", "Falta: " + [
+          !caudalCanon ? "caudal del cañón" : null,
+          !eVel ? "espaciamiento entre franjas (radio y viento)" : null,
+          !db ? "Db del Diseño Agronómico" : null,
+        ].filter(Boolean).join(", ") + ".");
+        nota(p + "agro-car-vel-nota", "");
+      }
     }
 
     setText(p + "agro-etc", fmt(etc, 3) + " mm/día");

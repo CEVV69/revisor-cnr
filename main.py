@@ -2687,6 +2687,11 @@ def _agronomico_calculo(datos: dict):
             superficie_ha=datos.get("superficie_riego_ha"),
         )
         carrete_check.update(sup_cubrible)
+        # Velocidad de avance V = Q/(Db×E) — manual CNR/INIA-Carillanca 2001 (dic-2026).
+        carrete_check.update(calculos_riego.velocidad_avance_carrete(
+            caudal_catalogo_m3h=datos.get("caudal_canon_m3h"), db_mm=r.get("db_mm"),
+            espaciamiento_franjas_m=carrete_check.get("espaciamiento_franjas_m"),
+            velocidad_declarada_mh=datos.get("velocidad_avance_mh")))
     # Recalcula Postura de Aspersión con la cadena agronómica completa (db_mm) ANTES de
     # verificacion_diseno_riego, para que posturas_dia/dias_necesarios ya estén disponibles.
     if postura_check and postura_check.get("va_mmhr"):
