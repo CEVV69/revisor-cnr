@@ -359,7 +359,8 @@ document.addEventListener("change", function(e) {
             </td>
           </tr>
           <tr class="campo-carrete">
-            <td class="col-concepto" colspan="2" title="V = Q catálogo (l/h) / (Db × E). Manual CNR/INIA-Carillanca &quot;Carretes de Riego&quot; (2001). Rango de la máquina: 5 a 50 m/h.">Velocidad de avance (Carrete)</td>
+            <td class="col-concepto" title="V = Q catálogo (l/h) / (Db × E). Manual CNR/INIA-Carillanca &quot;Carretes de Riego&quot; (2001). Rango de la máquina: 5 a 50 m/h.">Velocidad de avance — m/h (Carrete)</td>
+            <td id="{{ p }}agro-car-vel-decl" title="Declarada en el expediente (campo Velocidad de avance del carrete, arriba)">{{ agro.velocidad_avance_mh if agro.velocidad_avance_mh is not none else '—' }}</td>
             <td class="col-calc">
               <span id="{{ p }}agro-car-vel-calc">—</span>
               <span id="{{ p }}agro-car-vel-nota" class="calc-nota calc-alerta" style="display:none;"></span>
@@ -1601,13 +1602,13 @@ document.addEventListener("change", function(e) {
       // Velocidad de avance V = Q catálogo (l/h) / (Db × E) — manual CNR/INIA-Carillanca 2001
       // (dic-2026). Mismo velocidad_avance_carrete() de calculos_riego.py (E redondeado a 0,1 m).
       var eVel = espFranja !== null ? Math.round(espFranja * 10) / 10 : null;
+      setText(p + "agro-car-vel-decl", velocidadAvance ? fmt(velocidadAvance, 1) : "—");
       if (caudalCanon && db && eVel) {
         var vCalc = caudalCanon * 1000 / (db * eVel);
         var txtVel = "V = (" + fmt(caudalCanon, 1) + " × 1.000) / (" + fmt(db, 2) + " mm × " + fmt(eVel, 1) + " m) = " + fmt(vCalc, 1) + " m/h";
         var avisosVel = [];
         if (velocidadAvance) {
           var difVel = (velocidadAvance - vCalc) / vCalc * 100;
-          txtVel += " · declarada " + fmt(velocidadAvance, 1) + " m/h";
           if (Math.abs(difVel) > 10) avisosVel.push("La velocidad declarada difiere " + fmt(difVel, 1) + " % del recálculo.");
         }
         if (vCalc < 5 || vCalc > 50) avisosVel.push("Fuera del rango de la máquina (5-50 m/h).");
