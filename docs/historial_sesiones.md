@@ -8523,3 +8523,14 @@ Commit 15f4252. Extiende el piloto (b0d04b3/bee0816) a todos los ítems. Inventa
   "matriz"): antes una Secundaria + Terciaria en serie se trataban como ramales alternativos y la CDT quedaba corta.
   Matriz y sin clasificar siempre suman (ya era así en Revisor). Christiansen también en secundaria (esp. de terciaria).
   Export Goteo/Micro: secundaria sigue yendo a los campos de terciaria (`lt/dt/ct`). Validado Python + página (Playwright).
+
+## Prueba biblioteca normativa: costo proyecto A vs B (17-dic-2026)
+
+Logs Railway "Uso [". A = 16-dic 15:33 (sin biblioteca), B = 17-dic 15:27 (con biblioteca, desde cero, mismo consultor).
+Total (ítems + invalidación cruzada + Haiku): A USD 1,19 · B USD 2,11 (+0,93; B incluye IVA +0,03 que A no tenía).
+Por ítem (A → B): Presupuesto 0,053→0,265 (input 13K→116K tok) · Diseño hidráulico 0,094→0,252 (31K→106K) ·
+Hidrológico 0,041→0,175 (11K→75K) · Plano ubicación (1° ítem, escribe caché común 58K→89K tok) 0,278→0,401 ·
+Especificaciones 0,059→0,149 (18K→63K) · Coherencia Global 0,119→0,187 · Memoria superficies 0,052→0,091 · resto ≈ igual.
+La norma por ítem no se cachea (se paga entera cada vez); la común sí (cache_leido 88.557 tok por ítem).
+Pendiente: juicio del usuario sobre calidad de observaciones en Presupuesto/Diseño/Hidrológico/Especificaciones;
+si un ítem no mejora, quitar su bloque de `BIBLIOTECA_POR_ITEM` (Presupuesto ahorraría ~USD 0,20/proyecto).

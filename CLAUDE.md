@@ -46,9 +46,9 @@ captura + texto de `/admin/diagnostico` (despliegues salen "NO LIMPIO", no son c
 Lo principal: **cambio de modelos (9-dic): Sonnet 5.5 "medium" / Haiku 5.5 "low"**, el usuario evalúa en
 3-4 proyectos (volver atrás = constantes en analyzer.py) · **biblioteca normativa (16-dic), todos los ítems**:
 `BIBLIOTECA_COMUN`/`BIBLIOTECA_POR_ITEM`/`CONDICIONES_BIBLIOTECA` en analyzer.py + `normativa/biblioteca/` (36 textos
-de Drive, carga condicional); costo estimado +USD 0,5-0,6/proyecto. **Prueba en curso:** proyecto A (método
-anterior, salvo Hidrológico) vs proyecto B (desde cero, mismo consultor/sistema); el usuario avisa al terminar B →
-comparar costo por ítem en logs Railway "Uso [" y si Diseño cita DT-03/ETo/DT-06.
+de Drive, carga condicional). **Costo medido (17-dic): B USD 2,11 vs A 1,19 = +0,93/proyecto** (Presupuesto
++0,21, Diseño +0,16, Hidrológico +0,13, Especificaciones +0,09; detalle en historial). **Pendiente:** el usuario compara
+observaciones A vs B en esos 4 ítems → decidir si se mantiene o se recorta la norma del ítem que no aporte.
 
 **Bloqueado:** chequeos FV en Memoria Completa (falta perfil solar horario, solo en el Dimensionamiento
 FV v26). **Fuera de alcance:** cultivos vía Kc mensual (son del Dimensionamiento Fotovoltaico).
