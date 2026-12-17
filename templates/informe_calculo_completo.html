@@ -343,7 +343,7 @@
   <div class="explica">Metodología INIA-Carillanca 2001. El margen de sobredimensionamiento (típico 15-20%) cubre viento fuerte, mayor demanda del cultivo o averías.</div>
 </div>
 <div class="paso">
-  <div class="formula">Diámetro mojado = 2 × Radio = {{ val(calc.carrete_check.d_mojado_m, ' m') }} · Espaciamiento entre franjas (según viento {{ val(agro.velocidad_viento_ms, ' m/s') }}) = <strong>{{ val(calc.carrete_check.espaciamiento_franjas_m, ' m') }}</strong></div>
+  <div class="formula">Diámetro mojado = 2 × Radio = {{ val(calc.carrete_check.d_mojado_m, ' m') }} · Espaciamiento entre franjas (según viento {{ val(agro.velocidad_viento_ms, ' m/s') }}) = {% if calc.carrete_check.n_franjas %}{{ val(calc.carrete_check.espaciamiento_recomendado_m, ' m') }} → ajustado al ancho del potrero ({{ val(agro.ancho_potrero_m, ' m') }}) en {{ calc.carrete_check.n_franjas }} franjas = {% endif %}<strong>{{ val(calc.carrete_check.espaciamiento_franjas_m, ' m') }}</strong></div>
   <div class="explica">El % de espaciamiento sobre el diámetro mojado depende de la velocidad del viento de diseño (tabla INIA Cuadro 1: 80% con viento ≤1 m/s, hasta 52,5% con viento &gt;5 m/s).</div>
 </div>
 <div class="paso">

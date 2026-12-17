@@ -6,6 +6,9 @@ Redondeo de Fr elegido por el revisor (`fr_redondeo`, dic-2026) NO se exporta: e
 tiene campo de Fr ni de criterio de redondeo — calcula Fr_adj internamente (piso en Aspersión,
 redondeo normal en Carrete, ver `calcAA`/`calcCA` en disenador_riego_v139.html).
 
+Ancho del potrero (`ancho_potrero_m`, Carrete, dic-2026) NO se exporta: el Diseñador no tiene
+campo equivalente (solo `c-lf`, longitud de franja); su espaciamiento sale siempre del viento.
+
 REGLA: solo se exportan los datos que Revisor efectivamente tiene (extraídos/validados en el
 Chequeo de Cálculos + el Resumen). NUNCA se inventan valores: las claves sin dato simplemente NO
 se incluyen, así el Diseñador conserva sus propios valores por defecto al cargar el archivo.

@@ -2629,6 +2629,7 @@ def _agronomico_calculo(datos: dict):
             horas_disponibles_dia=datos.get("horas_disponibles_dia"),
             tiempo_cambio_postura_hr=datos.get("tiempo_cambio_postura_hr"),
             angulo_sector_deg=datos.get("angulo_sector_deg"),
+            ancho_potrero_m=datos.get("ancho_potrero_m"),
         ) or None
     if not (datos and all(datos.get(k) not in (None, "") for k in campos)):
         r = {}
@@ -3096,7 +3097,7 @@ _CAMPOS_AGRO_INFORME = (
     "horas_disponibles_dia", "volumen_acumulador_m3", "vib_mmhr", "humedad_aprovechable_mm",
     "caudal_aspersor_m3h", "caudal_canon_m3h",
     "margen_sobredimensionamiento_pct", "radio_alcance_m", "velocidad_viento_ms",
-    "longitud_franja_m", "velocidad_avance_mh", "tiempo_cambio_postura_hr", "angulo_sector_deg",
+    "longitud_franja_m", "ancho_potrero_m", "velocidad_avance_mh", "tiempo_cambio_postura_hr", "angulo_sector_deg",
 )
 _CAMPOS_DECLARADO_INFORME = (
     "dn_mm", "fr_dias", "db_mm", "caudal_diseno_ls", "tiempo_riego_hr", "n_sectores",
@@ -3684,7 +3685,7 @@ async def calculos_guardar_agronomico(request: Request, proyecto_id: str):
               "espaciamiento_emisores_m", "espaciamiento_aspersores_m",
               "espaciamiento_laterales_m", "n_aspersores_postura", "caudal_aspersor_m3h",
               "caudal_canon_m3h", "margen_sobredimensionamiento_pct", "radio_alcance_m",
-              "velocidad_viento_ms", "longitud_franja_m", "velocidad_avance_mh",
+              "velocidad_viento_ms", "longitud_franja_m", "ancho_potrero_m", "velocidad_avance_mh",
               "tiempo_cambio_postura_hr", "angulo_sector_deg"]
     sistemas = []
     for i in range(n_sistemas):

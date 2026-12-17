@@ -2253,7 +2253,9 @@ Si el sistema es CARRETE (cañón viajero), extrae ADEMÁS los datos distintivos
 operacional (metodología INIA-Carillanca): caudal de descarga del cañón según catálogo (m³/hr),
 margen de sobredimensionamiento del caudal si se declara (%, normalmente 15-20%), radio de
 alcance del cañón (m), velocidad del viento de diseño (m/s), longitud de la franja/pasada de
-riego (m), velocidad de avance del carrete (m/hr), tiempo de cambio de postura o traslado del
+riego (m), ancho del potrero a regar (m — la dimensión perpendicular a las franjas, que se
+divide en franjas paralelas; suele venir junto al largo del potrero para justificar las posturas),
+velocidad de avance del carrete (m/hr), tiempo de cambio de postura o traslado del
 cañón entre posturas si se declara (hr — normalmente ≈1,5 hr), el ángulo de sector o ángulo de
 riego del cañón si se declara (° — INIA recomienda 200-220°, normalmente ≈210°), y — si el
 consultor lo declara como resultado — la pluviometría media del cañón (mm/hr).
@@ -2296,7 +2298,7 @@ Responde SOLO este JSON, sin texto adicional, donde cada objeto de "sistemas" ti
 "n_aspersores_postura": number|null, "caudal_aspersor_m3h": number|null,
 "caudal_canon_m3h": number|null, "margen_sobredimensionamiento_pct": number|null,
 "radio_alcance_m": number|null, "velocidad_viento_ms": number|null,
-"longitud_franja_m": number|null, "velocidad_avance_mh": number|null,
+"longitud_franja_m": number|null, "ancho_potrero_m": number|null, "velocidad_avance_mh": number|null,
 "tiempo_cambio_postura_hr": number|null, "angulo_sector_deg": number|null,
 "declarado": {{"dn_mm": number|null, "fr_dias": number|null, "db_mm": number|null,
 "caudal_diseno_ls": number|null, "tiempo_riego_hr": number|null, "n_sectores": number|null,
@@ -2719,6 +2721,7 @@ def _bloque_verificacion_agronomica_sistema(datos: dict) -> str:
             horas_disponibles_dia=datos.get("horas_disponibles_dia"),
             tiempo_cambio_postura_hr=datos.get("tiempo_cambio_postura_hr"),
             angulo_sector_deg=datos.get("angulo_sector_deg"),
+            ancho_potrero_m=datos.get("ancho_potrero_m"),
         )
         if carrete:
             # ADITIVO (ago-2026): `diseno_carrete()` ya no exige los 6 datos base a la vez — cada
@@ -2740,8 +2743,14 @@ def _bloque_verificacion_agronomica_sistema(datos: dict) -> str:
             if carrete.get("d_mojado_m") is not None:
                 texto += f"- Diámetro mojado = 2 × Radio de alcance = {carrete['d_mojado_m']} m\n"
             if carrete.get("espaciamiento_franjas_m") is not None:
-                texto += (f"- Espaciamiento entre franjas (según viento declarado) = "
-                          f"{carrete['espaciamiento_franjas_m']} m\n")
+                if carrete.get("n_franjas"):
+                    texto += (f"- Espaciamiento entre franjas: recomendado según viento = "
+                              f"{carrete['espaciamiento_recomendado_m']} m; ajustado al ancho del potrero "
+                              f"({datos.get('ancho_potrero_m')} m) en {carrete['n_franjas']} franjas enteras = "
+                              f"{carrete['espaciamiento_franjas_m']} m\n")
+                else:
+                    texto += (f"- Espaciamiento entre franjas (según viento declarado) = "
+                              f"{carrete['espaciamiento_franjas_m']} m\n")
             elif carrete.get("d_mojado_m") is not None:
                 texto += ("- Espaciamiento entre franjas: NO se pudo calcular — falta la velocidad "
                           "del viento de diseño en el expediente. NO generes observación por esto: "

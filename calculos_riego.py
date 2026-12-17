@@ -1148,7 +1148,8 @@ def _pct_espaciamiento_viento(vv_ms: float) -> float:
 def diseno_carrete(caudal_catalogo_m3h: float, margen_sobredim_pct: float, radio_alcance_m: float,
                    velocidad_viento_ms: float, longitud_franja_m: float, velocidad_avance_mh: float,
                    superficie_ha: float, vib_mmhr: float = None, horas_disponibles_dia: float = None,
-                   tiempo_cambio_postura_hr: float = None, angulo_sector_deg: float = None) -> dict:
+                   tiempo_cambio_postura_hr: float = None, angulo_sector_deg: float = None,
+                   ancho_potrero_m: float = None) -> dict:
     """Recalcula los parámetros de operación de un carrete de riego (cañón viajero) con el
     modelo INIA-Carillanca 2001 (Simpfendörfer) — la misma fórmula que usa el Diseñador de Riego
     (`calcCarP`, leída directo de su código fuente). A diferencia de goteo/microaspersión/
@@ -1229,6 +1230,15 @@ def diseno_carrete(caudal_catalogo_m3h: float, margen_sobredim_pct: float, radio
     esp_franja = None
     if d_mojado is not None and velocidad_viento_ms is not None:
         esp_franja = d_mojado * _pct_espaciamiento_viento(velocidad_viento_ms)
+        # Ancho del potrero (dic-2026, manual INIA-Carillanca paso 4): el espaciamiento
+        # recomendado por viento se ajusta a un N° ENTERO de franjas, redondeando hacia arriba
+        # para no superarlo — ej. 495 m / 91,5 m = 5,4 → 6 franjas → E = 82,5 m. Ese E ajustado
+        # rige todo lo que sigue (Sup./postura, N° posturas, velocidad de avance).
+        if ancho_potrero_m:
+            n_franjas = max(1, math.ceil(ancho_potrero_m / esp_franja - 1e-9))
+            r["espaciamiento_recomendado_m"] = round(esp_franja, 1)
+            r["n_franjas"] = n_franjas
+            esp_franja = ancho_potrero_m / n_franjas
         r["espaciamiento_franjas_m"] = round(esp_franja, 1)
 
     sup_postura_ha = None

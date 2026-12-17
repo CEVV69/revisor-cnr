@@ -199,6 +199,7 @@ document.addEventListener("change", function(e) {
         <div class="sistema-riego-campo campo-carrete"><label>Radio de alcance del cañón (m)</label><input type="number" step="any" id="{{ p }}radio_alcance_m" name="{{ p }}radio_alcance_m" value="{{ agro.radio_alcance_m if agro.radio_alcance_m is not none else '' }}"></div>
         <div class="sistema-riego-campo campo-carrete"><label>Velocidad del viento de diseño (m/s)</label><input type="number" step="any" id="{{ p }}velocidad_viento_ms" name="{{ p }}velocidad_viento_ms" value="{{ agro.velocidad_viento_ms if agro.velocidad_viento_ms is not none else '' }}"></div>
         <div class="sistema-riego-campo campo-carrete"><label>Longitud de franja (m)</label><input type="number" step="any" id="{{ p }}longitud_franja_m" name="{{ p }}longitud_franja_m" value="{{ agro.longitud_franja_m if agro.longitud_franja_m is not none else '' }}"></div>
+        <div class="sistema-riego-campo campo-carrete"><label title="Dimensión del potrero perpendicular a las franjas. Si se ingresa, el espaciamiento recomendado por viento se ajusta a un N° entero de franjas (manual INIA-Carillanca).">Ancho del potrero a regar (m)</label><input type="number" step="any" id="{{ p }}ancho_potrero_m" name="{{ p }}ancho_potrero_m" value="{{ agro.ancho_potrero_m if agro.ancho_potrero_m is not none else '' }}"></div>
         <div class="sistema-riego-campo campo-carrete"><label>Velocidad de avance del carrete (m/hr)</label><input type="number" step="any" id="{{ p }}velocidad_avance_mh" name="{{ p }}velocidad_avance_mh" value="{{ agro.velocidad_avance_mh if agro.velocidad_avance_mh is not none else '' }}"></div>
         <div class="sistema-riego-campo campo-carrete"><label>Tiempo cambio de postura (hr)</label><input type="number" step="any" id="{{ p }}tiempo_cambio_postura_hr" name="{{ p }}tiempo_cambio_postura_hr" value="{{ agro.tiempo_cambio_postura_hr if agro.tiempo_cambio_postura_hr is not none else '' }}" placeholder="1.5"></div>
         <div class="sistema-riego-campo campo-carrete"><label title="INIA recomienda 200-220°. Si el expediente no lo declara, se asume 210° (se indica explícitamente en el resultado).">Ángulo de sector del cañón (°)</label><input type="number" step="any" id="{{ p }}angulo_sector_deg" name="{{ p }}angulo_sector_deg" value="{{ agro.angulo_sector_deg if agro.angulo_sector_deg is not none else '' }}" placeholder="210"></div>
@@ -1355,7 +1356,16 @@ document.addEventListener("change", function(e) {
       if (dMojado !== null && velocidadViento !== null) {
         var pctVv = pctEspaciamientoViento(velocidadViento);
         espFranja = dMojado * pctVv;
-        setText(p + "agro-car-esp-calc", "D. mojado=" + fmt(dMojado, 1) + " m · Espaciamiento=" + fmt(espFranja, 1) + " m (viento " + fmt(velocidadViento, 1) + " m/s → " + fmt(pctVv * 100, 0) + "% del D. mojado)");
+        var txtEsp = "D. mojado=" + fmt(dMojado, 1) + " m · Espaciamiento=" + fmt(espFranja, 1) + " m (viento " + fmt(velocidadViento, 1) + " m/s → " + fmt(pctVv * 100, 0) + "% del D. mojado)";
+        // Ancho del potrero (dic-2026): ajusta E a un N° entero de franjas (hacia arriba, para no
+        // superar el recomendado). Mismo criterio que diseno_carrete() en calculos_riego.py.
+        var anchoPotrero = numVal(p + "ancho_potrero_m");
+        if (anchoPotrero) {
+          var nFranjas = Math.max(1, Math.ceil(anchoPotrero / espFranja - 1e-9));
+          espFranja = anchoPotrero / nFranjas;
+          txtEsp += " → ajustado al ancho " + fmt(anchoPotrero, 1) + " m en " + nFranjas + " franjas = " + fmt(espFranja, 1) + " m";
+        }
+        setText(p + "agro-car-esp-calc", txtEsp);
       } else if (dMojado !== null) {
         setText(p + "agro-car-esp-calc", "D. mojado=" + fmt(dMojado, 1) + " m · Espaciamiento entre franjas: falta la velocidad del viento de diseño (el Revisor no asume un valor medio).");
       } else {
