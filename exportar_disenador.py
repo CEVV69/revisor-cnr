@@ -1,13 +1,11 @@
 """Exporta los datos del Chequeo de Cálculos al formato de archivo del Diseñador de Riego
-(la app hermana del mismo usuario, `disenador_riego_v139.html`), para poder abrirlo ahí y seguir
+(la app hermana del mismo usuario, `disenador_riego_v140.html`), para poder abrirlo ahí y seguir
 evaluando aspectos que no cubre Revisor CNR — sin recargar Revisor con esos cálculos.
 
-Redondeo de Fr elegido por el revisor (`fr_redondeo`, dic-2026) NO se exporta: el Diseñador no
-tiene campo de Fr ni de criterio de redondeo — calcula Fr_adj internamente (piso en Aspersión,
-redondeo normal en Carrete, ver `calcAA`/`calcCA` en disenador_riego_v139.html).
-
-Ancho del potrero (`ancho_potrero_m`, Carrete, dic-2026) NO se exporta: el Diseñador no tiene
-campo equivalente (solo `c-lf`, longitud de franja); su espaciamiento sale siempre del viento.
+Redondeo de Fr elegido por el revisor (`fr_redondeo`, dic-2026) → `a-fr-red`/`c-fr-red`
+("abajo"/"arriba"; sin elección no se manda = criterio de la app, el mismo en ambos lados).
+Ancho del potrero (`ancho_potrero_m`, Carrete) → `c-ancho` (m). IDs confirmados en FIELD_IDS
+del Diseñador v140 (`_frAjustar`, N_franjas = ⌈ancho/E_rec⌉, igual que `diseno_carrete`).
 
 REGLA: solo se exportan los datos que Revisor efectivamente tiene (extraídos/validados en el
 Chequeo de Cálculos + el Resumen). NUNCA se inventan valores: las claves sin dato simplemente NO
@@ -124,6 +122,10 @@ def _clasificar_tramos_jerarquico(tramos: list) -> dict:
     candidatos = {"matriz": [], "terciaria": [], "lateral": []}
     for t in (tramos or []):
         nivel = calculos_riego.clasificar_nivel_tramo(t.get("nombre"))
+        # Goteo/Micro del Diseñador tienen 3 niveles: la Secundaria (nivel propio desde dic-2026
+        # en la CDT) va a los campos de terciaria, como antes de separarla.
+        if nivel == "secundaria":
+            nivel = "terciaria"
         if nivel:
             candidatos[nivel].append(t)
 
@@ -207,7 +209,7 @@ def construir(sistema_agro: dict, tramos_hid: list, fv: dict, resumen: dict,
     # tildarlo a mano en el Diseñador para que se muestre el volumen ya cargado.
     put("acum-vol", sistema_agro.get("volumen_acumulador_m3"))
     # Caudal por turnos (dic-2026): `{p}-turno-hrs`/`{p}-turno-dias` existen en los 4 sistemas
-    # del Diseñador v139 (`evalAcum`: Q_ef = Q × hrs/(días×24), misma fórmula que Revisor). El
+    # del Diseñador v140 (`evalAcum`: Q_ef = Q × hrs/(días×24), misma fórmula que Revisor). El
     # Diseñador exige ambos > 0; Revisor asume 7 días si el período no se declaró → se manda 7.
     turno_hrs = sistema_agro.get("horas_disponibles_turno")
     put("turno-hrs", turno_hrs)
@@ -237,6 +239,8 @@ def construir(sistema_agro: dict, tramos_hid: list, fv: dict, resumen: dict,
     # Criterio de riego (% de agotamiento) — solo Aspersión y Carrete lo exponen.
     if sys_code in ("asp", "car"):
         put("crit", sistema_agro.get("factor_agotamiento_pct"))
+        if sistema_agro.get("fr_redondeo") in ("abajo", "arriba"):
+            put("fr-red", sistema_agro.get("fr_redondeo"))
 
     # VIB (Velocidad de Infiltración Básica) — el Diseñador la tiene en Aspersión, Microaspersión
     # y Carrete (v108, campo c-vib — corregido jul-2026; antes se creía que Carrete no la
@@ -313,6 +317,7 @@ def construir(sistema_agro: dict, tramos_hid: list, fv: dict, resumen: dict,
         # adivinado). Si no se declara/calcula en Revisor, no se manda — el Diseñador cae a su
         # propio default (210°, mismo valor value="210" del input) al importar sin esta clave.
         put("alfa", sistema_agro.get("angulo_sector_deg"))
+        put("ancho", sistema_agro.get("ancho_potrero_m"))
 
     # ── Desglose de Humedad Aprovechable por capas de suelo (solo Aspersión/Carrete — mismo
     # checkbox "reemplaza CC/PMP/Da" del Chequeo Agronómico). Mismas claves de textura
@@ -353,8 +358,8 @@ def construir(sistema_agro: dict, tramos_hid: list, fv: dict, resumen: dict,
             if c_val is not None:
                 put(suf_c, c_val)
 
-    # ── Fotovoltaico (Diseñador v139: misma metodología ITT-02 §4.5.1 que el Revisor) ──
-    # dic-2026: ids confirmados en `fvRestore()`/`FV_KEYS` de static/disenador_riego_v139.html.
+    # ── Fotovoltaico (Diseñador v140: misma metodología ITT-02 §4.5.1 que el Revisor) ──
+    # dic-2026: ids confirmados en `fvRestore()`/`FV_KEYS` de static/disenador_riego_v140.html.
     # Se exportan pkw, adic, h0..h11 (horas/día por mes), gu (kWh/kWp·año; el Diseñador solo lo
     # usa si no trae la tabla horaria del Explorador), wp, vmp, imp, banco y conexion.
     # `conexion`: Revisor guarda ongrid | aislado | aislado_bat; el Diseñador acepta

@@ -8511,3 +8511,15 @@ Commit 15f4252. Extiende el piloto (b0d04b3/bee0816) a todos los ítems. Inventa
 - Campo "Ancho del potrero a regar" (`ancho_potrero_m`): N° franjas = ceil(ancho / E recomendado), E ajustado = ancho / N (como Paso 4 del manual). Validado con ejemplo del manual (495 m → 6 franjas, E 82,5, V 20,4).
 - No se exportan al Diseñador (`fr_redondeo`, `ancho_potrero_m`): sin campo equivalente (nota en docstring de exportar_disenador.py).
 - Caso real (213 m, R 39, viento 2 m/s): app 4 franjas E 53,25 → V 14,4 m/h. Consultor redondeó 3,12 → 3 franjas (E real 71 m), usó un "E con traslape 25 %" inexistente en el manual y declaró V 24 m/h (error aritmético: su fórmula da 13,1). Conclusión: la app está bien, no requiere cambio.
+
+## Diseñador de Riego v140 (17-dic-2026)
+
+- `static/disenador_riego_v140.html` reemplaza a v139 (menú Apps, CLAUDE.md, docstrings). Aplicó el handoff de Carrete:
+  selector de redondeo de Fr (`a-fr-red`/`c-fr-red`), ancho del potrero (`c-ancho`, ⌈ancho/E_rec⌉ franjas) y V de avance
+  verificada (Q catálogo/(Db×E), alerta >10 % y fuera de 5–50 m/h; si `c-va` vacío usa V calc.).
+- Export: `fr_redondeo` → `{a,c}-fr-red` (solo "abajo"/"arriba"), `ancho_potrero_m` → `c-ancho`, turnos → `{p}-turno-hrs/-dias`.
+- Ruta crítica CDT: el Diseñador separó "secundaria/submatriz" de "terciaria". Revisor igual ahora (`_ALIAS_NIVEL_TRAMO`
+  en calculos_riego.py + `ALIAS_NIVEL_TRAMO` en calculos.html; "secundaria" va antes porque "submatriz" contiene
+  "matriz"): antes una Secundaria + Terciaria en serie se trataban como ramales alternativos y la CDT quedaba corta.
+  Matriz y sin clasificar siempre suman (ya era así en Revisor). Christiansen también en secundaria (esp. de terciaria).
+  Export Goteo/Micro: secundaria sigue yendo a los campos de terciaria (`lt/dt/ct`). Validado Python + página (Playwright).

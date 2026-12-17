@@ -26,7 +26,7 @@ VELOCIDAD_MIN_RECOMENDADA = 0.5   # m/s — bajo esto, riesgo de sedimentación
 VELOCIDAD_MAX_RECOMENDADA = 2.0   # m/s — sobre esto, golpe de ariete / pérdidas excesivas
 
 # Catálogo de tuberías comerciales — MISMOS datos que usa el Diseñador de Riego (array `TUBOS`
-# por defecto en static/disenador_riego_v139.html), portado tal cual para que el Chequeo
+# por defecto en static/disenador_riego_v140.html), portado tal cual para que el Chequeo
 # Hidráulico use el diámetro INTERIOR real en Hazen-Williams en vez del diámetro comercial/
 # exterior que suele venir en la memoria. El espesor de pared NO es un único valor por
 # diámetro+material — depende también de la clase de presión (PN/SDR), por eso esto es un
@@ -133,8 +133,12 @@ def evaluar_tramo(q_ls: float, d_mm: float, l_m: float = None, c: float = None,
 # `exportar_disenador.py` usaba de forma duplicada (ago-2026: unificados acá, ver
 # `clasificar_nivel_tramo`, para que Chequeo/Memoria y exportación compartan un solo criterio).
 _ALIAS_NIVEL_TRAMO = {
+    # dic-2026: "secundaria"/"submatriz" es un nivel propio (antes iba junto con terciaria y
+    # una Secundaria + una Terciaria en serie se contaban como ramales alternativos → CDT
+    # subestimada). Va PRIMERO: "submatriz" contiene "matriz". Mismo criterio que el Diseñador v140.
+    "secundaria": {"secundaria", "submatriz"},
     "matriz": {"matriz", "principal"},
-    "terciaria": {"terciaria", "secundaria", "submatriz"},
+    "terciaria": {"terciaria"},
     "lateral": {"lateral", "portagotero", "portaemisor", "regante"},
 }
 
@@ -159,7 +163,7 @@ def es_tramo_llenado(nombre: str) -> bool:
 
 
 def clasificar_nivel_tramo(nombre: str) -> str:
-    """"matriz"/"terciaria"/"lateral" si el `nombre` de un tramo calza con alguno de los alias
+    """"matriz"/"secundaria"/"terciaria"/"lateral" si el `nombre` de un tramo calza con alguno de los alias
     jerárquicos, o None si no calza con ninguno (nombre libre, ej. "Tramo 1")."""
     nombre_norm = _normalizar_nombre_tramo(nombre)
     if not nombre_norm:
@@ -206,7 +210,7 @@ def _espaciamiento_salidas(nivel: str, agro: dict) -> float:
         return None
     goteo = ("distancia_hileras_m", "espaciamiento_emisores_m")
     asp = ("espaciamiento_laterales_m", "espaciamiento_aspersores_m")
-    i = 0 if nivel == "terciaria" else 1
+    i = 1 if nivel == "lateral" else 0
     if sistema == "Aspersión":
         orden = (asp,)
     elif sistema in ("Goteo", "Microaspersión"):
@@ -228,7 +232,7 @@ def salidas_multiples_tramo(t: dict, agro: dict = None) -> dict:
     - "sin_dato": terciaria/lateral sin N calculable ni declarado → F=1 (sobreestima Hf, no
       bloquea el cálculo)."""
     nivel = clasificar_nivel_tramo(t.get("nombre"))
-    if t.get("es_llenado") or nivel not in ("terciaria", "lateral"):
+    if t.get("es_llenado") or nivel not in ("secundaria", "terciaria", "lateral"):
         return {"n": None, "f": 1.0, "origen": "conduccion", "esp_m": None}
     esp = _espaciamiento_salidas(nivel, agro)
     l = t.get("longitud_m")
@@ -262,7 +266,8 @@ def tramos_en_ruta_critica(tramos: list) -> list:
     único, SIEMPRE en serie con todo lo demás — se incluyen todos los tramos así nombrados) y se
     ramifica en Terciarias/Laterales que alimentan sectores o posturas DISTINTOS, que no operan
     simultáneamente — declarar 2 o más tramos del MISMO nivel (ej. dos "Secundaria") es la señal
-    de que son ramales alternativos, no tramos en serie. Por nivel Terciaria y Lateral, solo el
+    de que son ramales alternativos, no tramos en serie. Por nivel Secundaria (dic-2026, separada
+    de Terciaria), Terciaria y Lateral, solo el
     de MAYOR pérdida de carga (Hf) es la ruta crítica — el resto queda False. Con un solo tramo
     en el nivel (el caso típico: un camino representativo Matriz→Terciaria→Lateral), ese único
     tramo va en True — comportamiento idéntico al de antes de este cambio.
@@ -278,13 +283,13 @@ def tramos_en_ruta_critica(tramos: list) -> list:
     llenado = [bool(t.get("es_llenado")) for t in tramos]
     distribucion = [i for i, ll in enumerate(llenado) if not ll]
 
-    grupos = {"matriz": [], "terciaria": [], "lateral": [], None: []}
+    grupos = {"matriz": [], "secundaria": [], "terciaria": [], "lateral": [], None: []}
     for i in distribucion:
         grupos[clasificar_nivel_tramo(tramos[i].get("nombre"))].append(i)
     for i in grupos["matriz"] + grupos[None]:
         incluido[i] = True
 
-    for nivel in ("terciaria", "lateral"):
+    for nivel in ("secundaria", "terciaria", "lateral"):
         idxs = grupos[nivel]
         con_hf = [(i, _hf_tramo(tramos[i])) for i in idxs]
         con_hf = [(i, hf) for i, hf in con_hf if hf]

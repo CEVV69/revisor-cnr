@@ -791,8 +791,9 @@ document.addEventListener("change", function(e) {
   // Clasificación de tramos por nivel jerárquico — espejo JS de
   // calculos_riego.clasificar_nivel_tramo() (ago-2026, ver amt_calculada_m). Mismos alias.
   var ALIAS_NIVEL_TRAMO = {
+    secundaria: ["secundaria", "submatriz"],
     matriz: ["matriz", "principal"],
-    terciaria: ["terciaria", "secundaria", "submatriz"],
+    terciaria: ["terciaria"],
     lateral: ["lateral", "portagotero", "portaemisor", "regante"]
   };
   function clasificarNivelTramo(nombre) {
@@ -2062,9 +2063,9 @@ document.addEventListener("change", function(e) {
   }
   function salidasMultiplesTramo(sp, nombre, esLlenado, l, nDecl) {
     var nivel = clasificarNivelTramo(nombre);
-    if (esLlenado || (nivel !== "terciaria" && nivel !== "lateral")) return {n: null, f: 1, origen: "conduccion"};
+    if (esLlenado || (nivel !== "secundaria" && nivel !== "terciaria" && nivel !== "lateral")) return {n: null, f: 1, origen: "conduccion"};
     var sistema = strVal(sp + "sistema_riego");
-    var i = nivel === "terciaria" ? 0 : 1;
+    var i = nivel === "lateral" ? 1 : 0;
     var goteo = ["distancia_hileras_m", "espaciamiento_emisores_m"];
     var asp = ["espaciamiento_laterales_m", "espaciamiento_aspersores_m"];
     var orden = sistema === "Carrete" ? [] : sistema === "Aspersión" ? [asp]
@@ -2141,7 +2142,7 @@ document.addEventListener("change", function(e) {
     // El resto sigue la lógica de ruta crítica por nivel jerárquico.
     var incluido = tramos.map(function(t) { return !t.esLlenado; });
     var hayLlenado = tramos.some(function(t) { return t.esLlenado; });
-    ["terciaria", "lateral"].forEach(function(nivel) {
+    ["secundaria", "terciaria", "lateral"].forEach(function(nivel) {
       var idxs = [];
       tramos.forEach(function(t, idx) { if (!t.esLlenado && t.nivel === nivel) idxs.push(idx); });
       if (idxs.length <= 1) return;

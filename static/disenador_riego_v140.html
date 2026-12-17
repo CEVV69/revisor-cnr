@@ -363,7 +363,7 @@ select option{background:var(--white)}
       <div class="f"><label>Serie de Suelo</label><input id="a-serie" placeholder="Ej: Arrayán"></div>
       <div class="f"><label>Pendiente</label><select id="a-pend"><option value="Plano (0-2%)">Plano (0-2%)</option><option value="Suave (2-5%)">Suave (2-5%)</option><option value="Moderado (5-10%)">Moderado (5-10%)</option></select></div>
       <div class="f"><label>Prof. Radicular [cm]</label><div class="ig"><input id="a-pr" type="number" placeholder="60" oninput="calcCapasA()"><span class="isuf">cm</span></div></div>
-      <div class="f"><label>Criterio de Riego [%HA]<span class="tip" onclick="showTip(this)" title="% del agua aprovechable consumible antes de regar. Típico: 50%.">?</span></label><div class="ig"><input id="a-crit" type="number" placeholder="50" min="30" max="70"><span class="isuf">%</span></div></div>
+      <div class="f"><label>Criterio de Riego [%HA]<span class="tip" onclick="showTip(this)" title="% del agua aprovechable consumible antes de regar. Típico: 50%.">?</span></label><div class="ig"><input id="a-crit" type="number" placeholder="50" min="30" max="70"><input type="hidden" id="a-fr-red"><span class="isuf">%</span></div></div>
       <div class="f"><label>VIB [mm/hr]<span class="tip" onclick="showTip(this)" title="Velocidad Infiltración Básica. Franco: 7-10.">?</span></label><div class="ig"><input id="a-vib" type="number" step=".5" placeholder="8.5"><span class="isuf">mm/h</span></div></div>
     </div>
     <div style="margin-top:10px;background:var(--frost);border:1px solid var(--ice);border-radius:8px;padding:10px 14px">
@@ -688,7 +688,7 @@ select option{background:var(--white)}
       <div class="f"><label>VIB [mm/hr]<span class="tip" onclick="showTip(this)" title="Velocidad Infiltración Básica del suelo. INIA-Carillanca: el suelo debe soportar al menos 7,5 mm/hr para ser apto para riego con carrete/cañón. Franco: 7-10.">?</span></label><div class="ig"><input id="c-vib" type="number" step=".5" placeholder="7.5"><span class="isuf">mm/h</span></div></div>
       <div class="f"><label>Serie de Suelo</label><input id="c-serie" placeholder="Ej: Bulnes"></div>
       <div class="f"><label>Prof. Radicular [cm]</label><div class="ig"><input id="c-pr" type="number" placeholder="30" oninput="calcCapasC()"><span class="isuf">cm</span></div></div>
-      <div class="f"><label>Criterio Riego [%]</label><div class="ig"><input id="c-crit" type="number" placeholder="65"><span class="isuf">%</span></div></div>
+      <div class="f"><label>Criterio Riego [%]</label><div class="ig"><input id="c-crit" type="number" placeholder="65"><input type="hidden" id="c-fr-red"><span class="isuf">%</span></div></div>
     </div>
     <div style="margin-top:10px;background:var(--frost);border:1px solid var(--ice);border-radius:8px;padding:10px 14px">
       <div class="sl sk" style="margin:0 0 8px 0">Textura del Suelo <span style="font-weight:400;color:var(--slate);font-size:.7rem;white-space:nowrap">1 fila = perfil uniforme · 2+ filas = por horizontes, truncado a Prof. Radicular</span></div>
@@ -813,7 +813,8 @@ select option{background:var(--white)}
       <div class="f"><label>Ángulo Sector Cañón [°]<span class="tip" onclick="showTip(this)" title="INIA-Carillanca recomienda 200-220° para mojar franjas contiguas sin traslape. Editable según boquilla/cañón del fabricante.">?</span></label><div class="ig"><input id="c-alfa" type="number" step="1" value="210" min="180" max="270"><span class="isuf">°</span></div></div>
       <div class="f"><label>Factor Esp. Viento [%]<span class="tip" onclick="showTip(this)" title="Se sugiere automáticamente según Vel. Viento (INIA Cuadro 1) al presionar Calcular. Editable: use un valor distinto si el consultor lo estima necesario (ej. boquilla cónica vs. anillo).">?</span></label><div class="ig"><input id="c-fv" type="number" step=".1" min="50" max="100" placeholder="auto"><span class="isuf">%</span></div></div>
       <div class="f"><label>Largo Franja [m]</label><div class="ig"><input id="c-lf" type="number" step="5" placeholder="190"><span class="isuf">m</span></div></div>
-      <div class="f"><label>Vel. Avance [m/hr]</label><div class="ig"><input id="c-va" type="number" step="1" placeholder="24"><span class="isuf">m/hr</span></div></div>
+      <div class="f"><label>Ancho Potrero [m]<span class="tip" onclick="showTip(this)" title="Opcional (Manual Carretes de Riego, Paso 4). Con dato, el espaciamiento se ajusta para que el potrero quede dividido en un número ENTERO de franjas (siempre hacia arriba, nunca un espaciamiento mayor que el máximo por viento). Vacío = espaciamiento recomendado por viento.">?</span></label><div class="ig"><input id="c-ancho" type="number" step="1" placeholder="opcional"><span class="isuf">m</span></div></div>
+      <div class="f"><label>Vel. Avance [m/hr]</label><div class="ig"><input id="c-va" type="number" step=".1" placeholder="auto" title="Vacío = velocidad calculada V = Q/(Db×E) (Manual Carretes de Riego, Paso 5)"><span class="isuf">m/hr</span></div></div>
       <div class="f"><label>Cambio Postura [hr]<span class="tip" onclick="showTip(this)" title="INIA-Carillanca: ≈1 hr cambio de posición + ≈0,5 hr puesta en posición del carrete = 1,5 hr típico.">?</span></label><div class="ig"><input id="c-tras" type="number" value="1.5" step=".1"><span class="isuf">hr</span></div></div>
     </div>
     <div class="f" style="grid-column:1/-1;background:var(--frost);border:1px solid var(--ice);border-radius:8px;padding:10px 14px;margin-top:2px">
@@ -2120,17 +2121,40 @@ function _emisorNombre(tid){
 // terciaria/lateral con 2+ tramos del mismo nivel son ramales alternativos — solo cuenta el de mayor Hf).
 function _clasificarTramo(nombre){
   var s=(nombre||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(/secundaria|submatriz/.test(s)) return 'secundaria';
   if(/matriz|principal/.test(s)) return 'matriz';
-  if(/terciaria|secundaria|submatriz/.test(s)) return 'terciaria';
+  if(/terciaria/.test(s)) return 'terciaria';
   if(/lateral|portagotero|portaemisor|regante/.test(s)) return 'lateral';
   return null;
 }
 // Christiansen (m=1,852): F = 1/(m+1) + 1/(2N) + √(m−1)/(6N²); N≤1 → F=1. N = floor(L/esp), mín. 1 (igual a Revisor CNR)
 function _christF(N){ return N>1?(1/2.852+1/(2*N)+Math.sqrt(0.852)/(6*N*N)):1; }
 function _nSalidas(L,esp){ return (L>0&&esp>0)?Math.max(1,Math.floor(L/esp+1e-9)):1; }
+// Redondeo de Fr: criterio de la app (Aspersión = hacia abajo, CNR; Carrete = al más cercano) o elegido por el usuario
+function _frAjustar(pfx,fr){
+  const red=(document.getElementById(pfx+'-fr-red')?.value||'');
+  const def=pfx==='a'?'abajo':'cercano';
+  const modo=red||def;
+  const v=modo==='abajo'?Math.floor(fr+1e-9):modo==='arriba'?Math.ceil(fr-1e-9):Math.round(fr);
+  const txt={abajo:'redondeado hacia abajo',arriba:'redondeado hacia arriba',cercano:'redondeado al entero más cercano'}[modo]+(red?', elegido por el usuario':', criterio de la app');
+  const sym={abajo:'⌊Fr⌋',arriba:'⌈Fr⌉',cercano:'redondeo(Fr)'}[modo];
+  return {frAdj:Math.max(1,v||1),txt,sym,red,modo};
+}
+function _frSelector(pfx,fr){
+  if(!(fr>0)||Math.floor(fr+1e-9)===Math.ceil(fr-1e-9)) return '';
+  const red=document.getElementById(pfx+'-fr-red')?.value||'';
+  const fn=pfx==='a'?'calcAA':'calcCA';
+  const lbl=pfx==='a'?'Criterio de la app (hacia abajo)':'Criterio de la app (al más cercano)';
+  return '<div style="display:flex;align-items:center;gap:8px;margin:-4px 0 10px;font-size:.74rem;color:var(--slate)">Redondeo de Fr ('+fd(fr,2)+' días):'
+    +'<select style="font-size:.74rem;padding:3px 6px;width:auto;flex:0 0 auto" onchange="document.getElementById(\''+pfx+'-fr-red\').value=this.value;'+fn+'();try{'+(pfx==='a'?'calcAspP':'calcCarP')+'();}catch(e){}autoSaveProject(\''+(pfx==='a'?'asp':'car')+'\')">'
+    +'<option value=""'+(red===''?' selected':'')+'>'+lbl+'</option>'
+    +'<option value="abajo"'+(red==='abajo'?' selected':'')+'>Hacia abajo → '+Math.floor(fr+1e-9)+' días</option>'
+    +'<option value="arriba"'+(red==='arriba'?' selected':'')+'>Hacia arriba → '+Math.ceil(fr-1e-9)+' días</option></select></div>';
+}
 function _sumTramosCDT(items){
   items.forEach(function(it){ it._excluido=false; });
-  ['terciaria','lateral'].forEach(function(niv){
+  // Matriz y tramos sin clasificar SIEMPRE suman (pueden ir en serie: nunca subestimar la CDT).
+  ['secundaria','terciaria','lateral'].forEach(function(niv){
     var grp=items.filter(function(it){ return it.nivel===niv; });
     if(grp.length>=2){
       var maxHf=Math.max.apply(null,grp.map(function(it){ return it.hf; }));
@@ -2167,14 +2191,14 @@ function calcAA(){
   const ha=window._capasHaA||0;
   const dn=ha*crit/100;
   const fr=dn/etc;
-  const frAdj=Math.floor(fr)||1;
+  const _frA=_frAjustar('a',fr), frAdj=_frA.frAdj;
   const dnAdj=etc*frAdj;
   const db=dnAdj/(ef/100);
   // Sup. de Riego Seguro (ITT-03 §1): SIEMPRE con demanda DIARIA, no con Db de Fr días
   const dbDiario=etc/(ef/100);
   const qDispA=v('a-q',3), demLsHaA=dbDiario/8.64, supSegA=qDispA/demLsHaA;
   const supProyA=v('a-strie',2.3);
-  R.AA={etp,etc,ha,dn,fr,frAdj,dnAdj,db,kc,etoM,dias,mesC:em.mes,pr,crit,ef,demLsHa:demLsHaA,supSeg:supSegA,cultivo:document.getElementById('a-cult')?.value||'—'};
+  R.AA={frTxt:_frA.txt,etp,etc,ha,dn,fr,frAdj,dnAdj,db,kc,etoM,dias,mesC:em.mes,pr,crit,ef,demLsHa:demLsHaA,supSeg:supSegA,cultivo:document.getElementById('a-cult')?.value||'—'};
     const d=document.getElementById('a-agro');
   d.style.display='block';
   d.innerHTML=`
@@ -2198,20 +2222,21 @@ function calcAA(){
     ])}
     ${fbox('Fr <small style="font-weight:400;color:var(--slate)">(frecuencia de riego)</small>',[
       {eq:`Fr = Dn / ETc = ${fd(dn,3)} / ${fd(etc,3)}`,res:`${fd(fr,2)} días`},
-      {eq:`Fr ajustada (piso(Fr) — criterio CNR Aspersión)`,res:`${frAdj} días`},
+      {eq:`Fr ajustada = ${_frA.sym} (${_frA.txt})`,res:`${frAdj} días`},
       {eq:`Dn ajustada = ETc × Fr_adj = ${fd(etc,3)} × ${frAdj}`,res:`${fd(dnAdj,3)} mm`}
     ])}
     ${fbox('Db <small style="font-weight:400;color:var(--slate)">(demanda bruta)</small>',[
       {eq:`Db = Dn_adj / Ef = ${fd(dnAdj,3)} / ${fd((ef/100),2)}`,res:`${fd(db,3)} mm`},
       {note:`Ef (eficiencia del sistema) = ${ef}%`}
     ])}
+    ${_frSelector('a',fr)}
     <table class="rt" style="margin-top:10px"><tr><th>Parámetro</th><th>Fórmula</th><th>Valor</th><th>Unidad</th></tr>
     <tr><td>ETo día crítico (${em.mes})</td><td class="un">ETo_mes / días</td><td class="vr">${fd(etp,3)}</td><td class="un">mm/día</td></tr>
     <tr><td>ETc (evapotranspiración cultivo)</td><td class="un">${fd(etp,3)} × ${kc}</td><td class="vr">${fd(etc,3)}</td><td class="un">mm/día</td></tr>
     <tr><td>AD (agua disponible)</td><td class="un">(CC−PMP)/100×Da×Prof(m)×1000</td><td class="vr">${fd(ha,2)}</td><td class="un">mm</td></tr>
     <tr><td>fa (factor agotamiento)</td><td class="un">${crit}/100</td><td class="vr">${fd(crit/100,2)}</td><td class="un">—</td></tr>
     <tr><td>Dn (lámina neta)</td><td class="un">AD × fa</td><td class="vr">${fd(dn,3)}</td><td class="un">mm</td></tr>
-    <tr><td>Fr (frecuencia de riego)</td><td class="un">Dn / ETc → piso(Fr)</td><td class="vr">${fd(fr,2)} → ${frAdj}</td><td class="un">días</td></tr>
+    <tr><td>Fr (frecuencia de riego)</td><td class="un">Dn / ETc → ${_frA.sym}</td><td class="vr">${fd(fr,2)} → ${frAdj}</td><td class="un">días</td></tr>
     <tr><td>Dn ajustada</td><td class="un">ETc × Fr_adj</td><td class="vr">${fd(dnAdj,3)}</td><td class="un">mm</td></tr>
     <tr><td>Db (demanda bruta)</td><td class="un">Dn_adj / Ef</td><td class="vr">${fd(db,3)}</td><td class="un">mm</td></tr>
     </table>
@@ -2317,7 +2342,7 @@ function calcAspP(){
   var _nsElA=document.getElementById('a-nsec-cuadro');
   if(_nsElA) _nsElA.value=nPost;
   setTimeout(function(){renderSectores('asp');},50);}
-function calcHidA(){let totalHf=0,rows='',warns='',_maxQA=0;const _itemsA=[];document.querySelectorAll('#a-trs .card').forEach((c,i)=>{const L=parseFloat(c.querySelector('.atl').value)||0,Q=parseFloat(c.querySelector('.atq').value)||0;const tidx=parseInt(c.querySelector('.att')?.value||0);const t=TUBOS[tidx]||TUBOS[0];const C=t.C,di=t.dint;const nom=(c.querySelector('.atn')?.value||'').trim();const nivel=_clasificarTramo(nom);const _Ft=nivel==='terciaria'?_christF(_nSalidas(L,v('a-elat',0))):1;const hf=hw(Q,di,L,C)*_Ft,vel=hwV(Q,di);if(Q>_maxQA)_maxQA=Q;_itemsA.push({i,L,Q,t,hf,vel,nom,nivel,F:_Ft});});totalHf=_sumTramosCDT(_itemsA);_itemsA.forEach(it=>{const velWarn=it.vel>2.0?'⚠ >2,0':it.vel>0&&it.vel<0.5?'⚠ <0,5':'';if(it.vel>2)warns+=al(`⚠ Tramo ${it.i+1}: V=${fd(it.vel,2)} m/s > 2.0 — aumentar diámetro.`,'w');
+function calcHidA(){let totalHf=0,rows='',warns='',_maxQA=0;const _itemsA=[];document.querySelectorAll('#a-trs .card').forEach((c,i)=>{const L=parseFloat(c.querySelector('.atl').value)||0,Q=parseFloat(c.querySelector('.atq').value)||0;const tidx=parseInt(c.querySelector('.att')?.value||0);const t=TUBOS[tidx]||TUBOS[0];const C=t.C,di=t.dint;const nom=(c.querySelector('.atn')?.value||'').trim();const nivel=_clasificarTramo(nom);const _Ft=(nivel==='terciaria'||nivel==='secundaria')?_christF(_nSalidas(L,v('a-elat',0))):1;const hf=hw(Q,di,L,C)*_Ft,vel=hwV(Q,di);if(Q>_maxQA)_maxQA=Q;_itemsA.push({i,L,Q,t,hf,vel,nom,nivel,F:_Ft});});totalHf=_sumTramosCDT(_itemsA);_itemsA.forEach(it=>{const velWarn=it.vel>2.0?'⚠ >2,0':it.vel>0&&it.vel<0.5?'⚠ <0,5':'';if(it.vel>2)warns+=al(`⚠ Tramo ${it.i+1}: V=${fd(it.vel,2)} m/s > 2.0 — aumentar diámetro.`,'w');
     rows+=`<tr${it._excluido?' style="opacity:.5"':''}><td>Tramo ${it.i+1}${it.nom?' — '+it.nom:''}${it.F<1?' <span style="font-size:.6rem;color:var(--mist)">×F='+fd(it.F,3)+'</span>':''}${it._excluido?' <span style="color:var(--warn);font-size:.6rem">(no incl. — ramal alt.)</span>':''}</td><td>${it.L}m</td><td>${it.Q}l/s</td><td>${it.t.nombre}</td><td style="${it.vel>2.0?'color:var(--err);font-weight:700':it.vel>0&&it.vel<0.5?'color:var(--warn);font-weight:700':''}">${fd(it.vel,2)} ${velWarn}</td><td class="vr">${fd(it.hf,3)}</td></tr>`;});const hs=v('a-hs',7),dz=v('a-dz',0),pb=v('a-pb',20),pelv=v('a-pelv',1.5),pseg=v('a-pseg',3);const qSis=v('a-qlat',R.ASP?.qPos||2.94);
   // Caudal de operación (máxima exigencia) = caudal simultáneo de la postura
   const _qOpA=(R.ASP&&R.ASP.qPos>0)?R.ASP.qPos:qSis;
@@ -2496,12 +2521,12 @@ function calcCA(){
   const etp=etoM/dias, etc=etp*kc;
   calcCapasC(); // única fuente de Ha — refresca con el z (Prof. Radicular) actual
   const ha=window._capasHaC||0;
-  const dn=ha*crit/100, fr=dn/etc, frAdj=Math.round(fr)||1, dnAdj=etc*frAdj, db=dnAdj/(ef/100);
+  const dn=ha*crit/100, fr=dn/etc, _frC=_frAjustar('c',fr), frAdj=_frC.frAdj, dnAdj=etc*frAdj, db=dnAdj/(ef/100);
   // Sup. de Riego Seguro (ITT-03 §1): SIEMPRE con demanda DIARIA, no con Db de Fr días
   const dbDiarioC=etc/(ef/100);
   const qDispC=v('c-q',17.756), demLsHaC=dbDiarioC/8.64, supSegC=qDispC/demLsHaC;
   const supProyC=v('c-supr',4.85);
-  R.CA={etp,etc,ha,dn,fr,frAdj,dnAdj,db,kc,etoM,dias,mesC:em.mes,demLsHa:demLsHaC,supSeg:supSegC,cultivo:document.getElementById('c-cult')?.value||'—'};
+  R.CA={frTxt:_frC.txt,etp,etc,ha,dn,fr,frAdj,dnAdj,db,kc,etoM,dias,mesC:em.mes,demLsHa:demLsHaC,supSeg:supSegC,cultivo:document.getElementById('c-cult')?.value||'—'};
     setTimeout(()=>calcBalance('car'),80);
   document.getElementById('c-agro').innerHTML=`
   <div class="calc-section">
@@ -2512,17 +2537,18 @@ function calcCA(){
       {eq:`AD (agua disponible) = Σ Ha_capa (${document.querySelectorAll('#c-capas-list .capa-wrap').length} capa${document.querySelectorAll('#c-capas-list .capa-wrap').length>1?'s':''}, truncado a Prof. Radicular)`,res:`${fd(ha,2)} mm`},
       {eq:`fa (factor agotamiento) = ${crit}/100`,res:`${fd(crit/100,2)}`},
       {eq:`Dn (lámina neta) = AD × fa = ${fd(ha,2)} × ${fd(crit/100,2)}`,res:`${fd(dn,3)} mm`},
-      {eq:`Fr = Dn/ETc = ${fd(dn,3)}/${fd(etc,3)} → redondeo(Fr)`,res:`${fd(fr,2)} → ${frAdj} días`},
+      {eq:`Fr = Dn/ETc = ${fd(dn,3)}/${fd(etc,3)} → ${_frC.sym} (${_frC.txt})`,res:`${fd(fr,2)} → ${frAdj} días`},
       {eq:`Db (demanda bruta) = (ETc × Fr_adj) / Ef = (${fd(etc,3)} × ${frAdj}) / ${fd((ef/100),2)}`,res:`${fd(db,3)} mm`},
       {note:'Mes crítico: '+em.mes+' | Kc='+kc+' | Ef (eficiencia)='+ef+'%'}
     ])}
+    ${_frSelector('c',fr)}
     <table class="rt" style="margin-top:10px"><tr><th>Parámetro</th><th>Fórmula</th><th>Valor</th><th>Unidad</th></tr>
     <tr><td>ETo día crítico (${em.mes})</td><td class="un">ETo_mes / días</td><td class="vr">${fd(etp,3)}</td><td class="un">mm/día</td></tr>
     <tr><td>ETc (evapotranspiración cultivo)</td><td class="un">${fd(etp,3)} × ${kc}</td><td class="vr">${fd(etc,3)}</td><td class="un">mm/día</td></tr>
     <tr><td>AD (agua disponible)</td><td class="un">Σ Ha_capa (truncado a z)</td><td class="vr">${fd(ha,2)}</td><td class="un">mm</td></tr>
     <tr><td>fa (factor agotamiento)</td><td class="un">${crit}/100</td><td class="vr">${fd(crit/100,2)}</td><td class="un">—</td></tr>
     <tr><td>Dn (lámina neta)</td><td class="un">AD × fa</td><td class="vr">${fd(dn,3)}</td><td class="un">mm</td></tr>
-    <tr><td>Fr (frecuencia de riego)</td><td class="un">Dn / ETc → redondeo(Fr)</td><td class="vr">${fd(fr,2)} → ${frAdj}</td><td class="un">días</td></tr>
+    <tr><td>Fr (frecuencia de riego)</td><td class="un">Dn / ETc → ${_frC.sym}</td><td class="vr">${fd(fr,2)} → ${frAdj}</td><td class="un">días</td></tr>
     <tr><td>Db (demanda bruta)</td><td class="un">(ETc×Fr_adj) / Ef</td><td class="vr">${fd(db,3)}</td><td class="un">mm</td></tr>
     </table>
     ${fbox('Sup. de Riego Seguro (ITT-03 §1 — base diaria)',[
@@ -2540,7 +2566,7 @@ function calcCarP(){
   const margQ=v('c-margq',15)/100;
   const qCan=qCanBase*(1+margQ);
   const radio=v('c-radio',37.5), vv=v('c-vv',2.5);
-  const lF=v('c-lf',190), vA=v('c-va',24), supR=v('c-supr',4.85);
+  const lF=v('c-lf',190), supR=v('c-supr',4.85);
   const hrs=v('c-hrs',16), tras=v('c-tras',1.5);
   const alfa=v('c-alfa',210); // ángulo sector cañón — sugerido INIA (200-220°), editable
   // Espaciamiento entre franjas según velocidad del viento (INIA Cuadro 1) — sugerido, editable por el consultor
@@ -2549,7 +2575,20 @@ function calcCarP(){
   if(_fvEl&&(_fvEl.value===''||_fvEl.value==null)) _fvEl.value=(pctVvSug*100).toFixed(1);
   const pctVv=v('c-fv',pctVvSug*100)/100;
   const dMojado=2*radio;          // diámetro real mojado [m]
-  const espFranja=dMojado*pctVv;  // espaciamiento entre franjas [m]
+  const espRec=dMojado*pctVv;     // espaciamiento recomendado por viento [m]
+  // Manual Carretes de Riego, Paso 4: ancho del potrero → N° ENTERO de franjas (siempre hacia arriba)
+  const anchoP=v('c-ancho',0);
+  const nFranjas=anchoP>0?Math.max(1,Math.ceil(anchoP/espRec-1e-9)):null;
+  const espFranja=nFranjas?anchoP/nFranjas:espRec; // espaciamiento entre franjas usado [m]
+  // Paso 5: velocidad de avance que aplica Db — V[m/h] = Q[l/h] / (Db[mm] × E[m]); Q de catálogo (sin margen)
+  const dbCA=R.CA&&R.CA.db>0?R.CA.db:null;
+  const vCalc=dbCA?(qCanBase*1000)/(dbCA*espFranja):null;
+  const vDecl=v('c-va',0);
+  const vA=vDecl>0?vDecl:(vCalc||24);
+  const vSrc=vDecl>0?'declarada':(vCalc?'calculada':'supuesta (calcule el Diseño Agronómico)');
+  var _vaEl=document.getElementById('c-va'); if(_vaEl&&vCalc) _vaEl.placeholder=fd(vCalc,1);
+  const vDif=(vCalc&&vDecl>0)?Math.abs(vDecl-vCalc)/vCalc:null;
+  const vFuera=vCalc!=null&&(vCalc<5||vCalc>50);
   // Longitud efectiva de manguera = Lf/2 - 2/3*R (distancia real recorrida)
   const Lm=Math.max(lF/2 - (2/3)*radio, 10);
   // Tiempos sin desplazamiento (INIA fórmulas Ti y Tfe)
@@ -2600,7 +2639,7 @@ function calcCarP(){
   const qDisenoLs=qCan*1000/3600; // qCan[m³/hr]→l/s
   const equipoOk=qNecesario!=null?(qDisenoLs>=qNecesario*0.999):null;
   const dEf=espFranja; // mantener compatibilidad con R.CAR.dEf
-  R.CAR={qCan,dEf:espFranja,dMojado,espFranja,supPos,trp,nPost,lF,vA,pp,alfa,pctVv,hrs,tras,nPostDia,diasNec,qNecesario,equipoOk,modoManual:modoManualC,supRealC,supMaxCubribleC,cubreOkC,frMaxC,postDetalle};
+  R.CAR={espRec,anchoP,nFranjas,vCalc,vSrc,qCanBase,qCan,dEf:espFranja,dMojado,espFranja,supPos,trp,nPost,lF,vA,pp,alfa,pctVv,hrs,tras,nPostDia,diasNec,qNecesario,equipoOk,modoManual:modoManualC,supRealC,supMaxCubribleC,cubreOkC,frMaxC,postDetalle};
   calcAcum('c'); // refresca la verificación del estanque (Paso 2)
   document.getElementById('c-car-r').innerHTML=`
   <div class="calc-section">
@@ -2630,14 +2669,24 @@ function calcCarP(){
     ${fbox('Diámetro Mojado y Espaciamiento entre Franjas',[
       {eq:`D_mojado = 2 × Radio = 2 × ${radio}`,res:`${fd(dMojado,1)} m`},
       {eq:`Viento ${vv} m/s → ${fd(pctVvSug*100,0)}% del D_mojado sugerido (INIA Cuadro 1) — editable en "Factor Esp. Viento"`,res:`${fd(pctVv*100,1)}% usado`},
-      {eq:`E_franjas = D_mojado × Factor = ${fd(dMojado,1)} × ${fd(pctVv,3)}`,res:`${fd(espFranja,1)} m`},
+      {eq:`E_recomendado = D_mojado × Factor = ${fd(dMojado,1)} × ${fd(pctVv,3)}`,res:`${fd(espRec,1)} m`},
+      ...(nFranjas?[{eq:`N_franjas = ⌈Ancho / E_rec⌉ = ⌈${fd(anchoP,1)} / ${fd(espRec,2)}⌉ = ⌈${fd(anchoP/espRec,2)}⌉`,res:`${nFranjas} franjas`},
+        {eq:`E_ajustado = Ancho / N_franjas = ${fd(anchoP,1)} / ${nFranjas}`,res:`${fd(espFranja,2)} m`},
+        {note:`E recomendado ${fd(espRec,1)} m → ajustado al ancho del potrero (${fd(anchoP,1)} m) en ${nFranjas} franjas = ${fd(espFranja,2)} m (Manual Carretes de Riego, Paso 4).`}]:[]),
       {note:'INIA: viento 0-1→80%, 1-2.5→75%, 2.5-5→62.5%, >5→52.5% del D_mojado. Valores más altos para boquillas cónicas, más bajos para boquillas de anillo — ajuste el % si corresponde.'}
     ])}
     ${fbox('Pluviometría Media (INIA)',[
       {eq:`PP = Q / (π×(0.9R)²) × (α/360) × 1000/3600`,res:`${fd(pp,1)} mm/hr`},
-      {eq:`PP = ${qCan} / (π×${fd(0.9*radio,1)}²) × (${alfa}/360)`,res:`${fd(pp,1)} mm/hr`},
+      {eq:`PP = ${fd(qCan,1)} / (π×${fd(0.9*radio,1)}²) × (${alfa}/360)`,res:`${fd(pp,1)} mm/hr`},
       {note:`Ángulo sector α=${alfa}° (recomendado INIA: 200-220°)`}
     ])}
+    ${fbox('Velocidad de Avance (Manual Carretes de Riego, Paso 5)',vCalc?[
+      {eq:`V = Q / (Db × E) = ${fd(qCanBase*1000,0)} l/h / (${fd(dbCA,2)} mm × ${fd(espFranja,2)} m)`,res:`${fd(vCalc,1)} m/h`},
+      {eq:`V usada en el tiempo por postura (${vSrc})`,res:`${fd(vA,1)} m/h`},
+      {note:'Q = caudal de catálogo del cañón (sin margen de seguridad); Db = demanda bruta con el Fr ajustado; E = espaciamiento entre franjas usado. Es la velocidad con que el carrete aplica exactamente la lámina Db.'}
+    ]:[{note:'⚠ Calcule primero el Diseño Agronómico (Paso 2) para obtener Db y la velocidad de avance.'}])}
+    ${vDif!=null&&vDif>0.10?al('⚠ La velocidad declarada ('+fd(vDecl,1)+' m/h) difiere '+fd(vDif*100,0)+' % de la calculada ('+fd(vCalc,1)+' m/h): con ella el carrete no aplica la lámina Db de diseño. Deje el campo vacío para usar la calculada.','w'):''}
+    ${vFuera?al('⚠ La velocidad calculada ('+fd(vCalc,1)+' m/h) está fuera del rango de máquina 5–50 m/h (Manual Carretes de Riego). Revise caudal del cañón, espaciamiento o Fr.','w'):''}
     ${modoManualC?fbox('Superficie y Tiempo por Postura — Modo Manual ('+nPost+' posturas no uniformes)',[
       ...postDetalle.map(p=>({eq:`Postura ${p.n}: L_franja=${fd(p.lf,0)} m → A_pos=${fd(p.sup,3)} ha · T_postura=${fd(p.trp,2)} hr`,res:''})),
       {eq:`Σ Superficie posturas = ${postDetalle.map(p=>fd(p.sup,3)).join(' + ')}`,res:`${fd(supRealC,3)} ha`},
@@ -2649,9 +2698,9 @@ function calcCarP(){
     ])}
     ${!modoManualC?fbox('Tiempo por Postura (INIA)',[
       {eq:`L_manguera = Lf/2 - 2/3×R = ${lF}/2 - ${fd(2/3*radio,1)}`,res:`${fd(Lm,1)} m`},
-      {eq:`Ti = (2/3×R/V)×(α/360) = (${fd(2/3*radio,1)}/${vA})×${fd(alfa/360,3)}`,res:`${fd(Ti,2)} hr`},
+      {eq:`Ti = (2/3×R/V)×(α/360) = (${fd(2/3*radio,1)}/${fd(vA,1)})×${fd(alfa/360,3)}`,res:`${fd(Ti,2)} hr`},
       {eq:`Tfe = (2/3×R/V)×(α/360−1)`,res:`${fd(Math.max(Tfe,0),2)} hr`},
-      {eq:`T_postura = Lm/V + Ti + Tfe = ${fd(Lm,1)}/${vA} + ${fd(Ti,2)} + ${fd(Math.max(Tfe,0),2)}`,res:`${fd(trp,2)} hr`},
+      {eq:`T_postura = Lm/V + Ti + Tfe = ${fd(Lm,1)}/${fd(vA,1)} + ${fd(Ti,2)} + ${fd(Math.max(Tfe,0),2)}`,res:`${fd(trp,2)} hr`},
       {note:'Fórmulas INIA-Carillanca 2001 (Simpfendörfer).'}
     ]):''}
     ${fbox('Posturas por Día y Días Necesarios',modoManualC?[
@@ -3156,7 +3205,7 @@ function buildInfHtml(sys){
     sec3body=ifull(agTablaAC)
       +irow('HA (Agua Aprovechable)',fd(ag.ha||0,1),'mm','HA = (CC – PMP) × Da × Prof. radicular')
       +irow('Demanda Neta (Dn)',fd(ag.dn||0,2),'mm','Lámina neta de agua a reponer en cada evento de riego')
-      +irow('Frecuencia de Riego',fd(ag.fr||0,2)+' → ajustada: '+(ag.frAdj||'—'),'días','Intervalo máximo entre riegos, ajustado al entero inferior')
+      +irow('Frecuencia de Riego',fd(ag.fr||0,2)+' → ajustada: '+(ag.frAdj||'—'),'días','Intervalo máximo entre riegos, '+(ag.frTxt||'ajustado a entero'))
       +irow('Demanda Bruta (Db)',fd(ag.db||0,2),'mm','Db = Dn_ajustada / Eficiencia. Lámina que debe aplicar el sistema');
   }
 
@@ -3811,8 +3860,8 @@ function initSectores(sys){
 //  SISTEMA DE PROYECTOS — guardar y cargar
 // ════════════════════════════════════════════════════
 const FIELD_IDS = {
-  asp: ["a-consultor","a-nombre-proy","a-prop", "a-rol", "a-sec", "a-com", "a-huso","a-utmn", "a-utme", "a-sttot", "a-strie", "a-cult", "a-ef", "a-hrs", "a-tras", "a-serie", "a-pend", "a-pr", "a-crit", "a-vib", "a-tfue", "a-der-tipo","a-q", "a-acum-chk", "a-acum-vol", "a-turno-hrs", "a-turno-dias", "a-hs", "a-dz", "ae0","ae1","ae2","ae3","ae4","ae5","ae6","ae7","ae8","ae9","ae10","ae11", "a-kc", "a-etom", "a-dias", "a-tipe", "a-boq", "a-pres", "a-qasp", "a-radio", "a-nasp", "a-easp", "a-elat", "a-llat", "a-llen", "a-qlat", "a-dlat", "a-pb", "a-pelv", "a-pseg", "a-bomb-mod", "a-bomb-tipo", "a-bomb-q", "a-bomb-h", "a-bomb-hp", "a-bomb-motor","a-bomb-curva-b64","a-fv-pkw","a-fv-hbom","a-fv-hsp","a-fv-fp","a-fv-wp","a-fv-vmp","a-fv-imp","a-fv-ct","a-fv-temp","a-fv-einv","a-fv-vsis","a-eta","a-aporte","a-gg-pct","a-util-pct","a-dis-pct","a-ito-pct","a-imp-pct"],
-  car: ["c-consultor","c-nombre-proy","c-prop", "c-rol", "c-sec", "c-com", "c-huso","c-utmn", "c-utme", "c-supr", "c-cult", "c-ef", "c-serie", "c-pr", "c-crit", "c-vib", "c-hrs", "c-tfue", "c-der-tipo","c-q", "c-acum-chk", "c-acum-vol", "c-turno-hrs", "c-turno-dias", "c-hs", "c-dz", "ce0","ce1","ce2","ce3","ce4","ce5","ce6","ce7","ce8","ce9","ce10","ce11", "c-kc", "c-etom", "c-dias", "c-tipe", "c-boq", "c-desc", "c-margq", "c-radio", "c-vv", "c-alfa", "c-fv", "c-lf", "c-va", "c-tras", "c-pb", "c-pturb", "c-pseg", "c-bomb-mod", "c-bomb-tipo", "c-bomb-q", "c-bomb-h", "c-bomb-hp", "c-bomb-motor","c-bomb-curva-b64","c-fv-pkw","c-fv-hbom","c-fv-hsp","c-fv-fp","c-fv-wp","c-fv-vmp","c-fv-imp","c-fv-ct","c-fv-temp","c-fv-einv","c-fv-vsis","c-eta","c-aporte","c-gg-pct","c-util-pct","c-dis-pct","c-ito-pct","c-imp-pct"],
+  asp: ["a-fr-red","a-consultor","a-nombre-proy","a-prop", "a-rol", "a-sec", "a-com", "a-huso","a-utmn", "a-utme", "a-sttot", "a-strie", "a-cult", "a-ef", "a-hrs", "a-tras", "a-serie", "a-pend", "a-pr", "a-crit", "a-vib", "a-tfue", "a-der-tipo","a-q", "a-acum-chk", "a-acum-vol", "a-turno-hrs", "a-turno-dias", "a-hs", "a-dz", "ae0","ae1","ae2","ae3","ae4","ae5","ae6","ae7","ae8","ae9","ae10","ae11", "a-kc", "a-etom", "a-dias", "a-tipe", "a-boq", "a-pres", "a-qasp", "a-radio", "a-nasp", "a-easp", "a-elat", "a-llat", "a-llen", "a-qlat", "a-dlat", "a-pb", "a-pelv", "a-pseg", "a-bomb-mod", "a-bomb-tipo", "a-bomb-q", "a-bomb-h", "a-bomb-hp", "a-bomb-motor","a-bomb-curva-b64","a-fv-pkw","a-fv-hbom","a-fv-hsp","a-fv-fp","a-fv-wp","a-fv-vmp","a-fv-imp","a-fv-ct","a-fv-temp","a-fv-einv","a-fv-vsis","a-eta","a-aporte","a-gg-pct","a-util-pct","a-dis-pct","a-ito-pct","a-imp-pct"],
+  car: ["c-fr-red","c-ancho","c-consultor","c-nombre-proy","c-prop", "c-rol", "c-sec", "c-com", "c-huso","c-utmn", "c-utme", "c-supr", "c-cult", "c-ef", "c-serie", "c-pr", "c-crit", "c-vib", "c-hrs", "c-tfue", "c-der-tipo","c-q", "c-acum-chk", "c-acum-vol", "c-turno-hrs", "c-turno-dias", "c-hs", "c-dz", "ce0","ce1","ce2","ce3","ce4","ce5","ce6","ce7","ce8","ce9","ce10","ce11", "c-kc", "c-etom", "c-dias", "c-tipe", "c-boq", "c-desc", "c-margq", "c-radio", "c-vv", "c-alfa", "c-fv", "c-lf", "c-va", "c-tras", "c-pb", "c-pturb", "c-pseg", "c-bomb-mod", "c-bomb-tipo", "c-bomb-q", "c-bomb-h", "c-bomb-hp", "c-bomb-motor","c-bomb-curva-b64","c-fv-pkw","c-fv-hbom","c-fv-hsp","c-fv-fp","c-fv-wp","c-fv-vmp","c-fv-imp","c-fv-ct","c-fv-temp","c-fv-einv","c-fv-vsis","c-eta","c-aporte","c-gg-pct","c-util-pct","c-dis-pct","c-ito-pct","c-imp-pct"],
   got: ["g-consultor","g-nombre-proy","g-prop", "g-rol", "g-sec", "g-com", "g-huso","g-utmn", "g-utme", "g-sup", "g-cult", "g-ef", "g-hrs", "g-pr", "g-tfue", "g-der-tipo","g-q", "g-acum-chk", "g-acum-vol", "g-turno-hrs", "g-turno-dias", "g-hs", "g-dz", "ge0","ge1","ge2","ge3","ge4","ge5","ge6","ge7","ge8","ge9","ge10","ge11", "g-kc", "g-etom", "g-dias", "g-deh", "g-dsh", "g-tipe", "g-nlin", "g-nem", "g-espm", "g-dhum", "g-lm", "g-dm", "g-cm", "g-lt", "g-dt", "g-ct", "g-ll", "g-dl", "g-cl", "g-nst", "g-nsl", "g-pem", "g-pven", "g-pcab", "g-pseg", "g-bomb-mod", "g-bomb-tipo", "g-bomb-q", "g-bomb-h", "g-bomb-hp", "g-bomb-motor","g-bomb-curva-b64","g-fv-pkw","g-fv-hbom","g-fv-hsp","g-fv-fp","g-fv-wp","g-fv-vmp","g-fv-imp","g-fv-ct","g-fv-temp","g-fv-einv","g-fv-vsis","g-eta","g-aporte","g-gg-pct","g-util-pct","g-dis-pct","g-ito-pct","g-imp-pct"],
   mic: ["m-consultor","m-nombre-proy","m-prop","m-rol","m-sec","m-com","m-huso","m-utmn","m-utme","m-sup","m-cult","m-ef","m-hrs","m-tex","m-serie","m-cc","m-pmp","m-da","m-pr","m-tfue","m-der-tipo","m-derechos","m-q","m-acum-chk","m-acum-vol","m-turno-hrs","m-turno-dias","m-hs","m-dz","me0","me1","me2","me3","me4","me5","me6","me7","me8","me9","me10","me11","m-kc","m-etom","m-dias","m-de","m-dl","m-tipe","m-nem","m-radio","m-vib","m-lm","m-dm","m-cm","m-lt","m-dt","m-ct","m-ll","m-dl2","m-cl","m-nst","m-nsl","m-pem","m-pven","m-pcab","m-pseg","m-bomb-mod","m-bomb-tipo","m-bomb-q","m-bomb-h","m-bomb-hp","m-bomb-motor","m-bomb-curva-b64","m-fv-pkw","m-fv-hbom","m-fv-hsp","m-fv-fp","m-fv-wp","m-fv-vmp","m-fv-imp","m-fv-ct","m-fv-temp","m-fv-einv","m-fv-vsis","m-eta","m-aporte","m-gg-pct","m-util-pct","m-dis-pct","m-ito-pct","m-imp-pct"]
 };
@@ -4461,7 +4510,7 @@ function buildHWTable(sys, hid) {
   document.querySelectorAll(tsel).forEach(function(card,ti){
     var L=parseFloat(card.querySelector(cl.l)?.value)||0,Q=parseFloat(card.querySelector(cl.q)?.value)||0;
     var tidx=parseInt(card.querySelector(cl.t)?.value||0),tub=TUBOS[tidx]||TUBOS[0];
-    var _nmT=(sys==='asp'?card.querySelector('.atn')?.value:'')||'';var _FtI=(sys==='asp'&&_clasificarTramo(_nmT)==='terciaria')?_christF(_nSalidas(L,v('a-elat',0))):1;var hfTr=hw(Q,tub.dint,L,tub.C)*_FtI,vel=hwV(Q,tub.dint);thf+=hfTr;
+    var _nmT=(sys==='asp'?card.querySelector('.atn')?.value:'')||'';var _FtI=(sys==='asp'&&/^(terciaria|secundaria)$/.test(_clasificarTramo(_nmT)||''))?_christF(_nSalidas(L,v('a-elat',0))):1;var hfTr=hw(Q,tub.dint,L,tub.C)*_FtI,vel=hwV(Q,tub.dint);thf+=hfTr;
     rows+='<tr style="display:table-row'+(ti%2?';background:#f7faff':'')+'">'
       +td('Tramo '+(ti+1))+td(tub.nombre)+td(fd(tub.dint,1),'right')+td(tub.PN?'PN'+tub.PN:'—','right')+td(fd(L,0),'right')
       +td(fd(Q,3),'right')+td(''+tub.C,'right')+'<td style="text-align:right;padding:5px 10px;'+( vel>2.0?'color:var(--err);font-weight:700':vel>0&&vel<0.5?'color:var(--warn);font-weight:700':'')+'">'+fd(vel,3)+(vel>2.0?' ⚠':vel>0&&vel<0.5?' ⚠':'')+'</td>'+td(fd(hfTr,4),'right',true)+'</tr>';
@@ -4691,7 +4740,7 @@ function buildDetalleHtml(sys) {
       + fline('Demanda Neta (Dn)', `Dn = HA × Criterio% / 100`,
         `${fd(ag.ha,3)} × ${crit}/100`, `${fd(ag.dn,3)} mm`, '')
       + fline('Frecuencia de Riego', 'Fr = redondeo(Dn / ETc)',
-        `${fd(ag.dn,3)} / ${fd(ag.etc,3)}`, `${fd(ag.fr,2)} días → ajustada: ${ag.frAdj} días`, '')
+        `${fd(ag.dn,3)} / ${fd(ag.etc,3)}`, `${fd(ag.fr,2)} días → ajustada: ${ag.frAdj} días`, ag.frTxt?'Fr '+ag.frTxt+'.':'')
       + fline('Demanda Neta Ajustada', 'Dn_adj = ETc × Fr_adj',
         `${fd(ag.etc,3)} × ${ag.frAdj}`, `${fd(ag.dnAdj,3)} mm`, '')
       + fline('Demanda Bruta (Db)', 'Db = Dn_adj / Eficiencia',
