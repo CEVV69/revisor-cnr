@@ -2652,7 +2652,7 @@ def _agronomico_calculo(datos: dict):
         datos["kc"], datos["eto_dia_mm"], datos.get("factor_agotamiento_pct"),
         datos["eficiencia_pct"], alta_frecuencia=alta_frec,
         ad_mm_override=(capas_calc["ad_total_mm"] if capas_calc else (ad_ext[0] if ad_ext else None)),
-        sistema_riego=datos.get("sistema_riego"))
+        sistema_riego=datos.get("sistema_riego"), fr_redondeo=datos.get("fr_redondeo"))
     if capas_calc:
         r["capas_suelo_calc"] = capas_calc
     if ad_ext:
@@ -3687,6 +3687,8 @@ async def calculos_guardar_agronomico(request: Request, proyecto_id: str):
         datos = {c: _num_form(form, p + c) for c in campos}
         datos["cultivo"] = (form.get(p + "cultivo") or "").strip() or None
         datos["sistema_riego"] = (form.get(p + "sistema_riego") or "").strip() or None
+        fr_red = (form.get(p + "fr_redondeo") or "").strip()
+        datos["fr_redondeo"] = fr_red if fr_red in ("abajo", "arriba") else None
         tipo_fuente = (form.get(p + "tipo_fuente_agua") or "").strip() or None
         datos["tipo_fuente_agua"] = tipo_fuente if tipo_fuente in ("superficial", "subterranea") else None
         capas = []

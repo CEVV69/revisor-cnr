@@ -479,7 +479,8 @@ def ad_sin_capas(ha_total_mm: float, suelo_completo: bool, dn_declarado_mm: floa
 def cadena_agronomica(cc_pct: float, pmp_pct: float, da: float, prof_cm: float,
                       kc: float, eto_dia_mm: float, factor_agotamiento_pct: float,
                       eficiencia_pct: float, alta_frecuencia: bool = False,
-                      ad_mm_override: float = None, sistema_riego: str = None) -> dict:
+                      ad_mm_override: float = None, sistema_riego: str = None,
+                      fr_redondeo: str = None) -> dict:
     """Recalcula la demanda agronómica con la misma cadena que usa el Diseñador de Riego.
 
     ETc = ETo × Kc, siempre. Después hay DOS modelos según el sistema de riego:
@@ -538,7 +539,14 @@ def cadena_agronomica(cc_pct: float, pmp_pct: float, da: float, prof_cm: float,
     else:
         dn = ad * (factor_agotamiento_pct / 100) if ad is not None else 0
         fr = dn / etc if etc else 0
-        if sistema_riego == "Aspersión":
+        # `fr_redondeo` (dic-2026): el revisor puede forzar "abajo" (piso, criterio conservador del
+        # consultor) o "arriba" (techo) en vez del criterio por defecto de la app; con eso se
+        # recalcula todo lo que depende de Fr (Dn_adj, Db, tiempos, posturas...).
+        if fr_redondeo == "abajo":
+            fr_adj = max(1, int(math.floor(fr))) if fr else 1
+        elif fr_redondeo == "arriba":
+            fr_adj = max(1, int(math.ceil(fr))) if fr else 1
+        elif sistema_riego == "Aspersión":
             fr_adj = max(1, int(math.floor(fr))) if fr else 1
         else:
             fr_adj = max(1, _redondear_fr(fr)) if fr else 1
@@ -556,6 +564,10 @@ def cadena_agronomica(cc_pct: float, pmp_pct: float, da: float, prof_cm: float,
         "dn_mm": round(dn, 3), "fr_dias": round(fr, 2), "fr_adj_dias": fr_adj,
         "dn_adj_mm": round(dn_adj, 3), "db_mm": round(db, 3),
         "db_diario_mm": round(db_diario, 3),
+        "fr_criterio": ("hacia abajo, elegido por el revisor" if fr_redondeo == "abajo"
+                        else "hacia arriba, elegido por el revisor" if fr_redondeo == "arriba"
+                        else "hacia abajo (criterio CNR Aspersión)" if sistema_riego == "Aspersión"
+                        else "al entero más próximo"),
     }
     if posible_unidad_da_kgm3:
         r["posible_unidad_da_kgm3"] = True

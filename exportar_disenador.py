@@ -2,6 +2,10 @@
 (la app hermana del mismo usuario, `disenador_riego_v139.html`), para poder abrirlo ahí y seguir
 evaluando aspectos que no cubre Revisor CNR — sin recargar Revisor con esos cálculos.
 
+Redondeo de Fr elegido por el revisor (`fr_redondeo`, dic-2026) NO se exporta: el Diseñador no
+tiene campo de Fr ni de criterio de redondeo — calcula Fr_adj internamente (piso en Aspersión,
+redondeo normal en Carrete, ver `calcAA`/`calcCA` en disenador_riego_v139.html).
+
 REGLA: solo se exportan los datos que Revisor efectivamente tiene (extraídos/validados en el
 Chequeo de Cálculos + el Resumen). NUNCA se inventan valores: las claves sin dato simplemente NO
 se incluyen, así el Diseñador conserva sus propios valores por defecto al cargar el archivo.

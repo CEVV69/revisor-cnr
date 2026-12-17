@@ -235,7 +235,7 @@
 {% endif %}
 {% if calc.fr_adj_dias is not none %}
 {% call paso_mc('fr', mc_sis) %}
-<div class="formula">Fr = Dn / ETc = {{ val(calc.dn_mm) }} / {{ val(calc.etc_mm_dia) }} = {{ val(calc.fr_dias) }} días → redondeado al entero más próximo (mínimo 1 día): <strong>{{ val(calc.fr_adj_dias, ' días') }}</strong></div>
+<div class="formula">Fr = Dn / ETc = {{ val(calc.dn_mm) }} / {{ val(calc.etc_mm_dia) }} = {{ val(calc.fr_dias) }} días → redondeado {{ calc.fr_criterio or 'al entero más próximo' }} (mínimo 1 día): <strong>{{ val(calc.fr_adj_dias, ' días') }}</strong></div>
 <div class="explica">Frecuencia de riego — cada cuántos días corresponde regar.</div>
 {% if agro.declarado and agro.declarado.fr_dias is not none %}
 <div class="compara">Declarado: {{ agro.declarado.fr_dias }} días — {% if calc.fr_adj_dias is not none and calc.fr_adj_dias != agro.declarado.fr_dias %}<span class="alerta">no coincide con el recálculo.</span>{% else %}<span class="ok">coincide.</span>{% endif %}</div>

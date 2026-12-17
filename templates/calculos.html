@@ -386,6 +386,11 @@ document.addEventListener("change", function(e) {
             <td><input type="number" step="any" id="{{ p }}decl_fr" name="{{ p }}decl_fr" value="{{ agro.declarado.fr_dias if agro.declarado and agro.declarado.fr_dias is not none else '' }}"></td>
             <td class="col-calc">
               <span id="{{ p }}agro-fr-calc">—</span>
+              <select id="{{ p }}fr_redondeo" name="{{ p }}fr_redondeo" style="display:none;width:auto;margin-left:6px;font-size:12px;padding:1px 4px;" title="Redondeo de Fr para el resto del cálculo (Dn ajustada, Db, tiempos, posturas). Por defecto, el criterio de la app.">
+                <option value=""{% if not agro.fr_redondeo %} selected{% endif %}></option>
+                <option value="abajo"{% if agro.fr_redondeo == 'abajo' %} selected{% endif %}></option>
+                <option value="arriba"{% if agro.fr_redondeo == 'arriba' %} selected{% endif %}></option>
+              </select>
               <span id="{{ p }}agro-fr-nota" class="calc-nota calc-alerta" style="display:none;"></span>
             </td>
           </tr>
@@ -1527,6 +1532,8 @@ document.addEventListener("change", function(e) {
     if (esAltaFrecuencia) {
       // Goteo/Microaspersión: riego diario, Db directo de la ETc, sin factor de agotamiento (Fr=1).
       frAdj = 1;
+      var selFrAF = document.getElementById(p + "fr_redondeo");
+      if (selFrAF) selFrAF.style.display = "none";
       dnAdj = etc;
       db = ef ? dnAdj / (ef / 100) : 0;
     } else {
@@ -1536,7 +1543,21 @@ document.addEventListener("change", function(e) {
       // v135, sincronizado contra el Excel oficial "Anexo diseño agronómico" CNR): Aspersión usa
       // PISO (la propia planilla oficial de Aspersión usa ROUNDDOWN); Carrete sigue con redondeo
       // normal, sin cambios. Mismo criterio que `cadena_agronomica()` en calculos_riego.py.
-      frAdj = fr ? Math.max(1, sistema === "Aspersión" ? Math.floor(fr) : Math.round(fr)) : 1;
+      // Redondeo elegido por el revisor (dic-2026): "" = criterio de la app, "abajo" =
+      // piso, "arriba" = techo. Mismo `fr_redondeo` que cadena_agronomica() en calculos_riego.py.
+      var frAuto = fr ? Math.max(1, sistema === "Aspersión" ? Math.floor(fr) : Math.round(fr)) : 1;
+      var frPiso = fr ? Math.max(1, Math.floor(fr)) : 1, frTecho = fr ? Math.max(1, Math.ceil(fr)) : 1;
+      var selFr = document.getElementById(p + "fr_redondeo");
+      var frRed = selFr ? selFr.value : "";
+      frAdj = frRed === "abajo" ? frPiso : frRed === "arriba" ? frTecho : frAuto;
+      if (selFr) {
+        selFr.options[0].text = frAuto + " días (app)";
+        selFr.options[1].text = frPiso + " días (hacia abajo)";
+        selFr.options[2].text = frTecho + " días (hacia arriba)";
+        selFr.options[1].hidden = frPiso === frAuto && frRed !== "abajo";
+        selFr.options[2].hidden = frTecho === frAuto && frRed !== "arriba";
+        selFr.style.display = (frPiso !== frTecho || frRed) ? "" : "none";
+      }
       dnAdj = etc * frAdj;
       db = ef ? dnAdj / (ef / 100) : 0;
     }

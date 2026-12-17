@@ -2867,7 +2867,7 @@ def _bloque_verificacion_agronomica_sistema(datos: dict) -> str:
         datos["kc"], datos["eto_dia_mm"], datos.get("factor_agotamiento_pct"),
         datos["eficiencia_pct"], alta_frecuencia=alta_frec,
         ad_mm_override=(capas_calc["ad_total_mm"] if capas_calc else (ad_ext[0] if ad_ext else None)),
-        sistema_riego=datos.get("sistema_riego"))
+        sistema_riego=datos.get("sistema_riego"), fr_redondeo=datos.get("fr_redondeo"))
     if ad_ext:
         if ad_ext[1] == "declarada":
             texto += (f"\n\nAGUA DISPONIBLE (AD) sin desglose por capas: se usa la Humedad aprovechable TOTAL "
