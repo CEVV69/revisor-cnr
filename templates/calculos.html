@@ -1416,32 +1416,6 @@ document.addEventListener("change", function(e) {
         setText(p + "agro-car-postdia-calc", tPostura === null ? "Falta: tiempo por postura (ver fila anterior)." : "Falta: horas disponibles al día.");
       }
 
-      // Superficie máxima cubrible por el carrete dentro del ciclo de Fr (oct-2026) — COMPLEMENTO
-      // al Q mínimo necesario: el equipo puede tener caudal de sobra y aun así no alcanzar a
-      // regar todo el predio si el calendario de posturas es muy lento. Sup./día = Posturas/día ×
-      // Sup./postura; Sup. máx. cubrible = Fr (Diseño Agronómico, ya ajustada) × Sup./día. Mismo
-      // calcCarP() del Diseñador de Riego v135 (modo de postura uniforme, una sola franja).
-      var postDiaParaSup = (typeof posturasDiaCar !== "undefined" && posturasDiaCar > 0) ? posturasDiaCar : null;
-      if (postDiaParaSup !== null && supPostura !== null && frAdj) {
-        var supDiaCar = postDiaParaSup * supPostura;
-        var supMaxCubribleCar = frAdj * supDiaCar;
-        var cubreOkCar = sup !== null ? (supMaxCubribleCar >= sup * 0.999) : null;
-        var txtSupMax = "Sup./día = " + fmt(supDiaCar, 4) + " ha/día · Sup. máx. cubrible = Fr(" + frAdj + ") × Sup./día = " + fmt(supMaxCubribleCar, 2) + " ha";
-        if (cubreOkCar !== null) {
-          txtSupMax += " → " + (cubreOkCar ? "cubre la superficie del proyecto" : "NO alcanza a cubrir la superficie del proyecto");
-        }
-        setText(p + "agro-car-supmax-calc", txtSupMax);
-        nota(p + "agro-car-supmax-nota", cubreOkCar === false
-          ? "Con " + Math.ceil(nPosturas / postDiaParaSup) + " días necesarios para completar las posturas y Fr=" + frAdj + " días exigido por el Diseño Agronómico, el equipo cubre " + fmt(supMaxCubribleCar, 3) + " ha — MENOS que las " + fmt(sup, 2) + " ha del proyecto. Aumente posturas/día (más horas, menos traslado), reduzca la superficie, o revise si Fr permite más tiempo."
-          : "");
-      } else {
-        setText(p + "agro-car-supmax-calc", "Falta: " + [
-          postDiaParaSup === null ? "posturas/día (ver fila anterior)" : null,
-          supPostura === null ? "superficie por postura (ver filas anteriores)" : null,
-          !frAdj ? "frecuencia de riego (Fr) del Diseño Agronómico" : null,
-        ].filter(Boolean).join(", ") + ".");
-        nota(p + "agro-car-supmax-nota", "");
-      }
 
       var vibNotaCar = "";
       if (vib !== null && ppCalc !== null) {
@@ -1506,7 +1480,7 @@ document.addEventListener("change", function(e) {
       ["agro-etc", "agro-ad", "agro-dn-calc", "agro-dnadj-calc", "agro-fr-calc", "agro-db-calc",
        "agro-dbdiario-calc", "agro-sup-calc", "agro-triego-calc", "agro-nsec-calc", "agro-qdiseno-calc",
        "agro-balance-calc", "agro-acumreq-calc", "agro-vmin-calc", "agro-deltaq-calc",
-       "agro-autonomia-calc", "agro-tllenado-calc"].forEach(function(id) { setText(p + id, "—"); });
+       "agro-autonomia-calc", "agro-tllenado-calc", "agro-car-supmax-calc"].forEach(function(id) { setText(p + id, "—"); });
       ["agro-ad-nota", "agro-dn-nota", "agro-fr-nota", "agro-db-nota", "agro-dbdiario-nota", "agro-sup-nota", "agro-sup-info", "agro-triego-nota",
        "agro-nsec-nota", "agro-qdiseno-nota", "agro-balance-nota", "agro-acumreq-nota",
        "agro-vmin-nota"].forEach(function(id) { nota(p + id, ""); });
@@ -1565,6 +1539,37 @@ document.addEventListener("change", function(e) {
       frAdj = fr ? Math.max(1, sistema === "Aspersión" ? Math.floor(fr) : Math.round(fr)) : 1;
       dnAdj = etc * frAdj;
       db = ef ? dnAdj / (ef / 100) : 0;
+    }
+
+    // Superficie máxima cubrible del Carrete: va DESPUÉS de calcular frAdj (dic-2026, bug real:
+    // antes estaba en la sección de Carrete, cuando frAdj aún no existía, y siempre decía "Falta: Fr").
+    if (mostrarCarrete) {
+        // Superficie máxima cubrible por el carrete dentro del ciclo de Fr (oct-2026) — COMPLEMENTO
+        // al Q mínimo necesario: el equipo puede tener caudal de sobra y aun así no alcanzar a
+        // regar todo el predio si el calendario de posturas es muy lento. Sup./día = Posturas/día ×
+        // Sup./postura; Sup. máx. cubrible = Fr (Diseño Agronómico, ya ajustada) × Sup./día. Mismo
+        // calcCarP() del Diseñador de Riego v135 (modo de postura uniforme, una sola franja).
+        var postDiaParaSup = (typeof posturasDiaCar !== "undefined" && posturasDiaCar > 0) ? posturasDiaCar : null;
+        if (postDiaParaSup !== null && supPostura !== null && frAdj) {
+          var supDiaCar = postDiaParaSup * supPostura;
+          var supMaxCubribleCar = frAdj * supDiaCar;
+          var cubreOkCar = sup !== null ? (supMaxCubribleCar >= sup * 0.999) : null;
+          var txtSupMax = "Sup./día = " + fmt(supDiaCar, 4) + " ha/día · Sup. máx. cubrible = Fr(" + frAdj + ") × Sup./día = " + fmt(supMaxCubribleCar, 2) + " ha";
+          if (cubreOkCar !== null) {
+            txtSupMax += " → " + (cubreOkCar ? "cubre la superficie del proyecto" : "NO alcanza a cubrir la superficie del proyecto");
+          }
+          setText(p + "agro-car-supmax-calc", txtSupMax);
+          nota(p + "agro-car-supmax-nota", cubreOkCar === false
+            ? "Con " + Math.ceil(nPosturas / postDiaParaSup) + " días necesarios para completar las posturas y Fr=" + frAdj + " días exigido por el Diseño Agronómico, el equipo cubre " + fmt(supMaxCubribleCar, 3) + " ha — MENOS que las " + fmt(sup, 2) + " ha del proyecto. Aumente posturas/día (más horas, menos traslado), reduzca la superficie, o revise si Fr permite más tiempo."
+            : "");
+        } else {
+          setText(p + "agro-car-supmax-calc", "Falta: " + [
+            postDiaParaSup === null ? "posturas/día (ver fila anterior)" : null,
+            supPostura === null ? "superficie por postura (ver filas anteriores)" : null,
+            !frAdj ? "frecuencia de riego (Fr) del Diseño Agronómico" : null,
+          ].filter(Boolean).join(", ") + ".");
+          nota(p + "agro-car-supmax-nota", "");
+        }
     }
 
     setText(p + "agro-etc", fmt(etc, 3) + " mm/día");
