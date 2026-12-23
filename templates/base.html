@@ -382,6 +382,8 @@
       background: rgba(130,130,140,0.1);
       border: 1px solid var(--border);
       border-radius: calc(var(--r) + 4px); flex-wrap:wrap; }
+    /* Modificaciones (5 pestañas): doble de separación entre textos; en pantallas angostas, la normal. */
+    @media (min-width: 900px) { .proj-nav-amplia { column-gap: 2.4rem; } }
     .proj-tab { padding:0.5rem 1rem; font-size:0.86rem; font-weight:600; color:var(--text-2);
       text-decoration:none; border-radius: var(--r); white-space:nowrap;
       transition: background .15s, color .15s; }
