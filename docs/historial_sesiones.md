@@ -8646,3 +8646,27 @@ cerrada es una tarjeta de 3 líneas; "Ver más" abre respuesta completa, sustent
 - Tipo del respaldo (29-dic, VB): sin selector si el ítem tiene un solo tipo de documento; con los 2 del ítem en
   Diseño hidráulico, Fotovoltaico, Presupuesto, Cotizaciones y Solicitud de modificación; catálogo completo solo en
   Coherencia, que parte sin tipo marcado y exige elegirlo (`_tipos_respaldo` en main.py). Un archivo de otro ítem se sube en ese ítem o en Documentos.
+
+## Para continuar (29-dic-2026)
+
+Todo publicado en `main` (último de código: ea8c02c, despliegue SUCCESS). Probado con IA simulada y Chromium.
+
+**En prueba por el usuario (esperar su reporte antes de tocar):**
+1. Observaciones: aprobada verde muy sutil con visto, pendiente gris (rechazó el ámbar), descartada atenuada completa salvo
+   "Reabrir". Aprobada y descartada bloqueadas; Enter en "Motivo" ya no aprueba. Proyectos y Modificaciones. Falta Safari.
+2. Aprendizaje: sugerencia original vs corregida (`texto_ia`/`texto_sugerido`) y última decisión por observación. Límite
+   10 + 10 (son decisiones acumuladas del concurso, no de un proyecto). Falta ver con IA real si mejora la redacción.
+3. Presupuesto: extracción confirmada por el usuario. Faltan con IA real las observaciones "l" (cuadro resumen) y "m"
+   (columna de cotización), y el campo "Total según SEP".
+4. Textos para el SEP (Evaluación del Consultor ≤250, Características ≤400, Justificación de Modificaciones).
+5. Aprendizaje al final del prompt, aspersión de cobertura total, 5.5 "high" en ítems base y "medium" en el resto,
+   Haiku 5.5 "low", y los ajustes de interfaz (celular, filtro por estado, estados `.est`, tarjeta por ronda).
+
+**Por decidir (usuario):** biblioteca normativa completa (+USD 0,93/proyecto): mantener o recortar por ítem.
+
+**Ofrecido, sin aprobar (no hacer sin VB):** botones neutros en inicio de sesión y detalle de concurso; filtro por estado
+en Modificaciones; effort "high" en los ítems equivalentes de Modificaciones; que Modificaciones alimente Aprendizaje
+(habría que definir si se mezcla con proyectos o va aparte).
+
+**Forma de trabajo:** explicar, dar costo y demora, mostrar captura, esperar VB; juntar cambios y publicar solo cuando el
+usuario diga "publicar" (subir a `main` despliega).

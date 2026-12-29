@@ -42,11 +42,10 @@ primero. Detalle en `docs/historial_sesiones.md` ("Estado detallado al 1-dic-202
 **Caídas** = DNS de la oficina (no el servidor); paliativos `/ping` 25 s + `static/sw.js`. Si vuelve a caer: pedir
 captura + texto de `/admin/diagnostico` (despliegues salen "NO LIMPIO", no son caídas).
 
-**En prueba, sin confirmar:** detalle en `docs/historial_sesiones.md` (sesión 29-dic y "movido" al 17-dic).
-(1) **Aprendizaje (29-dic):** los criterios del revisor van al final del prompt y un control descarta lo que los
-contradiga; aspersión de cobertura total. (2) Sonnet 5.5 "medium" / Haiku 5.5 "low". (3) Biblioteca normativa:
-+USD 0,93/proyecto; **pendiente** que el usuario decida si se mantiene o recorta por ítem. (4) 29-dic: effort "high"
-en ítems base (`ITEMS_EFFORT_ALTO`). (5) Interfaz (29-dic): celular, filtro por estado, Chequeo limpio, botones chicos y pocos colores; estados con punto y color (`.est`), Respuestas con tarjeta por ronda. (6) 29-dic: textos para el SEP y lectura de Presupuesto. **NO reordenar los ítems: orden SEP.**
+**En prueba y pendientes:** `docs/historial_sesiones.md`, sección "Para continuar (29-dic-2026)" (leerla al empezar).
+Todo lo del 29-dic está publicado; el usuario prueba: tarjetas de observación (verde sutil, bloqueo, "Reabrir"),
+Aprendizaje (corrección + última decisión), Presupuesto y textos para el SEP. **Por decidir:** biblioteca normativa
+(+USD 0,93/proyecto), mantener o recortar por ítem. **NO reordenar los ítems: orden SEP.**
 
 **Bloqueado:** chequeos FV en Memoria Completa (falta perfil solar horario, solo en el Dimensionamiento
 FV v26). **Fuera de alcance:** cultivos vía Kc mensual (son del Dimensionamiento Fotovoltaico).
@@ -128,7 +127,8 @@ static/          Apps hermanas standalone (HTML único, sin build), se abren des
    no emoji. Ver `.dot`/`.dot-green`/etc. en base.html como referencia.
 8. **Minimalismo UI** — mínimo texto de acompañamiento, botones autoexplicativos.
    Aclaraciones indispensables van en `title` (tooltip), no como texto visible.
-   **Botones pequeños y pocos colores** (dic-2026): sin colores inline en botones, tarjetas ni badges. Excepción: el ESTADO del proyecto siempre se distingue por color. Rediseños: mostrar antes y esperar VB.
+   **Botones pequeños y pocos colores** (dic-2026): sin colores inline en botones, tarjetas ni badges. Excepción: el ESTADO del proyecto siempre se distingue por color. Estilo iOS, tonos muy sutiles. Rediseños: mostrar antes y esperar VB.
+   **Toda propuesta que sume datos o decisiones a la app lleva su costo (USD) y su demora.**
 9. **Ítems base merecen máximo criterio de ingeniero:** Diseño agronómico/hidráulico,
    Presupuesto y Planos son la BASE del proyecto. Su análisis prioriza profundidad de
    juicio por sobre presencia/consistencia de datos. Ante observaciones "superficiales"
