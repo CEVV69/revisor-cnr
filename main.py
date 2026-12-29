@@ -4849,6 +4849,17 @@ def _resumen_presupuesto_general(proyecto: dict) -> dict:
             "fecha_inicial": v0.get("fecha"), "fecha_final": vf.get("fecha") if hay_comparacion else None}
 
 
+def _tipos_respaldo(item: str, items: dict, labels: dict) -> tuple:
+    """Tipos de documento con que se puede clasificar un respaldo en Respuestas: (opciones,
+    preselección). Solo los del ítem observado (dic-2026, pedido del usuario): con uno solo la
+    plantilla no muestra selector. Catálogo completo únicamente si el ítem no tiene tipos propios
+    ("coherencia" o ítem no mapeado)."""
+    tds = [t for t in (items.get(item) or {}).get("tipo_docs", []) if t in labels]
+    if item in labels:                      # el tipo homónimo del ítem va primero (preseleccionado)
+        tds = [item] + [t for t in tds if t != item]
+    return [{"key": k, "label": labels[k]} for k in (tds or labels)], (tds[0] if tds else "")
+
+
 @app.get("/proyecto/{proyecto_id}/respuestas", response_class=HTMLResponse)
 async def pagina_respuestas(request: Request, proyecto_id: str):
     user = get_current_user(request)
@@ -4871,21 +4882,7 @@ async def pagina_respuestas(request: Request, proyecto_id: str):
     for o in aprobadas:
         nombre = o.get("item_nombre") or "Otras observaciones"
         grupos.setdefault(nombre, {"key": o.get("item", ""), "obs": []})
-        # Opciones de tipo_doc para clasificar un respaldo del consultor: las del ítem observado
-        # (todas si es "coherencia" o el ítem no está mapeado), para que el respaldo caiga en su
-        # grupo y la IA lo vea al re-analizar.
-        # Opciones = catálogo COMPLETO de tipos de documento (el revisor puede clasificar el
-        # respaldo en cualquiera), pero preseleccionando el tipo del ítem observado — casi
-        # siempre el respaldo corresponde a ese mismo ítem.
-        opciones_td = [{"key": k, "label": v} for k, v in TIPO_DOC_LABELS.items()]
-        item_o = ITEMS_SEP.get(o.get("item"))
-        item_tds = item_o.get("tipo_docs", []) if item_o else []
-        if o.get("item") in TIPO_DOC_LABELS:
-            preselect = o.get("item")            # el ítem coincide con un tipo_doc (caso usual)
-        elif item_tds:
-            preselect = item_tds[0]              # ítem con varios tipos → el principal
-        else:
-            preselect = ""                       # ej. "coherencia": sin preselección
+        opciones_td, preselect = _tipos_respaldo(o.get("item"), ITEMS_SEP, TIPO_DOC_LABELS)
         pendientes = (o.get("subsanacion") or {}).get("adjuntos_pendientes", [])
         grupos[nombre]["obs"].append({"obs": o, "sub": _estado_subsanacion(o),
                                       "tipo_docs": opciones_td, "preselect": preselect,
@@ -6000,16 +5997,12 @@ async def pagina_respuestas_modificacion(request: Request, mod_id: str):
     if _purgar_adjuntos_huerfanos(mod):
         (await asyncio.to_thread(db.save_proyecto, mod))
     aprobadas = [o for o in mod.get("observaciones", []) if o.get("estado") == "aprobada"]
-    # Opciones de tipo_doc para clasificar el respaldo del consultor (catálogo completo de
-    # Modificaciones, preseleccionando el tipo del ítem observado) — mismo criterio que la
-    # Revisión normal. "mod_coherencia" no tiene tipo propio: sin preselección.
-    opciones_td = [{"key": k, "label": v} for k, v in TIPO_DOC_LABELS_MODIFICACION.items()]
     obs_con_estado = []
     for o in aprobadas:
-        tds = (ITEMS_MODIFICACION.get(o.get("item")) or {}).get("tipo_docs", [])
+        opciones_td, preselect = _tipos_respaldo(o.get("item"), ITEMS_MODIFICACION, TIPO_DOC_LABELS_MODIFICACION)
         obs_con_estado.append({
             "obs": o, "sub": _estado_subsanacion(o), "tipo_docs": opciones_td,
-            "preselect": tds[0] if tds else "",
+            "preselect": preselect,
             "adjuntos_pendientes": (o.get("subsanacion") or {}).get("adjuntos_pendientes", []),
         })
     n_pendientes_respuesta = sum(1 for par in obs_con_estado if par["sub"]["puede_responder"])
