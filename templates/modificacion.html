@@ -189,25 +189,25 @@
   </summary>
   <div style="padding-top:0.6rem;">
     {% for obs in obs_item %}
-    <div data-obs-card data-c-pend="#c2185b" data-c-aprob="#276749" data-c-desc="var(--text-3)"
-         style="border:1px solid var(--border); border-left:3px solid {% if obs.estado == 'aprobada' %}#276749{% elif obs.estado == 'descartada' %}var(--text-3){% else %}#d69e2e{% endif %};
-                border-radius:8px; padding:0.6rem 0.8rem; margin-top:0.5rem; font-size:0.84rem;">
+    <div class="obs-card" data-obs-card data-estado="{{ obs.estado }}" style="font-size:0.84rem;">
       <div style="display:flex; justify-content:space-between; gap:0.6rem; align-items:baseline; flex-wrap:wrap;">
         <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
           {% if obs.categoria %}<span class="badge badge-{{ obs.categoria }}">{{ obs.categoria }}</span>{% endif %}
           {% if obs.severidad %}<span class="badge badge-{{ obs.severidad }}">{{ obs.severidad }}</span>{% endif %}
-          <span data-badge-estado class="badge badge-{% if obs.estado == 'aprobada' %}tecnica{% elif obs.estado == 'descartada' %}administrativa{% else %}menor{% endif %}">{{ obs.estado }}</span>
           {% if obs.derivada_de %}
           <span class="badge badge-administrativa" title="Derivada desde {{ obs.derivada_de }}">derivada</span>
           {% endif %}
         </div>
-        <span class="text-muted" style="font-size:0.74rem; white-space:nowrap;">{{ obs.fecha | fecha }}</span>
+        <span style="display:inline-flex; gap:0.7rem; align-items:center;">
+          <span class="text-muted" style="font-size:0.74rem; white-space:nowrap;">{{ obs.fecha | fecha }}</span>
+          <span data-badge-estado class="obs-estado">{{ obs.estado | capitalize }}</span>
+        </span>
       </div>
       {% if obs.criterio_aplicado and obs.estado == 'descartada' %}
       <p class="text-muted" style="margin:0 0 0.5rem; font-size:0.8rem;"><strong>Descartada por tu criterio:</strong> {{ obs.criterio_aplicado }}</p>
       {% endif %}
       <form method="post" data-obs-estado action="/modificacion/{{ proyecto.id }}/observacion/{{ obs.id }}/estado">
-        <textarea name="texto_editado" rows="3" class="auto-expand"
+        <textarea name="texto_editado" class="auto-expand"{% if obs.estado != 'pendiente' %} rows="1" readonly{% else %} rows="3"{% endif %}
           style="width:100%; padding:0.5rem; border:1px solid var(--border); border-radius:6px;
                  font-size:0.84rem; line-height:1.5; margin:0.4rem 0; box-sizing:border-box;
                  resize:vertical; overflow:hidden; font-family:inherit;">{{ obs.texto }}</textarea>
@@ -215,17 +215,17 @@
         <p class="text-muted" style="margin-bottom:0.4rem; font-size:0.78rem;">Ref. normativa: {{ obs.referencia_normativa }}</p>
         {% endif %}
         <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-          <button type="submit" name="estado" value="aprobada" class="btn btn-success btn-sm">Aprobar</button>
-          <button type="submit" name="estado" value="descartada" class="btn btn-outline btn-sm">Descartar</button>
-          <button type="submit" data-btn-pendiente name="estado" value="pendiente" class="btn btn-ghost btn-sm"{% if obs.estado == 'pendiente' %} style="display:none;"{% endif %}>↺ Pendiente</button>
-          <button type="submit" form="elim-{{ obs.id }}" class="btn btn-danger btn-sm">Eliminar</button>
+          <button type="submit" name="estado" value="aprobada" class="btn btn-success btn-sm obs-acc">Aprobar</button>
+          <button type="submit" name="estado" value="descartada" class="btn btn-outline btn-sm obs-acc">Descartar</button>
+          <button type="submit" form="elim-{{ obs.id }}" class="btn btn-danger btn-sm obs-acc">Eliminar</button>
+          <button type="submit" name="estado" value="pendiente" class="btn btn-ghost btn-sm obs-reabrir" title="Vuelve a Pendiente para editarla o cambiar la decisión">Reabrir</button>
         </div>
       </form>
       <form id="elim-{{ obs.id }}" method="post" action="/modificacion/{{ proyecto.id }}/observacion/{{ obs.id }}/eliminar"
             onsubmit="return confirm('¿Eliminar esta observación?')" style="display:none;"></form>
       {% if item.key == 'mod_coherencia' %}
-      <form method="post" action="/modificacion/{{ proyecto.id }}/observacion/{{ obs.id }}/derivar-item"
-            style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap; margin-top:0.6rem;
+      <form method="post" action="/modificacion/{{ proyecto.id }}/observacion/{{ obs.id }}/derivar-item" class="obs-acc obs-derivar"
+            style="gap:0.4rem; align-items:center; flex-wrap:wrap; margin-top:0.6rem;
                    padding-top:0.6rem; border-top:1px dashed var(--border);">
         <label style="font-size:0.78rem; color:var(--text-2);">Derivar a ítem:</label>
         <select name="item_key" style="width:auto; font-size:0.78rem; padding:0.25rem 0.4rem;" required>

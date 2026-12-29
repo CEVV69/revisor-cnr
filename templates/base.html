@@ -241,6 +241,28 @@
     .btn-danger { color: var(--red-h); }
     .card-aviso, .card-aviso:hover { background:rgba(130,130,140,0.07); box-shadow:none; padding:0.7rem 1.1rem; }
     .card-aviso p { margin:0; font-size:0.8rem; color:var(--text-2); }
+    /* Observación en revisión (proyectos y Modificaciones). El estado sale solo de `data-estado`: al
+       aprobar o descartar la tarjeta cambia de tono y se bloquea (solo queda "Reabrir"). */
+    .obs-card { border:1px solid var(--border); border-radius:14px; padding:1rem; margin-bottom:1rem; transition:background .25s, border-color .25s; }
+    .obs-card[data-estado="aprobada"] { background:rgba(52,199,89,0.1); border-color:rgba(52,199,89,0.3); }
+    .obs-card[data-estado="descartada"] { background:rgba(130,130,140,0.08); }
+    .obs-card[data-estado="descartada"] textarea, .obs-card[data-estado="descartada"] .badge { opacity:0.55; }
+    .obs-estado { display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; font-weight:600; white-space:nowrap; color:#b45309; }
+    .obs-estado::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; flex-shrink:0; }
+    html.dark-mode .obs-estado { color:#e0a044; }
+    .obs-card[data-estado="aprobada"] .obs-estado { color:var(--green-dk); }
+    html.dark-mode .obs-card[data-estado="aprobada"] .obs-estado { color:#4cc566; }
+    .obs-card[data-estado="aprobada"] .obs-estado::before { width:16px; height:16px; border-radius:0;
+      -webkit-mask:var(--ico-visto) center/contain no-repeat; mask:var(--ico-visto) center/contain no-repeat; }
+    .obs-card[data-estado="descartada"] .obs-estado { color:var(--text-2); }
+    .obs-card { --ico-visto:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 7.6-6.2 6.6a1 1 0 0 1-1.4 0L6.8 13.4l1.4-1.4 1.9 1.9 5.5-5.8z'/%3E%3C/svg%3E"); }
+    .obs-card:not([data-estado="pendiente"]) .obs-acc, .obs-card[data-estado="pendiente"] .obs-reabrir,
+    .obs-card:not([data-estado="descartada"]) .obs-motivo, .obs-motivo:empty { display:none; }
+    .obs-card:not([data-estado="pendiente"]) textarea[readonly], .obs-card:not([data-estado="pendiente"]) textarea[readonly]:focus {
+      background:transparent !important; border-color:transparent !important; box-shadow:none; padding-left:0 !important; padding-right:0 !important; resize:none !important; min-height:0; }
+    .obs-card[data-estado="pendiente"] .obs-derivar { display:flex; }
+    .obs-reabrir { margin-left:auto; }
+    .obs-motivo { margin:0; font-size:0.8rem; color:var(--text-2); align-self:center; }
     .con-copiar { display:flex; align-items:flex-start; gap:0.3rem; }
     .con-copiar > textarea { flex:1; min-width:0; }
     .btn-copiar { flex:none; width:24px; height:24px; padding:0; margin:0; display:inline-flex; align-items:center; justify-content:center;
@@ -591,20 +613,18 @@
         boton.disabled = false;
         var card = form.closest("[data-obs-card]");
         if (card) {
-          var c = card.dataset;
-          card.style.borderLeft = "3px solid " + (estado === "aprobada" ? c.cAprob : estado === "descartada" ? c.cDesc : c.cPend);
-          card.style.background = (estado === "aprobada" && c.bgAprob) ? c.bgAprob : "";
-          card.style.opacity = estado === "descartada" ? "0.5" : "";
-          c.estado = estado;
-          if (window.aplicarFiltroObs) aplicarFiltroObs();
+          card.dataset.estado = estado;      // tono, botones y bloqueo salen de aquí (CSS .obs-card)
           var b = card.querySelector("[data-badge-estado]");
-          if (b) {
-            b.textContent = estado;
-            b.classList.remove("badge-tecnica", "badge-administrativa", "badge-menor");
-            b.classList.add(estado === "aprobada" ? "badge-tecnica" : estado === "descartada" ? "badge-administrativa" : "badge-menor");
+          if (b) b.textContent = estado.charAt(0).toUpperCase() + estado.slice(1);
+          var t = form.querySelector("textarea");
+          if (t) {
+            t.readOnly = estado !== "pendiente";
+            t.rows = t.readOnly ? 1 : 3;
+            t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px";
           }
-          var bp = card.querySelector("[data-btn-pendiente]");
-          if (bp) bp.style.display = estado === "pendiente" ? "none" : "";
+          var m = card.querySelector(".obs-motivo"), mi = form.querySelector('[name="motivo"]');
+          if (m && mi) m.textContent = mi.value.trim() ? "Motivo: " + mi.value.trim() : "";
+          if (window.aplicarFiltroObs) aplicarFiltroObs();
         }
         if (d.cont) {
           ["pend", "aprob", "desc"].forEach(function(k) {

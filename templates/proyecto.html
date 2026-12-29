@@ -151,11 +151,7 @@
   </summary>
   <div style="padding-top:0.6rem;">
   {% for obs in grupo.obs %}
-  <div data-obs-card data-estado="{{ obs.estado }}" data-c-pend="#d69e2e" data-c-aprob="#276749" data-c-desc="#a0aec0"
-       style="border:1px solid #e2e8f0; border-radius:8px; padding:1rem; margin-bottom:1rem;
-    {% if obs.estado == 'aprobada' %}border-left:3px solid #276749;
-    {% elif obs.estado == 'descartada' %}opacity:0.5; border-left:3px solid #a0aec0;
-    {% else %}border-left:3px solid #d69e2e;{% endif %}">
+  <div class="obs-card" data-obs-card data-estado="{{ obs.estado }}">
     <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between; margin-bottom:0.6rem;">
       <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
         <strong style="white-space:nowrap;">Obs. {{ obs.numero }}</strong>
@@ -168,14 +164,13 @@
         <span class="badge badge-administrativa" title="Derivada desde {{ obs.derivada_de }}">derivada</span>
         {% endif %}
       </div>
-      <span data-badge-estado class="badge badge-{% if obs.estado == 'aprobada' %}tecnica{% elif obs.estado == 'descartada' %}administrativa{% else %}menor{% endif %}"
-            style="white-space:nowrap;">{{ obs.estado }}</span>
+      <span data-badge-estado class="obs-estado">{{ obs.estado | capitalize }}</span>
     </div>
     {% if obs.criterio_aplicado and obs.estado == 'descartada' %}
     <p class="text-muted" style="margin:0 0 0.5rem; font-size:0.8rem;"><strong>Descartada por tu criterio:</strong> {{ obs.criterio_aplicado }}</p>
     {% endif %}
     <form method="post" data-obs-estado action="/proyecto/{{ proyecto_id }}/observacion/{{ obs.id }}/estado">
-      <textarea name="texto_editado" rows="3" class="auto-expand"
+      <textarea name="texto_editado" class="auto-expand"{% if obs.estado != 'pendiente' %} rows="1" readonly{% else %} rows="3"{% endif %}
         style="width:100%; padding:0.5rem; border:1px solid #cbd5e0; border-radius:6px;
                font-size:0.88rem; line-height:1.5; margin-bottom:0.5rem; box-sizing:border-box;
                resize:vertical; overflow:hidden;">{{ obs.texto }}</textarea>
@@ -185,20 +180,21 @@
       </p>
       {% endif %}
       <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <button type="submit" name="estado" value="aprobada" class="btn btn-success btn-sm">Aprobar</button>
-        <button type="submit" name="estado" value="descartada" class="btn btn-danger btn-sm">Descartar</button>
-        <button type="submit" name="estado" value="pendiente" class="btn btn-outline btn-sm">↺ Pendiente</button>
-        <button type="submit" form="elim-{{ obs.id }}" class="btn btn-danger btn-sm">Eliminar</button>
-        <input type="text" name="motivo" maxlength="300" placeholder="Motivo si descartas (opcional)" value="{{ obs.motivo_descarte or '' }}"
+        <button type="submit" name="estado" value="aprobada" class="btn btn-success btn-sm obs-acc">Aprobar</button>
+        <button type="submit" name="estado" value="descartada" class="btn btn-danger btn-sm obs-acc">Descartar</button>
+        <button type="submit" form="elim-{{ obs.id }}" class="btn btn-danger btn-sm obs-acc">Eliminar</button>
+        <input type="text" name="motivo" class="obs-acc" maxlength="300" onkeydown="if (event.key === 'Enter') event.preventDefault()" placeholder="Motivo si descartas (opcional)" value="{{ obs.motivo_descarte or '' }}"
                title="La IA lo usa para no repetir este tipo de observación"
                style="flex:1; width:auto; min-width:11rem; font-size:0.8rem; padding:0.25rem 0.5rem;">
+        <p class="obs-motivo">{% if obs.motivo_descarte %}Motivo: {{ obs.motivo_descarte }}{% endif %}</p>
+        <button type="submit" name="estado" value="pendiente" class="btn btn-ghost btn-sm obs-reabrir" title="Vuelve a Pendiente para editarla o cambiar la decisión">Reabrir</button>
       </div>
     </form>
     <form id="elim-{{ obs.id }}" method="post" action="/proyecto/{{ proyecto_id }}/observacion/{{ obs.id }}/eliminar"
           onsubmit="return confirm('¿Eliminar esta observación por completo? A diferencia de Descartar, no queda ningún registro y no se puede deshacer.')"
           style="display:none;"></form>
     {% if grupo.key == 'coherencia' %}
-    {{ _form_derivar_item(proyecto_id, obs.id, items_info) }}
+    <div class="obs-acc">{{ _form_derivar_item(proyecto_id, obs.id, items_info) }}</div>
     {% endif %}
   </div>
   {% endfor %}
