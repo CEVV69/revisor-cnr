@@ -52,16 +52,6 @@
 </div>
 {% endif %}
 
-<div class="card">
-  <p style="font-size:0.8rem; color:var(--text-2); margin:0;">
-    Compara el cuadro resumen del Presupuesto original (del proyecto ya aprobado) contra el
-    Presupuesto modificado (el que acompaña esta solicitud) — ambos identificados por su propio
-    tipo de documento, no por fecha de subida, para que da lo mismo si se suben el mismo día. Para
-    el efecto en la bonificación (nunca puede subir), revisa la pestaña
-    <a href="/modificacion/{{ proyecto.id }}/variables">Variables</a>.
-  </p>
-</div>
-
 {% set resumen = resumen_presupuesto %}
 {% if not resumen.extraido %}
 <div class="card">
@@ -90,27 +80,6 @@
   </div>
   {% endif %}
 </div>
-
-{% if resumen.detallado or resumen.detallado_final %}
-<div class="card">
-  <p style="margin:0; font-size:0.87rem;">El {% if resumen.detallado %}Presupuesto original{% else %}Presupuesto modificado{% endif %} es solo el detalle de obras: no trae cuadro resumen con gastos generales, IVA ni total del proyecto. El total mostrado es la suma de sus capítulos{% if resumen.hay_comparacion and resumen.detallado != resumen.detallado_final %} y no es comparable con el de la otra versión{% endif %}.</p>
-</div>
-{% endif %}
-
-{% if resumen.hay_comparacion and resumen.moneda != resumen.moneda_final %}
-<div class="card">
-  <p style="margin:0; font-size:0.87rem;">Un presupuesto está en pesos y el otro en UF: no se calcula la diferencia.</p>
-</div>
-{% endif %}
-
-{% if not resumen.hay_comparacion %}
-<div class="card">
-  <p style="margin:0; font-size:0.87rem;">
-    Falta subir o extraer {% if resumen.total_original is none %}el Presupuesto original{% else %}el Presupuesto modificado{% endif %}
-    para completar la comparación — por ahora se muestra solo lo que hay.
-  </p>
-</div>
-{% endif %}
 
 <div class="card">
   <table class="ppto-tbl">
@@ -152,6 +121,38 @@
     </tfoot>
   </table>
 </div>
+{# Avisos: siempre al final de la página y atenuados, no son contenido de la revisión. #}
+{% if resumen.detallado or resumen.detallado_final %}
+<div class="card card-aviso">
+  <p>El {% if resumen.detallado %}Presupuesto original{% else %}Presupuesto modificado{% endif %} es solo el detalle de obras: no trae cuadro resumen con gastos generales, IVA ni total del proyecto. El total mostrado es la suma de sus capítulos{% if resumen.hay_comparacion and resumen.detallado != resumen.detallado_final %} y no es comparable con el de la otra versión{% endif %}.</p>
+</div>
+{% endif %}
+
+{% if resumen.hay_comparacion and resumen.moneda != resumen.moneda_final %}
+<div class="card card-aviso">
+  <p>Un presupuesto está en pesos y el otro en UF: no se calcula la diferencia.</p>
+</div>
+{% endif %}
+
+{% if not resumen.hay_comparacion %}
+<div class="card card-aviso">
+  <p>
+    Falta subir o extraer {% if resumen.total_original is none %}el Presupuesto original{% else %}el Presupuesto modificado{% endif %}
+    para completar la comparación — por ahora se muestra solo lo que hay.
+  </p>
+</div>
+{% endif %}
+
+<div class="card card-aviso">
+  <p>
+    Compara el cuadro resumen del Presupuesto original (del proyecto ya aprobado) contra el
+    Presupuesto modificado (el que acompaña esta solicitud) — ambos identificados por su propio
+    tipo de documento, no por fecha de subida, para que da lo mismo si se suben el mismo día. Para
+    el efecto en la bonificación (nunca puede subir), revisa la pestaña
+    <a href="/modificacion/{{ proyecto.id }}/variables">Variables</a>.
+  </p>
+</div>
+
 {% endif %}
 
 {% endblock %}
