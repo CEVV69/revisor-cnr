@@ -79,7 +79,7 @@
 <summary style="cursor:pointer; padding:0.5rem 0.75rem; background:#ebf4ff; border-radius:8px;
             font-weight:700; color:var(--blue); font-size:0.9rem; user-select:none;">
   {{ grupo.nombre }}
-  <span style="font-weight:400; color:var(--text-2); font-size:0.8rem;">· {{ grupo.pares|length }} observación{{ 'es' if grupo.pares|length != 1 else '' }}</span>
+  <span style="font-weight:400; color:var(--text-2); font-size:0.8rem;">· {{ grupo.pares|length }} observaci{{ 'ones' if grupo.pares|length != 1 else 'ón' }}</span>
   <span class="grupo-resumen">{% if cnt.res %}<span class="sub-badge sub-resuelta">{{ cnt.res }} resuelta{{ 's' if cnt.res > 1 }}</span>{% endif %}{% if cnt.nor %}<span class="sub-badge sub-noresuelta">{{ cnt.nor }} no resuelta{{ 's' if cnt.nor > 1 }}</span>{% endif %}{% if cnt.reobs %}<span class="sub-badge sub-reobservada">{{ cnt.reobs }} re-observada{{ 's' if cnt.reobs > 1 }}</span>{% endif %}{% if cnt.esp %}<span class="sub-badge sub-esperando">{{ cnt.esp }} esperando</span>{% endif %}</span>
 </summary>
 <div style="padding-top:0.6rem;">

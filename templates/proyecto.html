@@ -105,11 +105,35 @@
       Generar Ficha de Revisión
     </a>
   </div>
-  <p class="text-muted" style="margin-bottom:1rem; font-size:0.88rem;">
-    <strong data-cont="pend">{{ cont.pend }}</strong> pendientes &nbsp;·&nbsp;
-    <strong data-cont="aprob">{{ cont.aprob }}</strong> aprobadas &nbsp;·&nbsp;
-    <strong data-cont="desc">{{ cont.desc }}</strong> descartadas
-  </p>
+  <div style="display:flex; flex-wrap:wrap; gap:0.3rem; margin:0 0 1rem -0.75rem; font-size:0.88rem;">
+    <button type="button" class="filtro-obs" data-filtro="pendiente" aria-pressed="false" title="Ver solo las pendientes"><strong data-cont="pend">{{ cont.pend }}</strong> pendientes</button>
+    <button type="button" class="filtro-obs" data-filtro="aprobada" aria-pressed="false" title="Ver solo las aprobadas"><strong data-cont="aprob">{{ cont.aprob }}</strong> aprobadas</button>
+    <button type="button" class="filtro-obs" data-filtro="descartada" aria-pressed="false" title="Ver solo las descartadas"><strong data-cont="desc">{{ cont.desc }}</strong> descartadas</button>
+  </div>
+  <script>
+  // Filtro por estado: solo oculta; nunca reordena (el orden de los ítems es el del SEP).
+  function aplicarFiltroObs() {
+    var b = document.querySelector('.filtro-obs[aria-pressed="true"]'), f = b ? b.dataset.filtro : "";
+    document.querySelectorAll("details[data-item-key]").forEach(function(d) {
+      var visibles = 0;
+      d.querySelectorAll("[data-obs-card]").forEach(function(c) {
+        var ver = !f || c.dataset.estado === f;
+        c.style.display = ver ? "" : "none";
+        if (ver) visibles++;
+      });
+      d.style.display = (!f || visibles) ? "" : "none";
+    });
+    ajustarTextareasVisibles(document);  // los que estaban ocultos al abrir el ítem quedaron sin altura
+  }
+  document.querySelectorAll(".filtro-obs").forEach(function(b) {
+    b.addEventListener("click", function() {
+      var activar = b.getAttribute("aria-pressed") !== "true";
+      document.querySelectorAll(".filtro-obs").forEach(function(o) { o.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", activar ? "true" : "false");
+      aplicarFiltroObs();
+    });
+  });
+  </script>
   {% for grupo in grupos %}
   {% set sin_pendientes = grupo.obs | selectattr('estado', 'equalto', 'pendiente') | list | length == 0 %}
   <details id="item-{{ grupo.key }}" data-item-key="{{ grupo.key }}" {% if grupo.key == abrir_key %}open{% endif %} style="margin:1.2rem 0 0.6rem; border-radius:8px; overflow:hidden;">
@@ -122,11 +146,11 @@
       <circle cx="12" cy="12" r="10"></circle>
       <polyline points="8 12.5 11 15.5 16 9"></polyline>
     </svg>
-    <span style="font-weight:400; color:var(--text-2); font-size:0.82rem;">· {{ grupo.obs|length }} observación{{ 'es' if grupo.obs|length != 1 else '' }}</span>
+    <span style="font-weight:400; color:var(--text-2); font-size:0.82rem;">· {{ grupo.obs|length }} observaci{{ 'ones' if grupo.obs|length != 1 else 'ón' }}</span>
   </summary>
   <div style="padding-top:0.6rem;">
   {% for obs in grupo.obs %}
-  <div data-obs-card data-c-pend="#d69e2e" data-c-aprob="#276749" data-c-desc="#a0aec0" data-bg-aprob="#f0fff4"
+  <div data-obs-card data-estado="{{ obs.estado }}" data-c-pend="#d69e2e" data-c-aprob="#276749" data-c-desc="#a0aec0" data-bg-aprob="#f0fff4"
        style="border:1px solid #e2e8f0; border-radius:8px; padding:1rem; margin-bottom:1rem;
     {% if obs.estado == 'aprobada' %}border-left:4px solid #276749; background:#f0fff4;
     {% elif obs.estado == 'descartada' %}opacity:0.5; border-left:4px solid #a0aec0;
@@ -255,9 +279,9 @@
 
 {% macro bloque_cumplimiento(lista, proyecto_id) %}
 {% if lista %}
-<div class="card" style="border-left:4px solid #276749; background:#f0fff4;">
-  <h2 style="color:var(--green-dk); margin:0 0 0.5rem; border:none; padding:0;">Cumple con la normativa</h2>
-  <p style="font-size:0.85rem; color:var(--text-2); margin-bottom:0.75rem;">
+<details class="card" style="border-left:4px solid #276749; background:#f0fff4;">
+  <summary style="cursor:pointer; font-size:0.95rem; font-weight:600; color:var(--green-dk);">Cumple con la normativa ({{ lista|length }})</summary>
+  <p style="margin-top:0.6rem; font-size:0.85rem; color:var(--text-2); margin-bottom:0.75rem;">
     Estos ítems fueron revisados y no presentan observaciones: cumplen con la normativa CNR,
     los manuales e instructivos vigentes. Si igual tienes una observación para alguno, agrégala
     a mano — el ítem pasa a la lista de observados.
@@ -270,7 +294,7 @@
     </li>
     {% endfor %}
   </ul>
-</div>
+</details>
 {% endif %}
 {% endmacro %}
 
@@ -706,7 +730,7 @@ function actualizarEtiqueta(input) {
   <div class="alert alert-error" style="margin:0.5rem 0;">Ese ítem no tiene documentos con texto disponibles en este expediente. Sube o clasifica los documentos correspondientes.</div>
   {% endif %}
   {% if item_invalidadas %}
-  <div class="alert alert-success" style="margin:0.5rem 0;">Este ítem resolvió {{ item_invalidadas }} observación{{ 'es' if item_invalidadas != 1 else '' }} pendiente{{ 's' if item_invalidadas != 1 else '' }} de otro{{ 's' if item_invalidadas != 1 else '' }} ítem{{ 's' if item_invalidadas != 1 else '' }} — se auto-descartaron (revísalas si quieres confirmarlo).</div>
+  <div class="alert alert-success" style="margin:0.5rem 0;">Este ítem resolvió {{ item_invalidadas }} observaci{{ 'ones' if item_invalidadas != 1 else 'ón' }} pendiente{{ 's' if item_invalidadas != 1 else '' }} de otro{{ 's' if item_invalidadas != 1 else '' }} ítem{{ 's' if item_invalidadas != 1 else '' }} — se auto-descartaron (revísalas si quieres confirmarlo).</div>
   {% endif %}
 
   <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:0.6rem; margin-top:0.75rem;">
@@ -816,6 +840,7 @@ function actualizarEtiqueta(input) {
     /* .spinner-chico: centralizado en base.html (oct-2026) */
     .item-card-revisado { background:rgba(52,199,89,0.06); border-color:rgba(52,199,89,0.3); }
     .item-lote-cell { grid-column:-1; }
+    @media (max-width: 760px) { .item-lote-cell { grid-column:auto; } }  /* con 1 columna, -1 creaba una segunda fuera de pantalla */
   </style>
   <script>
     (function() {

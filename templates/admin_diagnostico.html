@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Diagnóstico — Revisor CNR{% endblock %}
 {% block content %}
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:0.5rem;">
   <h1>Diagnóstico</h1>
-  <div style="display:flex; gap:0.5rem;">
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
     <button type="button" id="btn-copiar" class="btn btn-primary btn-sm">Copiar para Claude</button>
     <button type="button" onclick="location.reload()" class="btn btn-ghost btn-sm">Actualizar</button>
     <a href="/admin/prueba-modelos" class="btn btn-ghost btn-sm" title="Comparar Haiku 4.5 y Haiku 5.5 en las extracciones de un proyecto">Prueba de modelos</a>

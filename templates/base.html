@@ -259,7 +259,11 @@
       color: var(--text); border: 1.5px solid var(--glass-border);
       box-shadow: var(--shadow-sm), inset 0 -1px 0 var(--glass-rim-bottom); }
     .btn-ghost:hover { background: radial-gradient(140px circle at var(--mx) var(--my), rgba(255,255,255,0.5), transparent 60%), var(--btn-sheen), rgba(130,130,140,0.3); }
-    .btn-sm { padding: 0.28rem 0.7rem; font-size: 0.76rem; }
+    .btn-sm { padding: 0.36rem 0.85rem; font-size: 0.8rem; min-height: 32px; }
+    .filtro-obs { background: none; border: 1px solid transparent; border-radius: 980px; padding: 0.3rem 0.75rem;
+      min-height: 32px; font: inherit; color: var(--text-2); cursor: pointer; }
+    .filtro-obs:hover { background: rgba(130,130,140,0.14); }
+    .filtro-obs[aria-pressed="true"] { color: var(--blue); border-color: var(--blue); background: rgba(0,113,227,0.1); }
 
     /* Formularios */
     .form-group { margin-bottom: 1rem; }
@@ -420,6 +424,18 @@
       text-transform: uppercase; letter-spacing: 0.06em;
       margin: 1.4rem 0 0.45rem;
     }
+
+    /* Celular (dic-2026): `nav` fija 52px de alto también a .proj-nav (es un <nav>); al partirse en
+       varias líneas las pestañas quedaban encima del contenido y la barra superior desbordaba. */
+    @media (max-width: 760px) {
+      nav { position: static; height: auto; }
+      body > nav { flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.6rem 1rem; }
+      .nav-right { flex-wrap: wrap; gap: 0.2rem 1rem; }
+      .nav-right a { padding: 0.35rem 0; }
+      .proj-nav { justify-content: flex-start; }
+      .card:has(> table) { overflow-x: auto; }
+      .btn, .btn-sm, .filtro-obs { min-height: 40px; }
+    }
   </style>
 </head>
 <body>
@@ -567,6 +583,8 @@
           card.style.borderLeft = "4px solid " + (estado === "aprobada" ? c.cAprob : estado === "descartada" ? c.cDesc : c.cPend);
           card.style.background = (estado === "aprobada" && c.bgAprob) ? c.bgAprob : "";
           card.style.opacity = estado === "descartada" ? "0.5" : "";
+          c.estado = estado;
+          if (window.aplicarFiltroObs) aplicarFiltroObs();
           var b = card.querySelector("[data-badge-estado]");
           if (b) {
             b.textContent = estado;

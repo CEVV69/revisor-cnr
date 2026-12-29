@@ -78,6 +78,8 @@ document.addEventListener("change", function(e) {
     box-sizing:border-box; }
   .calc-nota { display:block; font-size:0.78rem; font-weight:400; margin-top:0.15rem; }
   .agro-grid > div.sistema-riego-campo { display:none; }
+  /* Sin sistema elegido y sin datos: solo el selector (dic-2026). Con datos guardados se muestra todo. */
+  .sin-sistema > *:not(.fila-sistema) { display:none !important; }
   .agro-grid > div.sistema-riego-campo.activo { display:flex; }
   tr.fila-acumulador { display:none; }
   tr.fila-acumulador.activa { display:table-row; }
@@ -151,13 +153,13 @@ document.addEventListener("change", function(e) {
     {% set p = "s" ~ sis.idx ~ "_" %}
     {% set agro = sis.datos %}
     <div id="{{ p }}wrap" {% if n_sistemas > 1 %}style="border:1px solid var(--border); border-radius:10px; padding:0.9rem; margin-bottom:1.1rem;"{% endif %}>
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
+      <div class="fila-sistema" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
         <div style="font-weight:600; font-size:0.85rem; color:var(--text-2);">Sistema de riego</div>
         {% if n_sistemas > 1 %}
         <div style="font-weight:700; font-size:0.92rem;">Sistema {{ sis.idx + 1 }}{% if agro.sistema_riego %} — {{ agro.sistema_riego }}{% endif %}</div>
         {% endif %}
       </div>
-      <div class="agro-grid">
+      <div class="agro-grid fila-sistema">
         <div>
           <label>Sistema declarado</label>
           <select class="sistema_riego" id="{{ p }}sistema_riego" name="{{ p }}sistema_riego">
@@ -1124,6 +1126,8 @@ document.addEventListener("change", function(e) {
     // ambos grupos. Si es "Mixto", el chequeo de abajo (Kc, Dn/Fr/Db, etc.) igual corresponde
     // a UN solo sistema a la vez — se avisa explícitamente en vez de mezclarlos en silencio.
     var sistema = strVal(p + "sistema_riego");
+    wrap.classList.toggle("sin-sistema", !sistema && !Array.prototype.some.call(
+      wrap.querySelectorAll("input[type=text], input[type=number]"), function(i) { return i.value.trim() !== ""; }));
     // Alta frecuencia = Goteo Y Microaspersión (riego diario, Db directo de la ETc: sin AD, sin
     // Fr, sin criterio de riego ni textura del suelo). Debe coincidir con
     // `SISTEMAS_ALTA_FRECUENCIA` en main.py y con `alta_frec` en analyzer.py — si se cambia acá,

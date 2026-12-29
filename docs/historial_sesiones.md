@@ -1,3 +1,13 @@
+## Sesión 29-dic-2026 — Interfaz: celular, filtro por estado, Chequeo limpio
+
+- Celular (≤760px, `base.html`): `nav {height:52px}` afectaba también a `.proj-nav` (es un `<nav>`) y las pestañas
+  tapaban el contenido; ahora ambas barras se parten en líneas y no quedan fijas. `.item-lote-cell` con
+  `grid-column:-1` creaba una segunda columna fuera de pantalla. Medido a 390 px: 0 px de desborde en las 11 páginas.
+- Revisión Ítem SEP: los contadores pendientes/aprobadas/descartadas son filtros (`aplicarFiltroObs`); solo ocultan,
+  NO reordenan. "Cumple con la normativa" parte cerrado. Modificaciones no tiene este filtro.
+- Chequeo agronómico: sin sistema elegido y sin datos (`.sin-sistema`) muestra solo el selector; con datos, todo.
+- `.btn-sm` más alto (32 px; 40 px en celular). Corregido "observaciónes".
+
 ## Sesión 29-dic-2026 — Aprendizaje: los criterios del revisor mandan · aspersión de cobertura total
 
 Reporte: un criterio escrito en Aprendizaje ("cobertura total no mueve emisores") no se reflejaba. Causa: iba
