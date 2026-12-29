@@ -170,7 +170,7 @@
     <p class="text-muted" style="margin:0 0 0.5rem; font-size:0.8rem;"><strong>Descartada por tu criterio:</strong> {{ obs.criterio_aplicado }}</p>
     {% endif %}
     <form method="post" data-obs-estado action="/proyecto/{{ proyecto_id }}/observacion/{{ obs.id }}/estado">
-      <textarea name="texto_editado" class="auto-expand"{% if obs.estado != 'pendiente' %} rows="1" readonly{% else %} rows="3"{% endif %}
+      <textarea name="texto_editado" class="auto-expand"{% if obs.estado != 'pendiente' %} readonly{% endif %} rows="{{ 1 if obs.estado == 'aprobada' else 3 }}"
         style="width:100%; padding:0.5rem; border:1px solid #cbd5e0; border-radius:6px;
                font-size:0.88rem; line-height:1.5; margin-bottom:0.5rem; box-sizing:border-box;
                resize:vertical; overflow:hidden;">{{ obs.texto }}</textarea>
