@@ -6887,7 +6887,7 @@ async def admin_prueba_modelos_correr(request: Request):
 MODELOS_PRUEBA_SONNET = [("claude-sonnet-5-5", "medium"), ("claude-sonnet-5-5", "high"),
                          ("claude-sonnet-5-6", "high"), ("claude-opus-5-6", "medium"),
                          ("claude-sonnet-4-6", None), ("claude-sonnet-5", None)]
-MODELOS_PRUEBA_MARCADOS = {1, 2, 3}   # marcados al abrir la página: las alternativas en evaluación
+MODELOS_PRUEBA_MARCADOS = {2, 3}   # marcados al abrir la página: las alternativas en evaluación
 
 
 def _etiqueta_modelo(m, effort):
@@ -6966,9 +6966,10 @@ async def admin_prueba_sonnet(request: Request):
         "request": request, "user": user, "proyectos": proyectos, "ultimo": ultimo or {},
         "items": [(k, v["nombre"]) for k, v in ITEMS_SEP.items()],
         "modelos": [(i, _etiqueta_modelo(m, e)) for i, (m, e) in enumerate(MODELOS_PRUEBA_SONNET)],
-        # Índice del modelo + effort que la app usa HOY (el mismo en todos los ítems desde dic-2026)
-        "hoy": next((i for i, (m, e) in enumerate(MODELOS_PRUEBA_SONNET)
-                     if (m, e) == (_an_mod.MODELO_SONNET, _an_mod.EFFORT_SONNET)), None),
+        # Lo que la app usa HOY: "high" en los ítems base, EFFORT_SONNET en el resto
+        "hoy": {i: ("hoy en ítems base" if e == "high" else "hoy en el resto")
+                for i, (m, e) in enumerate(MODELOS_PRUEBA_SONNET)
+                if m == _an_mod.MODELO_SONNET and e in ("high", _an_mod.EFFORT_SONNET)},
         "marcados": MODELOS_PRUEBA_MARCADOS})
 
 

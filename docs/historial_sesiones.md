@@ -8493,7 +8493,16 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
 - 29-dic: se agregan Sonnet 5.5 "high", Sonnet 5.6 "high" y Opus 5.6 "medium" (marcadas por defecto;
   4.6 y 5 quedan sin marcar; "(hoy)" = modelo + effort en uso). En la prueba, +16.000 max_tokens.
   Estimado por proyecto (base: 28-dic, USD 2,13 sin Haiku): 5.5/5.6 high en ítems base 2,2-2,4; en todos
-  2,3-2,8; Opus 5.6 en ítems base 3,5-4,0; en todos 4,1-4,9. Producción NO cambió: decide el usuario.
+  2,3-2,8; Opus 5.6 en ítems base 3,5-4,0; en todos 4,1-4,9.
+- 29-dic, resultado (205-2026-07-021, Diseño hidráulico, aspersión cobertura total): 5.5 medium 4 obs,
+  1.621 tok de salida, 15 s; 5.5 high 8 obs, 13.738 tok, 106 s; 5.6 high 8 obs, 17.430 tok; Opus 5.6 medium
+  9 obs, 6.871 tok, pero sin Db ni VIB (aprobadas por el revisor). Medium no vio 4 errores que los otros tres
+  sí: superficie por sector vs aspersores, Ø interior del lateral, motor 25 HP, 5 % de seguridad mal
+  calculado. **Decisión (VB): 5.5 "high" en `ITEMS_EFFORT_ALTO`** (Diseño hidráulico, Presupuesto, Planos
+  tecnificación y Obras civiles), +16.000 max_tokens; resto "medium". Estimado ~USD 2,6/proyecto.
+- 29-dic: `_con_tipo_aspersion()`: Chequeo sin tipo de aspersión + documentos con "cobertura total" →
+  cálculo por sectores (antes seguía por posturas). Solo en la revisión IA; Chequeo, Memoria y export usan
+  lo que el revisor marca.
 - Refactor sin cambio de lógica: `main._kwargs_analisis_item()` arma los argumentos de
   `analizar_item` para la revisión real y para la prueba.
 - Contexto de costos (docs API, dic-2026): Sonnet 5.5 = 5 en precio (2/10) con caché leída a 0,10;

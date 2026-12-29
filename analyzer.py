@@ -40,15 +40,19 @@ MODELO_SONNET_TEXTO = "claude-sonnet-5-5"  # Razonamiento sobre texto puro: aná
                                            # imágenes, invalidación cruzada, metodología del
                                            # consultor, chat, consulta libre, subsanación
 EFFORT_SONNET       = "medium"             # Sonnet 5.5 razona siempre; "medium" acota ese gasto
+# Ítems base con effort "high" (29-dic-2026, VB del usuario tras comparar en 205-2026-07-021: medium
+# no vio 4 errores reales que high sí). ~USD 0,5 más por proyecto y ~1,5 min más por ítem.
+ITEMS_EFFORT_ALTO   = {"diseno_hidraulico", "presupuesto", "planos_tecnificacion", "planos_obras_civiles"}
+MARGEN_TOKENS_ALTO  = 16000                # "high" razona más: cupo extra para no cortar la respuesta
 MODELO_HAIKU        = "claude-haiku-5-5"   # Extracción a JSON: chequeo de cálculos, resumen,
                                            # partidas, documentos obligatorios, destilados
                                            # (dic-2026: antes claude-haiku-4-5; ~85 % más barato)
 
 
-def _kw_sonnet(modelo: str) -> dict:
+def _kw_sonnet(modelo: str, effort: str = None) -> dict:
     """Parámetros extra de una llamada Sonnet: effort para Sonnet 5.5 (los modelos anteriores no
     lo necesitan; 4.6 corría sin razonar)."""
-    return {"output_config": {"effort": EFFORT_SONNET}} if modelo == "claude-sonnet-5-5" else {}
+    return {"output_config": {"effort": effort or EFFORT_SONNET}} if modelo == "claude-sonnet-5-5" else {}
 
 def _texto_respuesta(response) -> str:
     """
@@ -4037,7 +4041,8 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
                           max_chars_total: int = MAX_CHARS_EJE_TOTAL,
                           max_tokens_total: int = MAX_TOKENS_SONNET,
                           tipo_revision: str = "tecnica", ruta_uploads: str = None,
-                          normativa_item: str = "", normativa_comun: str = "") -> dict:
+                          normativa_item: str = "", normativa_comun: str = "",
+                          effort: str = None) -> dict:
     """
     Núcleo de análisis de un grupo de documentos (eje temático o ítem del SEP).
     Cruza los documentos del grupo en UNA llamada; usa texto extraído + VISIÓN para
@@ -4389,11 +4394,12 @@ DOCUMENTOS DEL GRUPO (texto):
     # propia caché, así que el prefijo SYSTEM_PROMPT+bases se escribe una vez por modelo.
     hay_imagenes = any(b.get("type") == "image" for b in content_blocks)
     modelo_analisis = MODELO_SONNET if hay_imagenes else MODELO_SONNET_TEXTO
-    extra_modelo = _kw_sonnet(modelo_analisis)
+    extra_modelo = _kw_sonnet(modelo_analisis, effort)
     if _modelo_analisis.get():
         modelo_analisis, effort = _modelo_analisis.get()
         extra_modelo = {"output_config": {"effort": effort}} if effort else {}
-        max_tokens_total += 16000   # solo prueba: "high" razona más y no debe cortar la respuesta
+    if (extra_modelo.get("output_config") or {}).get("effort") == "high" or _modelo_analisis.get():
+        max_tokens_total += MARGEN_TOKENS_ALTO
 
     def _stream_final(max_tokens):
         # Streaming (no create()) para peticiones con mucho input y max_tokens alto — el ítem
@@ -4500,8 +4506,20 @@ def _es_cobertura_total(documentos: list, datos_agro: dict = None) -> bool:
              if s.get("sistema_riego") == "Aspersión" and s.get("tipo_aspersion")}
     if tipos:
         return "cobertura_total" in tipos
-    patron = re.compile(r"aspersi[óo]n[^.]{0,80}cobertura\s+total|cobertura\s+total[^.]{0,80}aspers", re.I)
+    patron = re.compile(r"aspers.{0,200}?cobertura\s+total|cobertura\s+total.{0,200}?aspers", re.I | re.S)
     return any(patron.search(d.get("texto_extraido") or "") for d in documentos)
+
+
+def _con_tipo_aspersion(datos_agro: dict, documentos: list) -> dict:
+    """Si el Chequeo no marca tipo de aspersión y los documentos declaran cobertura total, devuelve
+    una COPIA con ese tipo, para que el cálculo sea por sectores y no por posturas (29-dic-2026).
+    Un tipo elegido por el revisor manda siempre; lo guardado en el proyecto no se toca."""
+    sistemas = (datos_agro or {}).get("sistemas") or []
+    if any(s.get("tipo_aspersion") for s in sistemas) or not _es_cobertura_total(documentos, datos_agro):
+        return datos_agro
+    return {**datos_agro, "sistemas": [
+        {**s, "tipo_aspersion": "cobertura_total"} if s.get("sistema_riego") == "Aspersión" else s
+        for s in sistemas]}
 
 
 def _bloque_criterios_revisor(criterios: str) -> str:
@@ -4837,6 +4855,7 @@ async def analizar_item(item_key: str, documentos: list, bases_texto: str = "",
 
             datos_hid, datos_agro = await asyncio.gather(
                 _datos_hidraulicos(), _datos_agronomicos())
+            datos_agro = _con_tipo_aspersion(datos_agro, documentos)
             bloque_verificacion += _bloque_verificacion_hidraulica(datos_hid, datos_agro)
             bloque_verificacion += _bloque_verificacion_agronomica(datos_agro)
         elif item_key == "diseno_fotovoltaico":
@@ -4905,7 +4924,8 @@ async def analizar_item(item_key: str, documentos: list, bases_texto: str = "",
         max_tokens_total=MAX_TOKENS_POR_ITEM.get(item_key, MAX_TOKENS_SONNET),
         tipo_revision=tipo_revision, ruta_uploads=ruta_uploads,
         normativa_item=normativa_de_item(item_key, documentos, resumen),
-        normativa_comun=normativa_comun(programa or "pequena_agricultura"))
+        normativa_comun=normativa_comun(programa or "pequena_agricultura"),
+        effort="high" if item_key in ITEMS_EFFORT_ALTO else None)
 
     # Invalidación cruzada: la tarea ya viene corriendo desde el inicio de la función (ver
     # arriba), acá solo se recoge su resultado junto con el del análisis principal — sigue sin

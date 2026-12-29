@@ -14,7 +14,7 @@
     <button type="submit" class="btn btn-primary btn-sm" {% if ultimo.estado == 'en_curso' %}disabled{% endif %}
             title="Corre el análisis del ítem con los modelos marcados. Costo real de API; no guarda nada en el proyecto.">Comparar</button>
     <div style="flex-basis:100%; display:flex; flex-wrap:wrap; gap:0.4rem 1rem; font-size:0.85rem;" title="La revisión guardada ya es la referencia del modelo actual: marcarlo de nuevo es pagarlo dos veces">
-      {% for i, nombre in modelos %}<label><input type="checkbox" name="modelo" value="{{ i }}" {% if i in marcados %}checked{% endif %}> {{ nombre }}{% if i == hoy %}<span class="text-muted"> (hoy)</span>{% endif %}</label>{% endfor %}
+      {% for i, nombre in modelos %}<label><input type="checkbox" name="modelo" value="{{ i }}" {% if i in marcados %}checked{% endif %}> {{ nombre }}{% if i in hoy %}<span class="text-muted"> ({{ hoy[i] }})</span>{% endif %}</label>{% endfor %}
     </div>
   </form>
 </div>
