@@ -96,7 +96,8 @@
       </div>
     </div>
     <div class="form-group">
-      <label>Justificación <span class="text-muted" style="font-weight:400;">(máx. 400 caracteres — editable a mano)</span></label>
+      <label style="display:flex; align-items:center; gap:0.5rem;">Justificación <span class="text-muted" style="font-weight:400;">(máx. 400 caracteres — editable a mano)</span>
+        <button type="button" class="btn btn-ghost btn-sm" style="margin-left:auto;" data-copiar="justificacion" onclick="copiarCampo(this)" title="Copiar para pegar en el SEP">Copiar</button></label>
       <textarea name="justificacion" rows="3" maxlength="400"
                 style="width:100%; padding:0.5rem; border:1px solid var(--border); border-radius:6px; font-family:inherit; resize:vertical;">{{ resumen.justificacion or '' }}</textarea>
     </div>
@@ -108,8 +109,7 @@
   <h2 style="margin:0 0 0.4rem; border:none; padding:0;">Generar justificación con IA</h2>
   <p style="font-size:0.8rem; color:var(--text-2); margin-bottom:0.8rem;">
     Transcribe o pega la descripción que entregó el consultor (ej. el "Motivo de la Modificación" de
-    la Solicitud) — la IA la resume en un texto de máximo 400 caracteres, cruzando además el resto
-    de los documentos ya subidos a esta modificación.
+    la Solicitud): la IA extrae solo los cambios concretos, sin los motivos, en máximo 400 caracteres.
   </p>
   <form method="post" action="/modificacion/{{ proyecto.id }}/resumen/generar-justificacion">
     <div class="form-group">

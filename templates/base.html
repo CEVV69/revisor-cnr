@@ -505,6 +505,14 @@
     _pintarCuentaGmail();
     return nueva;
   };
+  // Copia al portapapeles el campo (por `name`) indicado en data-copiar, para pegarlo en el SEP.
+  window.copiarCampo = function(btn) {
+    var campo = document.querySelector('[name="' + btn.dataset.copiar + '"]');
+    var avisar = function(t) { btn.textContent = t; setTimeout(function() { btn.textContent = "Copiar"; }, 1500); };
+    if (!campo || !campo.value.trim()) { avisar("Vacío"); return; }
+    navigator.clipboard.writeText(campo.value.trim()).then(
+      function() { avisar("Copiado"); }, function() { campo.select(); avisar("No se pudo copiar"); });
+  };
   window.abrirGmailFicha = function(a) {
     // La pestaña se abre ANTES de cualquier aviso: abrirla después la bloquea el navegador.
     // En la app instalada se abre como VENTANA emergente (mismo perfil de Chrome de la app, y se puede

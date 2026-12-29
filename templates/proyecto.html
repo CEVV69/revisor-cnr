@@ -1052,7 +1052,8 @@ function actualizarEtiqueta(input) {
         </select>
       </div>
       <div>
-        <label style="display:block; font-size:0.8rem; color:var(--text-2); margin-bottom:0.2rem;">Observaciones <span class="text-muted">(máx. 250 caracteres)</span></label>
+        <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; color:var(--text-2); margin-bottom:0.2rem;">Observaciones <span class="text-muted">(máx. 250 caracteres)</span>
+          <button type="button" class="btn btn-ghost btn-sm" style="margin-left:auto;" data-copiar="{{ campo.key }}_obs" onclick="copiarCampo(this)" title="Copiar para pegar en el SEP">Copiar</button></label>
         <textarea name="{{ campo.key }}_obs" rows="2" maxlength="250" class="auto-expand"
                   style="width:100%; padding:0.45rem 0.55rem; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-family:inherit; font-size:0.86rem; box-sizing:border-box; resize:vertical; overflow:hidden;">{{ evaluacion[campo.key ~ '_obs'] }}</textarea>
       </div>

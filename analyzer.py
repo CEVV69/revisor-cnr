@@ -3658,7 +3658,10 @@ def _partidas_modificadas(partidas_mod: list, partidas_orig: list) -> tuple:
 async def _extraer_partidas_presupuesto(docs_grupo: list) -> dict:
     """Extrae las partidas (ítem, unidad, cantidad, precio unitario) declaradas en el
     presupuesto. Nunca inventa: usa null si un dato no aparece en el texto."""
-    texto = _texto_grupo_para_extraccion(docs_grupo)
+    texto = _texto_grupo_para_extraccion([
+        dict(d, texto_extraido=_numeros_excel_a_chileno(d.get("texto_extraido") or ""))
+        if (d.get("filename") or d.get("nombre_original") or "").lower().endswith((".xls", ".xlsx"))
+        else d for d in docs_grupo])
     if not texto.strip():
         return {}
     prompt = f"""Extrae del siguiente presupuesto TODAS las partidas de materiales/equipos con
@@ -3729,7 +3732,10 @@ def _normalizar_item_presupuesto(texto: str) -> str:
     """"Sub-Total", "Sub Total", "SUBTOTAL" → mismo texto normalizado ("subtotal"), para que el
     emparejamiento entre versiones (`comparar_presupuesto_general`) y la detección de la fila
     Total (`_es_fila_total`) no dependan de cómo el consultor separó/guionó la palabra."""
-    return re.sub(r"\bsub[\s\-]*total\b", "subtotal", (texto or "").lower())
+    t = re.sub(r"\bsub[\s\-]*total\b", "subtotal", (texto or "").lower())
+    t = re.sub(r"\bg\.?\s?g\.?(?=\W|$)", "gastos generales", t)
+    t = re.sub(r"\bi\.?\s?t\.?\s?o\.?(?=\W|$)", "inspección técnica obras", t)
+    return re.sub(r"\bi\.\s?v\.\s?a\.?(?=\W|$)", "iva", t)
 
 
 def _numeros_item(texto: str) -> frozenset:
@@ -3769,12 +3775,104 @@ CATEGORIAS_PRESUPUESTO_MOD = [
 ]
 
 
-async def extraer_presupuesto_categorias(docs_grupo: list) -> dict:
+_RE_FLOTANTE_EXCEL = re.compile(r"^-?\d+\.\d+(?:e[+-]?\d+)?$", re.I)
+_CLAVES_CUADRO_RESUMEN = [re.compile(p, re.I) for p in (
+    r"gastos?\s+generales|\bg\.\s?g\.", r"utilidad", r"imprevisto", r"\bi\.?v\.?a\b",
+    r"\bi\.?t\.?o\b|inspecci[óo]n\s+t[ée]cnica", r"sub[\s-]*total", r"(?<!sub)(?<!sub[\s-])\btotal\b",
+    r"\bestudios?\b")]
+MAX_CHARS_PRESUPUESTO = 60000
+MAX_PAGINAS_PRESUPUESTO_ESCANEADO = 12
+
+
+def _numeros_excel_a_chileno(texto: str) -> str:
+    """El texto de un Excel trae los decimales con PUNTO (así los escribe Python: "350.125"), pero a
+    la IA se le indica que el punto es separador de miles: leía 350125. Pasa cada celda numérica a
+    notación chilena sin miles ("350,13"; "1234567.0" → "1234567"). Una celda de TEXTO como
+    "350.000" no se toca: un decimal real de Excel nunca termina en cero, salvo ".0"."""
+    def celda(c):
+        s = c.strip()
+        if not _RE_FLOTANTE_EXCEL.match(s) or (s.endswith("0") and not re.search(r"\.0$", s)):
+            return c
+        n = round(float(s), 2)
+        return str(int(n)) if n == int(n) else f"{n:.2f}".replace(".", ",")
+    return "\n".join(" | ".join(celda(c) for c in linea.split(" | ")) for linea in texto.split("\n"))
+
+
+def _extracto_cuadro_resumen(texto: str, contexto: int = 15) -> str:
+    """Tramo del documento donde se concentra el cuadro resumen (Gastos Generales, Utilidad,
+    Imprevistos, IVA, Total…). En presupuestos largos ese cuadro puede quedar justo en la parte que
+    se recorta, por eso se entrega aparte. A igual puntaje gana el último: el detalle va antes."""
+    lineas = texto.split("\n")
+    marcas = [{i for i, r in enumerate(_CLAVES_CUADRO_RESUMEN) if r.search(l)} for l in lineas]
+    mejor, inicio = 0, None
+    for i, m in enumerate(marcas):
+        if m:
+            puntaje = len(set().union(*marcas[i:i + 30]))
+            if puntaje >= mejor:
+                mejor, inicio = puntaje, i
+    if inicio is None or mejor < 3:
+        return ""
+    return "\n".join(lineas[max(0, inicio - contexto):inicio + 30 + contexto])[:8000]
+
+
+def _contenido_presupuesto(docs_grupo: list, ruta_uploads: str = None) -> list:
+    """Contenido de los presupuestos para la extracción: texto (con los decimales de Excel corregidos
+    y el cuadro resumen por delante si el documento es más largo que el tope) y, si ningún documento
+    trae texto, las páginas escaneadas como imágenes. [] si no hay nada legible."""
+    from extractor import extract_text, render_pdf_as_images
+    ruta = lambda d: os.path.join(ruta_uploads, d.get("filename") or "") if (
+        ruta_uploads and d.get("filename")) else ""
+    docs, extractos, escaneados = [], [], []
+    for d in docs_grupo:
+        texto = (d.get("texto_extraido") or "").strip()
+        ext = os.path.splitext(d.get("filename") or d.get("nombre_original") or "")[1].lower()
+        existe = bool(ruta(d)) and os.path.isfile(ruta(d))
+        if texto in ("", "__PDF_ESCANEADO__"):
+            if ext == ".pdf" and existe:
+                escaneados.append(ruta(d))
+            continue
+        if "caracteres omitidos" in texto and existe:     # guardado recortado: se relee completo
+            completo = extract_text(ruta(d), ext)
+            if len(completo) > len(texto):
+                texto = completo
+        if ext in (".xls", ".xlsx"):
+            texto = _numeros_excel_a_chileno(texto)
+        docs.append(dict(d, texto_extraido=texto))
+    if docs:
+        if sum(len(d["texto_extraido"]) for d in docs) > MAX_CHARS_PRESUPUESTO or any(
+                "caracteres omitidos" in d["texto_extraido"] for d in docs):
+            extractos = [f"--- CUADRO RESUMEN de {d.get('nombre_original', '')} (extracto) ---\n{e}"
+                         for d in docs for e in [_extracto_cuadro_resumen(d["texto_extraido"])] if e]
+        cuerpo = _texto_grupo_para_extraccion(docs, max_chars=MAX_CHARS_PRESUPUESTO)
+        return [{"type": "text", "text": "\n\n".join(extractos + [cuerpo])}]
+    bloques = []
+    for fp in escaneados:
+        cupo = MAX_PAGINAS_PRESUPUESTO_ESCANEADO - len(bloques)
+        if cupo <= 0:
+            break
+        try:
+            bloques += [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                     "data": b}}
+                        for b in render_pdf_as_images(fp, max_pages=cupo, zoom=1.6)]
+        except Exception as e:
+            print(f"⚠️ presupuesto escaneado no se pudo leer: {e}")
+    return bloques
+
+
+_REGLA_MONEDA_PRESUPUESTO = """MONEDA: si el cuadro trae los montos en pesos Y en UF, usa SIEMPRE la columna en pesos y no
+mezcles ambas. Si solo está en UF, entrega esos valores en UF. Indícalo en "moneda": "CLP" o "UF"."""
+
+
+def _moneda(data: dict) -> str:
+    return "UF" if str((data or {}).get("moneda") or "").strip().upper() == "UF" else "CLP"
+
+
+async def extraer_presupuesto_categorias(docs_grupo: list, ruta_uploads: str = None) -> dict:
     """Lleva un presupuesto a las categorías comunes de `CATEGORIAS_PRESUPUESTO_MOD`. Devuelve
     {clave: monto} solo con las categorías que el documento permite determinar (explícitas o suma de
     líneas explícitas); {} si no pudo. Nunca inventa ni estima."""
-    texto = _texto_grupo_para_extraccion(docs_grupo)
-    if not texto.strip():
+    contenido = await asyncio.to_thread(_contenido_presupuesto, docs_grupo, ruta_uploads)
+    if not contenido:
         return {}
     lista = "\n".join(f'- "{k}": {lbl}' for k, lbl in CATEGORIAS_PRESUPUESTO_MOD)
     prompt = f"""Del siguiente presupuesto de un proyecto de riego, entrega el monto de cada una de estas
@@ -3790,18 +3888,18 @@ Reglas:
   calcules lo que no está, NO inventes.
 - Montos como número plano, sin separador de miles. ⚠️ NOTACIÓN CHILENA: coma (,) = decimal,
   punto (.) = miles (ej. "1.234,56" = 1234.56).
-Responde SOLO este JSON: {{"riego": number|null, "fv": number|null, "civiles": number|null,
+- {_REGLA_MONEDA_PRESUPUESTO}
+Responde SOLO este JSON: {{"moneda": "CLP"|"UF", "riego": number|null, "fv": number|null, "civiles": number|null,
 "gg": number|null, "util": number|null, "imprev": number|null, "estudios": number|null,
 "neto": number|null, "iva": number|null, "total": number|null}}
 
-PRESUPUESTO:
-{texto}"""
+PRESUPUESTO:"""
     try:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
             **_kw_haiku(1000),
-            messages=[{"role": "user", "content": prompt}],
+            messages=[{"role": "user", "content": [{"type": "text", "text": prompt}] + contenido}],
         )
         _log_uso("3 · Modificación · presupuesto por categorías", response, _modelo_haiku())
         data = _extraer_json_tolerante(_texto_respuesta(response))
@@ -3811,13 +3909,15 @@ PRESUPUESTO:
                 v = numero_desde_texto(data.get(k))
                 if v is not None:
                     out[k] = v
+            if out:
+                out["moneda"] = _moneda(data)
         return out
     except Exception as e:
         print(f"⚠️ extraer_presupuesto_categorias: {e}")
         return {}
 
 
-async def extraer_presupuesto_general(docs_grupo: list) -> dict:
+async def extraer_presupuesto_general(docs_grupo: list, ruta_uploads: str = None) -> dict:
     """Extrae el CUADRO RESUMEN GENERAL del presupuesto (categorías y totales, ej. Obras
     Civiles/Sistema de Riego, Gastos Generales, Utilidad, Imprevistos, Estudio, ITO, IVA, Total)
     tal como el consultor las presenta en su documento — NO normaliza nombres ni fuerza
@@ -3829,8 +3929,8 @@ async def extraer_presupuesto_general(docs_grupo: list) -> dict:
     Este extrae el resumen general — sirve además para verificar los mínimos de las reglas
     b/c/d/f/h del checklist de `presupuesto` (Gastos Generales, Imprevistos, Estudio, ITO, tope
     del 15%). Nunca inventa: si un ítem no aparece explícitamente, no se incluye."""
-    texto = _texto_grupo_para_extraccion(docs_grupo)
-    if not texto.strip():
+    contenido = await asyncio.to_thread(_contenido_presupuesto, docs_grupo, ruta_uploads)
+    if not contenido:
         return {}
     prompt = f"""Extrae del siguiente presupuesto el CUADRO RESUMEN GENERAL — la tabla de totales
 por categoría tal como el consultor la presenta (por ejemplo: Sistema de Riego/Obras Civiles,
@@ -3850,20 +3950,23 @@ una tabla resumen puede perfectamente tener varias líneas por categoría.
 Usa los nombres EXACTOS que aparecen en el documento, sin normalizar ni traducir. NO inventes ni
 calcules nada — si un ítem no aparece explícitamente, no lo incluyas.
 Responde SOLO este JSON, sin texto adicional:
-{{"items": [{{"item": "nombre tal como aparece en el documento", "monto": number}}],
+{{"moneda": "CLP"|"UF",
+"items": [{{"item": "nombre tal como aparece en el documento", "monto": number}}],
 "total": number|null}}
+
+"total" es el costo TOTAL FINAL del proyecto, con IVA incluido si el presupuesto lo agrega; nunca un
+subtotal ni el neto. {_REGLA_MONEDA_PRESUPUESTO}
 
 ⚠️ NOTACIÓN CHILENA: coma (,) = decimal · punto (.) = miles. Ej: "1.234,56" = 1234.56. Convierte
 todos los montos a número plano sin separador de miles.
 
-PRESUPUESTO:
-{texto}"""
+PRESUPUESTO:"""
     try:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
             **_kw_haiku(4000),   # presupuestos pueden tener muchas filas
-            messages=[{"role": "user", "content": prompt}],
+            messages=[{"role": "user", "content": [{"type": "text", "text": prompt}] + contenido}],
         )
         _log_uso("3 · Revisión · presupuesto general (resumen)", response, _modelo_haiku())
         data = _extraer_json_tolerante(_texto_respuesta(response))
@@ -3888,7 +3991,7 @@ PRESUPUESTO:
                                 if i["monto"] is not None and _es_fila_total(i["item"])]
             if candidatos_total:
                 total = max(candidatos_total)
-        return {"items": items, "total": total}
+        return {"items": items, "total": total, "moneda": _moneda(data)}
     except Exception as e:
         print(f"⚠️ extraer_presupuesto_general: {e}")
         return {}
@@ -4900,7 +5003,8 @@ async def analizar_item(item_key: str, documentos: list, bases_texto: str = "",
     tarea_presupuesto_general = None
     if item_key == "presupuesto" and necesita_presupuesto_general:
         docs_resumen_ppto = [d for d in docs_grupo if d.get("tipo_doc") == "presupuesto"]
-        tarea_presupuesto_general = asyncio.create_task(extraer_presupuesto_general(docs_resumen_ppto))
+        tarea_presupuesto_general = asyncio.create_task(
+            extraer_presupuesto_general(docs_resumen_ppto, ruta_uploads))
 
     checklist_item = item["checklist"]
     if item_key in ITEMS_COBERTURA_TOTAL and _es_cobertura_total(documentos, chequeo_agro or datos_agro):
@@ -5142,6 +5246,81 @@ async def chatear_item(item_key: str, documentos: list, observaciones_item: list
                                 normativa_comun=normativa_comun(programa))
 
 
+async def _redactar_con_tope(prompt: str, maxlen: int, etiqueta: str) -> str:
+    """Redacta con Haiku un texto para pegar en el SEP: máximo `maxlen` caracteres y terminado en
+    punto final. Si se pasa del tope se le pide UNA versión más corta; recién si insiste se recorta
+    (un recorte directo perdía el final o dejaba la frase en "…")."""
+    client = _get_client()
+    mensajes = [{"role": "user", "content": prompt}]
+    texto = ""
+    for _ in range(2):
+        response = await asyncio.to_thread(client.messages.create, **_kw_haiku(600), messages=mensajes)
+        _log_uso(etiqueta, response, _modelo_haiku())
+        nuevo = " ".join(_texto_respuesta(response).split()).strip().strip('"“”').strip()
+        texto = nuevo or texto
+        if len(texto) < maxlen or not nuevo:
+            break
+        mensajes = mensajes[:1] + [
+            {"role": "assistant", "content": texto},
+            {"role": "user", "content": f"Tiene {len(texto)} caracteres. Reescríbelo en máximo "
+             f"{int(maxlen * 0.85)}, conservando lo principal y terminando en punto. Solo el texto."}]
+    return _cerrar_en_punto(texto, maxlen)
+
+
+def _cerrar_en_punto(texto: str, maxlen: int) -> str:
+    texto = _limitar_texto(texto, maxlen).rstrip("… ,;:")
+    if not texto or texto.endswith("."):
+        return texto
+    return texto[:maxlen - 1].rstrip(" ,;:") + "."
+
+
+# Documentos con los datos de las obras, en orden de utilidad para "Características obras"
+DOCS_CARACTERISTICAS_OBRAS = ("diseno_hidraulico", "diseno_agronomico", "diseno_fotovoltaico",
+                              "especificaciones_tecnicas", "presupuesto", "presupuesto_electrico",
+                              "cubicaciones", "identificacion_riego")
+
+
+async def redactar_caracteristicas_obras(documentos: list) -> str:
+    """Texto de "Características obras" del Resumen (dic-2026). Llamada aparte de `resumir_proyecto`:
+    ahí cada documento entra muy recortado (se reparte entre TODO el expediente) y se perdían datos
+    como marca/modelo de la bomba o potencia fotovoltaica. Acá solo entran los documentos técnicos."""
+    docs = [d for d in documentos if d.get("tipo_doc") in DOCS_CARACTERISTICAS_OBRAS] or documentos
+    texto = _texto_grupo_para_extraccion(docs, max_chars=120000)
+    if not texto.strip():
+        return ""
+    maxlen = RESUMEN_MAXLEN["caracteristicas_obras_resumen"]
+    prompt = f"""Con los documentos de un proyecto de riego (Ley 18.450, CNR Chile), redacta las
+CARACTERÍSTICAS DE LAS OBRAS que se financiarán, para pegar en el SEP. Es una ficha de datos concretos,
+no una descripción general.
+
+Incluye, en este orden y SOLO lo que el proyecto contempla:
+1. Tipo de sistema de riego, superficie que regará (ha) y qué regará (cultivo).
+2. Impulsión: tipo de bomba, marca, modelo y potencia.
+3. Acumulador: tipo y capacidad en m³. Si el proyecto no contempla, escribe "sin acumulador".
+4. Generación fotovoltaica: potencia en kW, N° de paneles y si es on grid u off grid. Si no contempla,
+   escribe "sin generación fotovoltaica".
+5. Otras obras a financiar con su dato principal (invernadero m², captación, caseta, etc.).
+
+Reglas:
+- Solo datos escritos en los documentos. Si falta un dato (ej. el modelo de la bomba), omítelo: no lo
+  inventes ni escribas "no indica".
+- Si los documentos se contradicen, usa el valor del diseño.
+- No incluyas lo ya existente en el predio como obra nueva.
+- Sin introducciones ("El proyecto contempla…"), sin justificaciones ni beneficios.
+- Notación chilena: coma decimal, punto de miles.
+- Máximo {int(maxlen * 0.9)} caracteres con espacios, en un solo párrafo terminado en punto final.
+
+Ejemplo de estilo: "Riego por goteo para 0,25 ha de tomate en invernadero, con electrobomba Pedrollo
+PKm 75 de 1 HP, acumulador de 100 m³ y generación fotovoltaica off grid de 1,5 kW con 4 paneles.
+Incluye invernadero tipo túnel de 60 m²."
+
+DOCUMENTOS:
+{texto}
+
+Responde SOLO el texto."""
+    return await _redactar_con_tope(prompt, maxlen, "1 · Resumen del proyecto · Características obras")
+
+
 async def resumir_proyecto(documentos: list, bases_texto: str = "", concurso_id: str = "") -> dict:
     """
     Autocompleta el resumen del proyecto extrayendo datos de los documentos del expediente.
@@ -5164,7 +5343,8 @@ async def resumir_proyecto(documentos: list, bases_texto: str = "", concurso_id:
         f'- {c["key"]}: {c["label"]}'
         + (" (responde \"Sí\" o \"No\")" if c["tipo"] == "sino" else "")
         + (f' (máx {c["maxlen"]} caracteres — {c["resumen_ia"]})' if c.get("maxlen") else "")
-        for sec in RESUMEN_SECCIONES for c in sec["campos"] if not c.get("manual"))
+        for sec in RESUMEN_SECCIONES for c in sec["campos"]
+        if not c.get("manual") and c["key"] != "caracteristicas_obras_resumen")   # llamada propia
 
     prompt = f"""Extrae del expediente CNR los datos para el RESUMEN del proyecto.
 Devuelve SOLO un objeto JSON con EXACTAMENTE estas claves. Usa "" (vacío) si el dato NO
@@ -5186,11 +5366,15 @@ Responde SOLO el JSON, sin texto adicional."""
     # Extracción de datos a JSON — Haiku es suficiente (tarea de lectura/estructuración, no de
     # razonamiento técnico). Antes usaba Sonnet 5 pese a que CLAUDE.md ya lo listaba como tarea
     # de Haiku — se corrige acá para bajar costo sin perder calidad.
-    response = await asyncio.to_thread(
-        client.messages.create,
-        **_kw_haiku(3000),
-        messages=[{"role": "user", "content": prompt}],
-    )
+    response, caracteristicas = await asyncio.gather(
+        asyncio.to_thread(client.messages.create, **_kw_haiku(3000),
+                          messages=[{"role": "user", "content": prompt}]),
+        redactar_caracteristicas_obras(docs_texto), return_exceptions=True)
+    if isinstance(response, BaseException):
+        raise response
+    if isinstance(caracteristicas, BaseException):
+        print(f"⚠️ redactar_caracteristicas_obras: {caracteristicas}")
+        caracteristicas = ""
     _log_uso("1 · Resumen del proyecto", response, _modelo_haiku())
 
     content = _texto_respuesta(response)
@@ -5227,6 +5411,7 @@ Responde SOLO el JSON, sin texto adicional."""
         if tope:
             v = _limitar_texto(v, tope)
         limpio[k] = v
+    limpio["caracteristicas_obras_resumen"] = caracteristicas
     return limpio
 
 
@@ -5236,8 +5421,9 @@ MAX_CHARS_JUSTIFICACION_MODIFICACION = 400   # subido de 300 (oct-2026): una mod
 
 async def generar_justificacion_modificacion(descripcion_consultor: str, documentos_texto: str) -> str:
     """Resumen del Resumen de una Modificación de Proyecto (oct-2026, pedido explícito del
-    usuario): redacta una justificación MUY breve (tope duro de
-    `MAX_CHARS_JUSTIFICACION_MODIFICACION` caracteres) de qué se modifica y por qué, a partir de
+    usuario): describe en máximo
+    `MAX_CHARS_JUSTIFICACION_MODIFICACION` caracteres los cambios concretos (de A a B), SIN motivos ni
+    excusas (dic-2026, pedido del usuario), a partir de
     lo que el revisor transcribió como `descripcion_consultor` (motivo declarado en la Solicitud,
     a mano o copiado) MÁS el texto de los documentos ya subidos a la modificación (prioriza la
     Solicitud de Modificación, pero no excluye el resto — útil si el motivo real se entiende mejor
@@ -5248,36 +5434,40 @@ async def generar_justificacion_modificacion(descripcion_consultor: str, documen
     if not (descripcion_consultor or "").strip() and not (documentos_texto or "").strip():
         return ""
 
-    client = _get_client()
-    prompt = f"""Redacta la JUSTIFICACIÓN de una modificación de proyecto de riego de la Comisión Nacional de
-Riego (CNR, Chile, Ley 18.450) — un texto MUY breve y concreto que describa qué elemento(s) se
-modifican y el motivo, para un campo de resumen administrativo (no es un informe técnico).
+    tope = MAX_CHARS_JUSTIFICACION_MODIFICACION
+    descripcion = (descripcion_consultor or "").strip()
+    fuente = ("""La DESCRIPCIÓN DEL CONSULTOR define QUÉ se modifica: no agregues cambios que no estén ahí. Los
+ANTECEDENTES sirven solo para completar el dato de antes o después (marca, modelo, potencia, cantidad,
+ubicación) de esos mismos cambios.""" if descripcion else
+              "No hay descripción transcrita: obtén los cambios desde la Solicitud de Modificación.")
+    prompt = f"""Describe los CAMBIOS CONCRETOS de una modificación de un proyecto de riego (CNR, Ley 18.450), para
+pegar en el SEP.
 
-DESCRIPCIÓN ENTREGADA POR EL CONSULTOR (transcrita por el revisor):
-{(descripcion_consultor or '').strip() or '(no se transcribió ninguna)'}
+{fuente}
 
-ANTECEDENTES DEL EXPEDIENTE DE LA MODIFICACIÓN (Solicitud de Modificación y otros documentos ya
-subidos — úsalos para completar o precisar lo anterior, no los repitas íntegros):
+DESCRIPCIÓN ENTREGADA POR EL CONSULTOR:
+{descripcion or '(no se transcribió ninguna)'}
+
+ANTECEDENTES DE LA MODIFICACIÓN:
 {(documentos_texto or '').strip() or '(sin documentos con texto disponible)'}
 
-Requisitos del texto a generar:
-- Tope DURO de {MAX_CHARS_JUSTIFICACION_MODIFICACION} caracteres (con espacios) — cuenta los
-  caracteres antes de responder y quédate por debajo; si te pasas, igual se recorta después.
-- Lenguaje directo y concreto: qué cambia y por qué, sin relleno ni frases genéricas ("se
-  solicita modificar el proyecto..." no aporta nada — parte directo por el cambio concreto).
-- Una o dos oraciones cortas, sin títulos, sin viñetas, sin comillas.
+Reglas:
+- Escribe solo qué cambia, en la forma "se cambia A por B" o "se traslada X de A a B".
+- NO menciones motivos ni excusas (falta de stock, precios, disponibilidad, plazos, solicitud del
+  beneficiario, mejoras o conveniencia), aunque el consultor los destaque.
+- Incluye el valor de antes y el de después (marca, modelo, potencia, cantidad, superficie) cuando
+  consten. Si falta uno, describe el cambio sin él: no lo inventes ni digas que falta.
+- Si son varios cambios, nómbralos todos en frases cortas, del más importante al menor.
+- Parte directo por el cambio, sin "Se solicita modificar el proyecto". Sin títulos, viñetas ni comillas.
+- Máximo {int(tope * 0.9)} caracteres con espacios, terminado en punto final.
 
-Responde SOLO el texto de la justificación, nada más."""
+Ejemplo de estilo: "Se traslada el sector 2 desde el potrero norte al potrero sur. Se cambia la
+electrobomba Pedrollo de 1 HP por una Leo de 1,5 HP. Se cambian 4 paneles Jinko de 450 W por 4 paneles
+Trina de 550 W."
 
-    response = await asyncio.to_thread(
-        client.messages.create,
-        **_kw_haiku(400),
-        messages=[{"role": "user", "content": prompt}],
-    )
-    _log_uso("1 · Resumen del proyecto · Justificación de modificación", response, _modelo_haiku())
-
-    texto = _texto_respuesta(response).strip().strip('"').strip()
-    return _limitar_texto(texto, MAX_CHARS_JUSTIFICACION_MODIFICACION)
+Responde SOLO el texto."""
+    return await _redactar_con_tope(prompt, tope,
+                                    "1 · Resumen del proyecto · Justificación de modificación")
 
 
 MAX_CHARS_BASES = 85000   # texto completo de bases — se cachea en prompt para reducir costo
@@ -5955,32 +6145,30 @@ async def sintetizar_evaluacion_item(etiqueta: str, textos_observaciones: list) 
     APROBADAS por el revisor (nunca inventa: solo resume lo que el revisor ya validó), para la
     sección "Evaluación del Consultor" al final de la revisión por ítems. `etiqueta` es el nombre
     del campo (Diseño/Superficie/Presupuesto/Planos), usado solo para dar contexto al prompt.
-    Devuelve texto plano SIN comillas ni numeración — el llamador lo recorta a 250 caracteres con
-    `_limitar_texto` (los modelos no cuentan caracteres de forma confiable, ver esa función)."""
+    Devuelve texto plano de máximo 250 caracteres, terminado en punto (`_redactar_con_tope`)."""
     if not textos_observaciones:
         return ""
-    client = _get_client()
     lista = "\n".join(f"- {t}" for t in textos_observaciones)
     prompt = f"""Estas son las observaciones YA APROBADAS por el revisor sobre "{etiqueta}" en un \
 proyecto de riego (Ley 18.450 CNR):
 
 {lista}
 
-Sintetiza en UNA sola frase breve (máximo 220 caracteres) las principales falencias, para un \
-campo de "Observaciones" en una ficha de evaluación. Sin comillas, sin numeración, sin viñetas, \
-sin repetir la palabra "{etiqueta}" al inicio. Ve directo al punto técnico."""
+Redacta el comentario de evaluación del CONSULTOR para el SEP: en términos generales, qué hizo mal \
+en este ámbito. Reglas:
+- Una o dos frases cortas, MÁXIMO 220 caracteres con espacios, terminadas en punto final.
+- Resume los errores en general, agrupando los parecidos; prioriza los más graves. No enumeres cada \
+observación, no cites cifras, normas ni páginas, y no digas cómo corregir.
+- Habla de lo que el consultor hizo o dejó de hacer, sin adjetivos ni juicios personales.
+- Sin comillas, numeración ni viñetas; no empieces con la palabra "{etiqueta}" ni con "El consultor".
 
-    def _stream(max_tokens):
-        with client.messages.stream(
-            **_kw_haiku(max_tokens),
-            messages=[{"role": "user", "content": prompt}],
-        ) as s:
-            return s.get_final_message()
+Ejemplo de estilo: "Presenta errores en el cálculo de pérdidas de carga y en la selección de la bomba, \
+y no justifica la superficie por sector."
+
+Responde SOLO el texto."""
+
     try:
-        response = await asyncio.to_thread(_stream, 300)
-        texto = _texto_respuesta(response).strip()
-        _log_uso(f"6 · Evaluación del Consultor · {etiqueta}", response, _modelo_haiku())
-        return _limitar_texto(texto, 250)
+        return await _redactar_con_tope(prompt, 250, f"6 · Evaluación del Consultor · {etiqueta}")
     except Exception as e:
         print(f"⚠️ sintetizar_evaluacion_item ({etiqueta}): {e}")
         return ""

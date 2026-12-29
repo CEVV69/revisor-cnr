@@ -8503,6 +8503,20 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
 - 29-dic: `_con_tipo_aspersion()`: Chequeo sin tipo de aspersión + documentos con "cobertura total" →
   cálculo por sectores (antes seguía por posturas). Solo en la revisión IA; Chequeo, Memoria y export usan
   lo que el revisor marca.
+- 29-dic, textos para el SEP (pedido del usuario): `_redactar_con_tope()` (tope + punto final, un reintento
+  si se pasa). Evaluación del Consultor: errores generales, sin cifras ni cómo corregir, ≤250. Características
+  obras: llamada propia `redactar_caracteristicas_obras()` solo con documentos técnicos (antes cada documento
+  entraba muy recortado y se perdían datos), ≤400. Justificación de Modificaciones: solo cambios "de A a B", sin
+  motivos; la descripción del consultor define qué cambia, los documentos solo completan datos. Botón Copiar
+  (`copiarCampo` en base.html). "Sugerir con IA" también llena la observación si se dejó vacía.
+- 29-dic, pestaña Presupuesto (proyectos y Modificaciones), fallas corregidas: (a) decimales de Excel con punto
+  se leían como miles (`_numeros_excel_a_chileno`); (b) en documentos largos el cuadro resumen podía quedar en
+  la parte recortada (`_extracto_cuadro_resumen`, relee el archivo); (c) PDF escaneado: ahora se lee como
+  imagen (12 páginas); (d) montos en UF se mostraban como pesos: se guarda `moneda` y no se restan monedas
+  distintas; (e) versión corregida subida el mismo día se mezclaba con la inicial: se separa por adjunto de
+  respuesta; (f) presupuesto adjunto a una observación de otro ítem ahora genera versión; (g) "G.G."/"ITO"
+  calzan con su nombre completo; (h) el costo de estas extracciones se registra. Lo ya guardado no cambia
+  hasta apretar "Extraer datos". Probado con IA simulada, falta caso real.
 - Refactor sin cambio de lógica: `main._kwargs_analisis_item()` arma los argumentos de
   `analizar_item` para la revisión real y para la prueba.
 - Contexto de costos (docs API, dic-2026): Sonnet 5.5 = 5 en precio (2/10) con caché leída a 0,10;

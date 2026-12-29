@@ -46,7 +46,7 @@ captura + texto de `/admin/diagnostico` (despliegues salen "NO LIMPIO", no son c
 (1) **Aprendizaje (29-dic):** los criterios del revisor van al final del prompt y un control descarta lo que los
 contradiga; aspersión de cobertura total. (2) Sonnet 5.5 "medium" / Haiku 5.5 "low". (3) Biblioteca normativa:
 +USD 0,93/proyecto; **pendiente** que el usuario decida si se mantiene o recorta por ítem. (4) 29-dic: effort "high"
-en ítems base (`ITEMS_EFFORT_ALTO`). (5) Interfaz (29-dic): celular, filtro por estado, Chequeo limpio, botones chicos y pocos colores; estados con punto y color (`.est`), Respuestas con tarjeta por ronda. **NO reordenar los ítems: orden SEP.**
+en ítems base (`ITEMS_EFFORT_ALTO`). (5) Interfaz (29-dic): celular, filtro por estado, Chequeo limpio, botones chicos y pocos colores; estados con punto y color (`.est`), Respuestas con tarjeta por ronda. (6) 29-dic: textos para el SEP y lectura de Presupuesto. **NO reordenar los ítems: orden SEP.**
 
 **Bloqueado:** chequeos FV en Memoria Completa (falta perfil solar horario, solo en el Dimensionamiento
 FV v26). **Fuera de alcance:** cultivos vía Kc mensual (son del Dimensionamiento Fotovoltaico).

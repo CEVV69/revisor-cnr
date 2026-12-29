@@ -783,6 +783,9 @@ templates.env.filters["fecha_hora"] = lambda s: _fmt_fecha(s, con_hora=True)
 templates.env.filters["usd"] = _fmt_usd
 templates.env.filters["clp"] = _fmt_clp
 templates.env.filters["uf"] = _fmt_uf
+# Monto de un presupuesto en su propia moneda (dic-2026): antes un cuadro en UF salía con "$".
+templates.env.filters["monto"] = lambda v, moneda="CLP": (
+    f"{_fmt_uf(v)} UF" if moneda == "UF" else f"${_fmt_clp(v)}") if v is not None else "—"
 # Expuesta como global de Jinja (no por contexto de cada ruta) para que las plantillas del
 # Chequeo y de las Memorias de cálculo decidan con la MISMA lista que el motor, sin repetir la
 # tupla ("Goteo", "Microaspersión") en cada `{% if %}`. Ver `_es_alta_frecuencia` más abajo:
@@ -1817,6 +1820,7 @@ async def _analizar_item_fondo(proyecto_id: str, item_key: str):
         proyecto.setdefault("presupuesto_general", {})["versiones"] = [{
             "fecha": _ahora().isoformat(), "origen": "revision_item",
             "items": datos_pg["items"], "total": datos_pg.get("total"),
+            "moneda": datos_pg.get("moneda"),
         }]
 
     # Reemplazar observaciones previas de este ítem — las AGREGADAS A MANO por el revisor
@@ -4481,7 +4485,8 @@ async def sugerir_evaluacion_consultor(request: Request, proyecto_id: str):
     try:
         pendientes = [(c, *_sugerir_estado_evaluacion(proyecto, c["items"], c["opciones"]))
                       for c in EVALUACION_CONSULTOR_CAMPOS
-                      if not evaluacion.get(f"{c['key']}_estado")]
+                      if not evaluacion.get(f"{c['key']}_estado")
+                      or not evaluacion.get(f"{c['key']}_obs")]
         sintesis = await asyncio.gather(*[
             sintetizar_evaluacion_item(campo["label"], textos)
             for campo, estado, textos in pendientes
@@ -4508,9 +4513,12 @@ async def sugerir_evaluacion_consultor(request: Request, proyecto_id: str):
         evaluacion["visita_terreno"] = "No"
         completados += 1
     for (campo, estado, _textos), texto_obs in zip(pendientes, sintesis):
-        if not evaluacion.get(f"{campo['key']}_estado"):
-            evaluacion[f"{campo['key']}_estado"] = estado
-            evaluacion[f"{campo['key']}_obs"] = texto_obs
+        k_estado, k_obs = f"{campo['key']}_estado", f"{campo['key']}_obs"
+        if not evaluacion.get(k_estado):
+            evaluacion[k_estado] = estado
+            completados += 1
+        if not evaluacion.get(k_obs) and texto_obs and evaluacion[k_estado] != campo["opciones"][0]:
+            evaluacion[k_obs] = texto_obs
             completados += 1
 
     proyecto["evaluacion_consultor"] = evaluacion
@@ -4795,7 +4803,7 @@ def _estado_subsanacion(obs: dict) -> dict:
     return {"estado": "esperando", "ronda_actual": len(rondas) + 1, "puede_responder": True, "rondas": rondas}
 
 
-def _uf_apertura_concurso(proyecto: dict, total_inicial_clp) -> dict:
+def _uf_apertura_concurso(proyecto: dict, total_inicial_clp, moneda: str = "CLP") -> dict:
     """Datos de conversión a UF del Presupuesto inicial (nov-2026, pedido del usuario): el
     concurso guarda, una sola vez, la fecha de apertura y el valor de la UF al primer día de ese
     mes (Admin Concursos) — de ahí se deriva el total inicial en UF de CUALQUIER proyecto de ese
@@ -4809,6 +4817,8 @@ def _uf_apertura_concurso(proyecto: dict, total_inicial_clp) -> dict:
     calculado = None
     if valor_uf and valor_uf > 0 and total_inicial_clp:
         calculado = total_inicial_clp / valor_uf
+    if moneda == "UF":
+        calculado = total_inicial_clp      # el presupuesto ya viene en UF: no hay nada que convertir
     return {"concurso_id": concurso_id, "fecha_apertura": fecha_apertura,
             "valor_uf": valor_uf, "calculado": calculado}
 
@@ -4839,13 +4849,18 @@ def _resumen_presupuesto_general(proyecto: dict) -> dict:
                  for it in (v0.get("items") or []) if isinstance(it, dict)]
         total_final = None
     total_inicial = numero_desde_texto(v0.get("total"))
+    moneda, moneda_final = v0.get("moneda") or "CLP", vf.get("moneda") or "CLP"
+    if moneda != moneda_final:             # pesos contra UF: restar no tiene sentido
+        filas = [dict(f, diferencia=None) for f in filas]
     diferencia_total = (
         total_final - total_inicial
-        if (hay_comparacion and total_inicial is not None and total_final is not None) else None
+        if (hay_comparacion and moneda == moneda_final
+            and total_inicial is not None and total_final is not None) else None
     )
     return {"tiene_v0": True, "hay_comparacion": hay_comparacion, "filas": filas,
             "total_inicial": total_inicial, "total_final": total_final,
             "diferencia_total": diferencia_total, "n_versiones": len(versiones),
+            "moneda": moneda, "moneda_final": moneda_final,
             "fecha_inicial": v0.get("fecha"), "fecha_final": vf.get("fecha") if hay_comparacion else None}
 
 
@@ -4933,7 +4948,8 @@ async def pagina_presupuesto(request: Request, proyecto_id: str):
         "request": request, "user": user, "proyecto": proyecto,
         "costo_api": _costo_para_vista(proyecto),
         "resumen": resumen,
-        "uf_apertura": await asyncio.to_thread(_uf_apertura_concurso, proyecto, resumen.get("total_inicial")),
+        "uf_apertura": await asyncio.to_thread(_uf_apertura_concurso, proyecto, resumen.get("total_inicial"),
+                                               resumen.get("moneda") or "CLP"),
     })
 
 
@@ -4951,7 +4967,8 @@ async def usar_uf_calculada_en_resumen(request: Request, proyecto_id: str):
     if not proyecto:
         raise HTTPException(status_code=404)
     resumen_pres = _resumen_presupuesto_general(proyecto)
-    uf = await asyncio.to_thread(_uf_apertura_concurso, proyecto, resumen_pres.get("total_inicial"))
+    uf = await asyncio.to_thread(_uf_apertura_concurso, proyecto, resumen_pres.get("total_inicial"),
+                                 resumen_pres.get("moneda") or "CLP")
     if uf.get("calculado"):
         proyecto.setdefault("resumen", {})["costo_total_uf"] = _fmt_uf(uf["calculado"])
         (await asyncio.to_thread(db.save_proyecto, proyecto))
@@ -4984,26 +5001,45 @@ async def extraer_presupuesto_general_manual(request: Request, proyecto_id: str)
         return RedirectResponse(url=f"/proyecto/{proyecto_id}/presupuesto?extraer=sindocs",
                                 status_code=302)
 
+    # Los que el consultor entregó en una respuesta son la versión corregida, aunque se hayan subido
+    # el mismo día que el inicial: antes, por fecha sola, se leían juntos como una única versión.
+    ids_respuesta = {a.get("id") for o in proyecto.get("observaciones", [])
+                     for sub in [o.get("subsanacion") or {}]
+                     for a in (sub.get("adjuntos_pendientes") or [])
+                     + [x for r in (sub.get("rondas") or []) for x in (r.get("adjuntos") or [])]}
+    originales = [d for d in docs_presupuesto if d.get("id") not in ids_respuesta]
+    respuestas = [d for d in docs_presupuesto if d.get("id") in ids_respuesta]
+    separar = bool(originales and respuestas)
     docs_ordenados = sorted(docs_presupuesto, key=lambda d: d.get("fecha_subida") or "")
     fecha_inicial = docs_ordenados[0].get("fecha_subida") or ""
     fecha_final = docs_ordenados[-1].get("fecha_subida") or ""
     dia_inicial, dia_final = fecha_inicial[:10], fecha_final[:10]
-    dos_presentaciones = dia_final != dia_inicial
+    if separar:
+        fecha_inicial = min(d.get("fecha_subida") or "" for d in originales)
+        fecha_final = max(d.get("fecha_subida") or "" for d in respuestas)
+        dia_inicial, dia_final = fecha_inicial[:10], fecha_final[:10]
+    dos_presentaciones = separar or dia_final != dia_inicial
+    ids_iniciales = {d.get("id") for d in (originales if separar else docs_presupuesto)
+                     if (d.get("fecha_subida") or "")[:10] == dia_inicial}
+    ids_finales = {d.get("id") for d in (respuestas if separar else docs_presupuesto)
+                   if (d.get("fecha_subida") or "")[:10] == dia_final}
 
     await asyncio.to_thread(_restaurar_archivos_necesarios, proyecto_id, proyecto.get("documentos", []))
     documentos_con_texto = await _con_texto(proyecto_id, proyecto.get("documentos", []))
     docs_ct = [d for d in documentos_con_texto if d.get("tipo_doc") == "presupuesto"]
-    docs_iniciales = [d for d in docs_ct if (d.get("fecha_subida") or "")[:10] == dia_inicial]
+    docs_iniciales = [d for d in docs_ct if d.get("id") in ids_iniciales]
+    ruta = str(UPLOAD_DIR / proyecto_id)
+    acc_costo = iniciar_costo()
 
     # Las dos extracciones son independientes (distinta presentación, mismo prompt) — en paralelo
     # en vez de una tras otra cuando hay dos días.
     if dos_presentaciones:
-        docs_finales = [d for d in docs_ct if (d.get("fecha_subida") or "")[:10] == dia_final]
+        docs_finales = [d for d in docs_ct if d.get("id") in ids_finales]
         datos_inicial, datos_final = await asyncio.gather(
-            extraer_presupuesto_general(docs_iniciales),
-            extraer_presupuesto_general(docs_finales))
+            extraer_presupuesto_general(docs_iniciales, ruta),
+            extraer_presupuesto_general(docs_finales, ruta))
     else:
-        datos_inicial = await extraer_presupuesto_general(docs_iniciales)
+        datos_inicial = await extraer_presupuesto_general(docs_iniciales, ruta)
         datos_final = None
 
     # Reemplaza las versiones guardadas SOLO si salió todo lo que correspondía: con una sola
@@ -5014,17 +5050,21 @@ async def extraer_presupuesto_general_manual(request: Request, proyecto_id: str)
     versiones_nuevas = []
     if datos_inicial.get("items"):
         versiones_nuevas.append({"fecha": fecha_inicial, "origen": "extraccion_manual",
-                                 "items": datos_inicial["items"], "total": datos_inicial.get("total")})
+                                 "items": datos_inicial["items"], "total": datos_inicial.get("total"),
+                                 "moneda": datos_inicial.get("moneda")})
     if dos_presentaciones and datos_final and datos_final.get("items"):
         versiones_nuevas.append({"fecha": fecha_final, "origen": "extraccion_manual",
-                                 "items": datos_final["items"], "total": datos_final.get("total")})
+                                 "items": datos_final["items"], "total": datos_final.get("total"),
+                                 "moneda": datos_final.get("moneda")})
 
     n_esperadas = 2 if dos_presentaciones else 1
-    if len(versiones_nuevas) == n_esperadas:
-        proyecto_fresco = (await asyncio.to_thread(db.get_proyecto, proyecto_id))
-        if proyecto_fresco:
+    proyecto_fresco = (await asyncio.to_thread(db.get_proyecto, proyecto_id))
+    if proyecto_fresco:
+        if len(versiones_nuevas) == n_esperadas:
             proyecto_fresco["presupuesto_general"] = {"versiones": versiones_nuevas}
-            (await asyncio.to_thread(db.save_proyecto, proyecto_fresco))
+        _registrar_costo(proyecto_fresco, "presupuesto", acc_costo)
+        (await asyncio.to_thread(db.save_proyecto, proyecto_fresco))
+    if len(versiones_nuevas) == n_esperadas:
         estado = "ok"
     elif versiones_nuevas:
         estado = "parcial"   # se esperaban 2 presentaciones, solo se pudo extraer 1 — no se guarda
@@ -5077,12 +5117,12 @@ async def registrar_respuesta_subsanacion(
             obs["subsanacion"]["adjuntos_pendientes"] = []
         obs["subsanacion"]["rondas"].append(ronda)
 
-        # Nueva versión del presupuesto general: si esta respuesta es a una observación del ítem
-        # Presupuesto y trae un adjunto clasificado como tipo_doc "presupuesto" (no "cubicaciones",
+        # Nueva versión del presupuesto general: si esta respuesta (de CUALQUIER ítem, dic-2026: el
+        # presupuesto corregido suele venir con otra observación) trae un adjunto clasificado como tipo_doc "presupuesto" (no "cubicaciones",
         # que es el detalle de cantidades, no el cuadro resumen), se extrae y se agrega como
         # versión nueva — la comparación en /presupuesto siempre usa la ÚLTIMA versión guardada.
         ids_presupuesto = []
-        if obs.get("item") == "presupuesto" and pendientes:
+        if pendientes:
             docs_by_id = {d["id"]: d for d in proyecto.get("documentos", [])}
             ids_presupuesto = [a["id"] for a in pendientes
                                if (docs_by_id.get(a["id"]) or {}).get("tipo_doc") == "presupuesto"]
@@ -5100,7 +5140,8 @@ async def registrar_respuesta_subsanacion(
                                         proyecto.get("documentos", []))
                 documentos_con_texto = await _con_texto(proyecto_id, proyecto.get("documentos", []))
                 docs_nuevo = [d for d in documentos_con_texto if d.get("id") in ids_presupuesto]
-                datos_pg = await extraer_presupuesto_general(docs_nuevo)
+                acc_costo = iniciar_costo()
+                datos_pg = await extraer_presupuesto_general(docs_nuevo, str(UPLOAD_DIR / proyecto_id))
                 if datos_pg.get("items"):
                     # Copia FRESCA: la extracción tarda segundos y el proyecto pudo cambiar.
                     proyecto_fresco = (await asyncio.to_thread(db.get_proyecto, proyecto_id))
@@ -5109,7 +5150,9 @@ async def registrar_respuesta_subsanacion(
                             "versiones", []).append({
                                 "fecha": _ahora().isoformat(), "origen": f"subsanacion:{obs_id}",
                                 "items": datos_pg["items"], "total": datos_pg.get("total"),
+                                "moneda": datos_pg.get("moneda"),
                             })
+                        _registrar_costo(proyecto_fresco, "presupuesto", acc_costo)
                         (await asyncio.to_thread(db.save_proyecto, proyecto_fresco))
             except Exception as e:
                 print(f"⚠️ versión de presupuesto tras subsanación {obs_id} no se pudo extraer: "
@@ -6466,8 +6509,8 @@ def _contexto_modificacion(mod: dict, item_key: str, documentos: list) -> str:
             # daría falsos "eliminada/agregada". Solo se entregan los totales.
             partes.append(
                 "TOTALES DE PRESUPUESTO (el original y el modificado tienen estructuras distintas, no "
-                f"comparables fila por fila): original {r['total_original']} -> modificado "
-                f"{r['total_modificado']} (dif. {r['diferencia_total']}). No trates como eliminadas o "
+                f"comparables fila por fila): original {r['total_original']} {r['moneda']} -> modificado "
+                f"{r['total_modificado']} {r['moneda_final']} (dif. {r['diferencia_total']}). No trates como eliminadas o "
                 "agregadas las partidas solo porque su rótulo difiere: compara los documentos completos.")
         elif r.get("hay_comparacion"):
             lineas = []
@@ -6538,6 +6581,10 @@ def _resumen_presupuesto_modificacion(mod: dict) -> dict:
         return {"extraido": False, "hay_comparacion": False, "filas": [],
                 "total_original": None, "total_modificado": None, "diferencia_total": None}
     hay_comparacion = bool(orig and modi)
+    moneda = ((orig or {}).get("moneda") or "CLP")
+    moneda_final = ((modi or {}).get("moneda") or "CLP") if modi else moneda
+    if not orig:
+        moneda = moneda_final
     origen, confiable = "literal", True
     if hay_comparacion:
         filas = comparar_presupuesto_general(orig.get("items") or [], modi.get("items") or [])
@@ -6546,6 +6593,9 @@ def _resumen_presupuesto_modificacion(mod: dict) -> dict:
         # "Eliminado"/"Nuevo". Se usan las categorías en que AMBOS tienen dato (las de un solo lado
         # no son comparables); el total va aparte en el pie de la tabla.
         co, cm = orig.get("categorias") or {}, modi.get("categorias") or {}
+        # Categorías leídas en otra moneda que el cuadro de su mismo lado: no sirven.
+        if (co.get("moneda") or "CLP") != moneda or (cm.get("moneda") or "CLP") != moneda_final:
+            co, cm = {}, {}
         comunes = [(k, lbl) for k, lbl in CATEGORIAS_PRESUPUESTO_MOD
                    if k != "total" and co.get(k) is not None and cm.get(k) is not None]
         if len(comunes) >= 2:
@@ -6559,6 +6609,9 @@ def _resumen_presupuesto_modificacion(mod: dict) -> dict:
             con_pareja = len([f for f in filas if f["costo_inicial"] is not None
                               and f["costo_final"] is not None])
             confiable = bool(n_orig) and con_pareja / n_orig >= 0.6
+        if moneda != moneda_final:         # pesos contra UF: restar no tiene sentido
+            filas = [dict(f, diferencia=None) for f in filas]
+            confiable = False
     elif orig:
         filas = [{"item": it.get("item"), "costo_inicial": numero_desde_texto(it.get("monto")),
                   "costo_final": None, "diferencia": None}
@@ -6574,9 +6627,10 @@ def _resumen_presupuesto_modificacion(mod: dict) -> dict:
     if total_modificado is None and modi and (modi.get("categorias") or {}).get("total") is not None:
         total_modificado = modi["categorias"]["total"]
     diferencia_total = (total_modificado - total_original
-                        if (total_original is not None and total_modificado is not None) else None)
+                        if (moneda == moneda_final and total_original is not None
+                            and total_modificado is not None) else None)
     return {"extraido": True, "hay_comparacion": hay_comparacion, "filas": filas,
-            "origen": origen, "confiable": confiable,
+            "origen": origen, "confiable": confiable, "moneda": moneda, "moneda_final": moneda_final,
             "total_original": total_original, "total_modificado": total_modificado,
             "diferencia_total": diferencia_total,
             "fecha_original": orig.get("fecha") if orig else None,
@@ -6626,7 +6680,7 @@ def _lados_presupuesto_desactualizados(mod: dict) -> list:
 async def _extraer_presupuesto_modificacion(mod_id: str, lados) -> str:
     """Extrae el cuadro resumen de los `lados` pedidos y lo guarda en
     `mod["presupuesto_modificacion"]` (copia FRESCA al guardar, el costo va al paso "presupuesto").
-    Devuelve "ok", "vacio" (la IA no sacó nada: se conserva lo anterior) o "sindocs"."""
+    Devuelve "ok", "parcial" (uno de los dos lados no se pudo leer), "vacio" (la IA no sacó nada: se conserva lo anterior) o "sindocs"."""
     mod = (await asyncio.to_thread(db.get_proyecto, mod_id))
     if not mod:
         return "sindocs"
@@ -6641,8 +6695,9 @@ async def _extraer_presupuesto_modificacion(mod_id: str, lados) -> str:
                  for l in lados}
     # Dos extracciones por lado, en paralelo: el cuadro literal (filas tal como las rotula el
     # consultor) y el desglose por categorías comunes, que permite comparar estructuras distintas.
-    generales = await asyncio.gather(*[extraer_presupuesto_general(docs_lado[l]) for l in lados])
-    categorias = await asyncio.gather(*[extraer_presupuesto_categorias(docs_lado[l]) for l in lados])
+    ruta = str(UPLOAD_DIR / mod_id)
+    generales = await asyncio.gather(*[extraer_presupuesto_general(docs_lado[l], ruta) for l in lados])
+    categorias = await asyncio.gather(*[extraer_presupuesto_categorias(docs_lado[l], ruta) for l in lados])
     resultados = {l: dict(g or {}, categorias=c or {}) for l, g, c in zip(lados, generales, categorias)}
     mod = (await asyncio.to_thread(db.get_proyecto, mod_id))
     if not mod:
@@ -6652,9 +6707,11 @@ async def _extraer_presupuesto_modificacion(mod_id: str, lados) -> str:
     for lado, datos_lado in resultados.items():
         if datos_lado.get("items"):
             datos[lado] = {"fecha": _ahora().isoformat(), "items": datos_lado["items"],
-                           "total": datos_lado.get("total"),
+                           "total": datos_lado.get("total"), "moneda": datos_lado.get("moneda"),
                            "categorias": datos_lado.get("categorias") or {}}
             estado = "ok"
+    if estado == "ok" and not all(d.get("items") for d in resultados.values()):
+        estado = "parcial"
     _registrar_costo(mod, "presupuesto", acc_costo)
     (await asyncio.to_thread(db.save_proyecto, mod))
     return estado
@@ -6804,7 +6861,8 @@ async def admin_prueba_modelos_correr(request: Request):
         ("Hidráulica", d_hid, lambda: _extraer_datos_hidraulicos(d_hid, n_sistemas=n_sistemas)),
         ("Agronómica", d_agro, lambda: _extraer_datos_agronomicos(d_agro, n_sistemas=n_sistemas)),
         ("Fotovoltaica", d_fv, lambda: _extraer_datos_fv(d_fv)),
-        ("Presupuesto general", d_ppto, lambda: extraer_presupuesto_general(d_ppto)),
+        ("Presupuesto general", d_ppto, lambda: extraer_presupuesto_general(
+            d_ppto, str(UPLOAD_DIR / proyecto_id))),
         ("Partidas de presupuesto", d_ppto, lambda: _an._extraer_partidas_presupuesto(d_ppto)),
         ("Resumen del proyecto", docs, lambda: resumir_proyecto(
             documentos=docs, bases_texto=bases_texto,

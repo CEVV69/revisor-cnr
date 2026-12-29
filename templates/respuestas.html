@@ -47,8 +47,8 @@
     width:1.15rem; height:1.15rem; border-radius:50%; background:#c05621; color:#fff;
     font-size:0.75rem; font-weight:700;">!</span>
   <p style="margin:0; font-size:0.88rem;">
-    Cambios en el presupuesto final: ${{ presupuesto_resumen.total_inicial | clp }} de fecha
-    {{ presupuesto_resumen.fecha_inicial | fecha }}, ${{ presupuesto_resumen.total_final | clp }}
+    Cambios en el presupuesto final: {{ presupuesto_resumen.total_inicial | monto(presupuesto_resumen.moneda) }} de fecha
+    {{ presupuesto_resumen.fecha_inicial | fecha }}, {{ presupuesto_resumen.total_final | monto(presupuesto_resumen.moneda_final) }}
     de fecha {{ presupuesto_resumen.fecha_final | fecha }}.
   </p>
 </div>
