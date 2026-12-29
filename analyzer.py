@@ -80,6 +80,8 @@ PRECIOS_USD_POR_MTOK = {
     "claude-haiku-5-5":   {"in": 0.10, "out":  0.50, "cache_w": 0.20, "cache_r": 0.01},  # ≤100K prompt
     "claude-sonnet-5":    {"in": 2.00, "out": 10.00, "cache_w": 4.00, "cache_r": 0.20},
     "claude-sonnet-5-5":  {"in": 2.00, "out": 10.00, "cache_w": 4.00, "cache_r": 0.10},
+    "claude-sonnet-5-6":  {"in": 2.00, "out": 10.00, "cache_w": 4.00, "cache_r": 0.10},
+    "claude-opus-5-6":    {"in": 4.00, "out": 20.00, "cache_w": 8.00, "cache_r": 0.20},
     "claude-sonnet-4-6":  {"in": 3.00, "out": 15.00, "cache_w": 6.00, "cache_r": 0.30},
 }
 
@@ -4391,6 +4393,7 @@ DOCUMENTOS DEL GRUPO (texto):
     if _modelo_analisis.get():
         modelo_analisis, effort = _modelo_analisis.get()
         extra_modelo = {"output_config": {"effort": effort}} if effort else {}
+        max_tokens_total += 16000   # solo prueba: "high" razona más y no debe cortar la respuesta
 
     def _stream_final(max_tokens):
         # Streaming (no create()) para peticiones con mucho input y max_tokens alto — el ítem

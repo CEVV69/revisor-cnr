@@ -8490,6 +8490,10 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
   base (`prueba_modelos`), con observaciones guardadas del revisor (y su estado) como referencia y
   botón "Copiar para Claude".
 - `analyzer._modelo_analisis` (ContextVar) solo afecta `_analizar_grupo`. Precio Sonnet 5.5 agregado.
+- 29-dic: se agregan Sonnet 5.5 "high", Sonnet 5.6 "high" y Opus 5.6 "medium" (marcadas por defecto;
+  4.6 y 5 quedan sin marcar; "(hoy)" = modelo + effort en uso). En la prueba, +16.000 max_tokens.
+  Estimado por proyecto (base: 28-dic, USD 2,13 sin Haiku): 5.5/5.6 high en ítems base 2,2-2,4; en todos
+  2,3-2,8; Opus 5.6 en ítems base 3,5-4,0; en todos 4,1-4,9. Producción NO cambió: decide el usuario.
 - Refactor sin cambio de lógica: `main._kwargs_analisis_item()` arma los argumentos de
   `analizar_item` para la revisión real y para la prueba.
 - Contexto de costos (docs API, dic-2026): Sonnet 5.5 = 5 en precio (2/10) con caché leída a 0,10;

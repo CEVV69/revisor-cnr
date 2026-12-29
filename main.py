@@ -6884,7 +6884,10 @@ async def admin_prueba_modelos_correr(request: Request):
 # Corre el MISMO análisis de un ítem ya revisado con los 3 modelos, en segundo plano (puede
 # tardar minutos y la conexión no debe quedar abierta), sin tocar el proyecto. El resultado queda
 # en la base (`prueba_modelos`) con un texto listo para copiar.
-MODELOS_PRUEBA_SONNET = [("claude-sonnet-4-6", None), ("claude-sonnet-5", None), ("claude-sonnet-5-5", "medium")]
+MODELOS_PRUEBA_SONNET = [("claude-sonnet-5-5", "medium"), ("claude-sonnet-5-5", "high"),
+                         ("claude-sonnet-5-6", "high"), ("claude-opus-5-6", "medium"),
+                         ("claude-sonnet-4-6", None), ("claude-sonnet-5", None)]
+MODELOS_PRUEBA_MARCADOS = {1, 2, 3}   # marcados al abrir la página: las alternativas en evaluación
 
 
 def _etiqueta_modelo(m, effort):
@@ -6951,13 +6954,9 @@ async def _correr_prueba_sonnet(proyecto_id: str, item_key: str, modelos: list):
     await asyncio.to_thread(db.save_prueba_modelos, estado)
 
 
-def _an_modelo_sonnet(vision: bool) -> str:
-    import analyzer as _an
-    return _an.MODELO_SONNET if vision else _an.MODELO_SONNET_TEXTO
-
-
 @app.get("/admin/prueba-sonnet", response_class=HTMLResponse)
 async def admin_prueba_sonnet(request: Request):
+    import analyzer as _an_mod
     user = get_current_user(request)
     if not user or user.get("rol") != "admin":
         return RedirectResponse(url="/")
@@ -6967,11 +6966,10 @@ async def admin_prueba_sonnet(request: Request):
         "request": request, "user": user, "proyectos": proyectos, "ultimo": ultimo or {},
         "items": [(k, v["nombre"]) for k, v in ITEMS_SEP.items()],
         "modelos": [(i, _etiqueta_modelo(m, e)) for i, (m, e) in enumerate(MODELOS_PRUEBA_SONNET)],
-        # Modelo que la app usa HOY en cada ítem: la página marca por defecto los OTROS dos. Desde
-        # dic-2026 es Sonnet 5.5 en todos (antes Sonnet 5 con visión y 4.6 con texto).
-        "modelo_actual": {k: (_an_modelo_sonnet(True) if set(v.get("tipo_docs", [])) & TIPOS_SIEMPRE_VISION
-                              else _an_modelo_sonnet(False)) for k, v in ITEMS_SEP.items()},
-        "ids_modelo": [m for m, _ in MODELOS_PRUEBA_SONNET]})
+        # Índice del modelo + effort que la app usa HOY (el mismo en todos los ítems desde dic-2026)
+        "hoy": next((i for i, (m, e) in enumerate(MODELOS_PRUEBA_SONNET)
+                     if (m, e) == (_an_mod.MODELO_SONNET, _an_mod.EFFORT_SONNET)), None),
+        "marcados": MODELOS_PRUEBA_MARCADOS})
 
 
 @app.post("/admin/prueba-sonnet")
