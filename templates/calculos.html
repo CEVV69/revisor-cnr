@@ -195,7 +195,7 @@ document.addEventListener("change", function(e) {
         <div class="sistema-riego-campo campo-aspersion"><label>Espaciamiento entre aspersores (m)</label><input type="number" step="any" id="{{ p }}espaciamiento_aspersores_m" name="{{ p }}espaciamiento_aspersores_m" value="{{ agro.espaciamiento_aspersores_m if agro.espaciamiento_aspersores_m is not none else '' }}"></div>
         <div class="sistema-riego-campo campo-aspersion"><label>Espaciamiento entre laterales (m)</label><input type="number" step="any" id="{{ p }}espaciamiento_laterales_m" name="{{ p }}espaciamiento_laterales_m" value="{{ agro.espaciamiento_laterales_m if agro.espaciamiento_laterales_m is not none else '' }}"></div>
         <div class="campo-postura"><label title="En cobertura total los aspersores no se mueven: están todos instalados y se riega por sectores, sin traslado.">Tipo de aspersión</label>
-          <select id="{{ p }}tipo_aspersion" name="{{ p }}tipo_aspersion">
+          <select id="{{ p }}tipo_aspersion" name="{{ p }}tipo_aspersion" style="padding-left:0.3rem; padding-right:0; font-size:0.82rem;">
             <option value="">—</option>
             <option value="cobertura_total" {% if agro.tipo_aspersion == 'cobertura_total' %}selected{% endif %}>Cobertura total</option>
             <option value="semimovil" {% if agro.tipo_aspersion == 'semimovil' %}selected{% endif %}>Semimóvil</option>
