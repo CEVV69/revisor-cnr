@@ -98,8 +98,7 @@
   <div class="ppto-resumen-item">
     <div class="lbl">Presupuesto inicial (UF)</div>
     <div class="text-muted" style="font-size:0.82rem;">
-      Sin UF de apertura configurada{% if user.rol == 'admin' %} —
-      <a href="/admin/concursos/{{ uf_apertura.concurso_id }}">configúrala acá</a>{% endif %}.
+      {% if user.rol == 'admin' %}<a href="/admin/concursos/{{ uf_apertura.concurso_id }}" title="Sin UF de apertura configurada para este concurso">Configurar UF</a>{% else %}Sin UF de apertura{% endif %}
     </div>
   </div>
   {% endif %}

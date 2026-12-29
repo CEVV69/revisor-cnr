@@ -785,7 +785,7 @@ templates.env.filters["clp"] = _fmt_clp
 templates.env.filters["uf"] = _fmt_uf
 # Monto de un presupuesto en su propia moneda (dic-2026): antes un cuadro en UF salía con "$".
 templates.env.filters["monto"] = lambda v, moneda="CLP": (
-    f"{_fmt_uf(v)} UF" if moneda == "UF" else f"${_fmt_clp(v)}") if v is not None else "—"
+    f"{_fmt_uf(v)} UF" if moneda == "UF" else f"${_fmt_clp(v)}".replace("$-", "-$")) if v is not None else "—"
 # Expuesta como global de Jinja (no por contexto de cada ruta) para que las plantillas del
 # Chequeo y de las Memorias de cálculo decidan con la MISMA lista que el motor, sin repetir la
 # tupla ("Goteo", "Microaspersión") en cada `{% if %}`. Ver `_es_alta_frecuencia` más abajo:
