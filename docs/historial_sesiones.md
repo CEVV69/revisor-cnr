@@ -8523,8 +8523,8 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
   (k) Lo que más importa es ver si cambia el monto TOTAL: si una versión trae solo el detalle, el revisor escribe el
   "Total según SEP" (`presupuesto_total_sep`) y con él se calcula la diferencia. Avisos al final (`.card-aviso`).
   (l) Observaciones en revisión: `.obs-card` + `data-estado` (base.html) definen tono y bloqueo: aprobada verde suave con
-  visto, descartada gris; ambas de solo lectura con un único botón "Reabrir". El usuario pidió NO volver a dejar el
-  estado en gris: el cambio visual al aprobar es lo que evita revisar dos veces la misma. Probado con IA simulada, falta caso real.
+  visto, descartada atenuada, pendiente gris (el usuario descartó el ámbar); aprobada y descartada quedan de solo lectura con
+  un único botón "Reabrir". El cambio visual al aprobar es lo que evita revisar dos veces la misma: no quitarlo. Probado con IA simulada, falta caso real.
 - Refactor sin cambio de lógica: `main._kwargs_analisis_item()` arma los argumentos de
   `analizar_item` para la revisión real y para la prueba.
 - Contexto de costos (docs API, dic-2026): Sonnet 5.5 = 5 en precio (2/10) con caché leída a 0,10;
