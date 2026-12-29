@@ -91,6 +91,12 @@
   {% endif %}
 </div>
 
+{% if resumen.detallado or resumen.detallado_final %}
+<div class="card">
+  <p style="margin:0; font-size:0.87rem;">El {% if resumen.detallado %}Presupuesto original{% else %}Presupuesto modificado{% endif %} es solo el detalle de obras: no trae cuadro resumen con gastos generales, IVA ni total del proyecto. El total mostrado es la suma de sus capítulos{% if resumen.hay_comparacion and resumen.detallado != resumen.detallado_final %} y no es comparable con el de la otra versión{% endif %}.</p>
+</div>
+{% endif %}
+
 {% if resumen.hay_comparacion and resumen.moneda != resumen.moneda_final %}
 <div class="card">
   <p style="margin:0; font-size:0.87rem;">Un presupuesto está en pesos y el otro en UF: no se calcula la diferencia.</p>

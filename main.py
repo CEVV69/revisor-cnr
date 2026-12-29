@@ -1820,7 +1820,7 @@ async def _analizar_item_fondo(proyecto_id: str, item_key: str):
         proyecto.setdefault("presupuesto_general", {})["versiones"] = [{
             "fecha": _ahora().isoformat(), "origen": "revision_item",
             "items": datos_pg["items"], "total": datos_pg.get("total"),
-            "moneda": datos_pg.get("moneda"),
+            "moneda": datos_pg.get("moneda"), "detallado": bool(datos_pg.get("detallado")),
         }]
 
     # Reemplazar observaciones previas de este ítem — las AGREGADAS A MANO por el revisor
@@ -4852,14 +4852,16 @@ def _resumen_presupuesto_general(proyecto: dict) -> dict:
     moneda, moneda_final = v0.get("moneda") or "CLP", vf.get("moneda") or "CLP"
     if moneda != moneda_final:             # pesos contra UF: restar no tiene sentido
         filas = [dict(f, diferencia=None) for f in filas]
+    detallado, detallado_final = bool(v0.get("detallado")), bool(vf.get("detallado"))
     diferencia_total = (
         total_final - total_inicial
-        if (hay_comparacion and moneda == moneda_final
+        if (hay_comparacion and moneda == moneda_final and detallado == detallado_final
             and total_inicial is not None and total_final is not None) else None
     )
     return {"tiene_v0": True, "hay_comparacion": hay_comparacion, "filas": filas,
             "total_inicial": total_inicial, "total_final": total_final,
             "diferencia_total": diferencia_total, "n_versiones": len(versiones),
+            "detallado": detallado, "detallado_final": detallado_final,
             "moneda": moneda, "moneda_final": moneda_final,
             "fecha_inicial": v0.get("fecha"), "fecha_final": vf.get("fecha") if hay_comparacion else None}
 
@@ -4948,7 +4950,9 @@ async def pagina_presupuesto(request: Request, proyecto_id: str):
         "request": request, "user": user, "proyecto": proyecto,
         "costo_api": _costo_para_vista(proyecto),
         "resumen": resumen,
-        "uf_apertura": await asyncio.to_thread(_uf_apertura_concurso, proyecto, resumen.get("total_inicial"),
+        # Un presupuesto solo detallado no es el costo total (falta IVA, gastos generales…): no se pasa a UF.
+        "uf_apertura": await asyncio.to_thread(_uf_apertura_concurso, proyecto,
+                                               None if resumen.get("detallado") else resumen.get("total_inicial"),
                                                resumen.get("moneda") or "CLP"),
     })
 
@@ -4967,7 +4971,8 @@ async def usar_uf_calculada_en_resumen(request: Request, proyecto_id: str):
     if not proyecto:
         raise HTTPException(status_code=404)
     resumen_pres = _resumen_presupuesto_general(proyecto)
-    uf = await asyncio.to_thread(_uf_apertura_concurso, proyecto, resumen_pres.get("total_inicial"),
+    uf = await asyncio.to_thread(_uf_apertura_concurso, proyecto,
+                                 None if resumen_pres.get("detallado") else resumen_pres.get("total_inicial"),
                                  resumen_pres.get("moneda") or "CLP")
     if uf.get("calculado"):
         proyecto.setdefault("resumen", {})["costo_total_uf"] = _fmt_uf(uf["calculado"])
@@ -5051,11 +5056,13 @@ async def extraer_presupuesto_general_manual(request: Request, proyecto_id: str)
     if datos_inicial.get("items"):
         versiones_nuevas.append({"fecha": fecha_inicial, "origen": "extraccion_manual",
                                  "items": datos_inicial["items"], "total": datos_inicial.get("total"),
-                                 "moneda": datos_inicial.get("moneda")})
+                                 "moneda": datos_inicial.get("moneda"),
+                                 "detallado": bool(datos_inicial.get("detallado"))})
     if dos_presentaciones and datos_final and datos_final.get("items"):
         versiones_nuevas.append({"fecha": fecha_final, "origen": "extraccion_manual",
                                  "items": datos_final["items"], "total": datos_final.get("total"),
-                                 "moneda": datos_final.get("moneda")})
+                                 "moneda": datos_final.get("moneda"),
+                                 "detallado": bool(datos_final.get("detallado"))})
 
     n_esperadas = 2 if dos_presentaciones else 1
     proyecto_fresco = (await asyncio.to_thread(db.get_proyecto, proyecto_id))
@@ -5151,6 +5158,7 @@ async def registrar_respuesta_subsanacion(
                                 "fecha": _ahora().isoformat(), "origen": f"subsanacion:{obs_id}",
                                 "items": datos_pg["items"], "total": datos_pg.get("total"),
                                 "moneda": datos_pg.get("moneda"),
+                                "detallado": bool(datos_pg.get("detallado")),
                             })
                         _registrar_costo(proyecto_fresco, "presupuesto", acc_costo)
                         (await asyncio.to_thread(db.save_proyecto, proyecto_fresco))
@@ -6620,6 +6628,7 @@ def _resumen_presupuesto_modificacion(mod: dict) -> dict:
         filas = [{"item": it.get("item"), "costo_inicial": None,
                   "costo_final": numero_desde_texto(it.get("monto")), "diferencia": None}
                  for it in (modi.get("items") or []) if isinstance(it, dict)]
+    detallado, detallado_final = bool((orig or {}).get("detallado")), bool((modi or {}).get("detallado"))
     total_original = numero_desde_texto(orig.get("total")) if orig else None
     total_modificado = numero_desde_texto(modi.get("total")) if modi else None
     if total_original is None and orig and (orig.get("categorias") or {}).get("total") is not None:
@@ -6627,10 +6636,11 @@ def _resumen_presupuesto_modificacion(mod: dict) -> dict:
     if total_modificado is None and modi and (modi.get("categorias") or {}).get("total") is not None:
         total_modificado = modi["categorias"]["total"]
     diferencia_total = (total_modificado - total_original
-                        if (moneda == moneda_final and total_original is not None
+                        if (moneda == moneda_final and detallado == detallado_final and total_original is not None
                             and total_modificado is not None) else None)
     return {"extraido": True, "hay_comparacion": hay_comparacion, "filas": filas,
             "origen": origen, "confiable": confiable, "moneda": moneda, "moneda_final": moneda_final,
+            "detallado": detallado, "detallado_final": detallado_final,
             "total_original": total_original, "total_modificado": total_modificado,
             "diferencia_total": diferencia_total,
             "fecha_original": orig.get("fecha") if orig else None,
@@ -6708,6 +6718,7 @@ async def _extraer_presupuesto_modificacion(mod_id: str, lados) -> str:
         if datos_lado.get("items"):
             datos[lado] = {"fecha": _ahora().isoformat(), "items": datos_lado["items"],
                            "total": datos_lado.get("total"), "moneda": datos_lado.get("moneda"),
+                           "detallado": bool(datos_lado.get("detallado")),
                            "categorias": datos_lado.get("categorias") or {}}
             estado = "ok"
     if estado == "ok" and not all(d.get("items") for d in resultados.values()):

@@ -3935,9 +3935,21 @@ una tabla resumen puede perfectamente tener varias líneas por categoría.
 
 Usa los nombres EXACTOS que aparecen en el documento, sin normalizar ni traducir. NO inventes ni
 calcules nada — si un ítem no aparece explícitamente, no lo incluyas.
+
+SI EL DOCUMENTO NO TRAE CUADRO RESUMEN (es solo el presupuesto DETALLADO por partidas, sin un total
+final del proyecto), NO respondas vacío: pon "detallado": true, "total": null y en "items" una fila por
+CAPÍTULO o sección (ej. "Red hidráulica", "Centro de control", "Servicios"), nunca por partida:
+- Si el capítulo trae su total escrito (a veces en otra columna o en la fila que lo cierra), ponlo en
+  "monto".
+- Si no lo trae, deja "monto": null y copia en "partidas" el subtotal de CADA partida del capítulo. No
+  las sumes tú: la suma la hace la app.
+- Usa los capítulos de menor nivel y NO incluyas filas que sumen otros capítulos (ej. "Total materiales"),
+  para no contar dos veces.
+En cualquier otro caso, "detallado": false y sin "partidas".
+
 Responde SOLO este JSON, sin texto adicional:
-{{"moneda": "CLP"|"UF",
-"items": [{{"item": "nombre tal como aparece en el documento", "monto": number}}],
+{{"detallado": true|false, "moneda": "CLP"|"UF",
+"items": [{{"item": "nombre tal como aparece en el documento", "monto": number|null, "partidas": [number]}}],
 "total": number|null}}
 
 "total" es el costo TOTAL FINAL del proyecto, con IVA incluido si el presupuesto lo agrega; nunca un
@@ -3966,8 +3978,18 @@ PRESUPUESTO:
                 continue
             nombre = str(it.get("item") or "").strip()
             if nombre:
-                items.append({"item": nombre, "monto": numero_desde_texto(it.get("monto"))})
+                monto = numero_desde_texto(it.get("monto"))
+                if monto is None and isinstance(it.get("partidas"), list):
+                    partidas = [n for n in map(numero_desde_texto, it["partidas"]) if n is not None]
+                    monto = sum(partidas) if partidas else None
+                items.append({"item": nombre, "monto": monto})
         total = numero_desde_texto(data.get("total")) if isinstance(data, dict) else None
+        if isinstance(data, dict) and data.get("detallado") is True and total is None:
+            # Solo presupuesto detallado: el total es la suma de sus capítulos (obras, sin gastos
+            # generales ni IVA). Va marcado para no compararlo con un total final ni pasarlo a UF.
+            items = [i for i in items if i["monto"] is not None and not _es_fila_total(i["item"])]
+            return {"items": items, "total": sum(i["monto"] for i in items) if items else None,
+                    "moneda": _moneda(data), "detallado": True}
         if total is None and items:
             # Respaldo si la IA no devolvió "total": usar la fila cuyo nombre ES el total general
             # (`_es_fila_total`), NUNCA sumar todas las filas — desde que se extrae cada línea

@@ -8516,7 +8516,8 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
   distintas; (e) versión corregida subida el mismo día se mezclaba con la inicial: se separa por adjunto de
   respuesta; (f) presupuesto adjunto a una observación de otro ítem ahora genera versión; (g) "G.G."/"ITO"
   calzan con su nombre completo; (h) el costo de estas extracciones se registra. Lo ya guardado no cambia
-  hasta apretar "Extraer datos". Probado con IA simulada, falta caso real.
+  hasta apretar "Extraer datos". (i) Presupuesto SOLO detallado (anexo 9.10.1 sin cuadro resumen, caso real): se
+  descartaba y quedaba vacío; ahora se extrae por capítulos, la app suma y se marca `detallado` (no se pasa a UF). Probado con IA simulada, falta caso real.
 - Refactor sin cambio de lógica: `main._kwargs_analisis_item()` arma los argumentos de
   `analizar_item` para la revisión real y para la prueba.
 - Contexto de costos (docs API, dic-2026): Sonnet 5.5 = 5 en precio (2/10) con caché leída a 0,10;
