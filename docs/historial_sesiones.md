@@ -8579,3 +8579,24 @@ Especificaciones 0,059→0,149 (18K→63K) · Coherencia Global 0,119→0,187 ·
 La norma por ítem no se cachea (se paga entera cada vez); la común sí (cache_leido 88.557 tok por ítem).
 Pendiente: juicio del usuario sobre calidad de observaciones en Presupuesto/Diseño/Hidrológico/Especificaciones;
 si un ítem no mejora, quitar su bloque de `BIBLIOTECA_POR_ITEM` (Presupuesto ahorraría ~USD 0,20/proyecto).
+
+---
+
+## Estados con color y tarjeta por ronda en Respuestas (29-dic-2026, con VB del usuario)
+
+**Estados.** Al dejar grises los badges se perdió la diferenciación del estado y el usuario lo rechazó.
+Quedó punto + nombre en color, sin relleno (`.est .est-*` en `base.html`), igual en Inicio, Modificaciones,
+selector y Respuestas. Ámbar = le toca al consultor (Observado, Obs. Ronda 2-4); morado = le toca al revisor
+(Resp. Obs. 1-4). Mapa en `ESTADOS_PROYECTO_BADGE`; `ESTADOS_PROYECTO_COLOR_SOLIDO` son los mismos colores para
+el Excel. Selector único: `_estado_selector.html`.
+
+**Respuestas** (`_obs_respuesta.html` + `_respuestas_js.html`, compartidos con Modificaciones). Observación
+original: solo el párrafo de propuesta, como la Ficha; la referencia normativa va en el tooltip. Cada ronda
+cerrada es una tarjeta de 3 líneas; "Ver más" abre respuesta completa, sustento de la IA, hora y autor.
+- "Evaluar con IA" deja el sustento a la vista y escribe la observación sugerida en el campo `comentario`,
+  editable. No pisa un texto propio del revisor. Si el revisor decide lo contrario que la IA sin tocar la
+  sugerencia, ese texto no se guarda (contradiría la decisión). No cambia el prompt ni el costo.
+- La edición de la sugerencia se conserva en sessionStorage al cerrar otra observación.
+- Adjuntos siempre visibles; nuevo "×" (`/quitar-respaldo/`): solo respaldos de la ronda en curso subidos desde
+  esa observación; los elimina también del expediente.
+- Se corrigió de paso el texto "IA sugirió" con saltos de línea raros.

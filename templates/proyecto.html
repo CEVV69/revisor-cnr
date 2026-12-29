@@ -353,33 +353,7 @@
     <a href="/proyecto/{{ proyecto.id }}/consultar" class="btn btn-outline btn-sm">Consultas</a>
 
     <!-- Botón de estado -->
-    <div style="position:relative; display:inline-block;" id="menu-estado-wrapper">
-      <button onclick="toggleMenuEstado()" class="btn btn-sm"
-              style="color:{% for est in estados_proyecto_opciones %}{% if est[0] == (proyecto.estado | estado_label) %}{{ est[1] }}{% endif %}{% endfor %};white-space:nowrap;">
-        {% if proyecto.estado == 'En revisión' %}● En revisión ▾
-        {% else %}{{ proyecto.estado | estado_label }} ▾{% endif %}
-      </button>
-      <!-- z-index alto a propósito: el selector genérico `nav { z-index:100 }` de base.html
-           (pensado para la barra superior del sitio) también alcanza a `.proj-nav` de acá abajo
-           (sigue siendo un <nav>), así que sin esto el menú quedaba tapado detrás de las
-           pestañas Chequeo de Cálculos / Respuestas. -->
-      <div id="menu-estado" style="display:none;position:absolute;right:0;top:110%;background:var(--glass-sheen-strong);
-           backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);
-           border:1px solid var(--glass-border);border-radius:var(--r);
-           box-shadow:var(--shadow), inset 0 1px 0 var(--glass-rim-top), inset 0 -1px 0 var(--glass-rim-bottom);
-           z-index:200;min-width:180px;overflow:hidden;">
-        {% for est in estados_proyecto_opciones %}
-        <form method="post" action="/proyecto/{{ proyecto.id }}/estado">
-          <button type="submit" name="estado" value="{{ est[0] }}"
-                  style="width:100%;text-align:left;padding:0.5rem 1rem;font-size:0.83rem;
-                         background:{% if (proyecto.estado | estado_label) == est[0] %}#f7fafc{% else %}transparent{% endif %};
-                         color:{{ est[1] }};border:none;cursor:pointer;font-family:inherit;font-weight:500;">
-            {% if (proyecto.estado | estado_label) == est[0] %}● {% endif %}{{ est[0] }}
-          </button>
-        </form>
-        {% endfor %}
-      </div>
-    </div>
+    {% include "_estado_selector.html" %}
 
     <form method="post" action="/proyecto/{{ proyecto.id }}/eliminar"
           onsubmit="return confirm('¿Eliminar este proyecto? Se borrarán todos sus documentos y observaciones.')">

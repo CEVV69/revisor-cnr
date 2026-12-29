@@ -42,7 +42,7 @@
   <strong>Total: {{ modificaciones|length }} modificaci{{ "ones" if modificaciones|length != 1 else "ón" }}</strong>
   <span class="text-muted">en {{ concursos|length }} concurso{{ "s" if concursos|length != 1 else "" }}</span>
   {% for estado, cantidad in conteo_total %}
-  <span class="badge {{ estado | estado_badge }}">{{ estado | estado_label }}: {{ cantidad }}</span>
+  <span class="est est-cnt {{ estado | estado_badge }}">{{ estado | estado_label }}: {{ cantidad }}</span>
   {% endfor %}
 </div>
 
@@ -55,7 +55,7 @@
     Concurso {{ g.concurso_id }}
     <span class="text-muted" style="font-weight:400; font-size:0.8rem;">· {{ g.total }} modificaci{{ "ones" if g.total != 1 else "ón" }}</span>
     {% for estado, cantidad in g.conteo_estado %}
-    <span class="badge {{ estado | estado_badge }}">{{ estado | estado_label }}: {{ cantidad }}</span>
+    <span class="est est-cnt {{ estado | estado_badge }}">{{ estado | estado_label }}: {{ cantidad }}</span>
     {% endfor %}
   </summary>
   <table style="min-width:900px; font-size:0.78rem; margin-top:0.7rem;">
@@ -79,7 +79,7 @@
         <td style="max-width:220px; word-break:break-word;">{{ m.nombre }}</td>
         <td style="max-width:150px; word-break:break-word;">{{ m.postulante }}</td>
         <td class="text-muted" style="max-width:180px; word-break:break-word;">{{ m.tipo_modificacion_label }}</td>
-        <td><span class="badge {{ m.estado | estado_badge }}" style="white-space:nowrap;">{{ m.estado | estado_label }}</span></td>
+        <td><span class="est {{ m.estado | estado_badge }}">{{ m.estado | estado_label }}</span></td>
         <td class="text-muted" style="white-space:nowrap;">{{ m.fecha_creacion | fecha }}</td>
         <td style="white-space:nowrap;">
           <a href="/modificacion/{{ m.id }}" class="btn btn-outline btn-sm">Abrir</a>
@@ -124,7 +124,7 @@
       </div>
       <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.6rem;">
         {% for estado, cantidad in grupo.conteo_estado %}
-        <span class="badge {{ estado | estado_badge }}">{{ estado | estado_label }}: {{ cantidad }}</span>
+        <span class="est est-cnt {{ estado | estado_badge }}">{{ estado | estado_label }}: {{ cantidad }}</span>
         {% endfor %}
       </div>
       <table style="font-size:0.8rem;">
@@ -141,7 +141,7 @@
           <tr>
             <td style="font-family:monospace; white-space:nowrap;">{{ m.codigo_sep }}</td>
             <td class="text-muted" style="white-space:nowrap;">{{ m.fecha_creacion | fecha }}</td>
-            <td><span class="badge {{ m.estado | estado_badge }}" style="white-space:nowrap;">{{ m.estado | estado_label }}</span></td>
+            <td><span class="est {{ m.estado | estado_badge }}">{{ m.estado | estado_label }}</span></td>
             <td class="text-muted" style="white-space:nowrap;">{{ (m.fecha_estado | fecha) or "—" }}</td>
           </tr>
           {% endfor %}

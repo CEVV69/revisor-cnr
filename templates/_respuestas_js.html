@@ -1,0 +1,255 @@
+<style>
+  /* Respuestas: tarjeta por observación con una tarjeta por ronda (dic-2026). Compartido con Modificaciones. */
+  .obs-card { border:1px solid var(--border); border-radius:12px; padding:0.9rem 1rem; margin-bottom:0.8rem;
+    background:var(--surface); font-size:0.86rem; line-height:1.45; }
+  .ob-lin { display:flex; align-items:baseline; gap:0.2rem 0.6rem; flex-wrap:wrap; }
+  .ob-sp { flex:1; }
+  .obs-card small, .ob-lin a { color:var(--text-2); font-size:0.76rem; }
+  .ob-txt { margin-top:0.2rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .ob-pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+  .ob-link { border:none; background:none; padding:0; font:inherit; font-size:0.76rem; color:var(--text-2); cursor:pointer; }
+  .ob-link:hover { color:var(--text); }
+  .ronda { background:rgba(130,130,140,0.07); border-radius:9px; padding:0.5rem 0.75rem; margin-top:0.5rem; }
+  .ronda b { font-weight:600; }
+  .ronda-resp, .ronda-mas { color:var(--text-2); }
+  .ronda:not(.abierta) .ronda-mas { display:none; }
+  .ronda:not(.abierta) .ronda-resp { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ronda:not(.abierta) .ronda-resp .ob-pre { white-space:nowrap; }
+  .ronda.abierta > div + div { margin-top:0.2rem; }
+  .ronda-act { border:1px solid var(--border); border-radius:9px; padding:0.6rem 0.75rem; margin-top:0.5rem; }
+  .ronda-act label { margin:0.5rem 0 0.2rem; font-size:0.76rem; }
+  .form-resp textarea { width:100%; padding:0.4rem 0.6rem; font-size:0.86rem; line-height:1.45;
+    font-family:inherit; box-sizing:border-box; resize:none; overflow:hidden; min-height:2.1rem; }
+  .adj-fila { display:flex; align-items:center; gap:0.4rem 0.5rem; flex-wrap:wrap; margin:0.5rem 0; font-size:0.76rem; }
+  .adj-lbl { color:var(--text-2); font-weight:500; }
+  .adj-lista { display:contents; }
+  .adj-chip { background:rgba(130,130,140,0.1); border-radius:999px; padding:0.12rem 0.6rem; overflow-wrap:anywhere; }
+  .adj-chip a { color:var(--text); }
+  .adj-chip button { border:none; background:none; color:var(--text-2); cursor:pointer; font-size:0.9rem;
+    line-height:1; padding:0 0 0 0.45rem; }
+  .adj-fila input[type=file], .adj-fila select { width:auto; flex:1 1 11rem; min-width:0; max-width:19rem;
+    font-size:0.76rem; padding:0.2rem 0.4rem; }
+  .ia-sustento { margin-top:0.5rem; color:var(--text-2); white-space:pre-wrap; overflow-wrap:anywhere; }
+  .ia-sustento b { font-weight:600; font-size:0.76rem; display:block; }
+  .ronda-bot { display:flex; gap:0.5rem; justify-content:flex-end; margin-top:0.5rem; }
+  .ia-box { display:none; margin-top:0.5rem; padding:0.6rem 0.8rem; border-radius:8px;
+    font-size:0.85rem; line-height:1.45; white-space:pre-wrap; }
+  .ia-neutral { background:rgba(128,128,128,0.08); color:var(--text-2); }
+</style>
+<script>
+// Rondas de Respuestas — compartido por respuestas.html y modificacion_respuestas.html.
+var BASE_RESP = {{ base_url | tojson }};
+var DOC_RESP = {{ ('/proyecto/' ~ proyecto.id ~ '/documento/') | tojson }};
+
+function verRonda(btn) {
+  btn.textContent = btn.closest('.ronda').classList.toggle('abierta') ? 'Ver menos' : 'Ver más';
+}
+
+// La evaluación con IA vive en el navegador hasta cerrar la ronda. Se guarda en sessionStorage
+// (junto con la observación, editada o no) para sobrevivir a la recarga que provoca cerrar OTRA
+// observación o cambiar de pestaña; si la respuesta evaluada cambió, se descarta.
+function iaStorageKey(obsId) { return 'iaEval_' + BASE_RESP + '_' + obsId; }
+function campoResp(obsId) { return document.getElementById('resp-' + obsId); }
+function campoCom(obsId) { return document.getElementById('com-' + obsId); }
+
+function guardarIA(obsId, resp, rec, fundamento) {
+  try {
+    sessionStorage.setItem(iaStorageKey(obsId), JSON.stringify(
+      {respuesta: resp, rec: rec, fundamento: fundamento, comentario: campoCom(obsId).value}));
+  } catch (e) {}
+}
+function guardarComentario(obsId) {
+  try {
+    var data = JSON.parse(sessionStorage.getItem(iaStorageKey(obsId)));
+    if (!data) return;
+    data.comentario = campoCom(obsId).value;
+    sessionStorage.setItem(iaStorageKey(obsId), JSON.stringify(data));
+  } catch (e) {}
+}
+function borrarIAGuardada(obsId) {
+  try { sessionStorage.removeItem(iaStorageKey(obsId)); } catch (e) {}
+}
+
+// Mismo corte que el filtro `propuesta` del servidor: el último párrafo es la observación.
+function partirFundamento(fundamento) {
+  var p = (fundamento || '').trim().split(/\n\s*\n/);
+  return p.length > 1 ? {sugerida: p.pop().trim(), sustento: p.join('\n\n')} : {sugerida: '', sustento: p[0]};
+}
+
+function avisoIA(obsId, texto) {
+  var box = document.getElementById('ia-result-' + obsId);
+  box.textContent = texto; box.hidden = false;
+}
+
+// El sustento queda a la vista y la observación sugerida se escribe en el campo, editable. Si el
+// revisor ya había escrito algo propio no se pisa: se muestra el fundamento completo.
+function mostrarResultadoIA(obsId, rec, fundamento) {
+  var box = document.getElementById('ia-result-' + obsId);
+  if (!box) return;
+  var com = campoCom(obsId), form = com.form, p = partirFundamento(fundamento);
+  var actual = com.value.trim();
+  var usar = p.sugerida && (!actual || actual === form.dataset.sugerida || actual === p.sugerida);
+  if (usar) { com.value = p.sugerida; form.dataset.sugerida = p.sugerida; autoResize(com); }
+  box.textContent = '';
+  var t = document.createElement('b');
+  t.textContent = 'Sustento IA' + (rec === 'resuelta' ? ' (resuelve)' : rec === 'no_resuelta' ? ' (no resuelve)' : '');
+  box.appendChild(t);
+  box.appendChild(document.createTextNode(usar ? p.sustento : fundamento));
+  box.hidden = false;
+  document.getElementById('com-lbl-' + obsId).textContent =
+    usar ? 'Observación (sugerida por la IA, editable)' : 'Observación (opcional)';
+}
+
+function restaurarIA(obsId) {
+  var resp = campoResp(obsId);
+  if (!resp) return;
+  var data;
+  try { data = JSON.parse(sessionStorage.getItem(iaStorageKey(obsId))); } catch (e) { return; }
+  if (!data) return;
+  // Vacío = recarga completa (se cerró otra observación): se repone también la respuesta.
+  if (!resp.value.trim()) {
+    resp.value = data.respuesta;
+  } else if (resp.value.trim() !== data.respuesta) {
+    borrarIAGuardada(obsId);
+    return;
+  }
+  if (data.comentario) campoCom(obsId).value = data.comentario;
+  document.getElementById('ia-rec-' + obsId).value = data.rec || '';
+  document.getElementById('ia-fund-' + obsId).value = data.fundamento || '';
+  mostrarResultadoIA(obsId, data.rec, data.fundamento || '');
+}
+
+// Si cambia la respuesta o sus respaldos, la evaluación previa deja de corresponder. La sugerencia
+// se retira del campo solo si el revisor no la había editado.
+function limpiarIA(obsId) {
+  var box = document.getElementById('ia-result-' + obsId);
+  if (!box) return;
+  box.hidden = true; box.textContent = '';
+  var com = campoCom(obsId);
+  if (com.form.dataset.sugerida && com.value.trim() === com.form.dataset.sugerida) { com.value = ''; autoResize(com); }
+  delete com.form.dataset.sugerida;
+  document.getElementById('com-lbl-' + obsId).textContent = 'Observación (opcional)';
+  document.getElementById('ia-rec-' + obsId).value = '';
+  document.getElementById('ia-fund-' + obsId).value = '';
+  borrarIAGuardada(obsId);
+}
+
+// Si el revisor decide lo contrario que la IA y no tocó el texto sugerido, ese texto contradice su
+// decisión (ej. "Debe corregir." en una ronda resuelta): no se guarda.
+function cerrarRonda(ev) {
+  var form = ev.target, obsId = form.dataset.obs, com = campoCom(obsId);
+  var rec = document.getElementById('ia-rec-' + obsId).value;
+  if (ev.submitter && rec && form.dataset.sugerida && com.value.trim() === form.dataset.sugerida
+      && (ev.submitter.value === 'resuelta') !== (rec === 'resuelta')) com.value = '';
+  borrarIAGuardada(obsId);
+}
+
+async function adjuntar(obsId) {
+  var fileInput = document.getElementById('file-' + obsId);
+  if (!fileInput.files.length) { alert('Elige un archivo primero.'); return; }
+  var btn = document.getElementById('adj-btn-' + obsId);
+  var orig = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Subiendo…';
+  try {
+    var fd = new FormData();
+    fd.append('archivo', fileInput.files[0]);
+    fd.append('tipo_doc', document.getElementById('tipo-' + obsId).value);
+    var r = await fetch(BASE_RESP + '/observacion/' + obsId + '/adjuntar-respaldo',
+      { method: 'POST', headers: { 'x-requested-with': 'fetch' }, body: fd });
+    var data = await r.json();
+    if (!data.ok) {
+      alert('No se pudo subir: ' + (data.error || 'error desconocido'));
+    } else {
+      var chip = document.createElement('span');
+      chip.className = 'adj-chip';
+      var a = document.createElement('a');
+      a.href = DOC_RESP + data.doc.id + '/ver';
+      a.target = '_blank';
+      a.textContent = data.doc.nombre;
+      var x = document.createElement('button');
+      x.type = 'button'; x.title = 'Quitar'; x.textContent = '×';
+      x.setAttribute('aria-label', 'Quitar');
+      x.dataset.doc = data.doc.id;
+      x.onclick = function() { quitarAdjunto(x); };
+      chip.append(a, ' · ' + data.doc.tipo_label, x);
+      document.getElementById('adjuntos-' + obsId).appendChild(chip);
+      fileInput.value = '';
+      limpiarIA(obsId);  // la evaluación previa no consideraba este documento nuevo
+    }
+  } catch (e) {
+    alert('Error al subir: ' + e);
+  }
+  btn.disabled = false; btn.textContent = orig;
+}
+
+async function quitarAdjunto(btn) {
+  var chip = btn.closest('.adj-chip'), obsId = btn.form.dataset.obs;
+  if (!confirm('¿Quitar "' + chip.querySelector('a').textContent + '"? También se elimina del expediente.')) return;
+  btn.disabled = true;
+  try {
+    var r = await fetch('/proyecto/{{ proyecto.id }}/observacion/' + obsId + '/quitar-respaldo/' + btn.dataset.doc,
+      { method: 'POST', headers: { 'x-requested-with': 'fetch' } });
+    var data = await r.json();
+    if (data.ok) { chip.remove(); limpiarIA(obsId); return; }
+    alert('No se pudo quitar: ' + (data.error || 'error desconocido'));
+  } catch (e) {
+    alert('Error al quitar: ' + e);
+  }
+  btn.disabled = false;
+}
+
+async function evaluarIA(obsId) {
+  var resp = campoResp(obsId).value.trim();
+  if (!resp) { avisoIA(obsId, 'Escribe primero la respuesta del consultor.'); return; }
+  var btn = document.getElementById('ia-btn-' + obsId);
+  var orig = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Evaluando…';
+  avisoIA(obsId, 'La IA está evaluando la respuesta con los antecedentes…');
+  try {
+    var fd = new FormData();
+    fd.append('respuesta', resp);
+    var r = await fetchConTope(BASE_RESP + '/observacion/' + obsId + '/evaluar-respuesta',
+      { method: 'POST', headers: { 'x-requested-with': 'fetch' }, body: fd });
+    var data = await r.json();
+    if (!data.ok) {
+      avisoIA(obsId, 'No se pudo evaluar: ' + (data.error || 'error desconocido'));
+    } else {
+      var rec = data.recomendacion || '';
+      document.getElementById('ia-rec-' + obsId).value = rec;
+      document.getElementById('ia-fund-' + obsId).value = data.fundamento || '';
+      mostrarResultadoIA(obsId, rec, data.fundamento || '');
+      guardarIA(obsId, resp, rec, data.fundamento || '');
+      actualizarCostoApi(data.costo_api);
+    }
+  } catch (e) {
+    avisoIA(obsId, 'Error al evaluar: ' + e);
+  }
+  btn.disabled = false; btn.textContent = orig;
+}
+
+// El contador de costo del encabezado (_costo_api.html) se arma en el servidor al cargar la
+// página — "Evaluar respuesta con IA" es AJAX puro y no recarga nada, así que sin esto el badge
+// quedaba mostrando el valor viejo aunque el costo ya se hubiera sumado y guardado bien (bug
+// reportado sep-2026). Repone el panel completo con lo que devuelve el backend, mismo formato
+// que _fmt_usd (coma decimal, 2 o 3 decimales).
+function actualizarCostoApi(costoApi) {
+  var det = document.querySelector('.costo-api');
+  if (!det || !costoApi) return;  // sin costo previo el badge no existe — caso raro, se ignora
+  var fmt = function(v, dec) { return Number(v).toFixed(dec || 2).replace('.', ','); };
+  det.querySelector('summary').textContent = 'US$ ' + fmt(costoApi.total_usd);
+  var filas = '<div class="costo-api-fila"><strong>Total del proyecto</strong><strong>US$ '
+    + fmt(costoApi.total_usd) + '</strong></div>';
+  costoApi.pasos.forEach(function(p) {
+    filas += '<div class="costo-api-fila"><span>' + p.nombre + '</span><span>US$ ' + fmt(p.usd) + '</span></div>';
+  });
+  if (costoApi.por_item && costoApi.por_item.length) {
+    filas += '<div class="costo-api-sub">Revisión, por ítem</div>';
+    costoApi.por_item.forEach(function(i) {
+      filas += '<div class="costo-api-fila"><span>' + i.nombre + '</span><span>US$ ' + fmt(i.usd, 3) + '</span></div>';
+    });
+  }
+  filas += '<div class="costo-api-pie">' + costoApi.llamadas + ' llamada' + (costoApi.llamadas === 1 ? '' : 's')
+    + ' a la API · última ' + costoApi.actualizado + '</div>';
+  det.querySelector('.costo-api-panel').innerHTML = filas;
+}
+</script>

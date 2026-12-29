@@ -900,42 +900,47 @@ ESTADOS_LEGACY = {"Con respuesta Observaciones": "Resp. Obs.1", "Con respuesta O
 # Sin lógica especial propia: el revisor lo elige a mano en el mismo selector, como cualquier
 # otro estado — color café/marrón nuevo (los 6 colores existentes ya estaban tomados, mismo
 # criterio que "Pendiente" en su momento: necesitaba uno bien distinto de Aprobado/Rechazado).
+# dic-2026 (VB del usuario): un color por significado, y la ronda se lee en el nombre — ámbar = le toca
+# al consultor, morado = le toca al revisor. Clases `.est-*` en base.html; COLOR_SOLIDO son los mismos
+# colores para el Excel.
 ESTADOS_PROYECTO_BADGE = {
-    "En revisión":         "badge-estado",     # celeste
-    "Pendiente":           "badge-pendiente",   # rosa/magenta
-    "Observado":           "badge-menor",       # amarillo
-    "Resp. Obs.1":         "badge-legal",       # morado claro
-    "Obs. Ronda 2":        "badge-administrativa", # gris — distinto del morado de Resp. Obs., para no confundirse
-    "Resp. Obs.2":         "badge-legal",       # morado claro
-    "Obs. Ronda 3":        "badge-administrativa", # gris — mismo criterio que "Obs. Ronda 2"
-    "Resp. Obs.3":         "badge-legal",       # morado claro
-    "Obs. Ronda 4":        "badge-administrativa", # gris — mismo criterio que las rondas anteriores
-    "Resp. Obs.4":         "badge-legal",       # morado claro
-    "Aprobado":            "badge-tecnica",     # verde
-    "Rechazado":           "badge-mayor",       # rojo
-    "Retirado":            "badge-retirado",    # café
+    "En revisión":         "est-azul",
+    "Pendiente":           "est-rosa",
+    "Observado":           "est-ambar",
+    "Resp. Obs.1":         "est-morado",
+    "Obs. Ronda 2":        "est-ambar",
+    "Resp. Obs.2":         "est-morado",
+    "Obs. Ronda 3":        "est-ambar",
+    "Resp. Obs.3":         "est-morado",
+    "Obs. Ronda 4":        "est-ambar",
+    "Resp. Obs.4":         "est-morado",
+    "Aprobado":            "est-verde",
+    "Rechazado":           "est-rojo",
+    "Retirado":            "est-cafe",
 }
 ESTADOS_PROYECTO_COLOR_SOLIDO = {
     "En revisión":         "#2b6cb0",
-    "Pendiente":           "#c2185b",
-    "Observado":           "#c05621",
-    "Resp. Obs.1":         "#5e35b1",
-    "Obs. Ronda 2":        "#6e6e73",
-    "Resp. Obs.2":         "#5e35b1",
-    "Obs. Ronda 3":        "#6e6e73",
-    "Resp. Obs.3":         "#5e35b1",
-    "Obs. Ronda 4":        "#6e6e73",
-    "Resp. Obs.4":         "#5e35b1",
-    "Aprobado":            "#276749",
-    "Rechazado":           "#c41230",
-    "Retirado":            "#6b4423",
+    "Pendiente":           "#b83280",
+    "Observado":           "#b45309",
+    "Resp. Obs.1":         "#5b4bb7",
+    "Obs. Ronda 2":        "#b45309",
+    "Resp. Obs.2":         "#5b4bb7",
+    "Obs. Ronda 3":        "#b45309",
+    "Resp. Obs.3":         "#5b4bb7",
+    "Obs. Ronda 4":        "#b45309",
+    "Resp. Obs.4":         "#5b4bb7",
+    "Aprobado":            "#248a3d",
+    "Rechazado":           "#c53030",
+    "Retirado":            "#7a5c43",
 }
 templates.env.filters["estado_label"] = lambda e: ESTADOS_LEGACY.get(e, e)
-templates.env.filters["estado_badge"] = lambda e: ESTADOS_PROYECTO_BADGE.get(ESTADOS_LEGACY.get(e, e), "badge-estado")
+templates.env.filters["estado_badge"] = lambda e: ESTADOS_PROYECTO_BADGE.get(ESTADOS_LEGACY.get(e, e), "est-azul")
 # Solo el párrafo de "propuesta" de una observación en formato análisis+propuesta (ver
 # `_propuesta_de_texto`) — usado en Respuestas de Modificaciones (oct-2026, pedido del usuario:
 # el texto completo era muy largo para esa vista, solo hace falta la parte breve y accionable).
 templates.env.filters["propuesta"] = _propuesta_de_texto
+# Lo que `propuesta` deja fuera: el párrafo de análisis ('' si el texto tiene un solo párrafo).
+templates.env.filters["sustento"] = lambda t: (t or "").strip().removesuffix(_propuesta_de_texto(t)).strip()
 
 
 def _generar_excel_resumen_proyectos(resumen: list, titulo: str = "Resumen de proyectos — Revisor CNR") -> bytes:
@@ -5377,6 +5382,29 @@ async def adjuntar_respaldo_subsanacion(
         return JSONResponse({"ok": False, "error": f"{type(e).__name__}: {e}"}, status_code=500)
 
 
+@app.post("/proyecto/{proyecto_id}/observacion/{obs_id}/quitar-respaldo/{doc_id}")
+async def quitar_respaldo_subsanacion(request: Request, proyecto_id: str, obs_id: str, doc_id: str):
+    """AJAX: quita un respaldo adjuntado por error en la ronda EN CURSO y lo elimina del expediente.
+    Sirve para proyectos y modificaciones. Solo acepta documentos que se subieron desde esa misma
+    observación y siguen pendientes — los de rondas ya cerradas no se tocan."""
+    user = get_current_user(request)
+    if not user:
+        return JSONResponse({"ok": False, "error": "sesion"}, status_code=401)
+    proyecto = (await asyncio.to_thread(db.get_proyecto, proyecto_id))
+    obs = next((o for o in (proyecto or {}).get("observaciones", []) if o["id"] == obs_id), None)
+    pendientes = ((obs or {}).get("subsanacion") or {}).get("adjuntos_pendientes", [])
+    doc = next((d for d in (proyecto or {}).get("documentos", []) if d["id"] == doc_id), None)
+    if not doc or doc.get("origen_subsanacion") != obs_id or doc_id not in {a.get("id") for a in pendientes}:
+        return JSONResponse({"ok": False, "error": "documento no encontrado"}, status_code=404)
+    proyecto["documentos"] = [d for d in proyecto["documentos"] if d["id"] != doc_id]
+    _purgar_adjuntos_huerfanos(proyecto)
+    (await asyncio.to_thread(db.save_proyecto, proyecto))
+    (UPLOAD_DIR / proyecto_id / doc["filename"]).unlink(missing_ok=True)
+    await asyncio.to_thread(db.eliminar_archivo, proyecto_id, doc_id)
+    await asyncio.to_thread(db.eliminar_texto_documento, proyecto_id, doc_id)
+    return JSONResponse({"ok": True})
+
+
 @app.post("/proyecto/{proyecto_id}/observacion/{obs_id}/subsanacion/deshacer")
 async def deshacer_respuesta_subsanacion(request: Request, proyecto_id: str, obs_id: str):
     """Borra la ÚLTIMA ronda registrada (por si el revisor se equivocó al evaluar). Solo quita
@@ -5997,7 +6025,7 @@ async def pagina_respuestas_modificacion(request: Request, mod_id: str):
     return templates.TemplateResponse("modificacion_respuestas.html", {
         "request": request, "user": user, "proyecto": mod, "grupos_respuestas": grupos_respuestas,
         "estados_proyecto_opciones": [(e, ESTADOS_PROYECTO_COLOR_SOLIDO[e]) for e in ESTADOS_PROYECTO],
-        "n_pendientes_respuesta": n_pendientes_respuesta,
+        "n_pendientes_respuesta": n_pendientes_respuesta, "max_rondas": MAX_RONDAS_SUBSANACION,
         "costo_api": _costo_para_vista(mod),
         "presupuesto_resumen": _resumen_presupuesto_modificacion(mod),
         "item_ok": request.query_params.get("item_ok"),

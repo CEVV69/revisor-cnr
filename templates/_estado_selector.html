@@ -1,0 +1,19 @@
+{# Selector de estado — único para proyectos y modificaciones (Resumen, Revisión, Respuestas).
+   Punto y nombre en el mismo color que en las listas (clases .est de base.html). El JS
+   (toggleMenuEstado) sigue en cada página. #}
+{% set est_actual = proyecto.estado | estado_label %}
+{% set est_base = ('/modificacion/' if proyecto.tipo == 'modificacion' else '/proyecto/') ~ proyecto.id %}
+<div style="position:relative; display:inline-block;" id="menu-estado-wrapper">
+  <button type="button" onclick="toggleMenuEstado()" class="btn btn-sm" title="Cambiar estado">
+    <span class="est {{ est_actual | estado_badge }}">{{ est_actual }} ▾</span>
+  </button>
+  <!-- z-index alto a propósito: `nav { z-index:100 }` de base.html también alcanza a `.proj-nav`,
+       y sin esto el menú quedaba tapado detrás de las pestañas. -->
+  <div id="menu-estado" class="menu-estado" style="display:none;">
+    {% for e in estados_proyecto_opciones %}
+    <form method="post" action="{{ est_base }}/estado">
+      <button type="submit" name="estado" value="{{ e[0] }}"{% if e[0] == est_actual %} class="actual"{% endif %}><span class="est {{ e[0] | estado_badge }}">{{ e[0] }}</span></button>
+    </form>
+    {% endfor %}
+  </div>
+</div>

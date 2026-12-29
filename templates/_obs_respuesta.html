@@ -1,0 +1,86 @@
+{# Tarjeta de una observación en Respuestas, con una tarjeta por ronda adentro (dic-2026). La usan
+   respuestas.html y modificacion_respuestas.html. Espera: par (obs, sub, tipo_docs, preselect,
+   adjuntos_pendientes), num (N° correlativo) y base_url. JS: _respuestas_js.html. #}
+{% set obs = par.obs %}
+{% set sub = par.sub %}
+{% set NOM = {'tecnica': 'Técnica', 'legal': 'Legal', 'administrativa': 'Administrativa', 'mayor': 'Mayor', 'menor': 'Menor'} %}
+<div class="obs-card" id="obs-{{ obs.id }}">
+  <div class="ob-lin">
+    <strong>Obs. {{ num }}</strong>
+    <small>{{ NOM.get(obs.categoria, obs.categoria or '') }}{% if obs.categoria and obs.severidad %} · {% endif %}{{ NOM.get(obs.severidad, obs.severidad or '') }}</small>
+    <span class="ob-sp"></span>
+    {% if sub.estado == 'resuelta' %}<span class="est est-verde">Resuelta en ronda {{ sub.rondas|length }}</span>
+    {% elif sub.estado == 'no_resuelta' %}<span class="est est-rojo">No resuelta</span>
+    {% else %}<span class="est est-ambar">Ronda {{ sub.ronda_actual }} de {{ max_rondas }}</span>{% endif %}
+  </div>
+  <div class="ob-txt"{% if obs.referencia_normativa %} title="Ref. normativa: {{ obs.referencia_normativa }}"{% endif %}>{{ obs.texto | propuesta }}</div>
+
+  {% for r in sub.rondas %}
+  {% set prop = r.ia_fundamento | propuesta if r.ia_fundamento else '' %}
+  <div class="ronda">
+    <div class="ob-lin">
+      <strong>Ronda {{ r.ronda }}</strong>
+      <small>{{ r.fecha | fecha }}</small>
+      {% for a in r.adjuntos or [] %}<a href="/proyecto/{{ proyecto.id }}/documento/{{ a.id }}/ver" target="_blank"{% if a.tipo_label %} title="{{ a.tipo_label }}"{% endif %}>{{ a.nombre }}</a>{% endfor %}
+      <span class="ob-sp"></span>
+      {% if loop.last and not sub.puede_responder %}<button type="submit" form="deshacer-{{ obs.id }}" class="ob-link">Deshacer</button>{% endif %}
+      <button type="button" class="ob-link" onclick="verRonda(this)">Ver más</button>
+    </div>
+    <div class="ronda-resp"><b>Consultor:</b> <span class="ob-pre">{{ r.respuesta }}</span></div>
+    {% if r.ia_fundamento %}
+    {# Si la observación guardada no es la que sugirió la IA, se muestra el fundamento completo. #}
+    <div class="ronda-mas"><b>Sustento IA{% if r.ia_recomendacion %} ({{ 'resuelve' if r.ia_recomendacion == 'resuelta' else 'no resuelve' }}){% endif %}:</b> <span class="ob-pre">{{ (r.ia_fundamento | sustento) if (prop == r.comentario and r.ia_fundamento | sustento) else r.ia_fundamento }}</span></div>
+    {% endif %}
+    {% if r.evaluacion == 'resuelta' %}
+    <div><b>Resuelta{{ ':' if r.comentario }}</b> <span class="ob-pre">{{ r.comentario }}</span></div>
+    {% else %}
+    <div><b>{{ 'Observación:' if r.comentario else ('No resuelta' if sub.estado == 'no_resuelta' and loop.last else 'Reiterada') }}</b> <span class="ob-pre">{{ r.comentario }}</span></div>
+    {% endif %}
+    <div class="ronda-mas"><small>{{ r.fecha | fecha_hora }}{% if r.por %} · {{ r.por }}{% endif %}</small></div>
+  </div>
+  {% endfor %}
+
+  {% if sub.rondas %}
+  <form method="post" action="{{ base_url }}/observacion/{{ obs.id }}/subsanacion/deshacer" id="deshacer-{{ obs.id }}"
+        onsubmit="return confirm('¿Deshacer la última evaluación registrada de esta observación?')"></form>
+  {% endif %}
+
+  {% if sub.puede_responder %}
+  <form method="post" action="{{ base_url }}/observacion/{{ obs.id }}/responder"
+        id="form-resp-{{ obs.id }}" class="form-resp ronda-act" data-obs="{{ obs.id }}" onsubmit="cerrarRonda(event)">
+    <div class="ob-lin">
+      <strong class="est-ambar">Ronda {{ sub.ronda_actual }}</strong>
+      <small>en curso</small>
+      <span class="ob-sp"></span>
+      {% if sub.rondas %}<button type="submit" form="deshacer-{{ obs.id }}" class="ob-link">Deshacer ronda {{ sub.rondas|length }}</button>{% endif %}
+    </div>
+    <label for="resp-{{ obs.id }}">Respuesta del consultor</label>
+    <textarea name="respuesta" id="resp-{{ obs.id }}" rows="1" required oninput="limpiarIA(this.form.dataset.obs); autoResize(this);"></textarea>
+    <input type="hidden" name="ia_recomendacion" id="ia-rec-{{ obs.id }}">
+    <input type="hidden" name="ia_fundamento" id="ia-fund-{{ obs.id }}">
+
+    <div class="adj-fila">
+      <span class="adj-lbl" title="Documento nuevo o corregido que respalda la respuesta. Adjúntalo antes de evaluar con IA.">Documentos de respaldo</span>
+      <span id="adjuntos-{{ obs.id }}" class="adj-lista">
+        {%- for a in par.adjuntos_pendientes %}<span class="adj-chip"><a href="/proyecto/{{ proyecto.id }}/documento/{{ a.id }}/ver" target="_blank">{{ a.nombre }}</a>{% if a.tipo_label %} · {{ a.tipo_label }}{% endif %}<button type="button" data-doc="{{ a.id }}" onclick="quitarAdjunto(this)" title="Quitar" aria-label="Quitar">×</button></span>{% endfor -%}
+      </span>
+      <input type="file" id="file-{{ obs.id }}" accept=".pdf,.doc,.docx,.xls,.xlsx" aria-label="Archivo de respaldo">
+      <select id="tipo-{{ obs.id }}" aria-label="Tipo de documento">
+        {% for op in par.tipo_docs %}<option value="{{ op.key }}"{% if op.key == par.preselect %} selected{% endif %}>{{ op.label }}</option>{% endfor %}
+      </select>
+      <button type="button" class="btn btn-outline btn-sm" id="adj-btn-{{ obs.id }}" onclick="adjuntar(this.form.dataset.obs)">Adjuntar</button>
+    </div>
+
+    <button type="button" class="btn btn-outline btn-sm" id="ia-btn-{{ obs.id }}" onclick="evaluarIA(this.form.dataset.obs)">Evaluar con IA</button>
+    <div id="ia-result-{{ obs.id }}" class="ia-sustento" hidden></div>
+
+    <label for="com-{{ obs.id }}" id="com-lbl-{{ obs.id }}">Observación (opcional)</label>
+    <textarea name="comentario" id="com-{{ obs.id }}" rows="1" oninput="guardarComentario(this.form.dataset.obs); autoResize(this);"></textarea>
+
+    <div class="ronda-bot">
+      <button type="submit" name="evaluacion" value="reiterada" class="btn btn-sm">{% if sub.ronda_actual == max_rondas %}Obs. No resuelta{% else %}Reiterar{% endif %}</button>
+      <button type="submit" name="evaluacion" value="resuelta" class="btn btn-outline btn-sm">Resuelta</button>
+    </div>
+  </form>
+  {% endif %}
+</div>

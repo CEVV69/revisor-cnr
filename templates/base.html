@@ -273,6 +273,29 @@
       color:var(--green-dk); padding:0.25rem 0.6rem; border-radius:20px;
       font-size:0.78rem; font-weight:600; }
 
+    /* Estado de un proyecto/observación (dic-2026): punto + nombre en su color, sin relleno. Misma
+       clase en listas, selector y Respuestas; el mapa estado → clase es ESTADOS_PROYECTO_BADGE. */
+    .est { display:inline-flex; align-items:center; gap:0.4rem; font-weight:500; white-space:nowrap; font-size:0.8rem; }
+    .est::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; flex-shrink:0; }
+    td .est, .btn .est { font-size:inherit; }
+    .est-azul { color:#2b6cb0; --est:#2b6cb0; }    .est-rosa { color:#b83280; --est:#b83280; }
+    .est-ambar { color:#b45309; --est:#b45309; }   .est-morado { color:#5b4bb7; --est:#5b4bb7; }
+    .est-verde { color:#248a3d; --est:#248a3d; }   .est-rojo { color:#c53030; --est:#c53030; }
+    .est-cafe { color:#7a5c43; --est:#7a5c43; }
+    html.dark-mode .est-azul { color:#63a4e8; --est:#63a4e8; }   html.dark-mode .est-rosa { color:#e879b9; --est:#e879b9; }
+    html.dark-mode .est-ambar { color:#e0a044; --est:#e0a044; }  html.dark-mode .est-morado { color:#a99cf0; --est:#a99cf0; }
+    html.dark-mode .est-verde { color:#4cc566; --est:#4cc566; }  html.dark-mode .est-rojo { color:#ff7b72; --est:#ff7b72; }
+    html.dark-mode .est-cafe { color:#c0a084; --est:#c0a084; }
+    .est.est-cnt { color:var(--text-2); font-weight:400; font-size:0.78rem; margin-right:0.5rem; }
+    .est.est-cnt::before { background:var(--est); }
+    .menu-estado { position:absolute; right:0; top:110%; z-index:200; min-width:170px; padding:0.3rem;
+      background:var(--glass-sheen-strong); backdrop-filter:blur(24px) saturate(140%);
+      -webkit-backdrop-filter:blur(24px) saturate(140%); border:1px solid var(--glass-border);
+      border-radius:var(--r); box-shadow:var(--shadow); }
+    .menu-estado button { width:100%; text-align:left; padding:0.32rem 0.7rem; border:none; border-radius:6px;
+      background:transparent; cursor:pointer; font-family:inherit; }
+    .menu-estado button:hover, .menu-estado button.actual { background:rgba(130,130,140,0.14); }
+
     /* Tabla — filas con más aire (antes 0.6rem, apretado) */
     table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
     th { font-size: 0.72rem; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.04em; padding: 0.6rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); }

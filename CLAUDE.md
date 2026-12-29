@@ -46,7 +46,7 @@ captura + texto de `/admin/diagnostico` (despliegues salen "NO LIMPIO", no son c
 (1) **Aprendizaje (29-dic):** los criterios del revisor van al final del prompt y un control descarta lo que los
 contradiga; aspersión de cobertura total. (2) Sonnet 5.5 "medium" / Haiku 5.5 "low". (3) Biblioteca normativa:
 +USD 0,93/proyecto; **pendiente** que el usuario decida si se mantiene o recorta por ítem. (4) Ofrecido, sin
-aprobar: effort "high" en ítems base. (5) Interfaz (29-dic): celular, filtro por estado, Chequeo limpio, botones chicos y pocos colores. **NO reordenar los ítems: orden SEP.**
+aprobar: effort "high" en ítems base. (5) Interfaz (29-dic): celular, filtro por estado, Chequeo limpio, botones chicos y pocos colores; estados con punto y color (`.est`), Respuestas con tarjeta por ronda. **NO reordenar los ítems: orden SEP.**
 
 **Bloqueado:** chequeos FV en Memoria Completa (falta perfil solar horario, solo en el Dimensionamiento
 FV v26). **Fuera de alcance:** cultivos vía Kc mensual (son del Dimensionamiento Fotovoltaico).
@@ -79,6 +79,8 @@ database.py      Dual: PostgreSQL (prod) / JSON local (dev). Thread-safe con RLo
 extractor.py     Extracción PDF/Word/Excel. MAX_CHARS_GUARDADO=60.000 chars.
 templates/       Jinja2. proyecto.html (resumen/documentos/items, un template con `pagina`),
                  calculos.html (chequeo), ficha.html (informe PDF), respuestas.html,
+                 _obs_respuesta.html + _respuestas_js.html (tarjeta de Respuestas, proyectos y Modificaciones),
+                 _estado_selector.html (selector de estado, único),
                  _apps_menu.html (menú "Apps" de `.proj-nav` — único punto de mantención)
 static/          Apps hermanas standalone (HTML único, sin build), se abren desde el menú "Apps":
                  disenador_riego_v140.html, scall_diseno_v21.html, dimensionamiento_fotovoltaico_v26.html
@@ -126,7 +128,7 @@ static/          Apps hermanas standalone (HTML único, sin build), se abren des
    no emoji. Ver `.dot`/`.dot-green`/etc. en base.html como referencia.
 8. **Minimalismo UI** — mínimo texto de acompañamiento, botones autoexplicativos.
    Aclaraciones indispensables van en `title` (tooltip), no como texto visible.
-   **Botones pequeños y pocos colores** (dic-2026): sin colores inline en botones, tarjetas ni badges.
+   **Botones pequeños y pocos colores** (dic-2026): sin colores inline en botones, tarjetas ni badges. Excepción: el ESTADO del proyecto siempre se distingue por color. Rediseños: mostrar antes y esperar VB.
 9. **Ítems base merecen máximo criterio de ingeniero:** Diseño agronómico/hidráulico,
    Presupuesto y Planos son la BASE del proyecto. Su análisis prioriza profundidad de
    juicio por sobre presencia/consistencia de datos. Ante observaciones "superficiales"
