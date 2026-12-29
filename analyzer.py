@@ -5762,6 +5762,11 @@ def _motivo_fb(f: dict) -> str:
     return f" — MOTIVO DEL REVISOR: {f['motivo']}" if f.get("motivo") else ""
 
 
+def _sugerido_fb(f: dict) -> str:
+    """Sugerencia original de la IA, si el revisor la corrigió antes de aprobarla."""
+    return f" — CORREGIDA POR EL REVISOR; la IA había sugerido: {f['texto_sugerido']}" if f.get("texto_sugerido") else ""
+
+
 def _construir_bloque_feedback(feedback: list, tipo_doc_actual: str) -> str:
     """
     Construye el bloque de aprendizaje basado en decisiones reales de revisores.
@@ -5788,7 +5793,11 @@ def _construir_bloque_feedback(feedback: list, tipo_doc_actual: str) -> str:
         bloque += "\nOBSERVACIONES VALIDADAS POR EL REVISOR (eran correctas, comunícalas al postulante):\n"
         for f in aprobadas:
             tipo = f.get("tipo_doc", "")
-            bloque += f"  ✓ [{tipo}] {f.get('texto_obs', '')[:300]}\n"
+            bloque += f"  ✓ [{tipo}] {f.get('texto_obs', '')[:300]}{_sugerido_fb(f)}\n"
+
+        if any(f.get("texto_sugerido") for f in aprobadas):
+            bloque += ("En las CORREGIDAS, imita el alcance, el foco y la redacción de la versión del revisor "
+                       "(la primera), no los de la sugerencia original.\n")
 
     if descartadas:
         bloque += "\nOBSERVACIONES DESCARTADAS POR EL REVISOR (no eran relevantes — evita este tipo):\n"
@@ -5882,7 +5891,7 @@ async def consolidar_aprendizaje(feedback: list, clave: str, nombre: str) -> str
     if len(relevantes) < 3:
         return ""   # con muy pocos ejemplos no vale la pena destilar
 
-    aprob = [f.get("texto_obs", "") for f in relevantes if f.get("accion") == "aprobada"][-30:]
+    aprob = [f.get("texto_obs", "") + _sugerido_fb(f) for f in relevantes if f.get("accion") == "aprobada"][-30:]
     desc  = [f.get("texto_obs", "") + _motivo_fb(f) for f in relevantes if f.get("accion") == "descartada"][-30:]
     lista = ""
     if aprob:
@@ -5895,6 +5904,7 @@ async def consolidar_aprendizaje(feedback: list, clave: str, nombre: str) -> str
 conjunto BREVE de CRITERIOS APRENDIDOS (máximo 8 reglas, una línea cada una) que resuman:
 - qué tipo de observaciones SÍ conviene generar (según las que el revisor validó), y
 - qué tipo de observaciones NO conviene generar (según las que descartó).
+Si hay validadas que el revisor CORRIGIÓ, incluye qué cambió respecto de lo sugerido (alcance, foco, redacción).
 Escribe reglas concretas y accionables; NO repitas los ejemplos textualmente.
 {lista}
 

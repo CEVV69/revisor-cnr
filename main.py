@@ -443,6 +443,21 @@ def _volver_a_modificacion(request: Request, mod_id: str) -> str:
     return base
 
 
+def _editar_texto_obs(obs: dict, texto: str):
+    """Cambia el texto de una observación conservando en `texto_ia` la sugerencia original de la IA
+    (solo la primera vez), para que Aprendizaje compare lo sugerido con lo corregido."""
+    # Se compara sin espacios ni saltos: el navegador devuelve \r\n aunque no se haya editado nada.
+    if not obs.get("manual") and "texto_ia" not in obs and texto.split() != obs.get("texto", "").split():
+        obs["texto_ia"] = obs.get("texto", "")
+    obs["texto"] = texto
+
+
+def _borrar_feedback_obs(proyecto: dict, obs_id: str):
+    """Observación reabierta: su decisión anterior deja de contar hasta que se decida de nuevo."""
+    db.remove_feedback(_extraer_concurso_id(proyecto.get("codigo_sep", "")),
+                       _consultor_de_proyecto(proyecto)[0], obs_id)
+
+
 def _registrar_feedback_obs(proyecto: dict, obs: dict, accion: str, user: dict, motivo: str = ""):
     """Registra en el concurso y en el consultor la decisión tomada sobre una observación
     (aprobada/descartada), para alimentar el aprendizaje por eje/ítem/consultor."""
@@ -467,6 +482,10 @@ def _registrar_feedback_obs(proyecto: dict, obs: dict, accion: str, user: dict, 
     }
     if motivo:
         entrada_fb["motivo"] = motivo[:300]
+    if accion == "aprobada" and obs.get("texto_ia"):
+        sugerido = _propuesta_de_texto(obs["texto_ia"])[:300]
+        if sugerido.split() != entrada_fb["texto_obs"].split():
+            entrada_fb["texto_sugerido"] = sugerido
     db.add_feedback_concurso(concurso_id, entrada_fb)
     ckey, cnombre = _consultor_de_proyecto(proyecto)
     if ckey:
@@ -490,12 +509,12 @@ def _aplicar_accion_chat(proyecto: dict, accion: dict, user: dict) -> bool:
     elif tipo == "reclasificar_nota":
         obs["severidad"] = "informativa"
         if texto_nuevo:
-            obs["texto"] = texto_nuevo
+            _editar_texto_obs(obs, texto_nuevo)
         obs["revisado_por"] = user["nombre"]
         _registrar_feedback_obs(proyecto, obs, "descartada", user)
     elif tipo == "editar":
         if texto_nuevo:
-            obs["texto"] = texto_nuevo
+            _editar_texto_obs(obs, texto_nuevo)
         obs["revisado_por"] = user["nombre"]
     elif tipo == "eliminar":
         # Igual señal de aprendizaje que "descartar" (no es válida), pero no reversible:
@@ -4663,7 +4682,7 @@ async def actualizar_observacion(
         if obs["id"] == obs_id:
             obs["estado"] = estado
             if texto_editado:
-                obs["texto"] = texto_editado
+                _editar_texto_obs(obs, texto_editado)
             if estado == "descartada" and motivo.strip():
                 obs["motivo_descarte"] = motivo.strip()[:300]
             obs["revisado_por"] = user["nombre"]
@@ -4676,6 +4695,8 @@ async def actualizar_observacion(
     if obs_actualizada and estado in ("aprobada", "descartada"):
         await asyncio.to_thread(_registrar_feedback_obs, proyecto, obs_actualizada, estado, user,
                                 motivo.strip() if estado == "descartada" else "")
+    elif obs_actualizada:   # reabierta
+        await asyncio.to_thread(_borrar_feedback_obs, proyecto, obs_id)
 
     # Volver al MISMO grupo de Observaciones que ya estaba abierto, SIN reabrir la grilla
     # "Revisión por ítems del SEP" (no se re-revisó nada) ni usar #ancla: el navegador salta solo

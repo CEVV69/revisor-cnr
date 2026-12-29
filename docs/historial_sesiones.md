@@ -8503,6 +8503,11 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
 - 29-dic: `_con_tipo_aspersion()`: Chequeo sin tipo de aspersión + documentos con "cobertura total" →
   cálculo por sectores (antes seguía por posturas). Solo en la revisión IA; Chequeo, Memoria y export usan
   lo que el revisor marca.
+- 29-dic, Aprendizaje (VB del usuario, límite de 10 aprobadas + 10 descartadas se mantiene): (a) si el revisor corrige
+  el texto, `_editar_texto_obs()` guarda el original en `texto_ia` y, al aprobar, el feedback lleva `texto_sugerido`
+  (la IA ve "sugerido" y "corregido"; las manuales no); (b) por observación vale solo la última decisión, y reabrir
+  (`pendiente`) la borra del concurso y del consultor (`remove_feedback`). Lo ya destilado en criterios no se deshace.
+  Estimado: hasta +USD 0,08/proyecto, <1 s por ítem. Modificaciones no alimenta Aprendizaje.
 - 29-dic, textos para el SEP (pedido del usuario): `_redactar_con_tope()` (tope + punto final, un reintento
   si se pasa). Evaluación del Consultor: errores generales, sin cifras ni cómo corregir, ≤250. Características
   obras: llamada propia `redactar_caracteristicas_obras()` solo con documentos técnicos (antes cada documento

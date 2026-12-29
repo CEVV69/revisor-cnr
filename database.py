@@ -646,6 +646,8 @@ class Database:
             return
         if "feedback" not in concurso:
             concurso["feedback"] = []
+        # Vale solo la última decisión de cada observación (dic-2026).
+        concurso["feedback"] = [f for f in concurso["feedback"] if f.get("id") != feedback_entry["id"]]
         concurso["feedback"].append(feedback_entry)
         concurso["feedback"] = concurso["feedback"][-200:]
         self.save_concurso(concurso)
@@ -671,10 +673,21 @@ class Database:
         c = consultores.get(key) or {"key": key, "nombre": nombre, "feedback": [], "perfil": ""}
         if nombre:
             c["nombre"] = nombre
-        c.setdefault("feedback", []).append(feedback_entry)
+        c["feedback"] = [f for f in c.get("feedback", []) if f.get("id") != feedback_entry["id"]]
+        c["feedback"].append(feedback_entry)
         c["feedback"] = c["feedback"][-300:]
         consultores[key] = c
         self._save("consultores", CONSULTORES_FILE, consultores)
+
+    def remove_feedback(self, concurso_id: str, consultor_key: str, obs_id: str):
+        """Quita del aprendizaje (concurso y consultor) la decisión de una observación reabierta."""
+        for origen, guardar in ((self.get_concurso(concurso_id), self.save_concurso),
+                                (self.get_consultor(consultor_key) if consultor_key else None, self.save_consultor)):
+            previas = (origen or {}).get("feedback", [])
+            quedan = [f for f in previas if f.get("id") != obs_id]
+            if len(quedan) != len(previas):
+                origen["feedback"] = quedan
+                guardar(origen)
 
     # ── Diagnóstico de caídas (nov-2026): latido, historial de reinicios y lo ocurrido antes ──
 
