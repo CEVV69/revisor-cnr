@@ -877,7 +877,8 @@ DATOS MÍNIMOS SEGÚN EL SISTEMA — sin ellos el diseño no es verificable, y s
 · Aspersión/Carrete: textura del suelo POR CAPA (Desde/Hasta/CC/PMP/Da) · profundidad radicular ·
   criterio de riego (% de humedad aprovechable) · VIB del suelo.
 · Aspersión, además: aspersor (caudal, presión, radio) · espaciamiento entre aspersores y entre
-  laterales · tiempo de traslado entre posturas.
+  laterales · tipo (móvil, semimóvil o cobertura total) · tiempo de traslado entre posturas SOLO si
+  es móvil o semimóvil.
 · Carrete, además: cañón (boquilla, descarga, presión, radio) · largo de franja · velocidad de
   avance · velocidad del viento de diseño · pérdida del mecanismo de propulsión · margen de
   seguridad del caudal · tiempo de cambio de postura. El ángulo de sector del cañón (α, INIA
@@ -2209,6 +2210,12 @@ Humedad aprovechable TOTAL del suelo en mm (la lámina de agua disponible en la 
 de aplicar el umbral/criterio de riego), reporta "humedad_aprovechable_mm". NO la confundas con "Hd"/"Hr"/
 lámina de reposición, que ya incluyen el umbral de riego: esa es la lámina neta (declarado.dn_mm), no la Ha.
 Si solo aparece la lámina de reposición, deja humedad_aprovechable_mm en null.
+Si el sistema es Aspersión, reporta "tipo_aspersion": "cobertura_total" (también "cobertura fija" o
+"aspersión fija": todos los aspersores quedan instalados y no se mueven; puede regar por sectores o
+etapas), "semimovil" (red fija, se mueven laterales o aspersores) o "movil" (tuberías y aspersores se
+trasladan). Solo si el documento lo dice o lo describe; si no, null. En "n_aspersores_total" va el N°
+total de aspersores del proyecto si se declara. En cobertura total, "n_aspersores_postura" son los que
+riegan A LA VEZ (los de un sector), nunca el total si hay más de un sector.
 Si el sistema es Aspersión, extrae también el N° de aspersores por postura y el caudal de UN
 SOLO aspersor individual (dato de catálogo/ficha técnica del aspersor — NUNCA el caudal total
 de la red ni el de la fuente/motobomba, que son órdenes de magnitud mayores). Repórtalo en
@@ -2295,6 +2302,7 @@ Responde SOLO este JSON, sin texto adicional, donde cada objeto de "sistemas" ti
 "tipo_fuente_agua": "superficial"|"subterranea"|null,
 "precipitacion_sistema_mmhr": number|null, "horas_disponibles_dia": number|null,
 "volumen_acumulador_m3": number|null, "vib_mmhr": number|null, "humedad_aprovechable_mm": number|null,
+"tipo_aspersion": "cobertura_total"|"semimovil"|"movil"|null, "n_aspersores_total": number|null,
 "n_aspersores_postura": number|null, "caudal_aspersor_m3h": number|null,
 "caudal_canon_m3h": number|null, "margen_sobredimensionamiento_pct": number|null,
 "radio_alcance_m": number|null, "velocidad_viento_ms": number|null,
@@ -2617,6 +2625,12 @@ def _bloque_verificacion_agronomica_sistema(datos: dict) -> str:
     # el N° de sectores genérico de más abajo (bug real reportado por el usuario: comparaba el N°
     # de posturas declarado contra un N° de sectores calculado con un modelo distinto).
     postura = None
+    # Tipo de aspersión (dic-2026): en cobertura total los emisores no se mueven → se habla de
+    # sectores, sin traslado. Sin tipo declarado no se supone movimiento ni se ordena observar.
+    tipo_asp = datos.get("tipo_aspersion") if datos.get("sistema_riego") == "Aspersión" else None
+    cobertura = tipo_asp == "cobertura_total"
+    asp_movil = tipo_asp in ("movil", "semimovil")
+    n_asp_total = datos.get("n_aspersores_total")
     n_asp = datos.get("n_aspersores_postura")
     q_asp = datos.get("caudal_aspersor_m3h")
     esp_asp = datos.get("espaciamiento_aspersores_m")
@@ -2664,8 +2678,37 @@ def _bloque_verificacion_agronomica_sistema(datos: dict) -> str:
         postura = calculos_riego.postura_aspersion(
             caudal_aspersor_m3h=q_asp, espaciamiento_aspersores_m=esp_asp,
             espaciamiento_laterales_m=esp_lat, n_aspersores=n_asp,
-            superficie_ha=sup_proy, vib_mmhr=vib)
-        if postura:
+            superficie_ha=sup_proy, vib_mmhr=vib,
+            tipo_aspersion=tipo_asp, n_aspersores_total=n_asp_total)
+        if postura and cobertura:
+            decl_nsec = (datos.get("declarado") or {}).get("n_sectores")
+            texto += (
+                f"\n\nVERIFICACIÓN DE SECTORES — ASPERSIÓN DE COBERTURA TOTAL (cálculo determinístico; "
+                f"los emisores NO se mueven: no hay posturas ni tiempo de traslado, se riega por sectores "
+                f"o etapas con todos los aspersores ya instalados):\n"
+                f"- Caudal de un sector = N° aspersores que riegan a la vez × Q_aspersor / 3,6 = {n_asp} × "
+                f"{q_asp} / 3,6 = {postura['caudal_postura_ls']} l/s"
+                + (f" (declarado: {declarado_qdiseno} l/s)" if declarado_qdiseno is not None else "")
+                + f"\n- VA = {postura['va_mmhr']} mm/hr"
+                + ("" if "vib_ok" not in postura else
+                   f"; VIB del suelo = {vib} mm/hr: " + ("sin riesgo de escorrentía." if postura["vib_ok"] else
+                   "NO supera la VA, riesgo de escorrentía. Genera una observación citando estos números."))
+                + f"\n- Superficie que cubre un sector = {postura['superficie_postura_ha']} ha → sectores para "
+                f"cubrir {sup_proy} ha = {postura['n_posturas']}"
+                + (f" (declarados: {decl_nsec}). Una diferencia NO es por sí sola observable: los sectores "
+                   f"pueden tener distinto N° de aspersores; lo que importa es que entre todos cubran la "
+                   f"superficie." if decl_nsec is not None else ".")
+                + f"\n- ASPERSORES TOTALES necesarios para cubrir toda la superficie = Superficie / (Esp.asp × "
+                f"Esp.lat) = {postura['n_aspersores_requeridos']} aprox. ")
+            if postura["aspersores_cubren_ok"] is None:
+                texto += ("El total declarado no se pudo extraer: búscalo en diseño, planos, cubicación y "
+                          "presupuesto, y observa si no alcanza o si difiere entre ellos.")
+            elif postura["aspersores_cubren_ok"]:
+                texto += f"Declarados: {n_asp_total:g} — cubren la superficie."
+            else:
+                texto += (f"Declarados: {n_asp_total:g} — NO alcanzan para cubrir la superficie en cobertura "
+                          f"total. Genera una observación citando estos números.")
+        elif postura:
             texto += (f"\n\nVERIFICACIÓN DE POSTURA — ASPERSIÓN (cálculo determinístico, mismo "
                       f"criterio del Diseñador de Riego, calcAspP — NO confundir con el \"N° de "
                       f"sectores\" genérico de más abajo):\n"
@@ -2697,7 +2740,13 @@ def _bloque_verificacion_agronomica_sistema(datos: dict) -> str:
                           f"- N° DE POSTURAS = ⌈Superficie del proyecto / A_postura⌉ = "
                           f"⌈{sup_proy} / {postura['superficie_postura_ha']}⌉ = {postura['n_posturas']}")
                 declarado_npost = (datos.get("declarado") or {}).get("n_sectores")
-                if declarado_npost is not None and declarado_npost != postura["n_posturas"]:
+                if not asp_movil:
+                    texto += (f" (declarado: {declarado_npost}). El expediente NO indica si la aspersión es "
+                              f"móvil, semimóvil o de cobertura total: no supongas que los aspersores se "
+                              f"mueven ni observes el N° de posturas o el tiempo de traslado. Determina el "
+                              f"tipo leyendo los documentos; en cobertura total todos los aspersores van "
+                              f"instalados y se riega por sectores.")
+                elif declarado_npost is not None and declarado_npost != postura["n_posturas"]:
                     texto += (f" — el consultor declara {declarado_npost} (rotulado como \"N° de "
                               f"sectores\" en el expediente, pero en Aspersión ese dato corresponde "
                               f"al N° DE POSTURAS de este modelo) — no coincide con el recálculo. "
@@ -2992,13 +3041,18 @@ def _bloque_verificacion_agronomica_sistema(datos: dict) -> str:
             caudal_aspersor_m3h=q_asp, espaciamiento_aspersores_m=esp_asp,
             espaciamiento_laterales_m=esp_lat, n_aspersores=n_asp,
             superficie_ha=sup_proy, vib_mmhr=vib,
-            db_mm=r["db_mm"], horas_disponibles_dia=datos.get("horas_disponibles_dia"))
+            db_mm=r["db_mm"], horas_disponibles_dia=datos.get("horas_disponibles_dia"),
+            tipo_aspersion=tipo_asp, n_aspersores_total=n_asp_total)
         if "tiempo_postura_hr" in postura:
-            texto += (f"\n\nTiempo por postura = Db / VA = {r['db_mm']} / {postura['va_mmhr']} = "
+            texto += (f"\n\nTiempo por {'sector' if cobertura else 'postura'} = Db / VA = {r['db_mm']} / {postura['va_mmhr']} = "
                       f"{postura['tiempo_postura_hr']} hr")
             if "posturas_dia" in postura:
-                texto += (f". Posturas/día = ⌊Horas disponibles / (T. postura + 0,5 hr de "
-                          f"traslado)⌋ = {postura['posturas_dia']} posturas/día.")
+                if asp_movil:
+                    texto += (f". Posturas/día = ⌊Horas disponibles / (T. postura + 0,5 hr de "
+                              f"traslado)⌋ = {postura['posturas_dia']} posturas/día.")
+                else:
+                    texto += (f". {'Sectores' if cobertura else 'Posturas o sectores'} por día (sin "
+                              f"traslados) = {postura['posturas_dia']}.")
 
     # Aspersión/Carrete: el N° de posturas real (geométrico/de equipo, ya calculado arriba) pasa
     # a ser el N° que usan Caudal de operación/Tiempo total/Balance/Volumen del estanque de abajo
@@ -3123,9 +3177,9 @@ def _bloque_verificacion_agronomica_sistema(datos: dict) -> str:
             # de sectores por caudal, que solo aplica a Goteo/Microaspersión. Por eso Caudal de
             # operación/Tiempo total/Balance/Volumen del estanque de aquí en adelante dan
             # resultados distintos a los que darían con el N° de sectores genérico.
-            palabra = "postura" if es_postura_sist else "sector"
-            palabra_pl = "posturas" if es_postura_sist else "sectores"
-            articulo_pl = "las" if es_postura_sist else "los"
+            palabra = "postura" if es_postura_sist and not cobertura else "sector"
+            palabra_pl = "posturas" if es_postura_sist and not cobertura else "sectores"
+            articulo_pl = "las" if es_postura_sist and not cobertura else "los"
             if es_postura_sist:
                 linea = (f"N° de {palabra_pl} = {diseno['n_sectores']} (mismo N° de {palabra_pl} "
                           f"ya calculado arriba con el modelo real de este sistema — no se "
@@ -3211,7 +3265,7 @@ def _bloque_verificacion_agronomica_sistema(datos: dict) -> str:
                 lineas_diseno.append(linea_tiempo)
                 # Instructivo Técnico de Pequeña Agricultura 2024, punto 5: más de 8 hr de riego diario
                 # y/o 5 sectores o más => debe estar automatizado (válvulas eléctricas, programador).
-                if (not es_postura_sist and
+                if ((cobertura or not es_postura_sist) and
                         (diseno["tiempo_total_dia_hr"] > 8 or diseno["n_sectores"] >= 5)):
                     lineas_diseno.append(
                         f"AUTOMATIZACIÓN: el diseño calculado tiene {diseno['n_sectores']} sector(es) y "
@@ -4175,21 +4229,17 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
         bloque_feedback = (f"\n{'═'*60}\nCRITERIOS APRENDIDOS EN ESTE CONCURSO "
                            f"(destilados de las decisiones del revisor)\n{'═'*60}\n"
                            f"{criterios_aprendidos.strip()}\n")
+        # Más las decisiones tomadas DESPUÉS de destilarlos (main.py ya manda solo esas).
+        bloque_feedback += _construir_bloque_feedback(
+            [f for f in (feedback_concurso or []) if f.get("tipo_doc") == feedback_key], feedback_key)
     else:
         bloque_feedback = _construir_bloque_feedback(feedback_concurso or [], feedback_key)
 
     # Aprendizaje por consultor (patrones recurrentes de quien presenta el proyecto)
     bloque_consultor = _construir_bloque_consultor(consultor)
 
-    # Criterios de énfasis (generales permanentes + puntuales de este concurso) — se arma acá,
-    # antes de lo habitual (más abajo en la función original), porque igual que bloque_feedback
-    # NO depende de nada específico de este proyecto: es por concurso+ítem (o global), así que
-    # puede ir al bloque de caché de más abajo en vez de reenviarse fresco en cada llamada.
-    bloque_enfasis = ""
-    if criterios_enfasis and criterios_enfasis.strip():
-        bloque_enfasis = (f"\n\n{'═'*60}\nCRITERIOS DE ÉNFASIS DEFINIDOS POR EL REVISOR PARA "
-                          f"ESTE GRUPO — verifícalos SIEMPRE, tienen prioridad sobre el resto de "
-                          f"la guía:\n{'═'*60}\n{criterios_enfasis.strip()}\n")
+    # Los criterios del revisor (Aprendizaje) NO van acá: se agregan al final de todo el mensaje,
+    # después de documentos e imágenes (ver `_bloque_criterios_revisor`).
 
     # Normativa común de la biblioteca: dentro del bloque de las bases (mismo para todo el proyecto).
     bloque_bases = normativa_comun + bloque_bases
@@ -4199,8 +4249,8 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
         system_con_cache.append({"type": "text", "text": bloque_bases,
                                  "cache_control": {"type": "ephemeral", "ttl": "1h"}})
         bloque_bases = ""
-    # bloque_feedback (criterios aprendidos / feedback crudo) y bloque_enfasis son por
-    # CONCURSO+ÍTEM (o globales), no por proyecto — a diferencia del Resumen o el perfil del
+    # bloque_feedback (criterios aprendidos / feedback crudo) es por
+    # CONCURSO+ÍTEM, no por proyecto — a diferencia del Resumen o el perfil del
     # consultor, que sí cambian en cada llamada. Se reutilizan sin cambios mientras el revisor
     # analiza el mismo ítem en distintos proyectos del mismo concurso, así que se mandan también
     # dentro del bloque cacheado (mismo patrón que bloque_bases) en vez de ir sueltos en el
@@ -4208,12 +4258,10 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
     # concurso, sin cambiar en nada qué lee la IA ni cómo lo pondera (el contenido es idéntico,
     # solo cambia en qué parte del mensaje va). Un tercer breakpoint, dentro del máximo de 4 que
     # permite la API.
-    bloque_aprendizaje_cache = f"{bloque_feedback}{bloque_enfasis}"
-    if bloque_aprendizaje_cache.strip():
-        system_con_cache.append({"type": "text", "text": bloque_aprendizaje_cache,
+    if bloque_feedback.strip():
+        system_con_cache.append({"type": "text", "text": bloque_feedback,
                                  "cache_control": {"type": "ephemeral", "ttl": "1h"}})
         bloque_feedback = ""
-        bloque_enfasis = ""
     # Biblioteca normativa del ítem: último bloque, sin cache_control (ver BIBLIOTECA_POR_ITEM).
     if normativa_item:
         system_con_cache.append({"type": "text", "text": normativa_item})
@@ -4245,9 +4293,6 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
                               "leer cotas, diámetros y textos chicos) — los cuadrantes NO son "
                               "páginas ni láminas distintas, no dupliques conteos ni "
                               "superficies.")
-
-    # bloque_enfasis ya se armó más arriba (junto con bloque_feedback, antes de system_con_cache)
-    # y quedó en "" si su contenido se movió al bloque cacheado — no se reconstruye acá.
 
     # Coherencia Global revisa el expediente COMPLETO, así que sin este bloque tiende a
     # re-encontrar y repetir hallazgos puntuales que ya quedaron registrados al revisar cada
@@ -4296,7 +4341,7 @@ async def _analizar_grupo(nombre: str, checklist: str, docs_grupo: list, documen
 GRUPO A REVISAR: {nombre}
 Tipo de revisión: Revisión {revision_nombre}
 
-{checklist}{bloque_enfasis}{bloque_obs_previas}{bloque_verificacion}
+{checklist}{bloque_obs_previas}{bloque_verificacion}
 
 ⚠️ NOTACIÓN CHILENA: coma (,) = decimal · punto (.) = miles. Ej: "1.234,56" = 1234.56
 Interpreta TODOS los números con esta convención.
@@ -4327,6 +4372,13 @@ DOCUMENTOS DEL GRUPO (texto):
             content_blocks.append({"type": "image",
                                    "source": {"type": "base64", "media_type": "image/jpeg",
                                               "data": b64}})
+
+    # Criterios del revisor: LO ÚLTIMO que lee la IA. Antes iban en el system, seguidos de ~140K
+    # caracteres de normativa y ~100K de guía, cálculos y documentos: quedaban a mitad de camino y
+    # los contradecían órdenes posteriores (dic-2026, caso "aspersión de cobertura total").
+    if criterios_enfasis and criterios_enfasis.strip():
+        content_blocks.append({"type": "text", "text": _bloque_criterios_revisor(criterios_enfasis)
+                               + "\nAhora realiza la revisión y responde SOLO el JSON pedido."})
 
     # Sonnet 5 solo si el ítem incluye imágenes (planos o documentos escaneados) — mayor
     # resolución (2576px). Ítems de texto puro usan Sonnet 4.6. Ojo (auditoría dic-2026): por
@@ -4421,6 +4473,94 @@ def _parsear_observaciones(content: str):
 # ─── Invalidación cruzada: auto-descartar observaciones que otro ítem resuelve ────────────────
 # Equivalente al que existía en el método viejo de análisis documento-por-documento (eliminado
 # jul-2026 junto con ese método), portado a la unidad de trabajo actual (ítem, no documento).
+
+# Aspersión de cobertura total (dic-2026): se agrega al checklist solo si el proyecto la usa.
+ITEMS_COBERTURA_TOTAL = {"diseno_hidraulico", "especificaciones_tecnicas", "cubicaciones", "presupuesto",
+                         "planos_tecnificacion", "coherencia", "mod_diseno", "mod_especificaciones",
+                         "mod_cubicaciones", "mod_presupuesto", "mod_planos", "mod_coherencia"}
+REGLA_COBERTURA_TOTAL = """
+
+ASPERSIÓN DE COBERTURA TOTAL — este proyecto la declara (si convive con otro sistema, rige solo para
+la parte de aspersión):
+· Los aspersores y laterales NO se mueven: no hay posturas, cambios de postura ni tiempo de traslado.
+  No los exijas, no los calcules y no observes su ausencia. Puede regar por etapas o sectores.
+· TODOS los emisores deben estar instalados: el total debe cubrir la superficie completa y coincidir
+  entre diseño, planos, cubicación y presupuesto. No basta con los de un solo sector.
+· El caudal de operación es el del sector que está regando, no el de todos los aspersores a la vez.
+· Tiempo total = N° de sectores × tiempo por sector, dentro de las horas disponibles y de la
+  frecuencia de riego."""
+
+
+def _es_cobertura_total(documentos: list, datos_agro: dict = None) -> bool:
+    """True si el Chequeo lo dice o, sin tipo definido ahí, si un documento lo describe."""
+    tipos = {s.get("tipo_aspersion") for s in ((datos_agro or {}).get("sistemas") or [])
+             if s.get("sistema_riego") == "Aspersión" and s.get("tipo_aspersion")}
+    if tipos:
+        return "cobertura_total" in tipos
+    patron = re.compile(r"aspersi[óo]n[^.]{0,80}cobertura\s+total|cobertura\s+total[^.]{0,80}aspers", re.I)
+    return any(patron.search(d.get("texto_extraido") or "") for d in documentos)
+
+
+def _bloque_criterios_revisor(criterios: str) -> str:
+    """Criterios que el revisor escribió en Aprendizaje, con su orden de prioridad explícito. Se usa
+    igual en el análisis, el chat y la evaluación de respuestas."""
+    if not (criterios or "").strip():
+        return ""
+    return (f"\n\n{'═'*60}\nCRITERIOS DEL REVISOR — MANDAN SOBRE TODO LO ANTERIOR\n{'═'*60}\n"
+            f"{criterios.strip()}\n{'─'*60}\n"
+            f"Son instrucciones permanentes del revisor a cargo. Si un criterio choca con la guía, el "
+            f"checklist, un cálculo de la app (aunque diga \"genera una observación\") o tu propio "
+            f"juicio, PREVALECE EL CRITERIO: no generes la observación que lo contradice. Un criterio "
+            f"que describe un caso (ej. un tipo de sistema) rige solo si el proyecto está en ese caso. "
+            f"No menciones estos criterios en el texto de las observaciones.\n")
+
+
+async def filtrar_por_criterios(nombre: str, criterios: str, observaciones: list) -> None:
+    """Control posterior al análisis (dic-2026): compara cada observación recién generada con los
+    criterios del revisor y marca las que los CONTRADICEN con `criterio_aplicado` (el llamador las
+    guarda descartadas, recuperables). Muta `observaciones`; si falla, no marca nada."""
+    if not (criterios or "").strip() or not observaciones:
+        return
+    lista = "\n\n".join(f"[{i}] {o.get('texto', '')}" for i, o in enumerate(observaciones))
+    prompt = f"""Un revisor de proyectos de riego CNR dejó estos CRITERIOS permanentes:
+
+{criterios.strip()}
+
+Se generaron estas OBSERVACIONES al revisar el ítem "{nombre}":
+
+{lista}
+
+TAREA: indica qué observaciones CONTRADICEN un criterio, es decir, exigen, objetan o dan por
+supuesto algo que el criterio dice que no corresponde.
+REGLAS:
+1. Tratar el mismo tema NO es contradecir. Si la observación es compatible con el criterio, o el
+   criterio justamente pide verificar eso, NO la marques.
+2. Si el criterio rige solo para cierto caso (tipo de sistema, de fuente, de obra) y la observación
+   no permite saber que el proyecto está en ese caso, NO la marques.
+3. Si solo una parte secundaria contradice y el resto sigue siendo válido, NO la marques.
+4. Ante la duda, NO la marques: el revisor la descarta a mano.
+
+Responde SOLO este JSON (lista vacía si ninguna contradice, que es lo habitual):
+{{"contradicen": [{{"n": 0, "criterio": "el criterio aplicado, copiado o resumido en máx. 25 palabras"}}]}}"""
+
+    def _llamar():
+        with _get_client().messages.stream(
+            model=MODELO_SONNET_TEXTO, **_kw_sonnet(MODELO_SONNET_TEXTO), max_tokens=8000,
+            messages=[{"role": "user", "content": prompt}],
+        ) as stream:
+            return stream.get_final_message()
+
+    try:
+        response = await asyncio.to_thread(_llamar)
+        _log_uso(f"3 · Control de criterios · '{nombre}'", response, MODELO_SONNET_TEXTO)
+        for c in _extraer_json_simple(_texto_respuesta(response)).get("contradicen") or []:
+            n = c.get("n")
+            if isinstance(n, int) and 0 <= n < len(observaciones):
+                observaciones[n]["criterio_aplicado"] = str(c.get("criterio") or "").strip() \
+                    or "Criterio del revisor"
+    except Exception as e:
+        print(f"⚠️ filtrar_por_criterios ('{nombre}') falló, se omite: {e}")
+
 
 async def revisar_invalidacion_cruzada(item_nombre_nuevo: str, texto_resumen_nuevo: str,
                                        observaciones_pendientes_otras: list) -> list:
@@ -4567,8 +4707,12 @@ async def analizar_item(item_key: str, documentos: list, bases_texto: str = "",
                         tipo_revision: str = "tecnica", ruta_uploads: str = None,
                         programa: str = "",
                         necesita_presupuesto_general: bool = False,
-                        item_override: dict = None, contexto_extra: str = "") -> dict:
+                        item_override: dict = None, contexto_extra: str = "",
+                        chequeo_agro: dict = None) -> dict:
     """Analiza un ÍTEM DEL SEP (revisa el/los documento(s) de ese ítem). Envoltorio de _analizar_grupo.
+
+    `chequeo_agro`: Chequeo Agronómico guardado, en TODO ítem — solo para saber el tipo de aspersión
+    que el revisor dejó confirmado (ver `_es_cobertura_total`).
 
     `contexto_extra`: bloque de texto libre (ya formateado, con sus propios separadores si hace
     falta) que se inyecta en el prompt del análisis, antes de "Realiza una REVISIÓN POR...". Pensado
@@ -4665,6 +4809,7 @@ async def analizar_item(item_key: str, documentos: list, bases_texto: str = "",
                                          observaciones_pendientes_otros))
 
     bloque_verificacion = ""
+    datos_agro = datos_verificacion_agronomica
     try:
         if item_key == "diseno_hidraulico":
             # n_sistemas es GLOBAL al proyecto (mismo selector para Agronómico e Hidráulico —
@@ -4736,6 +4881,8 @@ async def analizar_item(item_key: str, documentos: list, bases_texto: str = "",
         tarea_presupuesto_general = asyncio.create_task(extraer_presupuesto_general(docs_resumen_ppto))
 
     checklist_item = item["checklist"]
+    if item_key in ITEMS_COBERTURA_TOTAL and _es_cobertura_total(documentos, chequeo_agro or datos_agro):
+        checklist_item += REGLA_COBERTURA_TOTAL
     if programa == "pequena_agricultura":
         extra_pepa = ITEMS_PEPA_EXTRA.get(item_key, "")
         if extra_pepa:
@@ -4777,6 +4924,8 @@ async def analizar_item(item_key: str, documentos: list, bases_texto: str = "",
         raise
 
     resultado["invalidadas"] = invalidadas
+    await filtrar_por_criterios(item["nombre"], criterios_enfasis, resultado.get("observaciones"))
+    resultado["criterios"] = (criterios_enfasis or "").strip()
     if tarea_presupuesto_general is not None:
         try:
             resultado["presupuesto_general"] = await tarea_presupuesto_general
@@ -4832,7 +4981,8 @@ def _extraer_accion(texto: str) -> tuple:
 async def _chatear_grupo(nombre: str, checklist: str, docs_grupo: list, observaciones_grupo: list,
                          historial: list, mensaje: str, bases_texto: str = "",
                          concurso_id: str = "", max_chars_total: int = 25000,
-                         normativa_item: str = "", normativa_comun: str = "") -> dict:
+                         normativa_item: str = "", normativa_comun: str = "",
+                         criterios: str = "") -> dict:
     """
     Chat de refinamiento sobre un eje/ítem ya revisado. El revisor debate una observación y la
     IA responde con el contexto completo del grupo (documentos + observaciones + bases).
@@ -4907,7 +5057,7 @@ Reglas del marcador:
   Ante la duda entre descartar y eliminar, usa SIEMPRE "descartar" — es la opción reversible.
 - Solo incluye el marcador si el revisor pidió explícitamente un cambio y tú lo aceptas. Si
   solo pregunta, pide una aclaración, o mantienes tu criterio sin ceder, NO incluyas el marcador.
-- Actúa sobre UNA sola observación por respuesta."""
+- Actúa sobre UNA sola observación por respuesta.""" + _bloque_criterios_revisor(criterios)
 
     # Normativa común de la biblioteca: dentro del bloque de las bases (mismo para todo el proyecto).
     bloque_bases = normativa_comun + bloque_bases
@@ -4954,7 +5104,7 @@ Reglas del marcador:
 async def chatear_item(item_key: str, documentos: list, observaciones_item: list,
                        historial: list, mensaje: str, bases_texto: str = "",
                        concurso_id: str = "", programa: str = "pequena_agricultura",
-                       resumen: dict = None) -> dict:
+                       resumen: dict = None, criterios: str = "") -> dict:
     """Chat de refinamiento sobre un ÍTEM del SEP. Envoltorio de _chatear_grupo."""
     item = ITEMS_SEP.get(item_key)
     if not item:
@@ -4964,7 +5114,7 @@ async def chatear_item(item_key: str, documentos: list, observaciones_item: list
     max_chars_total = MAX_CHARS_POR_ITEM.get(item_key, 25000)
     return await _chatear_grupo(item["nombre"], item["checklist"], docs_grupo, observaciones_item,
                                 historial, mensaje, bases_texto=bases_texto, concurso_id=concurso_id,
-                                max_chars_total=max_chars_total,
+                                max_chars_total=max_chars_total, criterios=criterios,
                                 normativa_item=normativa_de_item(item_key, documentos, resumen),
                                 normativa_comun=normativa_comun(programa))
 
@@ -5370,20 +5520,23 @@ BASES DEL CONCURSO:
         return {"obligatorios": [], "referencia": ""}
 
 
+def _motivo_fb(f: dict) -> str:
+    """Motivo que el revisor escribió al descartar (opcional), listo para agregar a la línea."""
+    return f" — MOTIVO DEL REVISOR: {f['motivo']}" if f.get("motivo") else ""
+
+
 def _construir_bloque_feedback(feedback: list, tipo_doc_actual: str) -> str:
     """
     Construye el bloque de aprendizaje basado en decisiones reales de revisores.
-    Prioriza feedback del mismo tipo de documento, max 10 aprobadas + 10 descartadas.
+    Prioriza feedback del mismo tipo de documento y, dentro de él, el MÁS RECIENTE; max 10
+    aprobadas + 10 descartadas.
     """
     if not feedback:
         return ""
 
-    # Ordenar: mismo tipo_doc primero, luego por fecha más reciente
-    def prioridad(f):
-        es_mismo = f.get("tipo_doc") == tipo_doc_actual
-        return (0 if es_mismo else 1, f.get("fecha", ""))
-
-    feedback_ord = sorted(feedback, key=prioridad)
+    # Mismo tipo_doc primero, luego por fecha más reciente (dos ordenamientos estables)
+    feedback_ord = sorted(feedback, key=lambda f: f.get("fecha") or "", reverse=True)
+    feedback_ord.sort(key=lambda f: f.get("tipo_doc") != tipo_doc_actual)
 
     aprobadas = [f for f in feedback_ord if f.get("accion") == "aprobada"][:10]
     descartadas = [f for f in feedback_ord if f.get("accion") == "descartada"][:10]
@@ -5398,13 +5551,13 @@ def _construir_bloque_feedback(feedback: list, tipo_doc_actual: str) -> str:
         bloque += "\nOBSERVACIONES VALIDADAS POR EL REVISOR (eran correctas, comunícalas al postulante):\n"
         for f in aprobadas:
             tipo = f.get("tipo_doc", "")
-            bloque += f"  ✓ [{tipo}] {f.get('texto_obs', '')[:150]}\n"
+            bloque += f"  ✓ [{tipo}] {f.get('texto_obs', '')[:300]}\n"
 
     if descartadas:
         bloque += "\nOBSERVACIONES DESCARTADAS POR EL REVISOR (no eran relevantes — evita este tipo):\n"
         for f in descartadas:
             tipo = f.get("tipo_doc", "")
-            bloque += f"  ✗ [{tipo}] {f.get('texto_obs', '')[:150]}\n"
+            bloque += f"  ✗ [{tipo}] {f.get('texto_obs', '')[:300]}{_motivo_fb(f)}\n"
 
     return bloque
 
@@ -5428,7 +5581,7 @@ def _construir_bloque_consultor(consultor: dict) -> str:
     if len(fb) < 3:
         return ""   # aún no hay suficiente historia de este consultor
     aprob = [f.get("texto_obs", "") for f in fb if f.get("accion") == "aprobada"][-8:]
-    desc  = [f.get("texto_obs", "") for f in fb if f.get("accion") == "descartada"][-8:]
+    desc  = [f.get("texto_obs", "")[:150] + _motivo_fb(f) for f in fb if f.get("accion") == "descartada"][-8:]
     if not aprob and not desc:
         return ""
     b = (f"\n{'═'*60}\nHISTORIAL DEL CONSULTOR: {nombre}\n{'═'*60}\n"
@@ -5438,7 +5591,7 @@ def _construir_bloque_consultor(consultor: dict) -> str:
         b += "".join(f"  ✓ {t[:150]}\n" for t in aprob)
     if desc:
         b += "Observaciones descartadas (no insistir en estas con este consultor):\n"
-        b += "".join(f"  ✗ {t[:150]}\n" for t in desc)
+        b += "".join(f"  ✗ {t}\n" for t in desc)
     return b
 
 
@@ -5450,8 +5603,8 @@ async def consolidar_perfil_consultor(feedback: list, nombre: str) -> str:
     fb = feedback or []
     if len(fb) < 3:
         return ""
-    aprob = [f.get("texto_obs", "") for f in fb if f.get("accion") == "aprobada"][:40]
-    desc  = [f.get("texto_obs", "") for f in fb if f.get("accion") == "descartada"][:40]
+    aprob = [f.get("texto_obs", "") for f in fb if f.get("accion") == "aprobada"][-40:]
+    desc  = [f.get("texto_obs", "") + _motivo_fb(f) for f in fb if f.get("accion") == "descartada"][-40:]
     lista = ""
     if aprob:
         lista += "\nOBSERVACIONES VÁLIDAS EN SUS PROYECTOS (fallas recurrentes):\n" + "\n".join(f"- {t}" for t in aprob)
@@ -5492,8 +5645,8 @@ async def consolidar_aprendizaje(feedback: list, clave: str, nombre: str) -> str
     if len(relevantes) < 3:
         return ""   # con muy pocos ejemplos no vale la pena destilar
 
-    aprob = [f.get("texto_obs", "") for f in relevantes if f.get("accion") == "aprobada"][:30]
-    desc  = [f.get("texto_obs", "") for f in relevantes if f.get("accion") == "descartada"][:30]
+    aprob = [f.get("texto_obs", "") for f in relevantes if f.get("accion") == "aprobada"][-30:]
+    desc  = [f.get("texto_obs", "") + _motivo_fb(f) for f in relevantes if f.get("accion") == "descartada"][-30:]
     lista = ""
     if aprob:
         lista += "\nOBSERVACIONES QUE EL REVISOR VALIDÓ (eran correctas):\n" + "\n".join(f"- {t}" for t in aprob)
@@ -5953,7 +6106,7 @@ async def evaluar_respuesta_subsanacion(observacion_texto: str, referencia: str,
                                         doc_ids_extra: list = None,
                                         n_obs_item: int = 1,
                                         ruta_uploads: str = None,
-                                        item_override: dict = None) -> dict:
+                                        item_override: dict = None, criterios: str = "") -> dict:
     """Devuelve {"recomendacion": "resuelta"|"no_resuelta"|"", "fundamento": "..."}.
 
     `item_override`: dict del ítem para Modificaciones (ITEMS_MODIFICACION[key]); sin él se busca
@@ -6083,6 +6236,9 @@ Responde SOLO este JSON, sin texto adicional:
 
     # Contenido: texto + imágenes de los documentos escaneados/planos/pruebas de bombeo.
     content_blocks = _bloques_contenido_con_imagenes(prompt, imagenes_por_doc)
+    if criterios.strip():
+        content_blocks.append({"type": "text", "text": _bloque_criterios_revisor(criterios)
+                               + "\nAhora evalúa y responde SOLO el JSON pedido."})
 
     # Sonnet 5 (visión) SOLO si de verdad hay un documento escaneado/plano/prueba de bombeo de
     # por medio — el resto de los casos (la gran mayoría) se queda en Sonnet 4.6/texto, más
@@ -6153,7 +6309,8 @@ MAX_IMG_EVAL_ITEM = 10
 
 async def evaluar_respuestas_item(observaciones: list, item_key: str, documentos: list,
                                   resumen: dict = None, bases_texto: str = "",
-                                  concurso_id: str = "", ruta_uploads: str = None) -> dict:
+                                  concurso_id: str = "", ruta_uploads: str = None,
+                                  criterios: str = "") -> dict:
     """Evalúa TODAS las observaciones de un mismo ítem en una sola llamada a la IA, contra los
     mismos antecedentes — pensada para ítems donde las observaciones no son independientes
     (`ITEMS_EVALUACION_CONJUNTA`: hoy Diseño Hidráulico y Diseño Fotovoltaico). Reutiliza el
@@ -6274,6 +6431,9 @@ usa el obs_id tal cual aparece arriba):
 {{"evaluaciones": [{{"obs_id": "...", "recomendacion": "resuelta"|"no_resuelta", "fundamento": "párrafo de análisis + salto de línea + párrafo de propuesta (ver formato arriba)"}}]}}"""
 
     content_blocks = _bloques_contenido_con_imagenes(prompt, imagenes_por_doc)
+    if criterios.strip():
+        content_blocks.append({"type": "text", "text": _bloque_criterios_revisor(criterios)
+                               + "\nAhora evalúa y responde SOLO el JSON pedido."})
 
     hay_imagenes = any(b.get("type") == "image" for b in content_blocks)
     modelo_analisis = MODELO_SONNET if hay_imagenes else MODELO_SONNET_TEXTO

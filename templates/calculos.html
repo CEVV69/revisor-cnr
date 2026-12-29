@@ -192,7 +192,15 @@ document.addEventListener("change", function(e) {
         <div class="sistema-riego-campo campo-goteo"><label>Espaciamiento entre emisores (Goteo, m)</label><input type="number" step="any" id="{{ p }}espaciamiento_emisores_m" name="{{ p }}espaciamiento_emisores_m" value="{{ agro.espaciamiento_emisores_m if agro.espaciamiento_emisores_m is not none else '' }}"></div>
         <div class="sistema-riego-campo campo-aspersion"><label>Espaciamiento entre aspersores (m)</label><input type="number" step="any" id="{{ p }}espaciamiento_aspersores_m" name="{{ p }}espaciamiento_aspersores_m" value="{{ agro.espaciamiento_aspersores_m if agro.espaciamiento_aspersores_m is not none else '' }}"></div>
         <div class="sistema-riego-campo campo-aspersion"><label>Espaciamiento entre laterales (m)</label><input type="number" step="any" id="{{ p }}espaciamiento_laterales_m" name="{{ p }}espaciamiento_laterales_m" value="{{ agro.espaciamiento_laterales_m if agro.espaciamiento_laterales_m is not none else '' }}"></div>
-        <div class="campo-postura"><label>N° aspersores por postura</label><input type="number" step="any" id="{{ p }}n_aspersores_postura" name="{{ p }}n_aspersores_postura" value="{{ agro.n_aspersores_postura if agro.n_aspersores_postura is not none else '' }}"></div>
+        <div class="campo-postura" style="grid-column:span 2;"><label title="En cobertura total los aspersores no se mueven: están todos instalados y se riega por sectores, sin traslado.">Tipo de aspersión</label>
+          <select id="{{ p }}tipo_aspersion" name="{{ p }}tipo_aspersion">
+            <option value="">—</option>
+            <option value="cobertura_total" {% if agro.tipo_aspersion == 'cobertura_total' %}selected{% endif %}>Cobertura total</option>
+            <option value="semimovil" {% if agro.tipo_aspersion == 'semimovil' %}selected{% endif %}>Semimóvil</option>
+            <option value="movil" {% if agro.tipo_aspersion == 'movil' %}selected{% endif %}>Móvil</option>
+          </select></div>
+        <div class="campo-cobertura"><label title="Todos los instalados en el proyecto, sumando los sectores">N° aspersores total</label><input type="number" step="any" id="{{ p }}n_aspersores_total" name="{{ p }}n_aspersores_total" value="{{ agro.n_aspersores_total if agro.n_aspersores_total else '' }}"></div>
+        <div class="campo-postura"><label id="{{ p }}lbl-nasp">N° aspersores por postura</label><input type="number" step="any" id="{{ p }}n_aspersores_postura" name="{{ p }}n_aspersores_postura" value="{{ agro.n_aspersores_postura if agro.n_aspersores_postura is not none else '' }}"></div>
         <div class="campo-postura"><label>Caudal del aspersor (m³/hr)</label><input type="number" step="any" id="{{ p }}caudal_aspersor_m3h" name="{{ p }}caudal_aspersor_m3h" value="{{ agro.caudal_aspersor_m3h if agro.caudal_aspersor_m3h is not none else '' }}"></div>
         <div class="sistema-riego-campo campo-carrete"><label>Caudal cañón — catálogo (m³/hr)</label><input type="number" step="any" id="{{ p }}caudal_canon_m3h" name="{{ p }}caudal_canon_m3h" value="{{ agro.caudal_canon_m3h if agro.caudal_canon_m3h is not none else '' }}"></div>
         <div class="sistema-riego-campo campo-carrete"><label>Margen sobredimensionamiento caudal (%)</label><input type="number" step="any" id="{{ p }}margen_sobredimensionamiento_pct" name="{{ p }}margen_sobredimensionamiento_pct" value="{{ agro.margen_sobredimensionamiento_pct if agro.margen_sobredimensionamiento_pct is not none else '' }}" placeholder="15"></div>
@@ -274,14 +282,14 @@ document.addEventListener("change", function(e) {
             </td>
           </tr>
           <tr class="campo-postura">
-            <td class="col-concepto">Caudal de trabajo por postura (Aspersión)</td><td id="{{ p }}agro-postura-decl">—</td>
+            <td class="col-concepto">Caudal de trabajo por <span class="pal-postura">postura</span> (Aspersión)</td><td id="{{ p }}agro-postura-decl">—</td>
             <td class="col-calc">
               <span id="{{ p }}agro-postura-calc">—</span>
               <span id="{{ p }}agro-postura-nota" class="calc-nota calc-alerta" style="display:none;"></span>
             </td>
           </tr>
           <tr class="campo-postura">
-            <td class="col-concepto">VA (velocidad de aplicación) vs. VIB (Aspersión, postura)</td>
+            <td class="col-concepto">VA (velocidad de aplicación) vs. VIB (Aspersión)</td>
             <td id="{{ p }}agro-va-decl" title="La 'Precipitación del sistema' declarada en Datos de diseño es este mismo dato: la tasa de aplicación de la postura.">—</td>
             <td class="col-calc">
               <span id="{{ p }}agro-va-calc">—</span>
@@ -289,11 +297,18 @@ document.addEventListener("change", function(e) {
             </td>
           </tr>
           <tr class="campo-postura">
-            <td class="col-concepto" colspan="2">Superficie por postura (Aspersión)</td>
+            <td class="col-concepto" colspan="2">Superficie por <span class="pal-postura">postura</span> (Aspersión)</td>
             <td class="col-calc" id="{{ p }}agro-suppos-calc">—</td>
           </tr>
+          <tr class="campo-cobertura">
+            <td class="col-concepto">Aspersores totales para cubrir la superficie</td><td id="{{ p }}agro-asptot-decl">—</td>
+            <td class="col-calc">
+              <span id="{{ p }}agro-asptot-calc">—</span>
+              <span id="{{ p }}agro-asptot-nota" class="calc-nota calc-alerta" style="display:none;"></span>
+            </td>
+          </tr>
           <tr class="campo-postura">
-            <td class="col-concepto" colspan="2">Tiempo por postura / Posturas por día (Aspersión)</td>
+            <td class="col-concepto" colspan="2">Tiempo por <span class="pal-postura">postura</span> / <span class="pal-posturas">posturas</span> por día (Aspersión)</td>
             <td class="col-calc" id="{{ p }}agro-tpost-calc">—</td>
           </tr>
           <tr class="campo-postura">
@@ -1127,6 +1142,16 @@ document.addEventListener("change", function(e) {
     // más abajo), no contra el "N° de sectores" genérico (fórmula de caudal, pensada para
     // Goteo/Microaspersión).
     var esPosturas = sistema === "Aspersión" || sistema === "Carrete";
+    // Cobertura total: los aspersores no se mueven → sectores, sin traslado. El traslado solo se
+    // descuenta si se declara móvil/semimóvil (mismo criterio que postura_aspersion() en Python).
+    var tipoAsp = sistema === "Aspersión" ? strVal(p + "tipo_aspersion") : "";
+    var esCobertura = tipoAsp === "cobertura_total";
+    var trasladoAsp = (tipoAsp === "movil" || tipoAsp === "semimovil") ? 0.5 : 0;
+    var pal = esCobertura ? "sector" : "postura", pals = esCobertura ? "sectores" : "posturas";
+    setText(p + "lbl-nasp", "N° aspersores por " + pal);
+    wrap.querySelectorAll(".pal-postura").forEach(function(el) { el.textContent = pal; });
+    wrap.querySelectorAll(".pal-posturas").forEach(function(el) { el.textContent = pals; });
+    wrap.querySelectorAll(".campo-cobertura").forEach(function(el) { el.style.display = esCobertura ? "" : "none"; });
     // N° de posturas real (Aspersión: VA/marco de aspersores; Carrete: INIA-Carillanca) — cuando
     // está disponible, REEMPLAZA por completo al N° de sectores por caudal en Caudal de
     // operación/Tiempo total/Balance/Volumen del estanque más abajo (se completa en el bloque de
@@ -1143,7 +1168,7 @@ document.addEventListener("change", function(e) {
     // arrastrando texto viejo de un recálculo anterior (bug real: el mensaje se duplicaba en cada
     // input). Se escribe UNA sola vez, combinada con la alerta de horas si corresponde.
     var notaNsecDeclarada = "";
-    setText(p + "agro-nsec-label", esPosturas ? "N° de posturas" : "N° de sectores");
+    setText(p + "agro-nsec-label", esPosturas && !esCobertura ? "N° de posturas" : "N° de sectores");
     if (esPosturas) {
       // Placeholder por si los datos de postura/carrete están incompletos — se completa más abajo.
       setText(p + "agro-nsec-calc", "—");
@@ -1261,7 +1286,7 @@ document.addEventListener("change", function(e) {
     var qPostura = null, notaPostura = "";
     if (nAspPostura !== null && qAsp !== null) {
       qPostura = nAspPostura * qAsp / 3.6;
-      setText(p + "agro-postura-calc", fmt(qPostura, 3) + " l/s por postura");
+      setText(p + "agro-postura-calc", fmt(qPostura, 3) + " l/s por " + pal);
       if (declQdiseno !== null && diferenciaRelevante(qPostura, declQdiseno, 10)) {
         // Coherencia cruzada de UNIDADES (ago-2026, caso real): si el caudal del aspersor en
         // realidad viniera en l/s (no m³/hr como pide el campo) y N×ese número SÍ coincide con
@@ -1311,6 +1336,10 @@ document.addEventListener("change", function(e) {
       supPosturaAsp = (espAsp * espLat * nAspPostura) / 10000;
       nPosturasAsp = supPosturaAsp ? Math.ceil(sup / supPosturaAsp) : null;
       setText(p + "agro-suppos-calc", fmt(supPosturaAsp, 3) + " ha");
+      var nAspReq = Math.ceil(sup * 10000 / (espAsp * espLat) - 1e-9), nAspTot = numVal(p + "n_aspersores_total");
+      setText(p + "agro-asptot-calc", String(nAspReq));
+      setText(p + "agro-asptot-decl", nAspTot ? fmt(nAspTot, 0) : "—");
+      nota(p + "agro-asptot-nota", nAspTot && nAspTot < 0.9 * nAspReq ? "Los aspersores declarados no alcanzan para cubrir toda la superficie." : "");
       if (sistema === "Aspersión" && nPosturasAsp !== null) {
         nPosturasReal = nPosturasAsp;
         setText(p + "agro-nsec-calc", String(nPosturasAsp));
@@ -1322,6 +1351,7 @@ document.addEventListener("change", function(e) {
       setText(p + "agro-va-decl", precip !== null ? fmt(precip, 2) + " mm/hr" : "—");
       nota(p + "agro-va-nota", "");
       setText(p + "agro-suppos-calc", "—");
+      setText(p + "agro-asptot-calc", "—"); setText(p + "agro-asptot-decl", "—"); nota(p + "agro-asptot-nota", "");
     }
     setText(p + "agro-tpost-calc", "—"); // se completa más abajo (necesita Db)
 
@@ -1674,7 +1704,7 @@ document.addEventListener("change", function(e) {
         var equipoOkAsp = qPostura !== null ? (qPostura >= qNecLsAsp * 0.999) : null;
         var txtQnecAsp = "Q mínimo = " + fmt(qNecLsAsp, 3) + " l/s";
         if (qPostura !== null) {
-          txtQnecAsp += " · Q postura = " + fmt(qPostura, 3) + " l/s → " + (equipoOkAsp ? "cubre la demanda" : "NO alcanza");
+          txtQnecAsp += " · Q " + pal + " = " + fmt(qPostura, 3) + " l/s → " + (equipoOkAsp ? "cubre la demanda" : "NO alcanza");
         }
         setText(p + "agro-asp-qnec-calc", txtQnecAsp);
         nota(p + "agro-asp-qnec-nota", equipoOkAsp === false
@@ -1735,11 +1765,11 @@ document.addEventListener("change", function(e) {
     var tiempoPosturaAsp = null;
     if (vaAsp !== null) {
       tiempoPosturaAsp = db / vaAsp;
-      var txtTpost = "T. postura = Db/VA = " + fmt(tiempoPosturaAsp, 2) + " hr";
+      var txtTpost = "T. " + pal + " = Db/VA = " + fmt(tiempoPosturaAsp, 2) + " hr";
       if (horas !== null) {
-        var posturasDia = Math.floor(horas / (tiempoPosturaAsp + 0.5));
+        var posturasDia = Math.floor(horas / (tiempoPosturaAsp + trasladoAsp));
         if (sistema === "Aspersión" && posturasDia > 0) posturasDiaReal = posturasDia;
-        txtTpost += " · Posturas/día = " + posturasDia + " (traslado 0,5 hr)";
+        txtTpost += " · " + (esCobertura ? "Sectores" : "Posturas") + "/día = " + posturasDia + (trasladoAsp ? " (traslado 0,5 hr)" : " (sin traslado)");
         if (posturasDia > 0 && nPosturasAsp !== null) {
           txtTpost += " · Días necesarios = " + Math.ceil(nPosturasAsp / posturasDia);
         }
@@ -1822,8 +1852,8 @@ document.addEventListener("change", function(e) {
     // sale N, por eso esos resultados difieren de antes para Aspersión/Carrete.
     var qRequerido = null, nSectores = null, tiempoTotalDia = null, caudalEstanque = null;
     var diasNecesarios = null, tiempoTotalCiclo = null;
-    var palabraPl = esPosturas ? "posturas" : "sectores";
-    var articuloPl = esPosturas ? "las" : "los";
+    var palabraPl = esPosturas && !esCobertura ? "posturas" : "sectores";
+    var articuloPl = esPosturas && !esCobertura ? "las" : "los";
     if (precipEfectiva !== null) {
       var origenPrecip = precipEfectiva !== precip
         ? (sistema === "Aspersión" ? " (con VA calculada, " + fmt(precipEfectiva, 2) + " mm/hr)"

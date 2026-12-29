@@ -42,13 +42,11 @@ primero. Detalle en `docs/historial_sesiones.md` ("Estado detallado al 1-dic-202
 **Caídas** = DNS de la oficina (no el servidor); paliativos `/ping` 25 s + `static/sw.js`. Si vuelve a caer: pedir
 captura + texto de `/admin/diagnostico` (despliegues salen "NO LIMPIO", no son caídas).
 
-**En prueba, sin confirmar:** lista completa en `docs/historial_sesiones.md` ("En prueba al 16-dic-2026").
-Lo principal: **cambio de modelos (9-dic): Sonnet 5.5 "medium" / Haiku 5.5 "low"**, el usuario evalúa en
-3-4 proyectos (volver atrás = constantes en analyzer.py) · **biblioteca normativa (16-dic), todos los ítems**:
-`BIBLIOTECA_COMUN`/`BIBLIOTECA_POR_ITEM`/`CONDICIONES_BIBLIOTECA` en analyzer.py + `normativa/biblioteca/` (36 textos
-de Drive, carga condicional). **Costo medido (17-dic): B USD 2,11 vs A 1,19 = +0,93/proyecto** (Presupuesto
-+0,21, Diseño +0,16, Hidrológico +0,13, Especificaciones +0,09; detalle en historial). **Pendiente:** el usuario compara
-observaciones A vs B en esos 4 ítems → decidir si se mantiene o se recorta la norma del ítem que no aporte.
+**En prueba, sin confirmar:** detalle en `docs/historial_sesiones.md` (sesión 29-dic y "movido" al 17-dic).
+(1) **Aprendizaje (29-dic):** los criterios del revisor van al final del prompt y un control descarta lo que los
+contradiga; aspersión de cobertura total. (2) Sonnet 5.5 "medium" / Haiku 5.5 "low". (3) Biblioteca normativa:
++USD 0,93/proyecto; **pendiente** que el usuario decida si se mantiene o recorta por ítem. (4) Ofrecido, sin
+aprobar: effort "high" en ítems base; arreglos de interfaz (celular, filtros). **NO reordenar los ítems: orden SEP.**
 
 **Bloqueado:** chequeos FV en Memoria Completa (falta perfil solar horario, solo en el Dimensionamiento
 FV v26). **Fuera de alcance:** cultivos vía Kc mensual (son del Dimensionamiento Fotovoltaico).

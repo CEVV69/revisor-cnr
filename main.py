@@ -302,14 +302,35 @@ def _criterios_enfasis_combinados(item_key: str, concurso: dict) -> str:
     separadas para que la IA distinga cuál es la regla general y cuál la excepción de este
     concurso."""
     clave = "item_" + item_key
-    generales = (db.get_criterios_item().get("criterios", {}) or {}).get(clave, "")
+    guardados = db.get_criterios_item().get("criterios", {}) or {}
+    todos = guardados.get("item_general", "")   # caja "Todos los ítems"
+    generales = guardados.get(clave, "")
     puntuales = (concurso.get("criterios_enfasis", {}).get(clave, "") if concurso else "")
     partes = []
+    if todos.strip():
+        partes.append("PARA TODOS LOS ÍTEMS:\n" + todos.strip())
     if generales.strip():
-        partes.append("GENERALES (todos los concursos):\n" + generales.strip())
+        partes.append("DE ESTE ÍTEM (todos los concursos):\n" + generales.strip())
     if puntuales.strip():
         partes.append("PUNTUALES DE ESTE CONCURSO:\n" + puntuales.strip())
     return "\n\n".join(partes)
+
+
+def _criterios_modificacion(item_key: str) -> str:
+    """Criterios de énfasis de Modificaciones (/admin/aprendizaje): los de todos sus ítems + los del ítem."""
+    guardados = db.get_criterios_item().get("criterios", {}) or {}
+    partes = []
+    if (guardados.get("item_mod_general") or "").strip():
+        partes.append("GENERALES DE MODIFICACIONES (todos los ítems):\n" + guardados["item_mod_general"].strip())
+    if (guardados.get("item_" + item_key) or "").strip():
+        partes.append("DE ESTE ÍTEM:\n" + guardados["item_" + item_key].strip())
+    return "\n\n".join(partes)
+
+
+def _estado_inicial_obs(obs: dict) -> str:
+    """Una observación recién generada parte pendiente, salvo que contradiga un criterio del revisor
+    (`criterio_aplicado`, ver analyzer.filtrar_por_criterios): queda descartada, recuperable."""
+    return "descartada" if obs.get("criterio_aplicado") else "pendiente"
 
 
 def _texto_len(texto: str) -> int:
@@ -422,7 +443,7 @@ def _volver_a_modificacion(request: Request, mod_id: str) -> str:
     return base
 
 
-def _registrar_feedback_obs(proyecto: dict, obs: dict, accion: str, user: dict):
+def _registrar_feedback_obs(proyecto: dict, obs: dict, accion: str, user: dict, motivo: str = ""):
     """Registra en el concurso y en el consultor la decisión tomada sobre una observación
     (aprobada/descartada), para alimentar el aprendizaje por eje/ítem/consultor."""
     concurso_id = _extraer_concurso_id(proyecto.get("codigo_sep", ""))
@@ -439,10 +460,13 @@ def _registrar_feedback_obs(proyecto: dict, obs: dict, accion: str, user: dict):
         "id":        obs["id"],
         "fecha":     _ahora().isoformat(),
         "tipo_doc":  tipo_doc_obs,
-        "texto_obs": obs["texto"][:300],
+        # La propuesta (último párrafo): el primero es análisis y con el tope no llegaba al punto.
+        "texto_obs": _propuesta_de_texto(obs["texto"])[:300],
         "accion":    accion,
         "revisor":   user["username"],
     }
+    if motivo:
+        entrada_fb["motivo"] = motivo[:300]
     db.add_feedback_concurso(concurso_id, entrada_fb)
     ckey, cnombre = _consultor_de_proyecto(proyecto)
     if ckey:
@@ -1643,6 +1667,9 @@ async def _kwargs_analisis_item(proyecto_id: str, proyecto: dict, item_key: str)
     feedback_concurso = concurso.get("feedback", [])   if concurso else []
     criterios = (concurso.get("criterios_aprendidos", {}).get("item_" + item_key, "")
                  if concurso else "")
+    if criterios:   # ya destilados: del historial crudo solo lo decidido después
+        corte = concurso.get("criterios_fecha", "")
+        feedback_concurso = [f for f in feedback_concurso if (f.get("fecha") or "") > corte]
     enfasis = await asyncio.to_thread(_criterios_enfasis_combinados, item_key, concurso)
     ckey, _ = _consultor_de_proyecto(proyecto)
     consultor = (await asyncio.to_thread(db.get_consultor, ckey)) if ckey else None
@@ -1723,6 +1750,7 @@ async def _kwargs_analisis_item(proyecto_id: str, proyecto: dict, item_key: str)
         "feedback_concurso": feedback_concurso,
         "criterios_aprendidos": criterios,
         "criterios_enfasis": enfasis,
+        "chequeo_agro": {"sistemas": verif_agro_norm["sistemas"]},
         "consultor": consultor,
         "resumen": proyecto.get("resumen", {}),
         "datos_verificacion_hidraulica": datos_verificacion_hidraulica,
@@ -1804,11 +1832,11 @@ async def _analizar_item_fondo(proyecto_id: str, item_key: str):
         obs["doc_id"] = ""
         obs["doc_nombre"] = f"Ítem SEP: {nombre_item} ({resumen_docs})"
         obs["fecha"] = _ahora().isoformat()
-        obs["estado"] = "pendiente"
+        obs["estado"] = _estado_inicial_obs(obs)
         proyecto["observaciones"].append(obs)
 
     # Registrar qué ítems se han revisado
-    obs_generadas = resultado.get("observaciones", [])
+    obs_generadas = [o for o in resultado.get("observaciones", []) if not o.get("criterio_aplicado")]
     n_notas = len([o for o in obs_generadas if o.get("severidad") == "informativa"])
     n_obs   = len(obs_generadas) - n_notas
 
@@ -1838,6 +1866,7 @@ async def _analizar_item_fondo(proyecto_id: str, item_key: str):
         "n_obs": n_obs,
         "n_notas": n_notas,
         "docs": docs_incluidos,   # [{id, nombre (archivo real), label (tipo)}] — para mostrar cuáles se usaron
+        "criterios": resultado.get("criterios", ""),   # los de Aprendizaje que recibió este análisis
         "ultima_invalidadas": n_invalidadas,  # para que GET .../estado se lo pueda avisar al navegador
     }
     proyecto.setdefault("items_en_progreso", {}).pop(item_key, None)
@@ -2330,6 +2359,7 @@ async def _manejar_chat(request: Request, proyecto_id: str, tipo: str, key: str,
             mensaje=mensaje, bases_texto=bases_texto, concurso_id=concurso_id,
             programa=proyecto.get("programa", "pequena_agricultura"),
             resumen=proyecto.get("resumen", {}),
+            criterios=await asyncio.to_thread(_criterios_enfasis_combinados, key, concurso),
         )
 
         respuesta = resultado.get("texto", "")
@@ -2604,6 +2634,7 @@ def _agronomico_calculo(datos: dict):
             n_aspersores=datos.get("n_aspersores_postura"),
             superficie_ha=datos.get("superficie_riego_ha"),
             vib_mmhr=datos.get("vib_mmhr"),
+            tipo_aspersion=datos.get("tipo_aspersion"), n_aspersores_total=datos.get("n_aspersores_total"),
         ) or None
         # Coherencia cruzada de unidades del caudal del aspersor (ago-2026, caso real) — corre
         # SIEMPRE que haya con qué comparar, independiente de si postura_check pudo calcularse
@@ -2704,6 +2735,7 @@ def _agronomico_calculo(datos: dict):
             superficie_ha=datos.get("superficie_riego_ha"),
             vib_mmhr=datos.get("vib_mmhr"),
             db_mm=r["db_mm"], horas_disponibles_dia=datos.get("horas_disponibles_dia"),
+            tipo_aspersion=datos.get("tipo_aspersion"), n_aspersores_total=datos.get("n_aspersores_total"),
         ) or postura_check
         # postura_aspersion() no calcula la coherencia de unidades — se vuelve a fusionar acá,
         # esta llamada REEMPLAZA por completo el dict anterior (ver arriba, antes de la cadena
@@ -3089,6 +3121,7 @@ def _fecha_disenador() -> str:
 # estaba copiado en las dos rutas: agregar un campo obligaba a editar ambas listas y olvidar una
 # dejaba ese campo roto en solo uno de los dos informes, sin error visible.
 _CAMPOS_AGRO_INFORME = (
+    "tipo_aspersion", "n_aspersores_total",
     "cultivo", "cc_pct", "pmp_pct", "da", "prof_radicular_cm", "factor_agotamiento_pct",
     "kc", "eto_dia_mm", "eficiencia_pct", "presion_emisor_mca", "caudal_emisor_lhr",
     "distancia_hileras_m", "espaciamiento_emisores_m", "n_lineas_emisor",
@@ -3187,7 +3220,9 @@ def _normalizar_sistema_informe(agro: dict, tramos_raw: list) -> tuple:
         _rellenar_none(calc["postura_check"], ("tiempo_postura_hr", "posturas_dia", "dias_necesarios",
                                                 "q_postura_literal_ls", "q_postura_reinterpretado_ls",
                                                 "caudal_postura_ls", "caudal_aspersor_reconstruido_m3h",
-                                                "q_necesario_ls", "equipo_cubre_demanda"))
+                                                "q_necesario_ls", "equipo_cubre_demanda",
+                                                "cobertura_total", "traslado_hr",
+                                                "n_aspersores_requeridos", "aspersores_cubren_ok"))
     if calc.get("carrete_check"):
         # ago-2026: diseno_carrete() es ADITIVO (cada clave puede faltar si no llegó el dato que
         # necesita, típicamente la velocidad del viento) — hay que rellenar TODAS las que la
@@ -3683,7 +3718,7 @@ async def calculos_guardar_agronomico(request: Request, proyecto_id: str):
               "precipitacion_sistema_mmhr", "horas_disponibles_dia", "volumen_acumulador_m3",
               "distancia_hileras_m", "distancia_plantas_m", "n_lineas_emisor",
               "espaciamiento_emisores_m", "espaciamiento_aspersores_m",
-              "espaciamiento_laterales_m", "n_aspersores_postura", "caudal_aspersor_m3h",
+              "espaciamiento_laterales_m", "n_aspersores_postura", "n_aspersores_total", "caudal_aspersor_m3h",
               "caudal_canon_m3h", "margen_sobredimensionamiento_pct", "radio_alcance_m",
               "velocidad_viento_ms", "longitud_franja_m", "ancho_potrero_m", "velocidad_avance_mh",
               "tiempo_cambio_postura_hr", "angulo_sector_deg"]
@@ -3693,6 +3728,8 @@ async def calculos_guardar_agronomico(request: Request, proyecto_id: str):
         datos = {c: _num_form(form, p + c) for c in campos}
         datos["cultivo"] = (form.get(p + "cultivo") or "").strip() or None
         datos["sistema_riego"] = (form.get(p + "sistema_riego") or "").strip() or None
+        tipo_asp = (form.get(p + "tipo_aspersion") or "").strip()
+        datos["tipo_aspersion"] = tipo_asp if tipo_asp in ("cobertura_total", "semimovil", "movil") else None
         fr_red = (form.get(p + "fr_redondeo") or "").strip()
         datos["fr_redondeo"] = fr_red if fr_red in ("abajo", "arriba") else None
         tipo_fuente = (form.get(p + "tipo_fuente_agua") or "").strip() or None
@@ -4598,7 +4635,8 @@ async def actualizar_observacion(
     proyecto_id: str,
     obs_id: str,
     estado: str = Form(...),
-    texto_editado: str = Form(None)
+    texto_editado: str = Form(None),
+    motivo: str = Form("")
 ):
     user = get_current_user(request)
     if not user:
@@ -4613,6 +4651,8 @@ async def actualizar_observacion(
             obs["estado"] = estado
             if texto_editado:
                 obs["texto"] = texto_editado
+            if estado == "descartada" and motivo.strip():
+                obs["motivo_descarte"] = motivo.strip()[:300]
             obs["revisado_por"] = user["nombre"]
             obs_actualizada = obs
             break
@@ -4621,7 +4661,8 @@ async def actualizar_observacion(
 
     # ── Guardar feedback en el concurso/consultor para aprendizaje futuro ────
     if obs_actualizada and estado in ("aprobada", "descartada"):
-        await asyncio.to_thread(_registrar_feedback_obs, proyecto, obs_actualizada, estado, user)
+        await asyncio.to_thread(_registrar_feedback_obs, proyecto, obs_actualizada, estado, user,
+                                motivo.strip() if estado == "descartada" else "")
 
     # Volver al MISMO grupo de Observaciones que ya estaba abierto, SIN reabrir la grilla
     # "Revisión por ítems del SEP" (no se re-revisó nada) ni usar #ancla: el navegador salta solo
@@ -5146,6 +5187,7 @@ async def evaluar_respuesta_ia(request: Request, proyecto_id: str, obs_id: str):
             documentos=documentos_con_texto, resumen=proyecto.get("resumen", {}),
             bases_texto=bases_texto, concurso_id=concurso_id, doc_ids_extra=doc_ids_extra,
             n_obs_item=n_obs_item, ruta_uploads=str(UPLOAD_DIR / proyecto_id),
+            criterios=await asyncio.to_thread(_criterios_enfasis_combinados, item_obs, concurso),
         )
         _guardar_antidup(clave_antidup, resultado)
 
@@ -5259,6 +5301,7 @@ async def evaluar_respuestas_item_ia(request: Request, proyecto_id: str, item_ke
             documentos=documentos_con_texto, resumen=proyecto.get("resumen", {}),
             bases_texto=bases_texto, concurso_id=concurso_id,
             ruta_uploads=str(UPLOAD_DIR / proyecto_id),
+            criterios=await asyncio.to_thread(_criterios_enfasis_combinados, item_key, concurso),
         )
         _guardar_antidup(clave_antidup, resultados)
 
@@ -5702,14 +5745,7 @@ async def revisar_item_modificacion(request: Request, mod_id: str, item_key: str
 
     # Criterios de énfasis permanentes de Modificaciones (/admin/aprendizaje): los generales de todos
     # sus ítems + los del ítem. Mismo canal que usa la Revisión normal (prioridad en el prompt).
-    criterios_guardados = (await asyncio.to_thread(db.get_criterios_item)).get("criterios", {}) or {}
-    partes_enfasis = []
-    if (criterios_guardados.get("item_mod_general") or "").strip():
-        partes_enfasis.append("GENERALES DE MODIFICACIONES (todos los ítems):\n"
-                              + criterios_guardados["item_mod_general"].strip())
-    if (criterios_guardados.get("item_" + item_key) or "").strip():
-        partes_enfasis.append("DE ESTE ÍTEM:\n" + criterios_guardados["item_" + item_key].strip())
-    criterios_enfasis = "\n\n".join(partes_enfasis)
+    criterios_enfasis = await asyncio.to_thread(_criterios_modificacion, item_key)
 
     # Tabla de precios referenciales (común a la Revisión normal y a Modificaciones): solo "Presupuesto
     # modificado", y solo se verifican las partidas nuevas o cambiadas (ver `_partidas_modificadas`).
@@ -5757,7 +5793,7 @@ async def revisar_item_modificacion(request: Request, mod_id: str, item_key: str
         obs["item_nombre"] = nombre_item
         obs["doc_nombre"] = f"{nombre_item} ({resumen_docs})"
         obs["fecha"] = _ahora().isoformat()
-        obs["estado"] = "pendiente"
+        obs["estado"] = _estado_inicial_obs(obs)
         mod["observaciones"].append(obs)
 
     # Invalidación cruzada: auto-descarta observaciones PENDIENTES de otros ítems que este ítem
@@ -5774,6 +5810,7 @@ async def revisar_item_modificacion(request: Request, mod_id: str, item_key: str
 
     mod.setdefault("items_revisados", {})[item_key] = {
         "fecha": _ahora().isoformat(), "docs": docs_incluidos,
+        "criterios": resultado.get("criterios", ""),
     }
     _registrar_costo(mod, "revision", acc_costo, detalle=item_key)
     (await asyncio.to_thread(db.save_proyecto, mod))
@@ -6159,6 +6196,7 @@ async def evaluar_respuesta_ia_modificacion(request: Request, mod_id: str, obs_i
             doc_ids_extra=doc_ids_extra, n_obs_item=n_obs_item,
             ruta_uploads=str(UPLOAD_DIR / mod_id),
             item_override=ITEMS_MODIFICACION[item_key],
+            criterios=await asyncio.to_thread(_criterios_modificacion, item_key),
         )
         _guardar_antidup(clave_antidup, resultado)
 
@@ -7359,7 +7397,9 @@ async def admin_aprendizaje(request: Request):
     if not user or user.get("rol") != "admin":
         return RedirectResponse(url="/")
     criterios_guardados = (await asyncio.to_thread(db.get_criterios_item)).get("criterios", {})
-    grupos_enfasis = [
+    grupos_enfasis = [{"key": "item_general", "nombre": "Todos los ítems",
+                       "texto": criterios_guardados.get("item_general", "")}]
+    grupos_enfasis += [
         {"key": "item_" + item_key, "nombre": ITEMS_SEP[item_key]["nombre"],
          "texto": criterios_guardados.get("item_" + item_key, "")}
         for item_key in ITEMS_ORDEN

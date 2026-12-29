@@ -1,3 +1,34 @@
+## Sesión 29-dic-2026 — Aprendizaje: los criterios del revisor mandan · aspersión de cobertura total
+
+Reporte: un criterio escrito en Aprendizaje ("cobertura total no mueve emisores") no se reflejaba. Causa: iba
+en el system, seguido de ~240.000 caracteres de normativa, guía y documentos, y la guía + el recálculo de la app
+ordenaban lo contrario ("Genera una observación" por N° de posturas).
+- `_bloque_criterios_revisor`: los criterios son lo ÚLTIMO que lee la IA (después de documentos e imágenes),
+  con prioridad explícita. También en el chat y en la evaluación de respuestas (Revisión y Modificaciones).
+- `filtrar_por_criterios`: llamada Sonnet corta tras cada análisis, solo si el ítem tiene criterios y hubo
+  observaciones; marca `criterio_aplicado` → la observación nace "descartada" en su mismo ítem, recuperable.
+  Si falla, no descarta nada. En el log: "Control de criterios" (ahí se mide su costo real).
+- Caja "Todos los ítems" (`item_general`). Cada ítem guarda en `items_revisados[k]["criterios"]` lo que recibió
+  y lo muestra en su tarjeta.
+- Bug: `_construir_bloque_feedback` y los destilados tomaban las decisiones MÁS ANTIGUAS; ahora las más
+  recientes, guarda la propuesta (no el primer párrafo) y el motivo opcional al descartar (`motivo`). Con
+  criterios ya destilados se suman las decisiones posteriores.
+- `tipo_aspersion` (cobertura_total/semimovil/movil/vacío) y `n_aspersores_total`: extracción, Chequeo, ambas
+  memorias, exportador (`a-tras`=0). Cobertura total: sectores, sin traslado, aspersores totales = Sup/marco.
+  Sin tipo indicado NO se supone movimiento: ya no se descuentan 0,5 h (antes siempre). `REGLA_COBERTURA_TOTAL`
+  entra al checklist solo si el proyecto la usa.
+- Decisión del usuario: NO reordenar los ítems (el orden es el del SEP, para copiar y pegar).
+- Probado con IA simulada y Chromium; falta confirmar con análisis reales.
+
+### Estado de CLAUDE.md al 17-dic-2026 (movido)
+**En prueba, sin confirmar:** lista completa en `docs/historial_sesiones.md` ("En prueba al 16-dic-2026").
+Lo principal: **cambio de modelos (9-dic): Sonnet 5.5 "medium" / Haiku 5.5 "low"**, el usuario evalúa en
+3-4 proyectos (volver atrás = constantes en analyzer.py) · **biblioteca normativa (16-dic), todos los ítems**:
+`BIBLIOTECA_COMUN`/`BIBLIOTECA_POR_ITEM`/`CONDICIONES_BIBLIOTECA` en analyzer.py + `normativa/biblioteca/` (36 textos
+de Drive, carga condicional). **Costo medido (17-dic): B USD 2,11 vs A 1,19 = +0,93/proyecto** (Presupuesto
++0,21, Diseño +0,16, Hidrológico +0,13, Especificaciones +0,09; detalle en historial). **Pendiente:** el usuario compara
+observaciones A vs B en esos 4 ítems → decidir si se mantiene o se recorta la norma del ítem que no aporte.
+
 ## Sesión 16-dic-2026 — Biblioteca normativa por ítem (piloto: Análisis Hidrológico)
 
 - Pregunta del usuario: ¿la IA usa la carpeta de Drive "Manuales e Instructivos CNR"? No: la app no lee

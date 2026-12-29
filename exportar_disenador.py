@@ -36,6 +36,8 @@ adivinado). El truncamiento de cada capa a la profundidad radicular (`{p}-pr`) l
 Diseñador al recalcular — acá se exportan las capas tal cual las declaró el consultor.
 
 DATOS QUE REVISOR TIENE PERO NO SE EXPORTAN, y por qué (para no volver a intentarlo cada vez):
+- `tipo_aspersion` y `n_aspersores_total` (dic-2026): el Diseñador v140 solo tiene "Aspersión Móvil", sin
+  selector de tipo ni N° total. De cobertura total se exporta lo que sí tiene campo: `a-tras` = 0.
 - Factor de salidas múltiples (dic-2026: `salidas` por tramo, `n_salidas_declarado`,
   `f_salidas_declarado`): NO se exportan — `{p}-nst`/`{p}-nsl` del Diseñador v136 son campos
   readonly que él mismo recalcula al calcular (calcSalidasG/calcSalidasM) a partir de la longitud
@@ -299,6 +301,8 @@ def construir(sistema_agro: dict, tramos_hid: list, fv: dict, resumen: dict,
         put("elat", sistema_agro.get("espaciamiento_laterales_m"))
         put("nasp", sistema_agro.get("n_aspersores_postura"))
         put("qasp", sistema_agro.get("caudal_aspersor_m3h"))
+        if sistema_agro.get("tipo_aspersion") == "cobertura_total":
+            put("tras", 0)   # `a-tras` "Tiempo Traslado / Postura": los aspersores no se mueven
     elif sys_code == "car":
         # Datos distintivos del carrete (metodología INIA-Carillanca) — IDs confirmados en el
         # código fuente del Diseñador (`calcCarP`, campos c-desc/c-margq/c-radio/c-vv/c-lf/c-va).

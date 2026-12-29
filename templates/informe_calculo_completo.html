@@ -268,6 +268,9 @@
    obtenido y calculado, no un subconjunto. Sin esta sección, datos que la app sí calcula (VA de
    la postura, caudal del aspersor, los checks de Kc/Eficiencia/VIB y todo el bloque de Carrete)
    no aparecían por ningún lado en el informe completo. #}
+{# Aspersión de cobertura total: los emisores no se mueven → "sector" en vez de "postura", sin traslado #}
+{% set cob = calc.postura_check and calc.postura_check.cobertura_total %}
+{% set pal = "sector" if cob else "postura" %}
 {% if calc.kc_dt05 or calc.eficiencia_check or calc.vib_check or calc.postura_check or calc.carrete_check %}
 <div class="titulo-seccion">{{ loop.index }}.3. Verificaciones contra valores oficiales</div>
 
@@ -301,29 +304,32 @@
 
 {% if calc.postura_check %}
 <div class="paso">
-  <div class="formula">Q_postura = N° aspersores × Q_aspersor / 3,6 = {{ val(agro.n_aspersores_postura) }} × {{ val(agro.caudal_aspersor_m3h) }} / 3,6 = <strong>{{ val(calc.postura_check.caudal_postura_ls, ' l/s') }}</strong> (caudal simultáneo de la postura)</div>
+  <div class="formula">Q_{{ pal }} = N° aspersores × Q_aspersor / 3,6 = {{ val(agro.n_aspersores_postura) }} × {{ val(agro.caudal_aspersor_m3h) }} / 3,6 = <strong>{{ val(calc.postura_check.caudal_postura_ls, ' l/s') }}</strong> (caudal simultáneo {{ "del sector" if cob else "de la postura" }})</div>
   {% if agro.declarado and agro.declarado.caudal_diseno_ls is not none %}
   <div class="compara">Caudal de diseño declarado: {{ num(agro.declarado.caudal_diseno_ls) }} l/s — {% if calc.postura_check.caudal_postura_ls and (calc.postura_check.caudal_postura_ls - agro.declarado.caudal_diseno_ls) | abs / calc.postura_check.caudal_postura_ls * 100 > 10 %}<span class="alerta">no coincide con el recálculo.{% if calc.postura_check.posible_inversion_unidad is defined and calc.postura_check.posible_inversion_unidad %} Posible inversión de unidad: interpretado literalmente ({{ val(agro.caudal_aspersor_m3h) }} m³/hr) da {{ val(calc.postura_check.q_postura_literal_ls, ' l/s') }}, pero si el dato en realidad viene en l/s, N°×{{ val(agro.caudal_aspersor_m3h) }} = {{ val(calc.postura_check.q_postura_reinterpretado_ls, ' l/s') }} SÍ coincide con lo declarado.{% endif %}{% if calc.postura_check.posible_caudal_agregado_no_individual is defined and calc.postura_check.posible_caudal_agregado_no_individual %} Posible caudal agregado copiado en el campo individual: el caudal del aspersor extraído ({{ val(agro.caudal_aspersor_m3h) }} m³/hr) coincide casi exacto con el caudal declarado de TODA la postura ({{ num(agro.declarado.caudal_diseno_ls) }} l/s) — con {{ val(agro.n_aspersores_postura) }} aspersores, uno solo no puede tener el mismo caudal que todos juntos. Caudal individual reconstruido = (caudal declarado / N° aspersores) × 3,6 = {{ val(calc.postura_check.caudal_aspersor_reconstruido_m3h, ' m³/hr') }}.{% endif %}</span>{% else %}<span class="ok">coincide.</span>{% endif %}</div>
   {% endif %}
 </div>
 <div class="paso">
   <div class="formula">VA = Q_aspersor×1000 / (Esp.asp × Esp.lat) = {{ val(agro.caudal_aspersor_m3h) }}×1000 / ({{ val(agro.espaciamiento_aspersores_m) }} × {{ val(agro.espaciamiento_laterales_m) }}) = <strong>{{ val(calc.postura_check.va_mmhr, ' mm/hr') }}</strong></div>
-  <div class="explica">Velocidad de aplicación de la postura de aspersores.</div>
+  <div class="explica">Velocidad de aplicación {{ "del sector" if cob else "de la postura" }} de aspersores.</div>
   {% if agro.precipitacion_sistema_mmhr is not none and calc.postura_check.va_mmhr %}
   <div class="compara">Precipitación del sistema declarada: {{ num(agro.precipitacion_sistema_mmhr) }} mm/hr — {% if (calc.postura_check.va_mmhr - agro.precipitacion_sistema_mmhr) | abs / calc.postura_check.va_mmhr * 100 > 10 %}<span class="alerta">no coincide con la VA que resulta de su propio marco de aspersores.</span>{% else %}<span class="ok">coincide.</span>{% endif %}</div>
   {% endif %}
 </div>
 <div class="paso">
-  <div class="formula">A_postura = Esp.asp × Esp.lat × N° aspersores / 10.000 = <strong>{{ val(calc.postura_check.superficie_postura_ha, ' ha') }}</strong> · N° posturas = ⌈Superficie / A_postura⌉ = <strong>{{ val(calc.postura_check.n_posturas) }}</strong></div>
-  <div class="explica">N° de posturas — geométrico, cuántas veces hay que reposicionar el grupo fijo de aspersores para cubrir todo el predio. NO depende del caudal disponible (a diferencia del "N° de sectores" genérico de Goteo/Microaspersión).</div>
+  <div class="formula">A_{{ pal }} = Esp.asp × Esp.lat × N° aspersores / 10.000 = <strong>{{ val(calc.postura_check.superficie_postura_ha, ' ha') }}</strong> · N° {{ "sectores" if cob else "posturas" }} = ⌈Superficie / A_{{ pal }}⌉ = <strong>{{ val(calc.postura_check.n_posturas) }}</strong></div>
+  {% if cob %}<div class="explica">Aspersión de cobertura total: los emisores no se mueven. Todos quedan instalados y se riega por sectores o etapas, sin tiempo de traslado.</div>
+  <div class="formula">Aspersores totales necesarios = Superficie×10.000 / (Esp.asp × Esp.lat) = <strong>{{ calc.postura_check.n_aspersores_requeridos }}</strong></div>
+  {% if agro.n_aspersores_total is not none %}<div class="compara">Declarados: {{ num(agro.n_aspersores_total) }} — {% if calc.postura_check.aspersores_cubren_ok %}<span class="ok">cubren la superficie.</span>{% else %}<span class="alerta">no alcanzan para cubrir toda la superficie.</span>{% endif %}</div>{% endif %}
+  {% else %}<div class="explica">N° de posturas — geométrico, cuántas veces hay que reposicionar el grupo fijo de aspersores para cubrir todo el predio. NO depende del caudal disponible (a diferencia del "N° de sectores" genérico de Goteo/Microaspersión).</div>{% endif %}
   {% if agro.declarado and agro.declarado.n_sectores is not none %}
   <div class="compara">Declarado (rotulado "N° de sectores" en el expediente): {{ num(agro.declarado.n_sectores) }} — {% if calc.postura_check.n_posturas != agro.declarado.n_sectores %}<span class="alerta">no coincide con el recálculo.</span>{% else %}<span class="ok">coincide.</span>{% endif %}</div>
   {% endif %}
 </div>
 {% if calc.postura_check.tiempo_postura_hr %}
 <div class="paso">
-  <div class="formula">T. postura = Db / VA = {{ val(calc.db_mm) }} / {{ val(calc.postura_check.va_mmhr) }} = <strong>{{ val(calc.postura_check.tiempo_postura_hr, ' hr') }}</strong>{% if calc.postura_check.posturas_dia is not none %} · Posturas/día = <strong>{{ calc.postura_check.posturas_dia }}</strong>{% endif %}{% if calc.postura_check.dias_necesarios is not none %} · Días necesarios = <strong>{{ calc.postura_check.dias_necesarios }} días</strong>{% endif %}</div>
-  <div class="explica">Tiempo para aplicar la demanda bruta a esa velocidad, cuántas posturas caben en el día disponible (con 0,5 hr de traslado entre posturas), y en cuántos días se completa el ciclo de riego.</div>
+  <div class="formula">T. {{ pal }} = Db / VA = {{ val(calc.db_mm) }} / {{ val(calc.postura_check.va_mmhr) }} = <strong>{{ val(calc.postura_check.tiempo_postura_hr, ' hr') }}</strong>{% if calc.postura_check.posturas_dia is not none %} · {{ "Sectores" if cob else "Posturas" }}/día = <strong>{{ calc.postura_check.posturas_dia }}</strong>{% endif %}{% if calc.postura_check.dias_necesarios is not none %} · Días necesarios = <strong>{{ calc.postura_check.dias_necesarios }} días</strong>{% endif %}</div>
+  <div class="explica">Tiempo para aplicar la demanda bruta a esa velocidad, {{ "cuántos sectores" if cob else "cuántas posturas" }} caben en el día disponible ({% if calc.postura_check.traslado_hr %}con {{ num(calc.postura_check.traslado_hr) }} hr de traslado entre posturas{% else %}sin tiempo de traslado{% endif %}), y en cuántos días se completa el ciclo de riego.</div>
 </div>
 {% endif %}
 {% if calc.postura_check.q_necesario_ls is not none %}
@@ -331,7 +337,7 @@
   <div class="formula">Q mínimo necesario (demanda agronómica) = ETc×10.000×Sup / (Ef×TRD×3600) = {{ val(calc.etc_mm_dia) }}×10.000×{{ val(agro.superficie_riego_ha) }} / ({{ val(agro.eficiencia_pct) }}/100×{{ val(agro.horas_disponibles_dia) }}×3600) = <strong>{{ val(calc.postura_check.q_necesario_ls, ' l/s') }}</strong></div>
   <div class="explica">Caudal mínimo que exige la demanda agronómica pura. Fr se cancela algebraicamente — no interviene. El equipo puede entregar más, nunca menos.</div>
   {% if calc.postura_check.equipo_cubre_demanda is not none %}
-  <div class="compara">Q postura = {{ val(calc.postura_check.caudal_postura_ls, ' l/s') }} — {% if calc.postura_check.equipo_cubre_demanda %}<span class="ok">cubre la demanda agronómica.</span>{% else %}<span class="alerta">NO alcanza — el equipo elegido no cubre la demanda agronómica con la superficie y horas declaradas.</span>{% endif %}</div>
+  <div class="compara">Q {{ pal }} = {{ val(calc.postura_check.caudal_postura_ls, ' l/s') }} — {% if calc.postura_check.equipo_cubre_demanda %}<span class="ok">cubre la demanda agronómica.</span>{% else %}<span class="alerta">NO alcanza — el equipo elegido no cubre la demanda agronómica con la superficie y horas declaradas.</span>{% endif %}</div>
   {% endif %}
 </div>
 {% endif %}
@@ -458,13 +464,13 @@
 {% if calc.caudal_operacion_ls is not none %}
 {% call paso_mc('caudal_operacion', mc_sis) %}
 {% set q_postura_equipo = (calc.postura_check and calc.postura_check.caudal_postura_ls is not none and calc.postura_check.caudal_postura_ls) or (calc.carrete_check and calc.carrete_check.q_diseno_ls is not none and calc.carrete_check.q_diseno_ls) %}
-<div class="formula">Caudal de operación de la red = {% if q_postura_equipo %}N° aspersores × Q aspersor (geométrico/de equipo){% else %}Q requerido / N° {% if calc.postura_check or calc.carrete_check %}posturas{% else %}sectores{% endif %}{% endif %} = <strong>{{ val(calc.caudal_operacion_ls, ' l/s') }}</strong></div>
+<div class="formula">Caudal de operación de la red = {% if q_postura_equipo %}N° aspersores × Q aspersor (geométrico/de equipo){% else %}Q requerido / N° {% if (calc.postura_check and not cob) or calc.carrete_check %}posturas{% else %}sectores{% endif %}{% endif %} = <strong>{{ val(calc.caudal_operacion_ls, ' l/s') }}</strong></div>
 <div class="explica">Caudal que circula por la tubería mientras opera UN sector/postura — el que el consultor debería haber usado para dimensionar diámetros y pérdidas de carga (distinto del caudal de la fuente). {% if q_postura_equipo %}En Aspersión/Carrete lo fija el marco de aspersores o el cañón elegido, NO Q requerido dividido por N° de posturas (esa división solo corresponde a Goteo/Microaspersión, donde los sectores SÍ dependen del caudal).{% endif %}</div>
 {% if agro.declarado and agro.declarado.caudal_diseno_ls is not none %}
 <div class="compara">Caudal de diseño declarado: {{ num(agro.declarado.caudal_diseno_ls) }} l/s — {% if calc.caudal_operacion_ls and (calc.caudal_operacion_ls - agro.declarado.caudal_diseno_ls) | abs / calc.caudal_operacion_ls * 100 > 15 %}<span class="alerta">no coincide con el recálculo.</span>{% else %}<span class="ok">coincide.</span>{% endif %}</div>
 {% endif %}
 {% if calc.tiempo_total_dia_hr is not none %}
-<div class="compara">Tiempo total al día (N° {% if calc.postura_check or calc.carrete_check %}posturas{% else %}sectores{% endif %} × tiempo de riego) = {{ num(calc.tiempo_total_dia_hr) }} hr{% if calc.cabe_en_horas_disponibles is defined %} — {% if calc.cabe_en_horas_disponibles %}<span class="ok">cabe en las horas disponibles declaradas ({{ num(agro.horas_disponibles_dia) }} hr).</span>{% else %}<span class="alerta">NO cabe en las horas disponibles declaradas ({{ num(agro.horas_disponibles_dia) }} hr) — el diseño no es ejecutable en un día.</span>{% endif %}{% endif %}</div>
+<div class="compara">Tiempo total al día (N° {% if (calc.postura_check and not cob) or calc.carrete_check %}posturas{% else %}sectores{% endif %} × tiempo de riego) = {{ num(calc.tiempo_total_dia_hr) }} hr{% if calc.cabe_en_horas_disponibles is defined %} — {% if calc.cabe_en_horas_disponibles %}<span class="ok">cabe en las horas disponibles declaradas ({{ num(agro.horas_disponibles_dia) }} hr).</span>{% else %}<span class="alerta">NO cabe en las horas disponibles declaradas ({{ num(agro.horas_disponibles_dia) }} hr) — el diseño no es ejecutable en un día.</span>{% endif %}{% endif %}</div>
 {% endif %}
 {% endcall %}
 {% endif %}
@@ -487,7 +493,7 @@
 
 {% if calc.dias_necesarios is not none %}
 {% call paso_mc('dias_necesarios', mc_sis) %}
-<div class="formula">Días para completar el ciclo = ⌈N° {% if calc.postura_check %}posturas{% else %}sectores{% endif %} / Posturas por día⌉ = <strong>{{ calc.dias_necesarios }} día{{ '' if calc.dias_necesarios == 1 else 's' }}</strong> · Frecuencia de riego (Fr) declarada por el diseño = <strong>{{ calc.fr_adj_dias }} día{{ '' if calc.fr_adj_dias == 1 else 's' }}</strong></div>
+<div class="formula">Días para completar el ciclo = ⌈N° {% if calc.postura_check and not cob %}posturas{% else %}sectores{% endif %} / Posturas por día⌉ = <strong>{{ calc.dias_necesarios }} día{{ '' if calc.dias_necesarios == 1 else 's' }}</strong> · Frecuencia de riego (Fr) declarada por el diseño = <strong>{{ calc.fr_adj_dias }} día{{ '' if calc.fr_adj_dias == 1 else 's' }}</strong></div>
 <div class="explica">En Aspersión/Carrete no todas las posturas caben en un solo día — este cotejo verifica que el ciclo completo (todas las posturas/sectores) se complete DENTRO de la frecuencia de riego que el propio diseño usa.</div>
 {% if calc.ciclo_riego_ok is defined %}
 <div class="compara">{% if calc.ciclo_riego_ok %}<span class="ok">OK — el ciclo se completa dentro de Fr.</span>{% else %}<span class="alerta">El ciclo tarda MÁS días que Fr — el diseño no alcanza a regar toda la superficie a tiempo.</span>{% endif %}</div>
@@ -495,7 +501,7 @@
 {% endcall %}
 {% elif calc.cabe_en_ciclo_ok is defined %}
 {% call paso_mc('dias_necesarios', mc_sis) %}
-<div class="formula">Tiempo total del ciclo completo (N° {% if calc.postura_check %}posturas{% else %}sectores{% endif %} × Tiempo de riego) = <strong>{{ val(calc.tiempo_total_ciclo_hr, ' hr') }}</strong> · Horas disponibles del ciclo (horas/día × Fr={{ calc.fr_adj_dias }} día{{ '' if calc.fr_adj_dias == 1 else 's' }}) = <strong>{{ val(calc.horas_disponibles_ciclo_hr, ' hr') }}</strong></div>
+<div class="formula">Tiempo total del ciclo completo (N° {% if calc.postura_check and not cob %}posturas{% else %}sectores{% endif %} × Tiempo de riego) = <strong>{{ val(calc.tiempo_total_ciclo_hr, ' hr') }}</strong> · Horas disponibles del ciclo (horas/día × Fr={{ calc.fr_adj_dias }} día{{ '' if calc.fr_adj_dias == 1 else 's' }}) = <strong>{{ val(calc.horas_disponibles_ciclo_hr, ' hr') }}</strong></div>
 <div class="explica">Ni una postura cabe en las horas disponibles de un día (posturas/día = 0) — no hay "día real" que comparar contra las horas disponibles diarias; este cotejo, en horas y sobre el ciclo completo, es el que corresponde en ese caso (nunca comparar el ciclo completo contra un solo día).</div>
 <div class="compara">{% if calc.cabe_en_ciclo_ok %}<span class="ok">OK — el ciclo cabe dentro de las horas disponibles del ciclo.</span>{% else %}<span class="alerta">El ciclo EXCEDE las horas disponibles del ciclo — el diseño no es viable así.</span>{% endif %}</div>
 {% endcall %}

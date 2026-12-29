@@ -146,6 +146,9 @@
       <span data-badge-estado class="badge badge-{% if obs.estado == 'aprobada' %}tecnica{% elif obs.estado == 'descartada' %}administrativa{% else %}menor{% endif %}"
             style="white-space:nowrap;">{{ obs.estado }}</span>
     </div>
+    {% if obs.criterio_aplicado and obs.estado == 'descartada' %}
+    <p class="text-muted" style="margin:0 0 0.5rem; font-size:0.8rem;"><strong>Descartada por tu criterio:</strong> {{ obs.criterio_aplicado }}</p>
+    {% endif %}
     <form method="post" data-obs-estado action="/proyecto/{{ proyecto_id }}/observacion/{{ obs.id }}/estado">
       <textarea name="texto_editado" rows="3" class="auto-expand"
         style="width:100%; padding:0.5rem; border:1px solid #cbd5e0; border-radius:6px;
@@ -161,6 +164,9 @@
         <button type="submit" name="estado" value="descartada" class="btn btn-danger btn-sm">Descartar</button>
         <button type="submit" name="estado" value="pendiente" class="btn btn-outline btn-sm">↺ Pendiente</button>
         <button type="submit" form="elim-{{ obs.id }}" class="btn btn-ghost btn-sm" style="color:var(--red);">Eliminar</button>
+        <input type="text" name="motivo" maxlength="300" placeholder="Motivo si descartas (opcional)" value="{{ obs.motivo_descarte or '' }}"
+               title="La IA lo usa para no repetir este tipo de observación"
+               style="flex:1; min-width:11rem; max-width:22rem; font-size:0.8rem; padding:0.25rem 0.5rem;">
       </div>
     </form>
     <form id="elim-{{ obs.id }}" method="post" action="/proyecto/{{ proyecto_id }}/observacion/{{ obs.id }}/eliminar"
@@ -212,6 +218,9 @@
       <span class="badge badge-administrativa" title="Derivada desde {{ obs.derivada_de }}">derivada</span>
       {% endif %}
     </div>
+    {% if obs.criterio_aplicado and obs.estado == 'descartada' %}
+    <p class="text-muted" style="margin:0 0 0.5rem; font-size:0.8rem;"><strong>Descartada por tu criterio:</strong> {{ obs.criterio_aplicado }}</p>
+    {% endif %}
     <form method="post" action="/proyecto/{{ proyecto_id }}/observacion/{{ obs.id }}/estado">
       <textarea name="texto_editado" rows="2" class="auto-expand"
         style="width:100%; padding:0.5rem 0.6rem; border:1px solid var(--border); border-radius:6px;
@@ -741,6 +750,16 @@ function actualizarEtiqueta(input) {
           {% endfor %}
         </ul>
       </details>
+      {% endif %}
+      {% if item.revisado %}
+      {% if item.revisado.criterios %}
+      <details style="font-size:0.74rem;">
+        <summary style="cursor:pointer; color:var(--text-2); user-select:none;">Criterios de Aprendizaje aplicados</summary>
+        <div style="margin-top:0.3rem; color:var(--text-2); white-space:pre-wrap; overflow-wrap:anywhere;">{{ item.revisado.criterios }}</div>
+      </details>
+      {% elif item.revisado.criterios is defined %}
+      <span style="font-size:0.74rem; color:var(--text-2);">Sin criterios de Aprendizaje</span>
+      {% endif %}
       {% endif %}
       <div id="item-accion-{{ item.key }}">
       {% if item.en_progreso %}

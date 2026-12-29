@@ -990,8 +990,18 @@ def postura_aspersion(caudal_aspersor_m3h: float, espaciamiento_aspersores_m: fl
                       espaciamiento_laterales_m: float, n_aspersores: float,
                       superficie_ha: float, vib_mmhr: float = None,
                       db_mm: float = None, horas_disponibles_dia: float = None,
-                      tiempo_traslado_hr: float = 0.5) -> dict:
-    """Recalcula la distribución por POSTURAS de un sistema de Aspersión — mismo criterio del
+                      tiempo_traslado_hr: float = 0.5, tipo_aspersion: str = None,
+                      n_aspersores_total: float = None) -> dict:
+    """`tipo_aspersion` (dic-2026): "cobertura_total" | "semimovil" | "movil" | None. En COBERTURA
+    TOTAL los emisores no se mueven: están TODOS instalados y se riega por sectores/etapas, con
+    `n_aspersores` = los que operan a la vez en un sector. La geometría es la misma (lo que abajo se
+    llama postura es el sector), pero no hay traslado y se agrega `n_aspersores_requeridos` =
+    ⌈Superficie / marco⌉, los que deben estar en diseño, planos, cubicación y presupuesto
+    (`aspersores_cubren_ok` contra `n_aspersores_total` declarado, 10 % de holgura por bordes).
+    El traslado solo se descuenta si el tipo es móvil o semimóvil: si el expediente no lo dice, no
+    se supone movimiento.
+
+    Recalcula la distribución por POSTURAS de un sistema de Aspersión — mismo criterio del
     Diseñador de Riego (`calcAspP`). Aspersión NO riega por "sectores" (concepto de
     `verificacion_diseno_riego`, que reparte el caudal requerido entre el caudal disponible —
     pensado para Goteo/Microaspersión): mueve un grupo FIJO de aspersores (`n_aspersores`, con su
@@ -1008,8 +1018,8 @@ def postura_aspersion(caudal_aspersor_m3h: float, espaciamiento_aspersores_m: fl
     N_posturas       = ⌈Superficie del proyecto / A_postura⌉
     T_postura[hr]    = Db / VA           (tiempo para aplicar la demanda bruta a esa velocidad —
                        necesita Db, la cadena agronómica completa)
-    Posturas/día     = ⌊Horas disponibles / (T_postura + T_traslado)⌋   (T_traslado entre
-                       posturas: 0,5 hr por defecto, mismo valor del Diseñador)
+    Posturas/día     = ⌊Horas disponibles / (T_postura + T_traslado)⌋   (T_traslado: 0,5 hr,
+                       valor del Diseñador, solo en aspersión móvil/semimóvil)
     Días necesarios  = ⌈N_posturas / Posturas_día⌉  (ago-2026, Diseñador v121 — cuántos días
                        toma completar el ciclo de riego con las posturas/día que rinden las
                        horas disponibles)
@@ -1032,15 +1042,25 @@ def postura_aspersion(caudal_aspersor_m3h: float, espaciamiento_aspersores_m: fl
         "superficie_postura_ha": round(sup_postura_ha, 3),
         "caudal_postura_ls": round(q_postura_ls, 3),
         "n_posturas": n_posturas,
+        "cobertura_total": tipo_aspersion == "cobertura_total",
+        "traslado_hr": 0,
+        "n_aspersores_requeridos": None,
+        "aspersores_cubren_ok": None,
     }
+    if tipo_aspersion in ("movil", "semimovil"):
+        r["traslado_hr"] = tiempo_traslado_hr if tiempo_traslado_hr is not None else 0.5
+    if r["cobertura_total"]:
+        r["n_aspersores_requeridos"] = math.ceil(
+            superficie_ha * 10000 / (espaciamiento_aspersores_m * espaciamiento_laterales_m) - 1e-9)
+        if n_aspersores_total:
+            r["aspersores_cubren_ok"] = n_aspersores_total >= 0.9 * r["n_aspersores_requeridos"]
     if vib_mmhr:
         r["vib_ok"] = vib_mmhr > va_mmhr
     if db_mm and va_mmhr:
         tiempo_postura_hr = db_mm / va_mmhr
         r["tiempo_postura_hr"] = round(tiempo_postura_hr, 2)
         if horas_disponibles_dia:
-            t_trasl = tiempo_traslado_hr if tiempo_traslado_hr is not None else 0.5
-            posturas_dia = math.floor(horas_disponibles_dia / (tiempo_postura_hr + t_trasl))
+            posturas_dia = math.floor(horas_disponibles_dia / (tiempo_postura_hr + r["traslado_hr"]))
             r["posturas_dia"] = posturas_dia
             if posturas_dia > 0:
                 r["dias_necesarios"] = math.ceil(n_posturas / posturas_dia)

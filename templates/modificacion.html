@@ -161,6 +161,13 @@
       {% if obs_por_item.get(item.key) %}
       <span class="badge badge-tecnica" style="width:fit-content;">{{ obs_por_item[item.key]|length }} observación{{ 'es' if obs_por_item[item.key]|length != 1 else '' }}</span>
       {% endif %}
+      {% set crit = ((proyecto.items_revisados or {}).get(item.key) or {}).get('criterios') %}
+      {% if crit %}
+      <details style="font-size:0.74rem;">
+        <summary style="cursor:pointer; color:var(--text-2); user-select:none;">Criterios de Aprendizaje aplicados</summary>
+        <div style="margin-top:0.3rem; color:var(--text-2); white-space:pre-wrap; overflow-wrap:anywhere;">{{ crit }}</div>
+      </details>
+      {% endif %}
       <form method="post" action="/modificacion/{{ proyecto.id }}/revisar-item/{{ item.key }}"
             onsubmit="return iniciarAnalisisItem(this, {{ 'true' if obs_por_item.get(item.key) else 'false' }})">
         <button type="submit" class="btn btn-sm {% if obs_por_item.get(item.key) %}btn-ghost{% else %}btn-primary{% endif %}" style="width:100%; display:flex; align-items:center; justify-content:center; gap:0.4rem;"
@@ -217,6 +224,9 @@
         </div>
         <span class="text-muted" style="font-size:0.74rem; white-space:nowrap;">{{ obs.fecha | fecha }}</span>
       </div>
+      {% if obs.criterio_aplicado and obs.estado == 'descartada' %}
+      <p class="text-muted" style="margin:0 0 0.5rem; font-size:0.8rem;"><strong>Descartada por tu criterio:</strong> {{ obs.criterio_aplicado }}</p>
+      {% endif %}
       <form method="post" data-obs-estado action="/modificacion/{{ proyecto.id }}/observacion/{{ obs.id }}/estado">
         <textarea name="texto_editado" rows="3" class="auto-expand"
           style="width:100%; padding:0.5rem; border:1px solid var(--border); border-radius:6px;
