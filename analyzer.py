@@ -7,6 +7,7 @@ import contextvars
 from pathlib import Path
 import anthropic
 import calculos_riego
+from extractor import numero_a_chileno
 
 # NOTA sobre asyncio.to_thread: el cliente de Anthropic es sincrónico — llamarlo directo
 # dentro de una ruta async de FastAPI BLOQUEA el event loop completo mientras dura la llamada
@@ -3776,25 +3777,24 @@ CATEGORIAS_PRESUPUESTO_MOD = [
 
 
 _RE_FLOTANTE_EXCEL = re.compile(r"^-?\d+\.\d+(?:e[+-]?\d+)?$", re.I)
+_RE_MILES_CHILENO = re.compile(r"^-?\d{1,3}\.\d{3}$")
 _CLAVES_CUADRO_RESUMEN = [re.compile(p, re.I) for p in (
     r"gastos?\s+generales|\bg\.\s?g\.", r"utilidad", r"imprevisto", r"\bi\.?v\.?a\b",
     r"\bi\.?t\.?o\b|inspecci[óo]n\s+t[ée]cnica", r"sub[\s-]*total", r"(?<!sub)(?<!sub[\s-])\btotal\b",
     r"\bestudios?\b")]
 MAX_CHARS_PRESUPUESTO = 60000
-MAX_PAGINAS_PRESUPUESTO_ESCANEADO = 12
 
 
 def _numeros_excel_a_chileno(texto: str) -> str:
-    """El texto de un Excel trae los decimales con PUNTO (así los escribe Python: "350.125"), pero a
-    la IA se le indica que el punto es separador de miles: leía 350125. Pasa cada celda numérica a
-    notación chilena sin miles ("350,13"; "1234567.0" → "1234567"). Una celda de TEXTO como
-    "350.000" no se toca: un decimal real de Excel nunca termina en cero, salvo ".0"."""
+    """El texto guardado de un Excel trae los decimales con PUNTO, que es como Python escribe los
+    números (12345,678 → "12345.678"), mientras que a la IA se le indica que el punto es de miles.
+    Pasa esas celdas a notación chilena. "350.125" se deja igual: en Chile es 350 mil 125, y desde el
+    texto no se puede saber más (con el archivo a mano, `extract_excel_chileno` lee el valor real)."""
     def celda(c):
         s = c.strip()
-        if not _RE_FLOTANTE_EXCEL.match(s) or (s.endswith("0") and not re.search(r"\.0$", s)):
+        if not _RE_FLOTANTE_EXCEL.match(s) or _RE_MILES_CHILENO.match(s):
             return c
-        n = round(float(s), 2)
-        return str(int(n)) if n == int(n) else f"{n:.2f}".replace(".", ",")
+        return numero_a_chileno(float(s))
     return "\n".join(" | ".join(celda(c) for c in linea.split(" | ")) for linea in texto.split("\n"))
 
 
@@ -3815,48 +3815,33 @@ def _extracto_cuadro_resumen(texto: str, contexto: int = 15) -> str:
     return "\n".join(lineas[max(0, inicio - contexto):inicio + 30 + contexto])[:8000]
 
 
-def _contenido_presupuesto(docs_grupo: list, ruta_uploads: str = None) -> list:
-    """Contenido de los presupuestos para la extracción: texto (con los decimales de Excel corregidos
-    y el cuadro resumen por delante si el documento es más largo que el tope) y, si ningún documento
-    trae texto, las páginas escaneadas como imágenes. [] si no hay nada legible."""
-    from extractor import extract_text, render_pdf_as_images
-    ruta = lambda d: os.path.join(ruta_uploads, d.get("filename") or "") if (
-        ruta_uploads and d.get("filename")) else ""
-    docs, extractos, escaneados = [], [], []
+def _texto_presupuesto(docs_grupo: list, ruta_uploads: str = None) -> str:
+    """Texto de los presupuestos (Excel o PDF con texto) para la extracción: con los números de Excel en
+    notación chilena y el cuadro resumen por delante si el documento es más largo que el tope."""
+    from extractor import extract_text, extract_excel_chileno
+    docs, extractos = [], []
     for d in docs_grupo:
         texto = (d.get("texto_extraido") or "").strip()
-        ext = os.path.splitext(d.get("filename") or d.get("nombre_original") or "")[1].lower()
-        existe = bool(ruta(d)) and os.path.isfile(ruta(d))
         if texto in ("", "__PDF_ESCANEADO__"):
-            if ext == ".pdf" and existe:
-                escaneados.append(ruta(d))
             continue
-        if "caracteres omitidos" in texto and existe:     # guardado recortado: se relee completo
-            completo = extract_text(ruta(d), ext)
-            if len(completo) > len(texto):
-                texto = completo
-        if ext in (".xls", ".xlsx"):
-            texto = _numeros_excel_a_chileno(texto)
-        docs.append(dict(d, texto_extraido=texto))
-    if docs:
-        if sum(len(d["texto_extraido"]) for d in docs) > MAX_CHARS_PRESUPUESTO or any(
-                "caracteres omitidos" in d["texto_extraido"] for d in docs):
-            extractos = [f"--- CUADRO RESUMEN de {d.get('nombre_original', '')} (extracto) ---\n{e}"
-                         for d in docs for e in [_extracto_cuadro_resumen(d["texto_extraido"])] if e]
-        cuerpo = _texto_grupo_para_extraccion(docs, max_chars=MAX_CHARS_PRESUPUESTO)
-        return [{"type": "text", "text": "\n\n".join(extractos + [cuerpo])}]
-    bloques = []
-    for fp in escaneados:
-        cupo = MAX_PAGINAS_PRESUPUESTO_ESCANEADO - len(bloques)
-        if cupo <= 0:
-            break
-        try:
-            bloques += [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
-                                                     "data": b}}
-                        for b in render_pdf_as_images(fp, max_pages=cupo, zoom=1.6)]
-        except Exception as e:
-            print(f"⚠️ presupuesto escaneado no se pudo leer: {e}")
-    return bloques
+        ext = os.path.splitext(d.get("filename") or d.get("nombre_original") or "")[1].lower()
+        fp = os.path.join(ruta_uploads, d["filename"]) if ruta_uploads and d.get("filename") else ""
+        completo = ""
+        if fp and os.path.isfile(fp):
+            try:
+                if ext in (".xls", ".xlsx"):
+                    completo = extract_excel_chileno(fp)
+                elif "caracteres omitidos" in texto:      # guardado recortado: se relee completo
+                    completo = extract_text(fp, ext)
+            except Exception as e:
+                print(f"⚠️ presupuesto: no se pudo releer el archivo: {type(e).__name__}: {e}")
+        if not completo.strip() or completo.startswith("[Error"):
+            completo = _numeros_excel_a_chileno(texto) if ext in (".xls", ".xlsx") else texto
+        docs.append(dict(d, texto_extraido=completo))
+    if sum(len(d["texto_extraido"]) for d in docs) > MAX_CHARS_PRESUPUESTO:
+        extractos = [f"--- CUADRO RESUMEN de {d.get('nombre_original', '')} (extracto) ---\n{e}"
+                     for d in docs for e in [_extracto_cuadro_resumen(d["texto_extraido"])] if e]
+    return "\n\n".join(extractos + [_texto_grupo_para_extraccion(docs, max_chars=MAX_CHARS_PRESUPUESTO)])
 
 
 _REGLA_MONEDA_PRESUPUESTO = """MONEDA: si el cuadro trae los montos en pesos Y en UF, usa SIEMPRE la columna en pesos y no
@@ -3871,8 +3856,8 @@ async def extraer_presupuesto_categorias(docs_grupo: list, ruta_uploads: str = N
     """Lleva un presupuesto a las categorías comunes de `CATEGORIAS_PRESUPUESTO_MOD`. Devuelve
     {clave: monto} solo con las categorías que el documento permite determinar (explícitas o suma de
     líneas explícitas); {} si no pudo. Nunca inventa ni estima."""
-    contenido = await asyncio.to_thread(_contenido_presupuesto, docs_grupo, ruta_uploads)
-    if not contenido:
+    texto = await asyncio.to_thread(_texto_presupuesto, docs_grupo, ruta_uploads)
+    if not texto.strip():
         return {}
     lista = "\n".join(f'- "{k}": {lbl}' for k, lbl in CATEGORIAS_PRESUPUESTO_MOD)
     prompt = f"""Del siguiente presupuesto de un proyecto de riego, entrega el monto de cada una de estas
@@ -3893,13 +3878,14 @@ Responde SOLO este JSON: {{"moneda": "CLP"|"UF", "riego": number|null, "fv": num
 "gg": number|null, "util": number|null, "imprev": number|null, "estudios": number|null,
 "neto": number|null, "iva": number|null, "total": number|null}}
 
-PRESUPUESTO:"""
+PRESUPUESTO:
+{texto}"""
     try:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
             **_kw_haiku(1000),
-            messages=[{"role": "user", "content": [{"type": "text", "text": prompt}] + contenido}],
+            messages=[{"role": "user", "content": prompt}],
         )
         _log_uso("3 · Modificación · presupuesto por categorías", response, _modelo_haiku())
         data = _extraer_json_tolerante(_texto_respuesta(response))
@@ -3929,8 +3915,8 @@ async def extraer_presupuesto_general(docs_grupo: list, ruta_uploads: str = None
     Este extrae el resumen general — sirve además para verificar los mínimos de las reglas
     b/c/d/f/h del checklist de `presupuesto` (Gastos Generales, Imprevistos, Estudio, ITO, tope
     del 15%). Nunca inventa: si un ítem no aparece explícitamente, no se incluye."""
-    contenido = await asyncio.to_thread(_contenido_presupuesto, docs_grupo, ruta_uploads)
-    if not contenido:
+    texto = await asyncio.to_thread(_texto_presupuesto, docs_grupo, ruta_uploads)
+    if not texto.strip():
         return {}
     prompt = f"""Extrae del siguiente presupuesto el CUADRO RESUMEN GENERAL — la tabla de totales
 por categoría tal como el consultor la presenta (por ejemplo: Sistema de Riego/Obras Civiles,
@@ -3960,13 +3946,14 @@ subtotal ni el neto. {_REGLA_MONEDA_PRESUPUESTO}
 ⚠️ NOTACIÓN CHILENA: coma (,) = decimal · punto (.) = miles. Ej: "1.234,56" = 1234.56. Convierte
 todos los montos a número plano sin separador de miles.
 
-PRESUPUESTO:"""
+PRESUPUESTO:
+{texto}"""
     try:
         client = _get_client()
         response = await asyncio.to_thread(
             client.messages.create,
             **_kw_haiku(4000),   # presupuestos pueden tener muchas filas
-            messages=[{"role": "user", "content": [{"type": "text", "text": prompt}] + contenido}],
+            messages=[{"role": "user", "content": prompt}],
         )
         _log_uso("3 · Revisión · presupuesto general (resumen)", response, _modelo_haiku())
         data = _extraer_json_tolerante(_texto_respuesta(response))
@@ -5293,13 +5280,15 @@ async def redactar_caracteristicas_obras(documentos: list) -> str:
 CARACTERÍSTICAS DE LAS OBRAS que se financiarán, para pegar en el SEP. Es una ficha de datos concretos,
 no una descripción general.
 
-Incluye, en este orden y SOLO lo que el proyecto contempla:
-1. Tipo de sistema de riego, superficie que regará (ha) y qué regará (cultivo).
-2. Impulsión: tipo de bomba, marca, modelo y potencia.
-3. Acumulador: tipo y capacidad en m³. Si el proyecto no contempla, escribe "sin acumulador".
-4. Generación fotovoltaica: potencia en kW, N° de paneles y si es on grid u off grid. Si no contempla,
+Incluye SOLO lo que el proyecto contempla. La lista es una guía de datos, no un orden fijo: ordénalos de
+forma lógica para este proyecto (ej. siguiendo el agua: captación, acumulación, impulsión, energía, riego y
+superficie), en frases que se lean con naturalidad:
+- Tipo de sistema de riego, superficie que regará (ha) y qué regará (cultivo).
+- Impulsión: tipo de bomba, marca, modelo y potencia.
+- Acumulador: tipo y capacidad en m³. Si el proyecto no contempla, escribe "sin acumulador".
+- Generación fotovoltaica: potencia en kW, N° de paneles y si es on grid u off grid. Si no contempla,
    escribe "sin generación fotovoltaica".
-5. Otras obras a financiar con su dato principal (invernadero m², captación, caseta, etc.).
+- Otras obras a financiar con su dato principal (invernadero m², captación, caseta, etc.).
 
 Reglas:
 - Solo datos escritos en los documentos. Si falta un dato (ej. el modelo de la bomba), omítelo: no lo

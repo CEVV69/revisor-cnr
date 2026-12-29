@@ -1,0 +1,2 @@
+{# Botón chico (ícono) para copiar un campo por su `name` y pegarlo en el SEP; va a la derecha del campo. #}
+{% macro boton_copiar(campo) %}<button type="button" class="btn-copiar" data-copiar="{{ campo }}" onclick="copiarCampo(this)" title="Copiar para pegar en el SEP" aria-label="Copiar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>{% endmacro %}

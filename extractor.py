@@ -287,7 +287,27 @@ def _from_word(filepath: str) -> str:
     return "\n".join(partes)
 
 
-def _from_excel(filepath: str) -> str:
+def numero_a_chileno(n: float) -> str:
+    """1234567.0 → "1234567"; 12345.678 → "12345,68" (sin separador de miles). Bajo 1 conserva 4
+    decimales (rendimientos, porcentajes)."""
+    dec = 2 if abs(n) >= 1 else 4
+    n = round(n, dec)
+    return str(int(n)) if n == int(n) else f"{n:.{dec}f}".rstrip("0").replace(".", ",")
+
+
+def extract_excel_chileno(filepath: str) -> str:
+    """Como `_from_excel`, pero escribe los números en notación chilena. Lee el TIPO de cada celda, así
+    distingue el número 350,125 del texto "350.125" (350 mil 125), que se deja tal cual."""
+    if Path(filepath).suffix.lower() == ".xls":
+        return _from_xls(filepath, chileno=True)
+    return _from_excel(filepath, chileno=True)
+
+
+def _celda(c, chileno: bool) -> str:
+    return numero_a_chileno(c) if chileno and isinstance(c, float) else str(c)
+
+
+def _from_excel(filepath: str, chileno: bool = False) -> str:
     ext = Path(filepath).suffix.lower()
     if ext == ".xls":
         return _from_xls(filepath)
@@ -297,13 +317,13 @@ def _from_excel(filepath: str) -> str:
     for sheet in wb.worksheets:
         lines.append(f"=== Hoja: {sheet.title} ===")
         for row in sheet.iter_rows(values_only=True):
-            row_text = " | ".join(str(c) if c is not None else "" for c in row)
+            row_text = " | ".join(_celda(c, chileno) if c is not None else "" for c in row)
             if row_text.strip(" |"):
                 lines.append(row_text)
     return "\n".join(lines)
 
 
-def _from_xls(filepath: str) -> str:
+def _from_xls(filepath: str, chileno: bool = False) -> str:
     import xlrd
     wb = xlrd.open_workbook(filepath)
     lines = []
@@ -311,7 +331,7 @@ def _from_xls(filepath: str) -> str:
         lines.append(f"=== Hoja: {sheet.name} ===")
         for row_idx in range(sheet.nrows):
             row = sheet.row_values(row_idx)
-            row_text = " | ".join(str(c) if c != "" else "" for c in row)
+            row_text = " | ".join(_celda(c, chileno) if c != "" else "" for c in row)
             if row_text.strip(" |"):
                 lines.append(row_text)
     return "\n".join(lines)

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Resumen — {{ proyecto.codigo_sep }}{% endblock %}
 {% block content %}
+{% from "_copiar.html" import boton_copiar %}
 
 <style>
   /* .proj-nav/.proj-tab/.nav-badge: centralizados en base.html (oct-2026) */
@@ -96,10 +97,9 @@
       </div>
     </div>
     <div class="form-group">
-      <label style="display:flex; align-items:center; gap:0.5rem;">Justificación <span class="text-muted" style="font-weight:400;">(máx. 400 caracteres — editable a mano)</span>
-        <button type="button" class="btn btn-ghost btn-sm" style="margin-left:auto;" data-copiar="justificacion" onclick="copiarCampo(this)" title="Copiar para pegar en el SEP">Copiar</button></label>
-      <textarea name="justificacion" rows="3" maxlength="400"
-                style="width:100%; padding:0.5rem; border:1px solid var(--border); border-radius:6px; font-family:inherit; resize:vertical;">{{ resumen.justificacion or '' }}</textarea>
+      <label>Justificación <span class="text-muted" style="font-weight:400;">(máx. 400 caracteres — editable a mano)</span></label>
+      <div class="con-copiar"><textarea name="justificacion" rows="3" maxlength="400"
+                style="width:100%; padding:0.5rem; border:1px solid var(--border); border-radius:6px; font-family:inherit; resize:vertical;">{{ resumen.justificacion or '' }}</textarea>{{ boton_copiar('justificacion') }}</div>
     </div>
     <button type="submit" class="btn btn-primary">Guardar</button>
   </form>
