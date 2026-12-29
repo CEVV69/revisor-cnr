@@ -59,12 +59,12 @@
     </div>
     <div style="font-size:0.8rem; text-align:center; min-width:120px;">
       {% if c.bases_texto %}
-        <span style="color:var(--green-dk); background:#f0fff4; padding:0.2rem 0.6rem; border-radius:12px; border:1px solid #68d391;">
+        <span style="color:var(--green-dk); background:rgba(130,130,140,0.1); padding:0.2rem 0.6rem; border-radius:12px;">
           Bases cargadas
         </span>
         <div class="text-muted" style="font-size:0.75rem; margin-top:0.25rem;">{{ c.bases_texto | length }} caracteres</div>
       {% else %}
-        <span style="color:var(--orange); background:#fffbeb; padding:0.2rem 0.6rem; border-radius:12px; border:1px solid #f6ad55;">
+        <span style="color:var(--orange); background:rgba(130,130,140,0.1); padding:0.2rem 0.6rem; border-radius:12px;">
           Sin bases
         </span>
       {% endif %}

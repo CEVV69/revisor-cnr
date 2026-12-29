@@ -39,11 +39,11 @@
 </nav>
 
 {% if extraer == 'sindocs' %}
-<div class="card" style="border-left:4px solid #c05621; margin-bottom:0.8rem;">
+<div class="card" style="margin-bottom:0.8rem;">
   <p style="margin:0; font-size:0.87rem;">No hay documentos clasificados como "Presupuesto original" ni "Presupuesto modificado" — sube al menos uno antes de extraer.</p>
 </div>
 {% elif extraer == 'vacio' %}
-<div class="card" style="border-left:4px solid #c05621; margin-bottom:0.8rem;">
+<div class="card" style="margin-bottom:0.8rem;">
   <p style="margin:0; font-size:0.87rem;">No se pudo extraer el cuadro resumen de ningún documento — se mantiene lo que ya había guardado.</p>
 </div>
 {% endif %}
@@ -88,7 +88,7 @@
 </div>
 
 {% if not resumen.hay_comparacion %}
-<div class="card" style="border-left:4px solid #c05621;">
+<div class="card">
   <p style="margin:0; font-size:0.87rem;">
     Falta subir {% if resumen.total_original is none %}el Presupuesto original{% else %}el Presupuesto modificado{% endif %}
     para completar la comparación — por ahora se muestra solo lo que hay.

@@ -46,7 +46,7 @@ captura + texto de `/admin/diagnostico` (despliegues salen "NO LIMPIO", no son c
 (1) **Aprendizaje (29-dic):** los criterios del revisor van al final del prompt y un control descarta lo que los
 contradiga; aspersión de cobertura total. (2) Sonnet 5.5 "medium" / Haiku 5.5 "low". (3) Biblioteca normativa:
 +USD 0,93/proyecto; **pendiente** que el usuario decida si se mantiene o recorta por ítem. (4) Ofrecido, sin
-aprobar: effort "high" en ítems base. (5) Interfaz (29-dic): celular, filtro por estado, Chequeo limpio. **NO reordenar los ítems: orden SEP.**
+aprobar: effort "high" en ítems base. (5) Interfaz (29-dic): celular, filtro por estado, Chequeo limpio, botones chicos y pocos colores. **NO reordenar los ítems: orden SEP.**
 
 **Bloqueado:** chequeos FV en Memoria Completa (falta perfil solar horario, solo en el Dimensionamiento
 FV v26). **Fuera de alcance:** cultivos vía Kc mensual (son del Dimensionamiento Fotovoltaico).
@@ -126,6 +126,7 @@ static/          Apps hermanas standalone (HTML único, sin build), se abren des
    no emoji. Ver `.dot`/`.dot-green`/etc. en base.html como referencia.
 8. **Minimalismo UI** — mínimo texto de acompañamiento, botones autoexplicativos.
    Aclaraciones indispensables van en `title` (tooltip), no como texto visible.
+   **Botones pequeños y pocos colores** (dic-2026): sin colores inline en botones, tarjetas ni badges.
 9. **Ítems base merecen máximo criterio de ingeniero:** Diseño agronómico/hidráulico,
    Presupuesto y Planos son la BASE del proyecto. Su análisis prioriza profundidad de
    juicio por sobre presencia/consistencia de datos. Ante observaciones "superficiales"

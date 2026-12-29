@@ -15,7 +15,7 @@
   <span style="flex:1;"></span>
   <div style="position:relative; display:inline-block;" id="menu-estado-wrapper">
     <button onclick="toggleMenuEstado()" class="btn btn-sm"
-            style="background:{% for est in estados_proyecto_opciones %}{% if est[0] == proyecto.estado %}{{ est[1] }}{% endif %}{% endfor %};color:white;white-space:nowrap;">
+            style="color:{% for est in estados_proyecto_opciones %}{% if est[0] == proyecto.estado %}{{ est[1] }}{% endif %}{% endfor %};white-space:nowrap;">
       {{ proyecto.estado }} ▾
     </button>
     <div id="menu-estado" style="display:none;position:absolute;right:0;top:110%;background:var(--glass-sheen-strong);

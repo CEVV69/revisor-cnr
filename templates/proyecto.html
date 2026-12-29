@@ -101,7 +101,7 @@
 <div class="card">
   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
     <h2 style="margin:0; border:none; padding:0;">Observaciones ({{ cont.n }})</h2>
-    <a href="/proyecto/{{ proyecto_id }}/ficha" target="_blank" class="btn btn-outline btn-sm" style="border-color:var(--blue);">
+    <a href="/proyecto/{{ proyecto_id }}/ficha" target="_blank" class="btn btn-outline btn-sm">
       Generar Ficha de Revisión
     </a>
   </div>
@@ -137,8 +137,8 @@
   {% for grupo in grupos %}
   {% set sin_pendientes = grupo.obs | selectattr('estado', 'equalto', 'pendiente') | list | length == 0 %}
   <details id="item-{{ grupo.key }}" data-item-key="{{ grupo.key }}" {% if grupo.key == abrir_key %}open{% endif %} style="margin:1.2rem 0 0.6rem; border-radius:8px; overflow:hidden;">
-  <summary style="cursor:pointer; padding:0.5rem 0.75rem; background:#ebf4ff; border-radius:8px;
-              font-weight:700; color:var(--blue); font-size:0.95rem; user-select:none; display:flex; align-items:center; gap:0.4rem;">
+  <summary style="cursor:pointer; padding:0.5rem 0.75rem; background:rgba(130,130,140,0.1); border-radius:8px;
+              font-weight:600; color:var(--text); font-size:0.95rem; user-select:none; display:flex; align-items:center; gap:0.4rem;">
     {{ grupo.nombre }}
     <svg class="obs-realizado" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5"
          stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;{% if not sin_pendientes %} display:none;{% endif %}"
@@ -150,11 +150,11 @@
   </summary>
   <div style="padding-top:0.6rem;">
   {% for obs in grupo.obs %}
-  <div data-obs-card data-estado="{{ obs.estado }}" data-c-pend="#d69e2e" data-c-aprob="#276749" data-c-desc="#a0aec0" data-bg-aprob="#f0fff4"
+  <div data-obs-card data-estado="{{ obs.estado }}" data-c-pend="#d69e2e" data-c-aprob="#276749" data-c-desc="#a0aec0"
        style="border:1px solid #e2e8f0; border-radius:8px; padding:1rem; margin-bottom:1rem;
-    {% if obs.estado == 'aprobada' %}border-left:4px solid #276749; background:#f0fff4;
-    {% elif obs.estado == 'descartada' %}opacity:0.5; border-left:4px solid #a0aec0;
-    {% else %}border-left:4px solid #d69e2e;{% endif %}">
+    {% if obs.estado == 'aprobada' %}border-left:3px solid #276749;
+    {% elif obs.estado == 'descartada' %}opacity:0.5; border-left:3px solid #a0aec0;
+    {% else %}border-left:3px solid #d69e2e;{% endif %}">
     <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between; margin-bottom:0.6rem;">
       <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
         <strong style="white-space:nowrap;">Obs. {{ obs.numero }}</strong>
@@ -187,7 +187,7 @@
         <button type="submit" name="estado" value="aprobada" class="btn btn-success btn-sm">Aprobar</button>
         <button type="submit" name="estado" value="descartada" class="btn btn-danger btn-sm">Descartar</button>
         <button type="submit" name="estado" value="pendiente" class="btn btn-outline btn-sm">↺ Pendiente</button>
-        <button type="submit" form="elim-{{ obs.id }}" class="btn btn-ghost btn-sm" style="color:var(--red);">Eliminar</button>
+        <button type="submit" form="elim-{{ obs.id }}" class="btn btn-danger btn-sm">Eliminar</button>
         <input type="text" name="motivo" maxlength="300" placeholder="Motivo si descartas (opcional)" value="{{ obs.motivo_descarte or '' }}"
                title="La IA lo usa para no repetir este tipo de observación"
                style="flex:1; min-width:11rem; max-width:22rem; font-size:0.8rem; padding:0.25rem 0.5rem;">
@@ -214,8 +214,8 @@
    disponible aunque el proyecto no tenga ninguna nota todavía — es el único lugar para agregar
    la primera (ver "+ Agregar nota manual" más abajo), antes solo se mostraba si ya existía al
    menos una nota de la IA. #}
-<div class="card" style="border-left:4px solid #4299e1; background:#ebf8ff;">
-  <h2 style="color:var(--blue);">Notas para el revisor</h2>
+<div class="card">
+  <h2>Notas para el revisor</h2>
   <p style="margin-bottom:0.75rem; font-size:0.85rem; color:var(--text-2);">
     Estas observaciones son recomendaciones o advertencias sin impacto en la admisión del proyecto.
     No se incluyen en la ficha de revisión oficial.
@@ -227,7 +227,7 @@
   {% endif %}
   {% for grupo in grupos %}
   <details id="item-nota-{{ grupo.key }}" {% if grupo.key == abrir_key %}open{% endif %} style="margin:1rem 0 0.5rem; border-radius:8px; overflow:hidden;">
-  <summary style="cursor:pointer; font-weight:700; color:var(--blue); font-size:0.88rem; user-select:none;">{{ grupo.nombre }}</summary>
+  <summary style="cursor:pointer; font-weight:600; color:var(--text); font-size:0.88rem; user-select:none;">{{ grupo.nombre }}</summary>
   <div style="padding-top:0.5rem;">
   {% for obs in grupo.obs %}
   <div style="border:1px solid #bee3f8; border-radius:8px; padding:0.85rem; margin-bottom:0.75rem; background:white;
@@ -253,14 +253,13 @@
       {% if obs.referencia_normativa %}
       <p class="text-muted" style="margin-bottom:0.4rem; font-size:0.8rem;">{{ obs.referencia_normativa }}</p>
       {% endif %}
-      <button type="submit" name="estado" value="descartada" class="btn btn-sm"
-              style="background:#e2e8f0; color:var(--text-2); font-size:0.78rem;">Descartar nota</button>
+      <button type="submit" name="estado" value="descartada" class="btn btn-sm">Descartar nota</button>
       {% if obs.estado == 'descartada' %}
       <button type="submit" name="estado" value="pendiente" class="btn btn-outline btn-sm"
               style="font-size:0.78rem;">↺ Deshacer</button>
       {% endif %}
       <button type="submit" form="elim-{{ obs.id }}" class="btn btn-sm"
-              style="background:transparent; color:var(--red); font-size:0.78rem;">Eliminar</button>
+              style="color:var(--red-h);">Eliminar</button>
     </form>
     {% if grupo.key == 'coherencia' %}
     {{ _form_derivar_item(proyecto_id, obs.id, items_info) }}
@@ -279,7 +278,7 @@
 
 {% macro bloque_cumplimiento(lista, proyecto_id) %}
 {% if lista %}
-<details class="card" style="border-left:4px solid #276749; background:#f0fff4;">
+<details class="card">
   <summary style="cursor:pointer; font-size:0.95rem; font-weight:600; color:var(--green-dk);">Cumple con la normativa ({{ lista|length }})</summary>
   <p style="margin-top:0.6rem; font-size:0.85rem; color:var(--text-2); margin-bottom:0.75rem;">
     Estos ítems fueron revisados y no presentan observaciones: cumplen con la normativa CNR,
@@ -356,7 +355,7 @@
     <!-- Botón de estado -->
     <div style="position:relative; display:inline-block;" id="menu-estado-wrapper">
       <button onclick="toggleMenuEstado()" class="btn btn-sm"
-              style="background:{% for est in estados_proyecto_opciones %}{% if est[0] == (proyecto.estado | estado_label) %}{{ est[1] }}{% endif %}{% endfor %};color:white;white-space:nowrap;">
+              style="color:{% for est in estados_proyecto_opciones %}{% if est[0] == (proyecto.estado | estado_label) %}{{ est[1] }}{% endif %}{% endfor %};white-space:nowrap;">
         {% if proyecto.estado == 'En revisión' %}● En revisión ▾
         {% else %}{{ proyecto.estado | estado_label }} ▾{% endif %}
       </button>
@@ -411,14 +410,14 @@
    documentos obligatorios), NO el concurso completo — esta página no necesita el texto de las
    bases, solo saber si está cargado. #}
 {% if not concurso.tiene_bases %}
-<div style="background:#fffbeb; border:1px solid #f6ad55; border-radius:6px; padding:0.6rem 1rem; margin-bottom:0.8rem; display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap;">
-  <span style="font-size:0.85rem; color:var(--orange);">
+<div style="background:rgba(130,130,140,0.1); border:1px solid var(--border); border-radius:6px; padding:0.6rem 1rem; margin-bottom:0.8rem; display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap;">
+  <span style="font-size:0.85rem; color:var(--text);">
     El concurso <strong>{{ concurso_id }}</strong> no tiene bases cargadas.
     Los análisis no podrán verificar el cumplimiento de bases específicas.
   </span>
   {% if user.rol == 'admin' %}
   <a href="/admin/concursos/{{ concurso_id }}{% if not concurso.existe %}?crear=1{% endif %}"
-     style="margin-left:auto; font-size:0.82rem; color:var(--orange); text-decoration:underline; white-space:nowrap;">
+     style="margin-left:auto; font-size:0.82rem; color:var(--blue); text-decoration:underline; white-space:nowrap;">
     Configurar bases →
   </a>
   {% endif %}
@@ -490,7 +489,7 @@
 
 {% if pagina == 'documentos' %}
 <!-- Subida ZIP -->
-<div class="card" style="border-left:4px solid #2b6cb0; padding:0.8rem 1.2rem; margin-bottom:0.6rem;">
+<div class="card" style="padding:0.8rem 1.2rem; margin-bottom:0.6rem;">
   <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
     <strong style="font-size:0.92rem; white-space:nowrap;">ZIP del SEP</strong>
     <span class="text-muted" style="font-size:0.82rem; flex:1;">Extrae y clasifica todos los anexos automáticamente.</span>
@@ -507,7 +506,7 @@
 </div>
 
 <!-- Subida múltiple / carpeta -->
-<div class="card" style="border-left:4px solid #6b46c1; padding:0.8rem 1.2rem; margin-bottom:0.6rem;">
+<div class="card" style="padding:0.8rem 1.2rem; margin-bottom:0.6rem;">
   <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
     <strong style="font-size:0.92rem; white-space:nowrap;">Archivos o carpeta</strong>
     <span class="text-muted" style="font-size:0.82rem; flex:1;">Selecciona varios archivos o una carpeta. Se clasifican por nombre de anexo.</span>
@@ -520,13 +519,13 @@
     <input type="file" id="input-multi" name="archivos" accept=".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
            multiple style="display:none;" onchange="actualizarEtiqueta(this)">
     <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
-      <button type="button" class="btn btn-outline btn-sm" style="border-color:#6b46c1; color:#6b46c1;"
+      <button type="button" class="btn btn-outline btn-sm"
               onclick="abrirSelector('archivos')">Elegir archivos</button>
-      <button type="button" class="btn btn-outline btn-sm" style="border-color:#6b46c1; color:#6b46c1;"
+      <button type="button" class="btn btn-outline btn-sm"
               onclick="abrirSelector('carpeta')">Elegir carpeta</button>
       <span id="etiqueta-multi" class="text-muted" style="font-size:0.82rem; flex:1;"></span>
       <button type="submit" id="btn-subir-multi" class="btn btn-sm"
-              style="display:none; background:#6b46c1; color:white; white-space:nowrap;">Subir selección</button>
+              style="display:none; white-space:nowrap;">Subir selección</button>
     </div>
   </form>
 </div>
@@ -797,7 +796,7 @@ function actualizarEtiqueta(input) {
       <form method="post" action="/proyecto/{{ proyecto.id }}/revisar-item/{{ item.key }}"
             {% if item.revisado %}onsubmit="return confirm('¿Re-revisar el ítem {{ item.nombre }}? Se reemplazan las observaciones generadas por la IA anteriormente — las que agregaste a mano NO se borran.')"{% endif %}>
         <button type="submit"
-                class="btn btn-sm {% if item.revisado %}btn-ghost{% else %}btn-primary{% endif %}"
+                class="btn btn-sm {% if item.revisado %}btn-ghost{% else %}btn-outline{% endif %}"
                 style="width:100%;"
                 {% if item.n_docs == 0 %}disabled title="Sin documentos para este ítem"{% endif %}>
           {% if item.error_analisis %}Reintentar{% elif item.revisado %}↻ Re-revisar{% else %}Revisar ítem{% endif %}
@@ -1015,7 +1014,7 @@ function actualizarEtiqueta(input) {
   {% set lista = pendientes | selectattr('tipo', 'equalto', tk) | list %}
   {% if lista %}
   <div style="margin-top:1rem;">
-    <div style="font-weight:700; color:var(--blue); font-size:0.9rem; border-bottom:1px solid var(--border); padding-bottom:0.25rem; margin-bottom:0.5rem;">{{ tl }}</div>
+    <div style="font-weight:600; color:var(--text); font-size:0.9rem; border-bottom:1px solid var(--border); padding-bottom:0.25rem; margin-bottom:0.5rem;">{{ tl }}</div>
     {% for p in lista %}
     <div style="display:flex; gap:0.6rem; align-items:flex-start; padding:0.4rem 0; {% if not loop.last %}border-bottom:1px dashed var(--border);{% endif %}">
       <div style="flex:1; font-size:0.88rem; line-height:1.5; white-space:pre-wrap;"><strong>{{ loop.index }})</strong> {{ p.texto }}</div>
@@ -1039,14 +1038,14 @@ function actualizarEtiqueta(input) {
   </summary>
 
   {% if request.query_params.get('eval_ok') %}
-  <div class="alert" style="background:#f0fff4; border:1px solid #68d391; color:var(--green-dk); margin:0.5rem 0; padding:0.5rem 0.8rem; border-radius:8px; font-size:0.85rem;">Evaluación guardada.</div>
+  <div class="alert" style="background:rgba(130,130,140,0.1); border:1px solid var(--border); color:var(--green-dk); margin:0.5rem 0; padding:0.5rem 0.8rem; border-radius:8px; font-size:0.85rem;">Evaluación guardada.</div>
   {% endif %}
   {% if request.query_params.get('eval_auto_ok') %}
-  <div class="alert" style="background:#ebf8ff; border:1px solid #90cdf4; color:var(--blue); margin:0.5rem 0; padding:0.5rem 0.8rem; border-radius:8px; font-size:0.85rem;">La IA completó {{ request.query_params.get('eval_auto_ok') }} campo(s) que estaban vacíos. Revisa y edita lo que falte, luego Guarda.</div>
+  <div class="alert" style="background:rgba(130,130,140,0.1); border:1px solid var(--border); color:var(--blue); margin:0.5rem 0; padding:0.5rem 0.8rem; border-radius:8px; font-size:0.85rem;">La IA completó {{ request.query_params.get('eval_auto_ok') }} campo(s) que estaban vacíos. Revisa y edita lo que falte, luego Guarda.</div>
   {% endif %}
 
   <form id="eval-form" method="post" action="/proyecto/{{ proyecto.id }}/evaluacion" style="margin-top:0.75rem;">
-    <div style="font-weight:700; color:var(--blue); font-size:0.9rem; border-bottom:1px solid var(--border); padding-bottom:0.25rem; margin-bottom:0.6rem;">Proyecto</div>
+    <div style="font-weight:600; color:var(--text); font-size:0.9rem; border-bottom:1px solid var(--border); padding-bottom:0.25rem; margin-bottom:0.6rem;">Proyecto</div>
     <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:0.7rem 1rem; margin-bottom:1.1rem;">
       <div>
         <label style="display:block; font-size:0.8rem; color:var(--text-2); margin-bottom:0.2rem;">¿Es posible su completa revisión?</label>
@@ -1066,7 +1065,7 @@ function actualizarEtiqueta(input) {
       </div>
     </div>
 
-    <div style="font-weight:700; color:var(--blue); font-size:0.9rem; border-bottom:1px solid var(--border); padding-bottom:0.25rem; margin-bottom:0.6rem;">Revisión</div>
+    <div style="font-weight:600; color:var(--text); font-size:0.9rem; border-bottom:1px solid var(--border); padding-bottom:0.25rem; margin-bottom:0.6rem;">Revisión</div>
     {% for campo in evaluacion_campos %}
     <div style="display:grid; grid-template-columns:minmax(180px,220px) 1fr; gap:0.7rem; align-items:start; margin-bottom:0.7rem;">
       <div>
@@ -1123,15 +1122,15 @@ function actualizarEtiqueta(input) {
           <option value="estandar" {% if proyecto.programa == 'estandar' %}selected{% endif %}>Estándar</option>
         </select>
       </form>
-      <a href="/proyecto/{{ proyecto.id }}/resumen/informe" target="_blank" class="btn btn-outline btn-sm" style="border-color:var(--blue);">Imprimir informe</a>
+      <a href="/proyecto/{{ proyecto.id }}/resumen/informe" target="_blank" class="btn btn-outline btn-sm">Imprimir informe</a>
     </div>
   </div>
 
   {% if request.query_params.get('resumen_ok') %}
-  <div class="alert" style="background:#f0fff4; border:1px solid #68d391; color:var(--green-dk); margin:0.5rem 0; padding:0.5rem 0.8rem; border-radius:8px; font-size:0.85rem;">Resumen guardado.</div>
+  <div class="alert" style="background:rgba(130,130,140,0.1); border:1px solid var(--border); color:var(--green-dk); margin:0.5rem 0; padding:0.5rem 0.8rem; border-radius:8px; font-size:0.85rem;">Resumen guardado.</div>
   {% endif %}
   {% if request.query_params.get('auto_ok') %}
-  <div class="alert" style="background:#ebf8ff; border:1px solid #90cdf4; color:var(--blue); margin:0.5rem 0; padding:0.5rem 0.8rem; border-radius:8px; font-size:0.85rem;">La IA completó {{ request.query_params.get('auto_ok') }} campo(s) que estaban vacíos. Revisa y edita lo que falte, luego Guarda.</div>
+  <div class="alert" style="background:rgba(130,130,140,0.1); border:1px solid var(--border); color:var(--blue); margin:0.5rem 0; padding:0.5rem 0.8rem; border-radius:8px; font-size:0.85rem;">La IA completó {{ request.query_params.get('auto_ok') }} campo(s) que estaban vacíos. Revisa y edita lo que falte, luego Guarda.</div>
   {% endif %}
 
   <form method="post" action="/proyecto/{{ proyecto.id }}/resumen/autocompletar" style="margin:0.5rem 0 1rem;">
@@ -1144,7 +1143,7 @@ function actualizarEtiqueta(input) {
 
   <form method="post" action="/proyecto/{{ proyecto.id }}/resumen">
     {% for sec in resumen_secciones %}
-    <div style="margin:1.1rem 0 0.4rem; font-weight:700; color:var(--blue); font-size:0.9rem;
+    <div style="margin:1.1rem 0 0.4rem; font-weight:600; color:var(--text); font-size:0.9rem;
                 border-bottom:1px solid var(--border); padding-bottom:0.25rem;">{{ sec.titulo }}</div>
     <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:0.7rem 1rem;">
       {% for campo in sec.campos %}

@@ -6,7 +6,11 @@
 - Revisión Ítem SEP: los contadores pendientes/aprobadas/descartadas son filtros (`aplicarFiltroObs`); solo ocultan,
   NO reordenan. "Cumple con la normativa" parte cerrado. Modificaciones no tiene este filtro.
 - Chequeo agronómico: sin sistema elegido y sin datos (`.sin-sistema`) muestra solo el selector; con datos, todo.
-- `.btn-sm` más alto (32 px; 40 px en celular). Corregido "observaciónes".
+- Corregido "observaciónes".
+- Minimalismo (pedido explícito, reemplaza "los colores de los botones no cambian" de nov-2026): botones planos y
+  chicos (`.btn-sm` ~24 px, 30 px en celular; primero se habían agrandado y el usuario lo rechazó). Único color
+  sólido: `.btn-primary`. Azul = acción/enlace, rojo = eliminar/descartar/"mayor", franja fina ámbar/verde/gris/rojo
+  = estado de la observación. Badges, avisos, tarjetas y encabezados en neutro. PDFs (Ficha, memorias) sin cambios.
 
 ## Sesión 29-dic-2026 — Aprendizaje: los criterios del revisor mandan · aspersión de cobertura total
 

@@ -20,7 +20,7 @@
 
     <div style="position:relative; display:inline-block;" id="menu-estado-wrapper">
       <button onclick="toggleMenuEstado()" class="btn btn-sm"
-              style="background:{% for est in estados_proyecto_opciones %}{% if est[0] == proyecto.estado %}{{ est[1] }}{% endif %}{% endfor %};color:white;white-space:nowrap;">
+              style="color:{% for est in estados_proyecto_opciones %}{% if est[0] == proyecto.estado %}{{ est[1] }}{% endif %}{% endfor %};white-space:nowrap;">
         {{ proyecto.estado }} ▾
       </button>
       <div id="menu-estado" style="display:none;position:absolute;right:0;top:110%;background:var(--glass-sheen-strong);
@@ -170,7 +170,7 @@
       {% endif %}
       <form method="post" action="/modificacion/{{ proyecto.id }}/revisar-item/{{ item.key }}"
             onsubmit="return iniciarAnalisisItem(this, {{ 'true' if obs_por_item.get(item.key) else 'false' }})">
-        <button type="submit" class="btn btn-sm {% if obs_por_item.get(item.key) %}btn-ghost{% else %}btn-primary{% endif %}" style="width:100%; display:flex; align-items:center; justify-content:center; gap:0.4rem;"
+        <button type="submit" class="btn btn-sm {% if obs_por_item.get(item.key) %}btn-ghost{% else %}btn-outline{% endif %}" style="width:100%; display:flex; align-items:center; justify-content:center; gap:0.4rem;"
                 {% if item.n_docs == 0 %}disabled title="Sin documentos para este ítem"{% endif %}>
           {% if obs_por_item.get(item.key) %}↻ Re-revisar{% else %}Revisar ítem{% endif %}
         </button>
@@ -184,7 +184,7 @@
 <div class="card">
   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.6rem;">
     <h2 style="margin:0; border:none; padding:0;">Observaciones</h2>
-    <a href="/modificacion/{{ proyecto.id }}/ficha" target="_blank" class="btn btn-outline btn-sm" style="border-color:var(--blue);">
+    <a href="/modificacion/{{ proyecto.id }}/ficha" target="_blank" class="btn btn-outline btn-sm">
       Generar Ficha
     </a>
   </div>
@@ -196,8 +196,8 @@
   {% if obs_item %}
   {% set sin_pendientes = obs_item | selectattr('estado', 'equalto', 'pendiente') | list | length == 0 %}
   <details data-item-key="{{ item.key }}" {% if item.key == item_ok %}open{% endif %} style="margin-bottom:0.8rem; border-radius:8px; overflow:hidden;">
-  <summary style="cursor:pointer; padding:0.5rem 0.75rem; background:#ebf4ff; border-radius:8px;
-              font-weight:700; color:var(--blue); font-size:0.9rem; user-select:none; display:flex; align-items:center; gap:0.4rem;">
+  <summary style="cursor:pointer; padding:0.5rem 0.75rem; background:rgba(130,130,140,0.1); border-radius:8px;
+              font-weight:600; color:var(--text); font-size:0.9rem; user-select:none; display:flex; align-items:center; gap:0.4rem;">
     {{ item.nombre }}
     {# Círculo verde "Realizado": no quedan observaciones pendientes de este ítem (igual que la Revisión normal) #}
     <svg class="obs-realizado" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5"
@@ -211,7 +211,7 @@
   <div style="padding-top:0.6rem;">
     {% for obs in obs_item %}
     <div data-obs-card data-c-pend="#c2185b" data-c-aprob="#276749" data-c-desc="var(--text-3)"
-         style="border:1px solid var(--border); border-left:4px solid {% if obs.estado == 'aprobada' %}#276749{% elif obs.estado == 'descartada' %}var(--text-3){% else %}#c2185b{% endif %};
+         style="border:1px solid var(--border); border-left:3px solid {% if obs.estado == 'aprobada' %}#276749{% elif obs.estado == 'descartada' %}var(--text-3){% else %}#d69e2e{% endif %};
                 border-radius:8px; padding:0.6rem 0.8rem; margin-top:0.5rem; font-size:0.84rem;">
       <div style="display:flex; justify-content:space-between; gap:0.6rem; align-items:baseline; flex-wrap:wrap;">
         <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">

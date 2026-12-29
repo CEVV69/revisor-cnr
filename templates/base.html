@@ -156,8 +156,8 @@
     .nav-logo { font-size: 0.95rem; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
     .nav-logo span { color: var(--blue); }
     .nav-right { display: flex; align-items: center; gap: 1rem; font-size: 0.83rem; color: var(--text-2); }
-    .nav-right a { color: var(--blue); text-decoration: none; }
-    .nav-right a:hover { text-decoration: underline; }
+    .nav-right a { color: var(--text-2); text-decoration: none; }
+    .nav-right a:hover { color: var(--text); }
 
     /* Layout — más aire que antes (pedido del usuario: "aspecto más limpio, más minimalista
        como las apps originales de Apple"). Más margen de página, más padding interno de card,
@@ -219,49 +219,29 @@
        fina, remate tenue abajo), para que se sientan vidrio igual que el resto, no solo color
        plano. Los de color (primary/danger/success) mantienen su color — el rim se les agrega
        ENCIMA (receta "colored glass" del skill: el tinte cambia, el filo no). */
+    /* Minimalismo (dic-2026, pedido del usuario: "botones pequeños, menos es más, sin tanta variedad de
+       colores"): planos y chicos. Un solo color sólido (.btn-primary = acción principal de la página);
+       el resto es neutro y solo cambia el color del TEXTO: azul = acción, rojo = eliminar/descartar.
+       No agregar colores inline a un botón. */
     .btn {
-      --mx: 50%; --my: 30%;
       display: inline-flex; align-items: center; justify-content: center;
-      padding: 0.4rem 1rem; border-radius: 980px;
-      font-size: 0.83rem; font-weight: 500;
-      cursor: pointer; text-decoration: none; border: none;
-      transition: opacity .15s, background .15s, transform .1s; white-space: nowrap;
-      font-family: inherit; line-height: 1.4;
-      box-shadow: inset 0 1px 0 var(--glass-rim-top), inset 0 -1px 0 var(--glass-rim-bottom);
+      padding: 0.28rem 0.8rem; border-radius: 980px; border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 500; font-family: inherit; line-height: 1.4;
+      cursor: pointer; text-decoration: none; white-space: nowrap;
+      background: transparent; color: var(--text);
+      transition: opacity .15s, background .15s;
     }
-    .btn:active { opacity: 0.7; transform: scale(0.97); }
-    /* Los colores de cada botón NO cambian (pedido explícito del usuario: "no se trata de
-       cambiar los colores") — lo que se agrega es --btn-sheen como PRIMERA capa de `background`,
-       una franja de brillo que se apaga hacia la mitad del botón, sentada ENCIMA del color de
-       siempre (la segunda capa, sin tocar). Mismo color, más volumen. En :hover se agrega además
-       el brillo especular que sigue al puntero (--mx/--my, JS al final del archivo) — el mismo
-       recurso que .card, para que todo lo "vidrio" de la app reaccione igual al cursor. */
-    .btn-primary  { background: var(--btn-sheen), var(--blue); color: #fff;
-      box-shadow: var(--shadow-sm), inset 0 -1px 0 rgba(0,0,0,0.12), 0 1px 3px rgba(0,113,227,0.35); }
-    .btn-primary:hover { background: radial-gradient(140px circle at var(--mx) var(--my), rgba(255,255,255,0.45), transparent 60%), var(--btn-sheen), var(--blue-h); }
-    .btn-danger   { background: var(--btn-sheen), var(--red); color: #fff;
-      box-shadow: var(--shadow-sm), inset 0 -1px 0 rgba(0,0,0,0.12), 0 1px 3px rgba(255,59,48,0.35); }
-    .btn-danger:hover { background: radial-gradient(140px circle at var(--mx) var(--my), rgba(255,255,255,0.45), transparent 60%), var(--btn-sheen), var(--red-h); }
-    .btn-success  { background: var(--btn-sheen), var(--green-dk); color: #fff;
-      box-shadow: var(--shadow-sm), inset 0 -1px 0 rgba(0,0,0,0.12), 0 1px 3px rgba(36,138,61,0.35); }
-    .btn-success:hover { background: radial-gradient(140px circle at var(--mx) var(--my), rgba(255,255,255,0.45), transparent 60%), var(--btn-sheen), #1e7a35; }
-    /* Corrección (nov-2026): acá estaba el retroceso puntual que el usuario detectó en "Inicio"
-       (.btn-ghost) — var(--glass-strong) es casi blanco (97%), y sobre una tarjeta .card casi
-       blanca eso es prácticamente invisible: MENOS visible que el gris plano simple
-       (rgba(0,0,0,0.05)) que el botón tenía antes de empezar con todo este rediseño. El tinte de
-       abajo ahora es un color translúcido que se nota solo (sin depender de blur/sheen) sobre
-       cualquier fondo claro U oscuro — no "casi blanco", un tinte real. */
-    .btn-outline  { background: var(--btn-sheen), rgba(0,113,227,0.14);
-      color: var(--blue); border: 1.5px solid rgba(0,113,227,0.4);
-      box-shadow: var(--shadow-sm), inset 0 -1px 0 var(--glass-rim-bottom); }
-    .btn-outline:hover { background: radial-gradient(140px circle at var(--mx) var(--my), rgba(255,255,255,0.5), transparent 60%), var(--btn-sheen), rgba(0,113,227,0.22); }
-    .btn-ghost    { background: var(--btn-sheen), rgba(130,130,140,0.2);
-      color: var(--text); border: 1.5px solid var(--glass-border);
-      box-shadow: var(--shadow-sm), inset 0 -1px 0 var(--glass-rim-bottom); }
-    .btn-ghost:hover { background: radial-gradient(140px circle at var(--mx) var(--my), rgba(255,255,255,0.5), transparent 60%), var(--btn-sheen), rgba(130,130,140,0.3); }
-    .btn-sm { padding: 0.36rem 0.85rem; font-size: 0.8rem; min-height: 32px; }
-    .filtro-obs { background: none; border: 1px solid transparent; border-radius: 980px; padding: 0.3rem 0.75rem;
-      min-height: 32px; font: inherit; color: var(--text-2); cursor: pointer; }
+    .btn:hover { background: rgba(130,130,140,0.12); }
+    .btn:active { opacity: 0.7; }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn-primary { background: var(--blue); border-color: transparent; color: #fff; }
+    html.dark-mode .btn-primary { color: #0d1117; }
+    .btn-primary:hover { background: var(--blue-h); }
+    .btn-success, .btn-outline { color: var(--blue); }
+    .btn-danger { color: var(--red-h); }
+    .btn-sm { padding: 0.16rem 0.6rem; font-size: 0.74rem; }
+    .filtro-obs { background: none; border: 1px solid transparent; border-radius: 980px; padding: 0.15rem 0.6rem;
+      font: inherit; color: var(--text-2); cursor: pointer; }
     .filtro-obs:hover { background: rgba(130,130,140,0.14); }
     .filtro-obs[aria-pressed="true"] { color: var(--blue); border-color: var(--blue); background: rgba(0,113,227,0.1); }
 
@@ -286,18 +266,11 @@
 
     /* Badges */
     .badge { display: inline-block; padding: 0.2rem 0.62rem; border-radius: 980px; font-size: 0.71rem; font-weight: 500; }
-    .badge-mayor        { background: #fff0f0; color: #c41230; border: 1px solid rgba(196,18,48,.18); }
-    .badge-menor        { background: #fff8e6; color: #7d4e00; border: 1px solid rgba(255,159,10,.28); }
-    .badge-informativa  { background: #e8f4fd; color: #0055b3; border: 1px solid rgba(0,113,227,.18); }
-    .badge-tecnica      { background: #edfaf1; color: var(--green-dk); border: 1px solid rgba(52,199,89,.22); }
-    .badge-legal        { background: #f3eeff; color: #5e35b1; border: 1px solid rgba(94,53,177,.18); }
-    .badge-presupuesto  { background: #fff3e0; color: #7d4e00; border: 1px solid rgba(255,159,10,.28); }
-    .badge-administrativa { background: #f5f5f7; color: var(--text-2); border: 1px solid var(--border); }
-    .badge-estado       { background: #e8f4fd; color: var(--blue); border: 1px solid rgba(0,113,227,.18); }
-    .badge-pendiente    { background: #ffe3f1; color: #c2185b; border: 1px solid rgba(194,24,91,.28); }
-    .badge-retirado     { background: #f3ece6; color: #6b4423; border: 1px solid rgba(107,68,35,.25); }
-    .badge-validado { display:inline-flex; align-items:center; gap:0.3rem; background:#f0fff4;
-      border:1px solid #68d391; color:var(--green-dk); padding:0.25rem 0.6rem; border-radius:20px;
+    /* Neutras: solo "mayor" lleva color (rojo), porque es lo único que hay que distinguir de un vistazo. */
+    .badge { background: rgba(130,130,140,0.1); color: var(--text-2); border: 1px solid transparent; }
+    .badge-mayor { color: var(--red-h); }
+    .badge-validado { display:inline-flex; align-items:center; gap:0.3rem; background:rgba(130,130,140,0.1);
+      color:var(--green-dk); padding:0.25rem 0.6rem; border-radius:20px;
       font-size:0.78rem; font-weight:600; }
 
     /* Tabla — filas con más aire (antes 0.6rem, apretado) */
@@ -309,8 +282,8 @@
 
     /* Alertas */
     .alert { padding: 0.8rem 1.1rem; border-radius: var(--r-sm); margin-bottom: 1.1rem; font-size: 0.85rem; }
-    .alert-error   { background: #fff0f0; color: #c41230; border: 1px solid rgba(196,18,48,.18); }
-    .alert-success { background: #edfaf1; color: var(--green-dk); border: 1px solid rgba(52,199,89,.22); }
+    .alert-error   { background: rgba(130,130,140,0.08); color: var(--red-h); border: 1px solid var(--border); }
+    .alert-success { background: rgba(130,130,140,0.08); color: var(--text); border: 1px solid var(--border); }
 
     /* Indicador de estado (semáforo) */
     .dot { display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%;
@@ -434,7 +407,7 @@
       .nav-right a { padding: 0.35rem 0; }
       .proj-nav { justify-content: flex-start; }
       .card:has(> table) { overflow-x: auto; }
-      .btn, .btn-sm, .filtro-obs { min-height: 40px; }
+      .btn, .btn-sm, .filtro-obs { min-height: 30px; }
     }
   </style>
 </head>
@@ -580,7 +553,7 @@
         var card = form.closest("[data-obs-card]");
         if (card) {
           var c = card.dataset;
-          card.style.borderLeft = "4px solid " + (estado === "aprobada" ? c.cAprob : estado === "descartada" ? c.cDesc : c.cPend);
+          card.style.borderLeft = "3px solid " + (estado === "aprobada" ? c.cAprob : estado === "descartada" ? c.cDesc : c.cPend);
           card.style.background = (estado === "aprobada" && c.bgAprob) ? c.bgAprob : "";
           card.style.opacity = estado === "descartada" ? "0.5" : "";
           c.estado = estado;
@@ -648,7 +621,7 @@
     function aplicar() {
       raf = null;
       var el = document.elementFromPoint(lastX, lastY);
-      var destino = el && el.closest('.card, .btn, .proj-tab.activa');
+      var destino = el && el.closest('.card, .proj-tab.activa');
       if (!destino) return;
       var r = destino.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) return;

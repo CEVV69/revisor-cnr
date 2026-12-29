@@ -7,10 +7,10 @@
 
   .sub-badge { font-size:0.72rem; font-weight:700; padding:0.15rem 0.55rem; border-radius:999px;
     white-space:nowrap; }
-  .sub-esperando { background:#fffaf0; color:var(--orange); border:1px solid rgba(192,86,33,.3); }
-  .sub-resuelta  { background:#f0fff4; color:var(--green-dk); border:1px solid rgba(39,103,73,.3); }
-  .sub-noresuelta{ background:#fff0f0; color:var(--red); border:1px solid rgba(196,18,48,.3); }
-  .sub-reobservada{ background:#f3eeff; color:#5e35b1; border:1px solid rgba(94,53,177,.28); }
+  .sub-esperando { background:rgba(130,130,140,0.1); color:var(--text-2); }
+  .sub-resuelta  { background:rgba(130,130,140,0.1); color:var(--green-dk); }
+  .sub-noresuelta{ background:rgba(130,130,140,0.1); color:var(--red); }
+  .sub-reobservada{ background:rgba(130,130,140,0.1); color:var(--text-2); }
 
   .obs-card { border:1px solid #e2e8f0; border-radius:8px; padding:1rem; margin-bottom:1rem; }
   .ronda-box { border:1px solid var(--border); border-radius:8px; padding:0.7rem 0.85rem;
@@ -23,8 +23,8 @@
   .ia-box { display:none; margin-top:0.5rem; padding:0.6rem 0.8rem; border-radius:8px;
     font-size:0.85rem; line-height:1.45; white-space:pre-wrap; }
   .ia-neutral { background:rgba(128,128,128,0.08); color:var(--text-2); border:1px solid var(--border); }
-  .ia-si { background:#f0fff4; color:var(--green-dk); border:1px solid rgba(39,103,73,.3); }
-  .ia-no { background:#fff0f0; color:var(--red); border:1px solid rgba(196,18,48,.3); }
+  .ia-si { background:rgba(130,130,140,0.1); color:var(--green-dk); }
+  .ia-no { background:rgba(130,130,140,0.1); color:var(--red); }
   .ia-ronda { margin-top:0.35rem; font-size:0.8rem; color:var(--text-2); white-space:pre-wrap; }
   .grupo-h2 { cursor:pointer; user-select:none; display:flex; align-items:center; gap:0.55rem; margin:0; }
   .grupo-chevron { display:inline-block; flex-shrink:0; width:0; height:0;
@@ -46,7 +46,7 @@
   <span style="flex:1;"></span>
   {% include "_costo_api.html" %}
   <a href="/proyecto/{{ proyecto.id }}/ficha" target="_blank" class="btn btn-outline btn-sm"
-     style="border-color:var(--blue); margin-left:auto;">
+     style="margin-left:auto;">
     Generar Ficha de Revisión
   </a>
 </div>
@@ -100,7 +100,7 @@
          habilitaba con todo resuelto, pero "rechazar" siempre estuvo disponible acá). -->
     <div style="position:relative; display:inline-block;" id="menu-estado-wrapper">
       <button onclick="toggleMenuEstado()" class="btn btn-sm"
-              style="background:{% for est in estados_proyecto_opciones %}{% if est[0] == (proyecto.estado | estado_label) %}{{ est[1] }}{% endif %}{% endfor %};color:white;white-space:nowrap;">
+              style="color:{% for est in estados_proyecto_opciones %}{% if est[0] == (proyecto.estado | estado_label) %}{{ est[1] }}{% endif %}{% endfor %};white-space:nowrap;">
         {% if proyecto.estado == 'En revisión' %}● En revisión ▾
         {% else %}{{ proyecto.estado | estado_label }} ▾{% endif %}
       </button>
@@ -128,13 +128,13 @@
 {% set cnt = namespace(res=0, nor=0, esp=0, reobs=0) %}
 {% for par in grupo.obs %}{% if par.sub.estado == 'resuelta' %}{% set cnt.res = cnt.res + 1 %}{% elif par.sub.estado == 'no_resuelta' %}{% set cnt.nor = cnt.nor + 1 %}{% elif par.sub.ronda_actual and par.sub.ronda_actual > 1 %}{% set cnt.reobs = cnt.reobs + 1 %}{% else %}{% set cnt.esp = cnt.esp + 1 %}{% endif %}{% endfor %}
 <div class="card grupo-card" id="grupo-{{ loop.index }}" data-grupo-key="{{ grupo.nombre }}" data-cnt-esp="{{ cnt.esp }}">
-  <h2 class="grupo-h2" style="color:var(--blue); border:none; padding:0;" onclick="toggleGrupo(this)">
+  <h2 class="grupo-h2" style="border:none; padding:0;" onclick="toggleGrupo(this)">
     <span class="grupo-chevron"></span>
     {{ grupo.nombre }}
     {% if grupo.key in items_evaluacion_conjunta %}
     <button type="button" class="btn btn-outline btn-sm" id="eval-grupo-btn-{{ loop.index }}"
             onclick="event.stopPropagation(); evaluarGrupoIA('{{ grupo.key }}', {{ loop.index }})"
-            style="border-color:var(--blue); color:var(--blue); flex-shrink:0;"
+            style="flex-shrink:0;"
             title="Evalúa con IA todas las observaciones de este ítem en una sola pasada, considerando el diseño como un conjunto (las observaciones de este ítem no son independientes entre sí).">
       Evaluar ítem con IA
     </button>
@@ -147,10 +147,10 @@
   {% set obs = par.obs %}
   {% set sub = par.sub %}
   <div class="obs-card" id="obs-{{ obs.id }}"
-    {% if sub.estado == 'resuelta' %}style="border-left:4px solid #276749;"
-    {% elif sub.estado == 'no_resuelta' %}style="border-left:4px solid #c41230;"
-    {% elif sub.ronda_actual and sub.ronda_actual > 1 %}style="border-left:4px solid #5e35b1;"
-    {% else %}style="border-left:4px solid #c05621;"{% endif %}>
+    {% if sub.estado == 'resuelta' %}style="border-left:3px solid #276749;"
+    {% elif sub.estado == 'no_resuelta' %}style="border-left:3px solid #c41230;"
+    {% elif sub.ronda_actual and sub.ronda_actual > 1 %}style="border-left:3px solid #d69e2e;"
+    {% else %}style="border-left:3px solid #d69e2e;"{% endif %}>
 
     <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between; margin-bottom:0.5rem;">
       <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
@@ -244,7 +244,7 @@
       </div>
       <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-top:0.6rem;">
         <button type="button" class="btn btn-outline btn-sm" id="ia-btn-{{ obs.id }}"
-                onclick="evaluarIA('{{ obs.id }}')" style="border-color:var(--blue); color:var(--blue);">
+                onclick="evaluarIA('{{ obs.id }}')">
           Evaluar respuesta con IA
         </button>
         <span style="flex:1;"></span>

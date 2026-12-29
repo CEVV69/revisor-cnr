@@ -34,7 +34,7 @@
 
 <!-- Archivos guardados del concurso: liberar espacio al terminar de revisarlo -->
 {% if resumen_archivos and resumen_archivos.n > 0 %}
-<div class="card" style="margin-bottom:1.2rem; border-left:4px solid #c05621;">
+<div class="card" style="margin-bottom:1.2rem; ">
   <h2 style="margin-bottom:0.4rem;">Archivos guardados de este concurso</h2>
   <p class="text-muted" style="font-size:0.82rem; margin-bottom:0.75rem;">
     {{ resumen_archivos.n }} archivo{{ 's' if resumen_archivos.n != 1 else '' }} de
@@ -47,7 +47,7 @@
   </p>
   <form method="post" action="/admin/concursos/{{ concurso.id }}/liberar-archivos"
         onsubmit="return confirm('¿Dar por terminado este concurso y liberar sus archivos guardados?\n\nEl análisis y las observaciones NO se pierden, solo los archivos originales.');">
-    <button type="submit" class="btn btn-sm" style="background:#c05621; color:white;">
+    <button type="submit" class="btn btn-outline btn-sm">
       Dar por terminado — liberar archivos
     </button>
   </form>
@@ -65,7 +65,7 @@
 <!-- FORM 1: Subida de PDF (independiente) -->
 <form method="post" action="/admin/concursos/{{ concurso.id }}/bases-pdf"
       enctype="multipart/form-data">
-  <div class="card" style="margin-bottom:1.2rem; border-left:4px solid #2b6cb0;">
+  <div class="card" style="margin-bottom:1.2rem; ">
     <h2 style="margin-bottom:0.4rem;">Subir PDF de bases</h2>
     <p class="text-muted" style="font-size:0.82rem; margin-bottom:0.75rem;">
       Sube el PDF de las bases del concurso. El sistema extrae el texto automáticamente
@@ -142,11 +142,11 @@
 </form>
 
 <!-- Documentos obligatorios de admisibilidad -->
-<div id="doc-obligatorios" class="card" style="margin-bottom:1.5rem; border-left:4px solid #c41230;">
+<div id="doc-obligatorios" class="card" style="margin-bottom:1.5rem; ">
   <h2 style="margin-bottom:0.4rem;">Documentos obligatorios (admisibilidad)</h2>
 
   {% if concurso.documentos_obligatorios_revisado %}
-  <div style="background:#f0fff4; border:1px solid #68d391; border-radius:6px; padding:0.6rem 1rem; margin-bottom:0.75rem;">
+  <div style="background:rgba(130,130,140,0.1); border:1px solid var(--border); border-radius:6px; padding:0.6rem 1rem; margin-bottom:0.75rem;">
     <span class="badge-validado">CONFIRMADO</span>
     <span style="font-size:0.8rem; color:var(--green-dk); margin-left:0.4rem;">
       por {{ concurso.documentos_obligatorios_por }} el {{ concurso.documentos_obligatorios_fecha | fecha_hora }} —
@@ -261,7 +261,7 @@
      particular — la regla general (permanente, cruza todos los concursos) vive en
      /admin/aprendizaje. Ambos se combinan al analizar (ver _criterios_enfasis_combinados). -->
 <form method="post" action="/admin/concursos/{{ concurso.id }}/criterios-enfasis">
-  <div class="card" style="margin-top:1.5rem; border-left:4px solid #2f855a;">
+  <div class="card" style="margin-top:1.5rem; ">
     <h2 style="margin-bottom:0.4rem;">Criterios puntuales de este concurso</h2>
     <p class="text-muted" style="font-size:0.82rem; margin-bottom:0.75rem;">
       Los criterios de énfasis GENERALES (los que aplican sin importar el concurso) ahora se
@@ -287,14 +287,14 @@
       </details>
       {% endfor %}
     </div>
-    <button type="submit" class="btn btn-sm" style="background:#2f855a; color:white; margin-top:0.85rem;">
+    <button type="submit" class="btn btn-outline btn-sm" style="margin-top:0.85rem;">
       Guardar criterios de énfasis
     </button>
   </div>
 </form>
 
 <!-- Aprendizaje del "revisor experto": destilar el feedback en criterios -->
-<div class="card" style="margin-top:1.5rem; border-left:4px solid #6b46c1;">
+<div class="card" style="margin-top:1.5rem; ">
   <h2 style="margin-bottom:0.4rem;">Aprendizaje por ítem</h2>
   <p class="text-muted" style="font-size:0.82rem; margin-bottom:0.75rem;">
     Destila las {{ n_feedback }} decisiones del revisor (aprobar/descartar) en un conjunto de
@@ -304,7 +304,7 @@
   </p>
   <form method="post" action="/admin/concursos/{{ concurso.id }}/consolidar"
         onsubmit="this.querySelector('button').disabled=true; this.querySelector('button').textContent='Consolidando…'; this.submit();">
-    <button type="submit" class="btn btn-sm" style="background:#6b46c1; color:white;"
+    <button type="submit" class="btn btn-outline btn-sm"
             {% if n_feedback < 3 %}disabled title="Se necesitan al menos 3 decisiones"{% endif %}>
       Consolidar aprendizaje
     </button>
