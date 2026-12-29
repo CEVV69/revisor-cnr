@@ -245,7 +245,10 @@
        aprobar o descartar la tarjeta cambia de tono y se bloquea (solo queda "Reabrir"). */
     .obs-card { border:1px solid var(--border); border-radius:14px; padding:1rem; margin-bottom:1rem; transition:background .25s, border-color .25s; }
     .obs-card[data-estado="aprobada"] { background:rgba(52,199,89,0.045); border-color:rgba(52,199,89,0.16); }
-    .obs-card[data-estado="descartada"] { opacity:0.5; border-left:3px solid #a0aec0; }
+    .obs-card[data-estado="descartada"] { border-color:rgba(130,130,140,0.16); border-left:3px solid rgba(160,174,192,0.5); }
+    /* Se atenúa todo menos "Reabrir" (por eso no va opacity en la tarjeta completa) */
+    .obs-card[data-estado="descartada"] > :not(form), .obs-card[data-estado="descartada"] > form > :not(:has(.obs-reabrir)),
+    .obs-card[data-estado="descartada"] .obs-motivo { opacity:0.5; }
     .obs-estado { display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; font-weight:600; white-space:nowrap; color:var(--text-2); }
     .obs-estado::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; flex-shrink:0; }
     .obs-card[data-estado="aprobada"] .obs-estado { color:var(--green-dk); }
