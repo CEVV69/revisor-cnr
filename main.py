@@ -4823,6 +4823,62 @@ def _uf_apertura_concurso(proyecto: dict, total_inicial_clp, moneda: str = "CLP"
             "valor_uf": valor_uf, "calculado": calculado}
 
 
+def _total_sep(proyecto: dict, lado: str, vigencia: str):
+    """Total del cuadro del SEP que el revisor escribió para una versión que trae solo el detalle, o None.
+    `vigencia` identifica la versión: si llega un presupuesto nuevo, el monto anterior deja de valer."""
+    dato = (proyecto.get("presupuesto_total_sep") or {}).get(lado)
+    if not isinstance(dato, dict) or dato.get("vigencia") != vigencia:
+        return None
+    return numero_desde_texto(dato.get("monto"))
+
+
+def _vigencia_presupuesto(proyecto: dict, lado: str) -> str:
+    """El presupuesto inicial no cambia; el final, según el día de su última versión; en Modificaciones,
+    según los documentos subidos de ese lado (su fecha guardada es la de extracción, no sirve)."""
+    if lado in ("original", "modificado"):
+        tipo = _TIPO_DOC_PRESUPUESTO_MOD[lado]
+        return ",".join(sorted(str(d.get("id")) for d in proyecto.get("documentos", [])
+                               if d.get("tipo_doc") == tipo))
+    if lado == "inicial":
+        return "inicial"
+    versiones = [v for v in ((proyecto.get("presupuesto_general") or {}).get("versiones") or [])
+                 if isinstance(v, dict)]
+    return f"{len(versiones)}:{(versiones[-1].get('fecha') or '')[:10]}" if versiones else ""
+
+
+async def _guardar_total_sep(request: Request, pid: str, lados: tuple, url: str):
+    user = get_current_user(request)
+    if not user:
+        return RedirectResponse(url="/login", status_code=302)
+    form = await request.form()
+    lado, texto = str(form.get("lado") or ""), str(form.get("monto") or "").strip()
+    monto = numero_desde_texto(texto)
+    if lado not in lados or (texto and (monto is None or monto <= 0)):
+        return RedirectResponse(url=f"{url}?sep=error", status_code=302)
+    proyecto = (await asyncio.to_thread(db.get_proyecto, pid))
+    if not proyecto or (proyecto.get("tipo") == "modificacion") != ("original" in lados):
+        raise HTTPException(status_code=404)
+    totales = proyecto.setdefault("presupuesto_total_sep", {})
+    if texto:
+        totales[lado] = {"monto": monto, "vigencia": _vigencia_presupuesto(proyecto, lado)}
+    else:
+        totales.pop(lado, None)            # campo vacío: se borra
+    (await asyncio.to_thread(db.save_proyecto, proyecto))
+    return RedirectResponse(url=url, status_code=302)
+
+
+@app.post("/proyecto/{proyecto_id}/presupuesto/total-sep")
+async def guardar_total_sep_proyecto(request: Request, proyecto_id: str):
+    return await _guardar_total_sep(request, proyecto_id, ("inicial", "final"),
+                                    f"/proyecto/{proyecto_id}/presupuesto")
+
+
+@app.post("/modificacion/{mod_id}/presupuesto/total-sep")
+async def guardar_total_sep_modificacion(request: Request, mod_id: str):
+    return await _guardar_total_sep(request, mod_id, ("original", "modificado"),
+                                    f"/modificacion/{mod_id}/presupuesto")
+
+
 def _resumen_presupuesto_general(proyecto: dict) -> dict:
     """Compara la versión INICIAL (extraída al revisar el ítem Presupuesto) contra la ÚLTIMA
     versión guardada del cuadro resumen del presupuesto (la más reciente entregada en una
@@ -4853,6 +4909,15 @@ def _resumen_presupuesto_general(proyecto: dict) -> dict:
     if moneda != moneda_final:             # pesos contra UF: restar no tiene sentido
         filas = [dict(f, diferencia=None) for f in filas]
     detallado, detallado_final = bool(v0.get("detallado")), bool(vf.get("detallado"))
+    # Versión con solo el detalle: su total real es el del cuadro del SEP, que escribe el revisor.
+    # `detallado` queda en True solo mientras ese total falte.
+    es_detalle, es_detalle_final = detallado, detallado_final
+    suma_detalle, suma_detalle_final = total_inicial, total_final
+    sep, sep_final = _total_sep(proyecto, "inicial", _vigencia_presupuesto(proyecto, "inicial")), _total_sep(proyecto, "final", _vigencia_presupuesto(proyecto, "final"))
+    if detallado and sep is not None:
+        total_inicial, detallado = sep, False
+    if hay_comparacion and detallado_final and sep_final is not None:
+        total_final, detallado_final = sep_final, False
     diferencia_total = (
         total_final - total_inicial
         if (hay_comparacion and moneda == moneda_final and detallado == detallado_final
@@ -4861,6 +4926,9 @@ def _resumen_presupuesto_general(proyecto: dict) -> dict:
     return {"tiene_v0": True, "hay_comparacion": hay_comparacion, "filas": filas,
             "total_inicial": total_inicial, "total_final": total_final,
             "diferencia_total": diferencia_total, "n_versiones": len(versiones),
+            "es_detalle": es_detalle, "es_detalle_final": es_detalle_final,
+            "suma_detalle": suma_detalle, "suma_detalle_final": suma_detalle_final,
+            "total_sep": sep, "total_sep_final": sep_final,
             "detallado": detallado, "detallado_final": detallado_final,
             "moneda": moneda, "moneda_final": moneda_final,
             "fecha_inicial": v0.get("fecha"), "fecha_final": vf.get("fecha") if hay_comparacion else None}
@@ -6512,6 +6580,9 @@ def _contexto_modificacion(mod: dict, item_key: str, documentos: list) -> str:
     if item_key in ("mod_presupuesto", "mod_cubicaciones", "mod_planos", "mod_diseno",
                     "mod_coherencia", "mod_solicitud"):
         r = _resumen_presupuesto_modificacion(mod)
+        if r.get("hay_comparacion") and r.get("detallado") != r.get("detallado_final"):
+            partes.append("Uno de los dos presupuestos trae solo el detalle de obras, sin gastos generales, IVA ni "
+                          "total del proyecto: su suma NO es comparable con el total del otro.")
         if r.get("hay_comparacion") and not r.get("confiable"):
             # Estructuras distintas (ej. Excel resumido vs PDF extendido): comparar fila por fila
             # daría falsos "eliminada/agregada". Solo se entregan los totales.
@@ -6635,12 +6706,26 @@ def _resumen_presupuesto_modificacion(mod: dict) -> dict:
         total_original = orig["categorias"]["total"]
     if total_modificado is None and modi and (modi.get("categorias") or {}).get("total") is not None:
         total_modificado = modi["categorias"]["total"]
+    # Versión con solo el detalle: su total real es el del cuadro del SEP, que escribe el revisor.
+    # `detallado` queda en True solo mientras ese total falte.
+    es_detalle, es_detalle_final = detallado, detallado_final
+    if hay_comparacion and es_detalle != es_detalle_final and origen == "literal":
+        confiable = False                  # capítulos contra cuadro resumen: las filas no son pareja
+    suma_detalle, suma_detalle_final = total_original, total_modificado
+    sep, sep_final = _total_sep(mod, "original", _vigencia_presupuesto(mod, "original")), _total_sep(mod, "modificado", _vigencia_presupuesto(mod, "modificado"))
+    if detallado and sep is not None:
+        total_original, detallado = sep, False
+    if detallado_final and sep_final is not None:
+        total_modificado, detallado_final = sep_final, False
     diferencia_total = (total_modificado - total_original
                         if (moneda == moneda_final and detallado == detallado_final and total_original is not None
                             and total_modificado is not None) else None)
     return {"extraido": True, "hay_comparacion": hay_comparacion, "filas": filas,
             "origen": origen, "confiable": confiable, "moneda": moneda, "moneda_final": moneda_final,
             "detallado": detallado, "detallado_final": detallado_final,
+            "es_detalle": es_detalle, "es_detalle_final": es_detalle_final,
+            "suma_detalle": suma_detalle, "suma_detalle_final": suma_detalle_final,
+            "total_sep": sep, "total_sep_final": sep_final,
             "total_original": total_original, "total_modificado": total_modificado,
             "diferencia_total": diferencia_total,
             "fecha_original": orig.get("fecha") if orig else None,

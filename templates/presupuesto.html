@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Presupuesto — {{ proyecto.codigo_sep }} — Revisor CNR{% endblock %}
 {% block content %}
+{% from "_total_sep.html" import campo_total_sep %}
 
 <style>
   /* .proj-nav/.proj-tab: centralizados en base.html (oct-2026) */
@@ -69,11 +70,18 @@
 <div class="alert alert-success" style="margin-bottom:0.8rem;">Costo total (UF) actualizado en Resumen.</div>
 {% endif %}
 
+{% if request.query_params.get('sep') == 'error' %}
+<div class="card" style="margin-bottom:0.8rem;">
+  <p style="margin:0; font-size:0.87rem;">No se guardó el total según SEP: escribe solo el monto, por ejemplo 45.000.000.</p>
+</div>
+{% endif %}
+
 <div class="card ppto-resumen-card">
   <div class="ppto-resumen-item">
     <div class="lbl">Presupuesto inicial{% if resumen.fecha_inicial %} · {{ resumen.fecha_inicial | fecha }}{% endif %}</div>
     <div class="val">{{ resumen.total_inicial | monto(resumen.moneda) }}</div>
   </div>
+  {% if resumen.es_detalle %}{{ campo_total_sep('/proyecto/' ~ proyecto.id, 'inicial', 'Total inicial según SEP', resumen.total_sep, resumen.moneda) }}{% endif %}
   {% if uf_apertura.calculado %}
   <div class="ppto-resumen-item">
     <div class="lbl">Presupuesto inicial (UF)</div>
@@ -100,6 +108,7 @@
     <div class="lbl">Última versión{% if resumen.fecha_final %} · {{ resumen.fecha_final | fecha }}{% endif %}</div>
     <div class="val">{{ resumen.total_final | monto(resumen.moneda_final) }}</div>
   </div>
+  {% if resumen.es_detalle_final %}{{ campo_total_sep('/proyecto/' ~ proyecto.id, 'final', 'Total final según SEP', resumen.total_sep_final, resumen.moneda_final) }}{% endif %}
   <div class="ppto-resumen-item">
     <div class="lbl">Diferencia</div>
     <div class="val {% if resumen.diferencia_total and resumen.diferencia_total > 0 %}ppto-positivo{% elif resumen.diferencia_total and resumen.diferencia_total < 0 %}ppto-negativo{% endif %}">
@@ -124,11 +133,11 @@
       {% for f in resumen.filas %}
       <tr>
         <td>{{ f.item }}</td>
-        <td>{% if f.costo_inicial is not none %}{{ f.costo_inicial | monto(resumen.moneda) }}{% else %}<span class="ppto-sin-dato">Nuevo</span>{% endif %}</td>
+        <td>{% if f.costo_inicial is not none %}{{ f.costo_inicial | monto(resumen.moneda) }}{% else %}<span class="ppto-sin-dato">{{ 'Nuevo' if resumen.es_detalle == resumen.es_detalle_final else 'Sin equivalente' }}</span>{% endif %}</td>
         <td>
           {% if not resumen.hay_comparacion %}<span class="ppto-sin-dato">—</span>
           {% elif f.costo_final is not none %}{{ f.costo_final | monto(resumen.moneda_final) }}
-          {% else %}<span class="ppto-sin-dato">Eliminado</span>{% endif %}
+          {% else %}<span class="ppto-sin-dato">{{ 'Eliminado' if resumen.es_detalle == resumen.es_detalle_final else 'Sin equivalente' }}</span>{% endif %}
         </td>
         <td class="{% if f.diferencia and f.diferencia > 0 %}ppto-positivo{% elif f.diferencia and f.diferencia < 0 %}ppto-negativo{% endif %}">
           {% if f.diferencia is not none %}{{ '+' if f.diferencia > 0 }}{{ f.diferencia | monto(resumen.moneda) }}
@@ -138,6 +147,14 @@
       {% endfor %}
     </tbody>
     <tfoot>
+      {% if resumen.es_detalle and not resumen.detallado or resumen.es_detalle_final and not resumen.detallado_final %}
+      <tr>
+        <td>Suma del detalle</td>
+        <td>{% if resumen.es_detalle %}{{ resumen.suma_detalle | monto(resumen.moneda) }}{% else %}—{% endif %}</td>
+        <td>{% if resumen.hay_comparacion and resumen.es_detalle_final %}{{ resumen.suma_detalle_final | monto(resumen.moneda_final) }}{% else %}—{% endif %}</td>
+        <td>—</td>
+      </tr>
+      {% endif %}
       <tr>
         <td>Total</td>
         <td>{{ resumen.total_inicial | monto(resumen.moneda) }}</td>

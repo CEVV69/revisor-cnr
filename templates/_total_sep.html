@@ -1,0 +1,13 @@
+{# Campo chico para el total del cuadro del SEP, solo cuando el archivo trae únicamente el detalle.
+   Se guarda solo al salir del campo o con Enter. #}
+{% macro campo_total_sep(url, lado, etiqueta, valor, moneda) %}
+<form method="post" action="{{ url }}/presupuesto/total-sep" class="ppto-resumen-item"
+      title="El archivo trae solo el detalle. Escribe el costo total que aparece en el cuadro del SEP{{ ' (en UF)' if moneda == 'UF' else ', en pesos' }}: con él se calcula la diferencia.">
+  <input type="hidden" name="lado" value="{{ lado }}">
+  <label class="lbl" style="display:block; margin:0;">{{ etiqueta }}
+    <input type="text" name="monto" inputmode="decimal" autocomplete="off" placeholder="Escribir monto"
+           value="{% if valor is not none %}{{ valor | monto(moneda) }}{% endif %}" onchange="this.form.submit()"
+           style="display:block; width:135px; padding:0.2rem 0.5rem; margin-top:0.15rem; font-size:0.85rem;">
+  </label>
+</form>
+{% endmacro %}

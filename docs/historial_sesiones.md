@@ -8517,8 +8517,11 @@ Cambios de la sesión de dic-2026: apps FV v26 y Embalses v10; "Análisis Planos
   respuesta; (f) presupuesto adjunto a una observación de otro ítem ahora genera versión; (g) "G.G."/"ITO"
   calzan con su nombre completo; (h) el costo de estas extracciones se registra. Lo ya guardado no cambia
   hasta apretar "Extraer datos". (i) Presupuesto SOLO detallado (anexo 9.10.1 sin cuadro resumen, caso real): se
-  descartaba y quedaba vacío; ahora se extrae por capítulos, la app suma y se marca `detallado` (no se pasa a UF). (j) Criterio "l" del ítem Presupuesto:
-  una sola observación si no viene el presupuesto general (Manual de Tecnificación, punto 7). Probado con IA simulada, falta caso real.
+  descartaba y quedaba vacío; ahora se extrae por capítulos, la app suma y se marca `detallado` (no se pasa a UF). (j) El cuadro por ítem SIEMPRE está en el SEP
+  (sin él el proyecto no es admitido); al consultor se le pide igual en el Excel/PDF. Criterios "l" (cuadro resumen) y
+  "m" (columna de cotización por elemento) del ítem Presupuesto: una observación cada uno; el total en UF es opcional.
+  (k) Lo que más importa es ver si cambia el monto TOTAL: si una versión trae solo el detalle, el revisor escribe el
+  "Total según SEP" (`presupuesto_total_sep`) y con él se calcula la diferencia. Avisos al final (`.card-aviso`). Probado con IA simulada, falta caso real.
 - Refactor sin cambio de lógica: `main._kwargs_analisis_item()` arma los argumentos de
   `analizar_item` para la revisión real y para la prueba.
 - Contexto de costos (docs API, dic-2026): Sonnet 5.5 = 5 en precio (2/10) con caché leída a 0,10;
