@@ -244,8 +244,8 @@
     /* Observación en revisión (proyectos y Modificaciones). El estado sale solo de `data-estado`: al
        aprobar o descartar la tarjeta cambia de tono y se bloquea (solo queda "Reabrir"). */
     .obs-card { border:1px solid var(--border); border-radius:14px; padding:1rem; margin-bottom:1rem; transition:background .25s, border-color .25s; }
-    .obs-card[data-estado="aprobada"] { background:rgba(52,199,89,0.1); border-color:rgba(52,199,89,0.3); }
-    .obs-card[data-estado="descartada"] { background:rgba(130,130,140,0.08); }
+    .obs-card[data-estado="aprobada"] { background:rgba(52,199,89,0.045); border-color:rgba(52,199,89,0.16); }
+    .obs-card[data-estado="descartada"] { background:rgba(130,130,140,0.05); }
     .obs-card[data-estado="descartada"] textarea, .obs-card[data-estado="descartada"] .badge { opacity:0.55; }
     .obs-estado { display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; font-weight:600; white-space:nowrap; color:#b45309; }
     .obs-estado::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; flex-shrink:0; }
