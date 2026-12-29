@@ -8600,3 +8600,6 @@ cerrada es una tarjeta de 3 líneas; "Ver más" abre respuesta completa, sustent
 - Adjuntos siempre visibles; nuevo "×" (`/quitar-respaldo/`): solo respaldos de la ronda en curso subidos desde
   esa observación; los elimina también del expediente.
 - Se corrigió de paso el texto "IA sugirió" con saltos de línea raros.
+- Ajustes del usuario (29-dic): "Deshacer ronda N" vuelve a ser botón (en gris no se veía), también en observaciones
+  ya resueltas o no resueltas; enlaces de archivos en azul; resultado de cada ronda en color (Resuelta verde,
+  Reiterada ámbar, No resuelta rojo), igual en los botones y en la sugerencia de la IA.

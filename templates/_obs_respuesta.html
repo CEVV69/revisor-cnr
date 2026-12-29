@@ -23,18 +23,19 @@
       <small>{{ r.fecha | fecha }}</small>
       {% for a in r.adjuntos or [] %}<a href="/proyecto/{{ proyecto.id }}/documento/{{ a.id }}/ver" target="_blank"{% if a.tipo_label %} title="{{ a.tipo_label }}"{% endif %}>{{ a.nombre }}</a>{% endfor %}
       <span class="ob-sp"></span>
-      {% if loop.last and not sub.puede_responder %}<button type="submit" form="deshacer-{{ obs.id }}" class="ob-link">Deshacer</button>{% endif %}
+      {% if loop.last and not sub.puede_responder %}<button type="submit" form="deshacer-{{ obs.id }}" class="btn btn-sm">Deshacer ronda {{ r.ronda }}</button>{% endif %}
       <button type="button" class="ob-link" onclick="verRonda(this)">Ver más</button>
     </div>
     <div class="ronda-resp"><b>Consultor:</b> <span class="ob-pre">{{ r.respuesta }}</span></div>
     {% if r.ia_fundamento %}
     {# Si la observación guardada no es la que sugirió la IA, se muestra el fundamento completo. #}
-    <div class="ronda-mas"><b>Sustento IA{% if r.ia_recomendacion %} ({{ 'resuelve' if r.ia_recomendacion == 'resuelta' else 'no resuelve' }}){% endif %}:</b> <span class="ob-pre">{{ (r.ia_fundamento | sustento) if (prop == r.comentario and r.ia_fundamento | sustento) else r.ia_fundamento }}</span></div>
+    <div class="ronda-mas"><b>Sustento IA{% if r.ia_recomendacion %} (<span class="{{ 'est-verde' if r.ia_recomendacion == 'resuelta' else 'est-rojo' }}">{{ 'resuelve' if r.ia_recomendacion == 'resuelta' else 'no resuelve' }}</span>){% endif %}:</b> <span class="ob-pre">{{ (r.ia_fundamento | sustento) if (prop == r.comentario and r.ia_fundamento | sustento) else r.ia_fundamento }}</span></div>
     {% endif %}
     {% if r.evaluacion == 'resuelta' %}
-    <div><b>Resuelta{{ ':' if r.comentario }}</b> <span class="ob-pre">{{ r.comentario }}</span></div>
+    <div><b class="est-verde">Resuelta{{ ':' if r.comentario }}</b> <span class="ob-pre">{{ r.comentario }}</span></div>
     {% else %}
-    <div><b>{{ 'Observación:' if r.comentario else ('No resuelta' if sub.estado == 'no_resuelta' and loop.last else 'Reiterada') }}</b> <span class="ob-pre">{{ r.comentario }}</span></div>
+    {% set final = sub.estado == 'no_resuelta' and loop.last %}
+    <div><b class="{{ 'est-rojo' if final else 'est-ambar' }}">{{ 'No resuelta' if final else 'Reiterada' }}{{ ':' if r.comentario }}</b> <span class="ob-pre">{{ r.comentario }}</span></div>
     {% endif %}
     <div class="ronda-mas"><small>{{ r.fecha | fecha_hora }}{% if r.por %} · {{ r.por }}{% endif %}</small></div>
   </div>
@@ -52,7 +53,7 @@
       <strong class="est-ambar">Ronda {{ sub.ronda_actual }}</strong>
       <small>en curso</small>
       <span class="ob-sp"></span>
-      {% if sub.rondas %}<button type="submit" form="deshacer-{{ obs.id }}" class="ob-link">Deshacer ronda {{ sub.rondas|length }}</button>{% endif %}
+      {% if sub.rondas %}<button type="submit" form="deshacer-{{ obs.id }}" class="btn btn-sm">Deshacer ronda {{ sub.rondas|length }}</button>{% endif %}
     </div>
     <label for="resp-{{ obs.id }}">Respuesta del consultor</label>
     <textarea name="respuesta" id="resp-{{ obs.id }}" rows="1" required oninput="limpiarIA(this.form.dataset.obs); autoResize(this);"></textarea>
@@ -78,8 +79,8 @@
     <textarea name="comentario" id="com-{{ obs.id }}" rows="1" oninput="guardarComentario(this.form.dataset.obs); autoResize(this);"></textarea>
 
     <div class="ronda-bot">
-      <button type="submit" name="evaluacion" value="reiterada" class="btn btn-sm">{% if sub.ronda_actual == max_rondas %}Obs. No resuelta{% else %}Reiterar{% endif %}</button>
-      <button type="submit" name="evaluacion" value="resuelta" class="btn btn-outline btn-sm">Resuelta</button>
+      <button type="submit" name="evaluacion" value="reiterada" class="btn btn-sm est-rojo">{% if sub.ronda_actual == max_rondas %}Obs. No resuelta{% else %}Reiterar{% endif %}</button>
+      <button type="submit" name="evaluacion" value="resuelta" class="btn btn-sm est-verde">Resuelta</button>
     </div>
   </form>
   {% endif %}
