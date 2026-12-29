@@ -154,6 +154,7 @@ function cerrarRonda(ev) {
 async function adjuntar(obsId) {
   var fileInput = document.getElementById('file-' + obsId);
   if (!fileInput.files.length) { alert('Elige un archivo primero.'); return; }
+  if (!document.getElementById('tipo-' + obsId).value) { alert('Elige el tipo de documento.'); return; }
   var btn = document.getElementById('adj-btn-' + obsId);
   var orig = btn.textContent;
   btn.disabled = true; btn.textContent = 'Subiendo…';

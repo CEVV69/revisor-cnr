@@ -68,6 +68,7 @@
       <input type="file" id="file-{{ obs.id }}" accept=".pdf,.doc,.docx,.xls,.xlsx" aria-label="Archivo de respaldo">
       {% if par.tipo_docs|length == 1 %}<input type="hidden" id="tipo-{{ obs.id }}" value="{{ par.preselect }}">{% else %}
       <select id="tipo-{{ obs.id }}" aria-label="Tipo de documento">
+        {% if not par.preselect %}<option value="" selected>Tipo de documento…</option>{% endif %}
         {% for op in par.tipo_docs %}<option value="{{ op.key }}"{% if op.key == par.preselect %} selected{% endif %}>{{ op.label }}</option>{% endfor %}
       </select>
       {% endif %}

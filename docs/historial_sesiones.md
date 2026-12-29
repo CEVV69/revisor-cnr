@@ -8605,4 +8605,4 @@ cerrada es una tarjeta de 3 líneas; "Ver más" abre respuesta completa, sustent
   Reiterada ámbar, No resuelta rojo), igual en los botones y en la sugerencia de la IA.
 - Tipo del respaldo (29-dic, VB): sin selector si el ítem tiene un solo tipo de documento; con los 2 del ítem en
   Diseño hidráulico, Fotovoltaico, Presupuesto, Cotizaciones y Solicitud de modificación; catálogo completo solo en
-  Coherencia (`_tipos_respaldo` en main.py). Un archivo de otro ítem se sube en ese ítem o en Documentos.
+  Coherencia, que parte sin tipo marcado y exige elegirlo (`_tipos_respaldo` en main.py). Un archivo de otro ítem se sube en ese ítem o en Documentos.
