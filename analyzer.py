@@ -1080,7 +1080,16 @@ i. El IVA va excluido del presupuesto, salvo excepción acreditada (usuario INDA
 j. No debe incluir costos prohibidos: pólizas, cercos, caminos interiores, obras a nivel de
    potrero, camellones, instalación de faenas, estudios ya bonificados en otra postulación.
 k. Invernaderos: costo máximo por m² de $70.000 si la estructura es de metalcón con cubierta de
-   policarbonato, o de $50.000 si la cubierta es de polietileno.""",
+   policarbonato, o de $50.000 si la cubierta es de polietileno.
+l. Presupuesto general: el Manual Técnico de Tecnificación (punto 7) y los instructivos ITT-04 e
+   ITC-06 (punto 3.2) piden, además del presupuesto detallado, un presupuesto general: el resumen con
+   costos directos, gastos generales, imprevistos, utilidad, estudio, inspección técnica, IVA si
+   corresponde y costo total. Si NINGÚN documento de presupuesto entregado lo trae (solo viene el
+   detalle por partidas, como en el formato FT-01), genera UNA sola observación: no se adjunta el
+   presupuesto general, por lo que no es posible verificar el costo total ni el límite del 15%, y se
+   solicita incorporarlo, consistente con el presupuesto detallado. En ese caso no generes
+   observaciones separadas por la ausencia de cada una de esas partidas (letras b, c, f, g y h). Si el
+   resumen viene en cualquiera de los documentos, no observes esto.""",
     },
     "presupuesto_electrico": {
         "nombre": "Presupuesto detallado electrificación",
