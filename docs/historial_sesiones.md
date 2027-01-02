@@ -8697,7 +8697,8 @@ eran del mismo concurso o consultor, que es como se guarda el aprendizaje). Sigu
 la tabla `storage` completa (`datos/AAAA-MM-DD.jsonl.gz`, 30 días) y cada documento una sola vez (`archivos/`; lo borrado en la
 app se elimina 30 días después). No copia la clave de sesiones. Estado en `/admin/diagnostico` ("Último respaldo") y botón
 "Descargar respaldo" (solo datos). Variables `RESPALDO_*` de la app, por referencia al bucket. Estimado: <USD 0,20/mes.
-Restaurar: `python respaldo.py restaurar "postgresql://..." [AAAA-MM-DD]`; probado en local con resultado idéntico.
+Restaurar: `python respaldo.py restaurar "postgresql://..." [AAAA-MM-DD | archivo.jsonl.gz]`; probado en local con resultado
+idéntico. Acepta el archivo de "Descargar respaldo": los documentos salen del bucket; sin acceso a él, repone solo los datos.
 
 **Descartes:** en dos proyectos del MISMO concurso se repetían observaciones ya descartadas. Los descartes llegaban, pero en
 el system, antes de normativa y documentos, con una instrucción blanda y solo el último párrafo. Ahora los del mismo ítem

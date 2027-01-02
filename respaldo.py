@@ -9,7 +9,8 @@ despierta: así su memoria se libera al terminar y no ocupa la conexión ni el l
   reemplazado es un objeto nuevo. Lo borrado en la app se elimina del almacén 30 días después.
 
 Restaurar en una base (crea las tablas; pisa lo que tenga la misma clave):
-    python respaldo.py restaurar "postgresql://..." [AAAA-MM-DD]
+    python respaldo.py restaurar "postgresql://..." [AAAA-MM-DD | archivo descargado .jsonl.gz]
+Con un archivo descargado y sin las variables RESPALDO_* (Railway perdido) repone solo los datos, sin documentos.
 """
 import gzip
 import json
@@ -185,24 +186,35 @@ def hacer_respaldo(hoy=None) -> dict:
         conn.close()
 
 
-def restaurar(url_destino: str, fecha: str = "") -> dict:
+def restaurar(url_destino: str, origen: str = "") -> dict:
+    """`origen`: fecha de una copia automática, ruta de un archivo descargado o vacío (la última copia)."""
     import psycopg2
     from database import _crear_tablas
-    s3, bucket = _s3(), os.environ["RESPALDO_BUCKET"]
-    clave = f"datos/{fecha}.jsonl.gz" if fecha else max(_listar(s3, bucket, "datos/"))
+    es_archivo = origen.endswith(".gz")
+    bucket = os.getenv("RESPALDO_BUCKET")
+    s3 = _s3() if bucket or not es_archivo else None
+    # Se lee y valida completo ANTES de tocar la base de destino.
+    if es_archivo:
+        copia = origen
+        filas, archivos = leer_datos(origen)
+    else:
+        copia = f"datos/{origen}.jsonl.gz" if origen else max(_listar(s3, bucket, "datos/"))
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = os.path.join(tmp, "datos.gz")
+            s3.download_file(bucket, copia, ruta)
+            filas, archivos = leer_datos(ruta)
     conn = _conectar(url_destino)
     try:
         _crear_tablas(conn)
-        with tempfile.TemporaryDirectory() as tmp:
-            ruta = os.path.join(tmp, "datos.gz")
-            s3.download_file(bucket, clave, ruta)
-            filas, archivos = leer_datos(ruta)
         faltan = []
         with conn.cursor() as cur:
             for k, v in filas:
                 cur.execute("""INSERT INTO storage (key, value) VALUES (%s, %s)
                                ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()""", (k, v))
             for a in archivos:
+                if s3 is None:
+                    faltan.append(a["clave"])
+                    continue
                 try:
                     contenido = s3.get_object(Bucket=bucket, Key=a["clave"])["Body"].read()
                 except s3.exceptions.NoSuchKey:
@@ -215,13 +227,15 @@ def restaurar(url_destino: str, fecha: str = "") -> dict:
                                    fecha = EXCLUDED.fecha""",
                             (a["proyecto_id"], a["doc_id"], a["filename"],
                              psycopg2.Binary(contenido), len(contenido), int(a["clave"].rsplit("-", 1)[1])))
-        return {"copia": clave, "filas": len(filas), "archivos": len(archivos) - len(faltan), "faltan": faltan}
+        return {"copia": copia, "filas": len(filas), "archivos": len(archivos) - len(faltan), "faltan": faltan}
     finally:
         conn.close()
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["restaurar"]:
-        print(restaurar(*sys.argv[2:4]))
+        res = restaurar(*sys.argv[2:4])
+        print(f"Restaurado desde {res['copia']}: {res['filas']} registros de datos, {res['archivos']} documentos; "
+              f"documentos sin recuperar: {len(res['faltan'])}")
     else:
         print("Respaldo:", json.dumps(hacer_respaldo(), ensure_ascii=False))
