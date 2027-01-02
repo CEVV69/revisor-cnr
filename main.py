@@ -12,6 +12,8 @@ import uuid
 import asyncio
 import unicodedata
 import shutil
+import sys
+import tempfile
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -21,6 +23,7 @@ from urllib.parse import quote
 from fastapi import FastAPI, Request, Form, File, UploadFile, HTTPException
 from fastapi.responses import PlainTextResponse, HTMLResponse, RedirectResponse, FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
+from starlette.background import BackgroundTask
 from starlette.middleware.gzip import GZipMiddleware
 from markupsafe import Markup
 import html as html_lib
@@ -50,6 +53,7 @@ from analyzer import (consultar_expediente, analizar_item, chatear_item, resumir
 import calculos_riego
 import geo
 import exportar_disenador
+import respaldo
 from variables_concurso import calcular_variables_concurso
 
 # Dashboard público de la CNR con precios referenciales de materiales y equipos — el revisor
@@ -482,6 +486,10 @@ def _registrar_feedback_obs(proyecto: dict, obs: dict, accion: str, user: dict, 
     }
     if motivo:
         entrada_fb["motivo"] = motivo[:300]
+    if accion == "descartada":      # lo que detectó la IA, no solo lo que pedía al consultor
+        analisis = re.split(r"\n\s*\n", obs["texto"].strip())
+        if len(analisis) > 1:
+            entrada_fb["problema"] = analisis[0].strip()[:300]
     if accion == "aprobada" and obs.get("texto_ia"):
         sugerido = _propuesta_de_texto(obs["texto_ia"])[:300]
         if sugerido.split() != entrada_fb["texto_obs"].split():
@@ -630,6 +638,37 @@ def _debe_seguir_despierta() -> bool:
             or time.monotonic() - _ULTIMA_VISITA < 180)
 
 
+_RESPALDO = {"dia": "", "reintentar": 0.0, "error": ""}
+
+
+async def _respaldo_diario() -> None:
+    """Un respaldo al día (respaldo.py, en un proceso aparte). Si falla, reintenta a la hora."""
+    hoy = _ahora().date().isoformat()
+    _RESPALDO["reintentar"] = time.monotonic() + 3600
+    try:
+        if (await asyncio.to_thread(db.get_respaldo)).get("fecha") != hoy:
+            proc = await asyncio.create_subprocess_exec(
+                sys.executable, str(BASE_DIR / "respaldo.py"), cwd=str(BASE_DIR),
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT)
+            salida = (await proc.communicate())[0].decode(errors="replace").strip()
+            if proc.returncode != 0:
+                raise RuntimeError(salida.split("\n")[-1][-300:] or f"código {proc.returncode}")
+            print(salida[-400:])
+        _RESPALDO.update(dia=hoy, error="")
+    except Exception as e:
+        _RESPALDO["error"] = f"{_ahora().strftime('%d-%m %H:%M')} {e}"
+        print(f"⚠️ RESPALDO falló: {e}")
+
+
+def _lanzar_respaldo_si_toca() -> None:
+    if (not respaldo.configurado() or _RESPALDO["dia"] == _ahora().date().isoformat()
+            or time.monotonic() < _RESPALDO["reintentar"]):
+        return
+    tarea = asyncio.create_task(_respaldo_diario())
+    _tareas_fondo.add(tarea)       # mantiene despierta a la app hasta que termine
+    tarea.add_done_callback(_tareas_fondo.discard)
+
+
 async def _diag_latido() -> None:
     global _EN_REPOSO
     from database import cerrar_pg_inactiva
@@ -639,6 +678,7 @@ async def _diag_latido() -> None:
             if _debe_seguir_despierta():
                 _EN_REPOSO = False
                 await asyncio.to_thread(_diag_guardar, False)
+                _lanzar_respaldo_si_toca()
             elif not _EN_REPOSO:
                 await asyncio.to_thread(_diag_guardar, True, True)
                 _EN_REPOSO = True
@@ -6896,6 +6936,29 @@ async def extraer_presupuesto_modificacion(request: Request, mod_id: str):
                             status_code=302)
 
 
+@app.get("/admin/respaldo/descargar")
+async def admin_respaldo_descargar(request: Request):
+    """Baja los datos (proyectos, observaciones, usuarios) sin los documentos, para guardarlos fuera de Railway."""
+    user = get_current_user(request)
+    if not user or user.get("rol") != "admin":
+        return RedirectResponse(url="/")
+    from database import DATABASE_URL
+    if not DATABASE_URL:
+        raise HTTPException(status_code=404, detail="Solo disponible con la base de datos del servidor")
+    ruta = Path(tempfile.mkdtemp()) / "datos.jsonl.gz"
+
+    def _volcar():
+        conn = respaldo._conectar(DATABASE_URL)
+        try:
+            respaldo.volcar_datos(conn, str(ruta))
+        finally:
+            conn.close()
+    await asyncio.to_thread(_volcar)
+    return FileResponse(ruta, media_type="application/gzip",
+                        filename=f"respaldo_revisor_{_ahora().strftime('%Y-%m-%d')}.jsonl.gz",
+                        background=BackgroundTask(shutil.rmtree, ruta.parent, ignore_errors=True))
+
+
 @app.get("/admin/diagnostico", response_class=HTMLResponse)
 async def admin_diagnostico(request: Request):
     user = get_current_user(request)
@@ -6930,7 +6993,14 @@ async def admin_diagnostico(request: Request):
     prev += [f"- {p['ts']} {p['metodo']} {p['ruta']} {p['seg']} s {p.get('error') or ''}"
              for p in reversed(_DIAG_PREVIO.get("lentas") or [])]
     L += prev or ["- nada"]
+    r = await asyncio.to_thread(db.get_respaldo)
+    txt_respaldo = (f"{r['fecha']} {r['hora']}: {r['documentos']} de {r['documentos_base']} documentos, "
+                    f"datos {r['datos_mb']} MB, {r['seg']} s") if r else "Todavía ninguno"
+    if _RESPALDO["error"]:
+        txt_respaldo += f" — último intento falló: {_RESPALDO['error']}"
+    L.append(f"ÚLTIMO RESPALDO: {txt_respaldo}")
     return templates.TemplateResponse("admin_diagnostico.html", {
+        "respaldo": txt_respaldo,
         "request": request, "user": user, "texto_copiar": "\n".join(L),
         "encendida": f"{seg // 3600} h {seg % 3600 // 60} min",
         "inicio": datetime.fromtimestamp(_DIAG_INICIO, TZ_CHILE).strftime("%d-%m %H:%M:%S"),

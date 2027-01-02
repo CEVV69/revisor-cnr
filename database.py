@@ -730,6 +730,10 @@ class Database:
     def save_diag(self, data: dict):
         self._save("diag", DIAG_FILE, data)
 
+    def get_respaldo(self) -> dict:
+        """Resultado del último respaldo diario (lo escribe respaldo.py)."""
+        return _pg_load("respaldo") if self._use_pg else {}
+
     # Último resultado de /admin/prueba-sonnet (dic-2026): se guarda para no perderlo al cerrar.
     def get_prueba_modelos(self) -> dict:
         return self._load("prueba_modelos", PRUEBA_FILE)

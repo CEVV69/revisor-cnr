@@ -4508,8 +4508,12 @@ DOCUMENTOS DEL GRUPO (texto):
     # Criterios del revisor: LO ÚLTIMO que lee la IA. Antes iban en el system, seguidos de ~140K
     # caracteres de normativa y ~100K de guía, cálculos y documentos: quedaban a mitad de camino y
     # los contradecían órdenes posteriores (dic-2026, caso "aspersión de cobertura total").
+    # Los descartes del mismo ítem van justo antes, por la misma razón (ene-2027).
+    cierre = _bloque_descartes(feedback_concurso or [], feedback_key)
     if criterios_enfasis and criterios_enfasis.strip():
-        content_blocks.append({"type": "text", "text": _bloque_criterios_revisor(criterios_enfasis)
+        cierre += _bloque_criterios_revisor(criterios_enfasis)
+    if cierre:
+        content_blocks.append({"type": "text", "text": cierre
                                + "\nAhora realiza la revisión y responde SOLO el JSON pedido."})
 
     # Sonnet 5 solo si el ítem incluye imágenes (planos o documentos escaneados) — mayor
@@ -5767,6 +5771,32 @@ def _sugerido_fb(f: dict) -> str:
     return f" — CORREGIDA POR EL REVISOR; la IA había sugerido: {f['texto_sugerido']}" if f.get("texto_sugerido") else ""
 
 
+def _descartes_item(feedback: list, clave: str) -> list:
+    """Últimas 10 observaciones de este ítem que el revisor descartó en el concurso."""
+    return sorted((f for f in feedback if f.get("accion") == "descartada" and f.get("tipo_doc") == clave),
+                  key=lambda f: f.get("fecha") or "", reverse=True)[:10]
+
+
+def _bloque_descartes(feedback: list, clave: str) -> str:
+    """Descartes del mismo ítem, para el FINAL del mensaje: en el system, antes de la normativa y los
+    documentos, perdían peso y las mismas objeciones volvían en otro proyecto (ene-2027)."""
+    descartes = _descartes_item(feedback, clave)
+    if not descartes:
+        return ""
+    lineas = ""
+    for f in descartes:
+        problema = f"Problema señalado: {f['problema']} — Se pedía: " if f.get("problema") else ""
+        lineas += f"  ✗ {problema}{f.get('texto_obs', '')[:300]}{_motivo_fb(f)}\n"
+    return (f"\n\n{'═'*60}\nOBJECIONES QUE EL REVISOR YA DESCARTÓ EN ESTE ÍTEM — NO LAS REPITAS\n{'═'*60}\n"
+            f"{lineas}{'─'*60}\n"
+            f"Son de otros proyectos de este concurso o de una revisión anterior. Antes de responder, compara "
+            f"cada observación con esta lista: si plantea la MISMA objeción por el mismo motivo, elimínala, "
+            f"aunque cambien las cifras, los nombres o la redacción. Tratar el mismo tema NO basta para "
+            f"eliminarla: si el problema de este proyecto es distinto, obsérvalo igual. Si el motivo del "
+            f"revisor depende de una circunstancia de ese otro proyecto que aquí no se da, el descarte no "
+            f"rige. Nunca omitas por esta lista un documento obligatorio faltante. No menciones esta lista.\n")
+
+
 def _construir_bloque_feedback(feedback: list, tipo_doc_actual: str) -> str:
     """
     Construye el bloque de aprendizaje basado en decisiones reales de revisores.
@@ -5781,7 +5811,9 @@ def _construir_bloque_feedback(feedback: list, tipo_doc_actual: str) -> str:
     feedback_ord.sort(key=lambda f: f.get("tipo_doc") != tipo_doc_actual)
 
     aprobadas = [f for f in feedback_ord if f.get("accion") == "aprobada"][:10]
-    descartadas = [f for f in feedback_ord if f.get("accion") == "descartada"][:10]
+    # Las del mismo ítem van al final del mensaje (`_bloque_descartes`); acá, las de otros ítems.
+    descartadas = [f for f in feedback_ord if f.get("accion") == "descartada"
+                   and f.get("tipo_doc") != tipo_doc_actual][:10 - len(_descartes_item(feedback, tipo_doc_actual))]
 
     if not aprobadas and not descartadas:
         return ""

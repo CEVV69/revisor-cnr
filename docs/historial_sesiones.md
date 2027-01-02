@@ -8689,3 +8689,18 @@ SALIDA; lo impedían el latido del diagnóstico (cada 60 s a Postgres) y la cone
 **Resultados de prueba del usuario (2-ene-2027):** "Reabrir" funciona bien. 5.5 mejoró la calidad, pero el costo es
 significativo. Tras descartar, en otro proyecto siguen saliendo observaciones similares (solo 2 proyectos; falta saber si
 eran del mismo concurso o consultor, que es como se guarda el aprendizaje). Sigue probando.
+
+## Respaldo diario y refuerzo de los descartes — 2-ene-2027 (VB del usuario)
+
+**Respaldo (`respaldo.py`):** Railway Hobby no tiene respaldos programados (exigen Pro). Una vez al día, con la app despierta,
+`_lanzar_respaldo_si_toca()` (main.py) corre `respaldo.py` en un proceso aparte y copia al bucket `respaldos` de Railway:
+la tabla `storage` completa (`datos/AAAA-MM-DD.jsonl.gz`, 30 días) y cada documento una sola vez (`archivos/`; lo borrado en la
+app se elimina 30 días después). No copia la clave de sesiones. Estado en `/admin/diagnostico` ("Último respaldo") y botón
+"Descargar respaldo" (solo datos). Variables `RESPALDO_*` de la app, por referencia al bucket. Estimado: <USD 0,20/mes.
+Restaurar: `python respaldo.py restaurar "postgresql://..." [AAAA-MM-DD]`; probado en local con resultado idéntico.
+
+**Descartes:** en dos proyectos del MISMO concurso se repetían observaciones ya descartadas. Los descartes llegaban, pero en
+el system, antes de normativa y documentos, con una instrucción blanda y solo el último párrafo. Ahora los del mismo ítem
+van al final del mensaje (`_bloque_descartes`), justo antes de los criterios del revisor, y cada descarte nuevo guarda también
+el `problema` detectado. Se mantiene el tope de 10 + 10. Falta ver con IA real si bajan las repeticiones, y vigilar que no se
+omitan observaciones válidas parecidas. Estimado: hasta +USD 0,08/proyecto.
