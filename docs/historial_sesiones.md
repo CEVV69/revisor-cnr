@@ -8670,3 +8670,19 @@ en Modificaciones; effort "high" en los ítems equivalentes de Modificaciones; q
 
 **Forma de trabajo:** explicar, dar costo y demora, mostrar captura, esperar VB; juntar cambios y publicar solo cuando el
 usuario diga "publicar" (subir a `main` despliega).
+
+## Reposo en Railway (Serverless) — 2-ene-2027
+
+Objetivo: bajar el gasto de noches, fines de semana y feriados. Railway duerme un servicio tras 5-10 min sin tráfico de
+SALIDA; lo impedían el latido del diagnóstico (cada 60 s a Postgres) y la conexión a Postgres que nunca se cerraba.
+- `main.py`: `_debe_seguir_despierta()`: lunes a viernes de 9 a 20 h (hora de Chile, `_HORARIO_LABORAL`), visita en los
+  últimos 3 min (sin contar `/login`, el chequeo de Railway) o trabajo en curso. Si no, guarda un último registro con
+  `reposo` y deja de escribir. En `/admin/diagnostico` sale "normal (reposo por inactividad)", no es una caída.
+- `database.py`: `cerrar_pg_inactiva()` (2 min sin uso) y `_conectar_pg()` (insiste ~25 s si la base está despertando).
+- El `/ping` de la oficina no se tocó. Una tarea periódica nueva que escriba a la base o llame afuera impide el reposo:
+  debe respetar `_debe_seguir_despierta()`.
+- Para volver atrás: apagar Serverless en Railway (app y Postgres); el código funciona igual sin él.
+
+**Resultados de prueba del usuario (2-ene-2027):** "Reabrir" funciona bien. 5.5 mejoró la calidad, pero el costo es
+significativo. Tras descartar, en otro proyecto siguen saliendo observaciones similares (solo 2 proyectos; falta saber si
+eran del mismo concurso o consultor, que es como se guarda el aprendizaje). Sigue probando.

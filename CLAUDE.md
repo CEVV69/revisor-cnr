@@ -42,6 +42,9 @@ primero. Detalle en `docs/historial_sesiones.md` ("Estado detallado al 1-dic-202
 **Caídas** = DNS de la oficina (no el servidor); paliativos `/ping` 25 s + `static/sw.js`. Si vuelve a caer: pedir
 captura + texto de `/admin/diagnostico` (despliegues salen "NO LIMPIO", no son caídas).
 
+**Reposo Railway (ene-2027):** la app duerme fuera de lunes a viernes 9-20 h; ver "Reposo en Railway" en el historial antes
+de agregar tareas periódicas.
+
 **En prueba y pendientes:** `docs/historial_sesiones.md`, sección "Para continuar (29-dic-2026)" (leerla al empezar).
 Todo lo del 29-dic está publicado; el usuario prueba: tarjetas de observación (verde sutil, bloqueo, "Reabrir"),
 Aprendizaje (corrección + última decisión), Presupuesto y textos para el SEP. **Por decidir:** biblioteca normativa

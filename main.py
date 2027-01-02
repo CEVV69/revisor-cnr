@@ -578,14 +578,14 @@ def _fmt_ts(epoch) -> str:
         return "—"
 
 
-def _diag_guardar(limpio: bool = False) -> None:
+def _diag_guardar(limpio: bool = False, reposo: bool = False) -> None:
     """Persiste el latido (hora + memoria), el historial de reinicios y lo lento/atrasos recientes.
     Si la app muere sin pasar por el apagado normal (OOM, kill), `limpio` queda en False y al
     volver a encender se registra como reinicio NO limpio, con la memoria del último latido."""
     from database import db
     mem = _leer_memoria()
     db.save_diag({
-        "latido": {"ts": time.time(), "limpio": limpio, "proceso_mb": mem.get("proceso_mb"),
+        "latido": {"ts": time.time(), "limpio": limpio, "reposo": reposo, "proceso_mb": mem.get("proceso_mb"),
                    "contenedor_mb": mem.get("contenedor_mb"), "limite_mb": mem.get("limite_mb"),
                    "en_curso": _DIAG_ESTADO["en_curso"]},
         "reinicios": _DIAG_REINICIOS[-40:],
@@ -604,7 +604,8 @@ async def _diag_arranque() -> None:
         if lat:
             _DIAG_REINICIOS.append({
                 "encendida": _fmt_ts(_DIAG_INICIO), "ultimo_latido_previo": _fmt_ts(lat.get("ts")),
-                "tipo": "normal (despliegue o parada)" if lat.get("limpio") else "NO LIMPIO (caída, falta de memoria o kill)",
+                "tipo": "normal (reposo por inactividad)" if lat.get("reposo")
+                        else "normal (despliegue o parada)" if lat.get("limpio") else "NO LIMPIO (caída, falta de memoria o kill)",
                 "memoria_previa_mb": lat.get("contenedor_mb") or lat.get("proceso_mb"),
                 "limite_mb": lat.get("limite_mb"), "en_curso_previo": lat.get("en_curso")})
         await asyncio.to_thread(_diag_guardar, False)
@@ -612,17 +613,45 @@ async def _diag_arranque() -> None:
         print(f"⚠️ DIAG: no se pudo leer/guardar el diagnóstico previo: {e}")
 
 
+# Reposo de Railway (Serverless, ene-2027): Railway duerme el servicio tras 5-10 min sin tráfico de
+# SALIDA. El latido a Postgres es lo que mantiene despiertas a la app y a la base, así que se usa como
+# interruptor: late en horario laboral, con uso reciente o con trabajo en curso; si no, guarda un
+# último registro, suelta la conexión y deja dormir. Un feriado no despierta a nadie: si la app ya
+# dormía de la noche anterior, este código ni siquiera corre.
+_HORARIO_LABORAL = (9, 20)      # lunes a viernes, hora de Chile
+_ULTIMA_VISITA = time.monotonic()
+_EN_REPOSO = False
+
+
+def _debe_seguir_despierta() -> bool:
+    ahora = _ahora()
+    return ((ahora.weekday() < 5 and _HORARIO_LABORAL[0] <= ahora.hour < _HORARIO_LABORAL[1])
+            or bool(_tareas_fondo) or _DIAG_ESTADO["en_curso"] > 0
+            or time.monotonic() - _ULTIMA_VISITA < 180)
+
+
 async def _diag_latido() -> None:
+    global _EN_REPOSO
+    from database import cerrar_pg_inactiva
     while True:
         await asyncio.sleep(60)
         try:
-            await asyncio.to_thread(_diag_guardar, False)
+            if _debe_seguir_despierta():
+                _EN_REPOSO = False
+                await asyncio.to_thread(_diag_guardar, False)
+            elif not _EN_REPOSO:
+                await asyncio.to_thread(_diag_guardar, True, True)
+                _EN_REPOSO = True
+            else:
+                await asyncio.to_thread(cerrar_pg_inactiva)
         except Exception as e:
             print(f"⚠️ DIAG: latido falló: {e}")
 
 
 @app.on_event("shutdown")
 async def _diag_apagado():
+    if _EN_REPOSO:      # ya quedó registrado; volver a escribir despertaría a la base
+        return
     try:
         await asyncio.wait_for(asyncio.to_thread(_diag_guardar, True), timeout=3)
     except Exception:
@@ -666,6 +695,9 @@ async def _cabeceras_seguridad(request: Request, call_next):
     largo = request.headers.get("content-length", "")
     if largo.isdigit() and int(largo) > _MAX_REQUEST_BYTES:
         return Response("Archivo demasiado grande (máximo 1 GB por envío).", status_code=413)
+    if request.url.path != "/login":    # /login es el chequeo automático de Railway cada 30 s
+        global _ULTIMA_VISITA
+        _ULTIMA_VISITA = time.monotonic()
     t0 = time.perf_counter()
     _DIAG_ESTADO["en_curso"] += 1
     _DIAG_ESTADO["total"] += 1

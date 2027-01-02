@@ -3,6 +3,7 @@ import functools
 import json
 import os
 import threading
+import time
 from pathlib import Path
 from auth import hash_password
 
@@ -27,6 +28,8 @@ TEXTOS_DIR       = DATA_DIR / "textos"
 
 # ── Backend PostgreSQL ─────────────────────────────────────────────────────────
 _pg_conn = None
+_pg_ultimo_uso = 0.0
+_pg_tablas_ok = False
 
 # Toda la app compartía UNA sola conexión psycopg2 y, hasta ago-2026, todo el código que la usaba
 # corría en el mismo hilo (el event loop), así que no hacía falta sincronizar nada. Desde que
@@ -71,20 +74,50 @@ def _crear_tablas(conn):
         """)
 
 
+def _conectar_pg():
+    """Abre la conexión, insistiendo hasta ~25 s: con el reposo de Railway (Serverless, ene-2027)
+    la base puede estar dormida y los primeros intentos fallan mientras despierta. Sin esto la app
+    se caería al partir."""
+    import psycopg2
+    limite = time.monotonic() + 25
+    while True:
+        try:
+            conn = psycopg2.connect(DATABASE_URL, connect_timeout=10)
+            conn.autocommit = True
+            return conn
+        except psycopg2.OperationalError as e:
+            if time.monotonic() >= limite:
+                raise
+            print(f"⏳ PostgreSQL no responde todavía ({str(e).strip()[:120]}) — reintentando…")
+            time.sleep(1)
+
+
 def _get_pg():
     """Retorna conexión PostgreSQL (singleton, reconecta si cayó)."""
-    global _pg_conn
-    import psycopg2
-    try:
-        if _pg_conn is None or _pg_conn.closed:
-            _pg_conn = psycopg2.connect(DATABASE_URL)
-            _pg_conn.autocommit = True
-            _crear_tablas(_pg_conn)
-    except Exception:
-        _pg_conn = psycopg2.connect(DATABASE_URL)
-        _pg_conn.autocommit = True
-        _crear_tablas(_pg_conn)
+    global _pg_conn, _pg_ultimo_uso, _pg_tablas_ok
+    _pg_ultimo_uso = time.monotonic()
+    if _pg_conn is None or _pg_conn.closed:
+        conn = _conectar_pg()
+        if not _pg_tablas_ok:        # una vez por proceso, no en cada reconexión
+            _crear_tablas(conn)
+            _pg_tablas_ok = True
+        _pg_conn = conn
     return _pg_conn
+
+
+def cerrar_pg_inactiva(segundos: int = 120) -> bool:
+    """Cierra la conexión si lleva `segundos` sin uso, para que la app y la base puedan entrar en
+    reposo. El lock garantiza que no se cierre a mitad de una consulta; la siguiente reabre sola."""
+    global _pg_conn
+    with _pg_lock:
+        if _pg_conn is None or time.monotonic() - _pg_ultimo_uso < segundos:
+            return False
+        try:
+            _pg_conn.close()
+        except Exception:
+            pass
+        _pg_conn = None
+        return True
 
 
 def _errores_conexion_pg() -> tuple:
