@@ -33,7 +33,7 @@ Claude ejecuta git — el usuario NO corre comandos git nunca.
 
 ---
 
-## Estado actual (dic-2026)
+## Estado actual (ene-2027)
 
 **El usuario prueba en la app y comenta la próxima sesión.** Nada de acá se toca sin que él reporte
 primero. Detalle en `docs/historial_sesiones.md` ("Estado detallado al 1-dic-2026").
@@ -45,10 +45,8 @@ captura + texto de `/admin/diagnostico` (despliegues salen "NO LIMPIO", no son c
 **Reposo Railway (ene-2027):** la app duerme fuera de lunes a viernes 9-20 h; ver "Reposo en Railway" en el historial antes
 de agregar tareas periódicas.
 
-**En prueba y pendientes:** `docs/historial_sesiones.md`, sección "Para continuar (29-dic-2026)" (leerla al empezar).
-Todo lo del 29-dic está publicado; el usuario prueba: tarjetas de observación (verde sutil, bloqueo, "Reabrir"),
-Aprendizaje (corrección + última decisión), Presupuesto y textos para el SEP. **Por decidir:** biblioteca normativa
-(+USD 0,93/proyecto), mantener o recortar por ítem. **NO reordenar los ítems: orden SEP.**
+**En prueba y pendientes:** `docs/historial_sesiones.md`, sección "Para continuar (2-ene-2027)" (leerla al empezar).
+**Por decidir:** biblioteca normativa (+USD 0,93/proyecto), mantener o recortar. **NO reordenar los ítems: orden SEP.**
 
 **Bloqueado:** chequeos FV en Memoria Completa (falta perfil solar horario, solo en el Dimensionamiento
 FV v26). **Fuera de alcance:** cultivos vía Kc mensual (son del Dimensionamiento Fotovoltaico).
@@ -78,6 +76,7 @@ analyzer.py      Claude API: analizar_item(), chatear_item(), consultar_expedien
                  para Modificaciones — nuevos criterios de dominio van ahí, en el "checklist"
 calculos_riego.py Cálculos determinísticos hidráulicos/agronómicos
 database.py      Dual: PostgreSQL (prod) / JSON local (dev). Thread-safe con RLock.
+respaldo.py      Respaldo diario a un bucket aparte y restauración (proceso separado)
 extractor.py     Extracción PDF/Word/Excel. MAX_CHARS_GUARDADO=60.000 chars.
 templates/       Jinja2. proyecto.html (resumen/documentos/items, un template con `pagina`),
                  calculos.html (chequeo), ficha.html (informe PDF), respuestas.html,

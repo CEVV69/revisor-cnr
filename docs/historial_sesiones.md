@@ -8705,3 +8705,20 @@ el system, antes de normativa y documentos, con una instrucción blanda y solo e
 van al final del mensaje (`_bloque_descartes`), justo antes de los criterios del revisor, y cada descarte nuevo guarda también
 el `problema` detectado. Se mantiene el tope de 10 + 10. Falta ver con IA real si bajan las repeticiones, y vigilar que no se
 omitan observaciones válidas parecidas. Estimado: hasta +USD 0,08/proyecto.
+
+## Para continuar (2-ene-2027)
+
+Todo publicado en `main`. El usuario prueba con proyectos reales y comenta; esperar su reporte antes de tocar.
+
+**En prueba:**
+1. Descartes al final del mensaje: ¿dejan de repetirse en otro proyecto del mismo concurso? ¿Se omite alguna válida parecida?
+2. Reposo de la app (lunes a viernes 9-20 h despierta): primera visita del día ~3 s. Si reporta un error al abrir, pedir la hora.
+3. Respaldo diario: ver "Último respaldo" en `/admin/diagnostico`. Primera copia completa: 2.475 documentos en 274 s.
+4. Lo que queda de "Para continuar (29-dic-2026)", puntos 1 a 5 ("Reabrir" ya confirmado por el usuario).
+
+**Próximo:** hacia mediados de enero, primer uso de "Dar por terminado" (concurso 202-2026). Antes: último respaldo completo y
+sin proyectos en subsanación; después: comprobar que se liberó. "Eliminar" concurso NO borra proyectos; se queda donde está.
+
+**Por decidir (usuario):** biblioteca normativa (+USD 0,93/proyecto): mantener o recortar por ítem; le preocupa el costo de la IA.
+
+**Ofrecido, sin aprobar:** reposo en InformesCNR_GORE y StoryFlow (~USD 5,8 por ciclo entre ambos), y lo listado el 29-dic.
