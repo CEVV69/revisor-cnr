@@ -8681,7 +8681,10 @@ SALIDA; lo impedían el latido del diagnóstico (cada 60 s a Postgres) y la cone
 - `database.py`: `cerrar_pg_inactiva()` (2 min sin uso) y `_conectar_pg()` (insiste ~25 s si la base está despertando).
 - El `/ping` de la oficina no se tocó. Una tarea periódica nueva que escriba a la base o llame afuera impide el reposo:
   debe respetar `_debe_seguir_despierta()`.
-- Para volver atrás: apagar Serverless en Railway (app y Postgres); el código funciona igual sin él.
+- **Probado en producción (2-ene-2027):** Serverless activo SOLO en la app; se durmió sola y despertó en 3,0 s, sin error.
+- **Postgres sigue siempre encendida:** Railway avisa que cambiar su configuración a mano (incluido el reposo) hace perder el
+  soporte y la recuperación de esa base. No activarlo sin VB explícito. Ahorro en juego: ~USD 1/mes.
+- Para volver atrás: apagar Serverless de la app en Railway; el código funciona igual sin él.
 
 **Resultados de prueba del usuario (2-ene-2027):** "Reabrir" funciona bien. 5.5 mejoró la calidad, pero el costo es
 significativo. Tras descartar, en otro proyecto siguen saliendo observaciones similares (solo 2 proyectos; falta saber si
